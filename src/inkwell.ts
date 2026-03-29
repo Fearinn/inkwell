@@ -1,0 +1,158 @@
+import type { InkGamedatas, InkPlayer } from "./inkwell.d";
+import type { Manager as AnimationManager } from "../bga-animations.d";
+import { BgaAnimations, BgaZoom } from "./libs";
+
+export class Game {
+  public bga: Bga<InkPlayer, InkGamedatas>;
+  public gamedatas: InkGamedatas;
+  public animations: AnimationManager;
+
+  constructor(bga: Bga<InkPlayer, InkGamedatas>) {
+    this.bga = bga;
+    this.registerStates();
+  }
+
+  public setup(gamedatas: InkGamedatas) {
+    this.gamedatas = gamedatas;
+
+    this.animations = new BgaAnimations.Manager({
+      animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
+    });
+
+    this.preloadImages();
+    this.setupTemplate();
+    this.setupStocks();
+    this.setupNotifications();
+  }
+
+  public setupNotifications() {
+    this.bga.notifications.setupPromiseNotifications({
+      handlers: [],
+    });
+  }
+
+  private preloadImages(): void {}
+
+  private setupTemplate(): void {
+    document.getElementById("gotonexttable_wrap").insertAdjacentHTML(
+      "afterend",
+      /* html */
+      `<div id="pac_undoActions" class="pac_undoActions"></div>`,
+    );
+
+    const gameAreaContainer = this.bga.gameArea.getElement();
+    gameAreaContainer.insertAdjacentHTML(
+      "beforeend",
+      /* html */
+      `<div id="pac_gameArea" class="pac_gameArea">`,
+    );
+
+    const gameArea = document.getElementById("pac_gameArea");
+
+    new BgaZoom.ZoomManager({
+      element: gameArea,
+      localStorageZoomKey: "bga-zoom_Ink",
+      zoomLevels: [
+        0.3, 0.35, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5,
+      ],
+      defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
+    });
+  }
+
+  private setupStocks() {}
+
+  private registerStates(): void {
+    const states = {};
+
+    for (const stateName in states) {
+      const stateClass = states[stateName];
+      this.bga.states.register(stateName, stateClass);
+    }
+  }
+
+  public keysToNumbers(object: Record<string, any>): number[] {
+    return Object.keys(object).map((key) => {
+      return Number(key);
+    });
+  }
+
+  public async performAction(
+    actionName: "",
+    args?: Record<string, any>,
+    params?: {
+      checkAction: boolean;
+      checkPossibleActions: boolean;
+    },
+  ): Promise<void> {
+    await this.bga.actions.performAction(actionName, args, params).catch(() => {
+      this.bga.states.restoreServerGameState();
+    });
+  }
+
+  public addButton(
+    label: string,
+    callback: () => void,
+    params: {
+      type?: "general" | "alert" | "undo";
+      color?: "primary" | "secondary" | "alert";
+      id?: string;
+      classes?: string | string[];
+      destination?: HTMLElement;
+      disabled?: boolean;
+      tooltip?: string;
+      confirm?: () => string | null;
+    } = {},
+  ): HTMLButtonElement {
+    let { type = "general" } = params;
+
+    if (type === "alert" || type === "undo") {
+      params.color = "alert";
+
+      if (type === "undo") {
+        params.destination = document.getElementById("pac_undoActions");
+      }
+    }
+
+    document.getElementById(params.id)?.remove();
+    return this.bga.statusBar.addActionButton(label, callback, params);
+  }
+
+  public addUndo(actionName: ""): HTMLButtonElement {
+    return this.addButton(
+      `<i class="fa6 fa6-backward-fast"></i>`,
+      () => {
+        this.bga.states.restoreServerGameState();
+
+        this.performAction(
+          actionName,
+          {},
+          { checkAction: false, checkPossibleActions: true },
+        );
+      },
+      {
+        id: "pac_undoButton",
+        type: "undo",
+        confirm: () => {
+          return _("Your turn will be restarted");
+        },
+        tooltip: _("restart turn"),
+      },
+    );
+  }
+
+  public removeUndo(): void {
+    document.getElementById("pac_undoActions").innerHTML = "";
+  }
+
+  public bgaFormatText(
+    log: string,
+    args: Record<string, any>,
+  ): { log: string; args: Record<string, any> } {
+    try {
+    } catch (error) {
+      console.error(error);
+    }
+
+    return { log, args };
+  }
+}

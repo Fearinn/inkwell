@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2022",
+    "moduleResolution": "node10",
+    "lib": ["dom", "esnext"],
+    "sourceMap": false,
+    "rootDir": "src",
+    "skipLibCheck": true
+  },
+  "include": ["**/*.d.ts", "src/**/*.d.ts", "src/**/*.ts"]
+}
