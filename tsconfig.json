@@ -6,7 +6,7 @@
     "lib": ["dom", "esnext"],
     "sourceMap": false,
     "rootDir": "src",
-    "skipLibCheck": true
+    "skipLibCheck": true,
   },
   "include": ["**/*.d.ts", "src/**/*.d.ts", "src/**/*.ts"]
 }
