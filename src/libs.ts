@@ -11,6 +11,6 @@ export const BgaCards: typeof BgaCardsType = await globalThis.importEsmLib(
 );
 
 export const [BgaHelp, BgaZoom] = (await globalThis.importDojoLibs([
-  g_gamethemeurl + "modules/js/bga-help.js",
-  g_gamethemeurl + "modules/js/bga-zoom.js",
+  `${g_gamethemeurl}modules/js/bga-help.js`,
+  `${g_gamethemeurl}modules/js/bga-zoom.js`,
 ])) as [any, typeof BgaZoomType];

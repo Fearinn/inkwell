@@ -1,11 +1,14 @@
-import type { InkGamedatas, InkPlayer } from "./inkwell.d";
+/// <reference path="../bga-framework.d.ts" />
+
 import type { Manager as AnimationManager } from "../bga-animations.d";
+import { _pages, PageDatas, Pages } from "./components/pages/Pages";
 import { BgaAnimations, BgaZoom } from "./libs";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
   public gamedatas: InkGamedatas;
   public animations: AnimationManager;
+  public _pages: _pages;
 
   constructor(bga: Bga<InkPlayer, InkGamedatas>) {
     this.bga = bga;
@@ -37,29 +40,56 @@ export class Game {
     document.getElementById("gotonexttable_wrap").insertAdjacentHTML(
       "afterend",
       /* html */
-      `<div id="pac_undoActions" class="pac_undoActions"></div>`,
+      `<div id="ink_undoActions" class="ink_undoActions"></div>`,
     );
 
     const gameAreaContainer = this.bga.gameArea.getElement();
     gameAreaContainer.insertAdjacentHTML(
       "beforeend",
       /* html */
-      `<div id="pac_gameArea" class="pac_gameArea">`,
+      `<div id="ink_gameArea" class="ink_gameArea">`,
     );
-
-    const gameArea = document.getElementById("pac_gameArea");
+    const gameArea = document.getElementById("ink_gameArea");
 
     new BgaZoom.ZoomManager({
       element: gameArea,
-      localStorageZoomKey: "bga-zoom_Ink",
+      localStorageZoomKey: "bga-zoom_ink",
       zoomLevels: [
         0.3, 0.35, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5,
       ],
       defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
     });
+
+    gameArea.insertAdjacentHTML(
+      "beforeend",
+      /* html */
+      `
+      <div id="ink_mat" class="ink_mat"></div>
+      <div id="ink_playerZones" class="ink_playerZones"></div>
+      `,
+    );
+
+    const { players } = this.gamedatas;
+    const playerZones = document.getElementById("ink_playerZones");
+
+    this.keysToNumbers(players).forEach((playerId) => {
+      playerZones.insertAdjacentHTML(
+        "beforeend",
+        /* html */
+        `
+        <div id="ink_playerZone-${playerId}" class="ink_playerZone">
+          <div id="ink_workspaceContainer-${playerId}"></div>
+          <div id="ink_pageHand-${playerId}" class="ink_pageHand"></div>
+        </div>
+        `,
+      );
+    });
   }
 
-  private setupStocks() {}
+  private setupStocks() {
+    const _Pages = new Pages(this);
+    _Pages.setup();
+  }
 
   private registerStates(): void {
     const states = {};
@@ -109,7 +139,7 @@ export class Game {
       params.color = "alert";
 
       if (type === "undo") {
-        params.destination = document.getElementById("pac_undoActions");
+        params.destination = document.getElementById("ink_undoActions");
       }
     }
 
@@ -130,7 +160,7 @@ export class Game {
         );
       },
       {
-        id: "pac_undoButton",
+        id: "ink_undoButton",
         type: "undo",
         confirm: () => {
           return _("Your turn will be restarted");
@@ -141,7 +171,7 @@ export class Game {
   }
 
   public removeUndo(): void {
-    document.getElementById("pac_undoActions").innerHTML = "";
+    document.getElementById("ink_undoActions").innerHTML = "";
   }
 
   public bgaFormatText(
@@ -156,3 +186,6 @@ export class Game {
     return { log, args };
   }
 }
+
+export interface InkGamedatas extends Gamedatas<InkPlayer>, PageDatas {}
+export interface InkPlayer extends Player {}
