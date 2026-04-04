@@ -1236,8 +1236,8 @@ $PAGES = [
 $this->PAGES = array_map(function ($page) {
     $spaces = [
         1 => [
-            "colorId" => $page["multiplierColorId"],
             "type" => "multiplier",
+            "colorId" => $page["multiplierColorId"],
             "illustrationId" => 0,
         ],
     ];

@@ -62,10 +62,9 @@ class Game extends \Bga\GameFramework\Table
 
     protected function getAllDatas(int $currentPlayerId): array | string
     {
-        $gamedatas = [];
-
         $gamedatas = [
             "players" => $this->getPlayersData(),
+            "PAGES" => $this->PAGES,
         ];
 
         return $gamedatas;

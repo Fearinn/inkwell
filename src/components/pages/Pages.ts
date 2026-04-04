@@ -8,14 +8,46 @@ export class Pages extends Cards {
 
   constructor(game: Game) {
     super(game);
+    this.PAGES = this.game.gamedatas.PAGES;
   }
 
   private build(): void {
     const manager = new BgaCards.Manager<PageCard>({
       animationManager: this.game.animations,
-      type: "pac_page",
+      type: "ink_page",
       cardHeight: 300.5,
       cardWidth: 205,
+      isCardVisible: ({ type_arg: pageId }) => {
+        return !!pageId;
+      },
+      setupDiv: (card, element) => {
+        element.classList.add("ink_card");
+      },
+      setupFrontDiv: ({ type_arg: pageId }, element) => {
+        if (!pageId) {
+          return;
+        }
+
+        const { label, spaces } = this.PAGES[pageId];
+        this.bga.gameui.addTooltip(element.id, _(label), "");
+
+        let spacesHTML = ``;
+        this.game.keysToNumbers(spaces).forEach((spaceId) => {
+          const { illustrationId, colorId } = spaces[spaceId];
+          spacesHTML +=
+            /* html */
+            ` 
+          <div data-spaceId="${spaceId}" data-colorId="${colorId}" 
+            data-pageId="${pageId}" data-illustrationId="${illustrationId}"></div>
+          `;
+        });
+
+        element.insertAdjacentHTML(
+          "beforeend",
+          /* html */
+          `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces">${spacesHTML}</div>`,
+        );
+      },
     });
 
     const { players } = this.gamedatas;
@@ -54,8 +86,16 @@ export interface _pages<T = PageCard> {
 }
 
 interface PAGE {
-  id: number;
   label: string;
+  spaces: Record<number, SPACE>;
 }
 
-interface PageCard extends Card {}
+interface PageCard extends Card {
+  location: "hand" | "deck";
+}
+
+interface SPACE {
+  type: "illustration" | "standalone" | "multiplier";
+  colorId: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  illustrationId: number;
+}
