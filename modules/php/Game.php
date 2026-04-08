@@ -73,12 +73,13 @@ class Game extends \Bga\GameFramework\Table
     protected function setupNewGame($players, $options = []): string
     {
         $gameinfos = $this->getGameinfos();
-        $defaultColors = $gameinfos["player_colors"];
+        $colors = $gameinfos["player_colors"];
+        shuffle($colors);
 
         foreach ($players as $playerId => $player) {
             $query_values[] = vsprintf("('%s', '%s', '%s')", [
                 $playerId,
-                array_shift($defaultColors),
+                array_shift($colors),
                 addslashes($player["player_name"]),
             ]);
         }
