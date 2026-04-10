@@ -16,13 +16,40 @@ class Cards {
 class Pages extends Cards {
     constructor(game) {
         super(game);
+        this.PAGES = this.game.gamedatas.PAGES;
     }
     build() {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
-            type: "pac_page",
+            type: "ink_page",
             cardHeight: 300.5,
             cardWidth: 205,
+            isCardVisible: ({ type_arg: pageId }) => {
+                return !!pageId;
+            },
+            setupDiv: (card, element) => {
+                element.classList.add("ink_card");
+            },
+            setupFrontDiv: ({ type_arg: pageId }, element) => {
+                if (!pageId) {
+                    return;
+                }
+                const { label, spaces } = this.PAGES[pageId];
+                this.bga.gameui.addTooltip(element.id, _(label), "");
+                let spacesHTML = ``;
+                this.game.keysToNumbers(spaces).forEach((spaceId) => {
+                    const { illustrationId, colorId } = spaces[spaceId];
+                    spacesHTML +=
+                        /* html */
+                        ` 
+          <div data-spaceId="${spaceId}" data-colorId="${colorId}" 
+            data-pageId="${pageId}" data-illustrationId="${illustrationId}"></div>
+          `;
+                });
+                element.insertAdjacentHTML("beforeend", 
+                /* html */
+                `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces">${spacesHTML}</div>`);
+            },
         });
         const { players } = this.gamedatas;
         const stocks = {

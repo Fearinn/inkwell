@@ -20,3 +20,8 @@ export interface Card {
   location?: string;
   location_arg?: number; 
 }
+
+export interface Color {
+  id: 1 | 2 | 3 | 4 | 5 | 6;
+  label: string;
+}

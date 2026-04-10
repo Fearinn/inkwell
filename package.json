@@ -5,9 +5,9 @@
   "main": "inkwell.js",
   "scripts": {
     "build:ts": "rollup -c",
-    "build:scss": "sass --no-source-map src/inkwell.scss modules/css/Game.css",
+    "build:scss": "sass --no-source-map src/inkwell.scss inkwell.css",
     "watch:ts": "rollup -c --watch",
-    "watch:scss": "sass --watch --no-source-map src/inkwell.scss modules/css/Game.css",
+    "watch:scss": "sass --watch --no-source-map src/inkwell.scss inkwell.css",
     "watch": "pnpm run /^watch:.*/",
     "build": "pnpm run /^build:.*/"
   },

@@ -1,7 +1,7 @@
 import type { LineStock, Manager } from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
-import { Card, Cards } from "../Cards";
+import { Card, Cards, Color } from "../Cards";
 
 export class Pages extends Cards {
   protected readonly PAGES: PageDatas["PAGES"];
@@ -51,7 +51,6 @@ export class Pages extends Cards {
     });
 
     const { players } = this.gamedatas;
-
     const stocks: _pages["stocks"] = {
       hands: {},
     };
@@ -96,6 +95,6 @@ interface PageCard extends Card {
 
 interface SPACE {
   type: "illustration" | "standalone" | "multiplier";
-  colorId: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  colorId: Color["id"];
   illustrationId: number;
 }

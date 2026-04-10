@@ -1,0 +1,13 @@
+@use "components/components.scss";
+@use "scss/libs/libs.scss";
+
+#bga-zoom-wrapper {
+  direction: ltr;
+}
+
+.ink_gameArea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px;
+}
