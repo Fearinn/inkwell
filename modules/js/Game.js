@@ -34,8 +34,11 @@ class Pages extends Cards {
                 if (!pageId) {
                     return;
                 }
-                const { label, spaces } = this.PAGES[pageId];
-                this.bga.gameui.addTooltip(element.id, _(label), "");
+                const { label, sourceLabel, spaces } = this.PAGES[pageId];
+                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string_recursive("${sourceLabel} - ${pageLabel}", {
+                    pageLabel: _(label),
+                    sourceLabel: _(sourceLabel),
+                }), "");
                 let spacesHTML = ``;
                 this.game.keysToNumbers(spaces).forEach((spaceId) => {
                     const { illustrationId, colorId } = spaces[spaceId];
@@ -49,6 +52,10 @@ class Pages extends Cards {
                 element.insertAdjacentHTML("beforeend", 
                 /* html */
                 `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces">${spacesHTML}</div>`);
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
+            },
+            setupBackDiv: ({ type }, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
             },
         });
         const { players } = this.gamedatas;

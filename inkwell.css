@@ -1,3 +1,10 @@
+.ink_card {
+  background-size: cover;
+}
+.ink_card .bga-cards_card-side {
+  background-size: cover;
+}
+
 #bga-zoom-wrapper {
   position: relative;
 }

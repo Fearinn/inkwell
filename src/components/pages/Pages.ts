@@ -28,8 +28,19 @@ export class Pages extends Cards {
           return;
         }
 
-        const { label, spaces } = this.PAGES[pageId];
-        this.bga.gameui.addTooltip(element.id, _(label), "");
+        const { label, sourceLabel, spaces } = this.PAGES[pageId];
+
+        this.bga.gameui.addTooltip(
+          element.id,
+          this.bga.gameui.format_string_recursive(
+            "${sourceLabel} - ${pageLabel}",
+            {
+              pageLabel: _(label),
+              sourceLabel: _(sourceLabel),
+            },
+          ),
+          "",
+        );
 
         let spacesHTML = ``;
         this.game.keysToNumbers(spaces).forEach((spaceId) => {
@@ -47,6 +58,11 @@ export class Pages extends Cards {
           /* html */
           `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces">${spacesHTML}</div>`,
         );
+
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
+      },
+      setupBackDiv: ({ type }, element) => {
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
       },
     });
 
@@ -100,10 +116,12 @@ interface PAGE {
   type: 1 | 2 | 3 | 4 | 5 | 6;
   level: 1 | 2 | 3;
   label: string;
+  sourceLabel: string;
   spaces: Record<number, SPACE>;
 }
 
-interface PageCard extends Card {
+interface PageCard extends Omit<Card, "type"> {
+  type: PAGE["type"];
   location: "hand" | "deck";
 }
 
