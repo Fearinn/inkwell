@@ -8,7 +8,7 @@ export class Pages extends Cards {
 
   constructor(game: Game) {
     super(game);
-    this.PAGES = this.game.gamedatas.PAGES;
+    this.PAGES = this.gamedatas.PAGES;
   }
 
   private build(): void {
@@ -70,11 +70,16 @@ export class Pages extends Cards {
 
   public async setup(): Promise<void> {
     this.build();
+    const { publicPageCards } = this.gamedatas;
+    const { _pages } = this.game;
+
+    _pages.manager.placeCards(publicPageCards);
   }
 }
 
 export interface PageDatas {
   PAGES: Record<number, PAGE>;
+  publicPageCards: PageCard[];
 }
 
 export interface _pages<T = PageCard> {
@@ -85,6 +90,7 @@ export interface _pages<T = PageCard> {
 }
 
 interface PAGE {
+  type: 1 | 2 | 3 | 4 | 5 | 6;
   label: string;
   spaces: Record<number, SPACE>;
 }

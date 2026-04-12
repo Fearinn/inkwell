@@ -1233,7 +1233,9 @@ $PAGES = [
     ],
 ];
 
-$this->PAGES = array_map(function ($page) {
+$_pages = [];
+
+foreach ($PAGES as $pageId => $page) {
     $spaces = [
         1 => [
             "type" => "multiplier",
@@ -1243,6 +1245,7 @@ $this->PAGES = array_map(function ($page) {
     ];
 
     $spaceId = 2;
+
     for ($i = 1; $i <= $page["standaloneAmount"]; $i++) {
         $spaces[$spaceId] = [
             "type" => "standalone",
@@ -1265,6 +1268,11 @@ $this->PAGES = array_map(function ($page) {
         }
     }
 
+    $page["id"] = $pageId;
+    $page["level"] = ($pageId - 1) % 3 + 1;
     $page["spaces"] = $spaces;
-    return $page;
-}, $PAGES);
+
+    $_pages[$pageId] = $page;
+}
+
+$this->PAGES = $_pages;
