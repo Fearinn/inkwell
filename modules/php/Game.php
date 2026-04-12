@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell;
 
 use Bga\GameFramework\Components\Deck;
+use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\States\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
@@ -62,10 +63,17 @@ class Game extends \Bga\GameFramework\Table
 
     protected function getAllDatas(int $currentPlayerId): array | string
     {
+        $isSpectator = $this->isSpectator();
+        $Pages = new Pages($this);
+
         $gamedatas = [
             "players" => $this->getPlayersData(),
-            "PAGES" => $this->PAGES,
         ];
+
+        $gamedatas = array_merge($gamedatas, $Pages->getGamedatatas(
+            $currentPlayerId,
+            $isSpectator
+        ));
 
         return $gamedatas;
     }
@@ -93,6 +101,9 @@ class Game extends \Bga\GameFramework\Table
 
         $this->reloadPlayersBasicInfos();
         $this->activeNextPlayer();
+
+        $Pages = new Pages($this);
+        $Pages->setup();
 
         return PlayerTurn::class;
     }

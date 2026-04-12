@@ -16,7 +16,7 @@ class Cards {
 class Pages extends Cards {
     constructor(game) {
         super(game);
-        this.PAGES = this.game.gamedatas.PAGES;
+        this.PAGES = this.gamedatas.PAGES;
     }
     build() {
         const manager = new BgaCards.Manager({
@@ -56,7 +56,11 @@ class Pages extends Cards {
             hands: {},
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageHand-${playerId}`));
+            stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
+                autoPlace: ({ location, location_arg }) => {
+                    return location === "hand" && location_arg === playerId;
+                },
+            });
         });
         this.game._pages = {
             manager,
@@ -65,6 +69,10 @@ class Pages extends Cards {
     }
     async setup() {
         this.build();
+        const { publicPageCards, handPageCards } = this.gamedatas;
+        const { _pages } = this.game;
+        _pages.manager.placeCards(publicPageCards);
+        _pages.manager.placeCards(handPageCards);
     }
 }
 

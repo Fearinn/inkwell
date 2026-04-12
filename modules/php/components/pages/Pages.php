@@ -21,7 +21,7 @@ class Pages extends Cards
         $cards = [
             1 => [],
             2 => [],
-            3 => []
+            3 => [],
         ];
 
         foreach ($this->PAGES as $pageId => $PAGE) {
@@ -36,13 +36,13 @@ class Pages extends Cards
         }
 
         foreach ($cards as $level => $levelCards) {
-            $this->deck->createCards($levelCards, "deck_{$level}");
-            $this->deck->shuffle("deck_{$level}");
+            $this->deck->createCards($levelCards, "deck-{$level}");
+            $this->deck->shuffle("deck-{$level}");
         }
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $this->deck->pickCard("deck_1", $playerId);
+            $this->deck->pickCard("deck-1", $playerId);
         }
     }
 
@@ -54,5 +54,14 @@ class Pages extends Cards
 
         parent::castCard($card);
         $card["type"] = isset($card["type"]) ? (int) $card["type"] : null;
+    }
+
+    public function getGamedatatas(int $playerId, bool $isSpectator): array
+    {
+        return [
+            "PAGES" => $this->PAGES,
+            "publicPageCards" => $this->getPublic(),
+            "handPageCards" => !$isSpectator ? $this->getHand($playerId) : [],
+        ];
     }
 }

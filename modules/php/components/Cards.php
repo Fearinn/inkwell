@@ -157,7 +157,6 @@ class Cards
         }
 
         $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
-
         $this->castCards($cards);
         return $cards;
     }
@@ -170,6 +169,16 @@ class Cards
     ): array {
         $this->deck->moveAllCardsInLocation($from_location, $to_location, $from_location_arg, $to_location_arg);
         $cards = $this->getCardsInLocation($to_location, $to_location_arg);
+        return $cards;
+    }
+
+    public function getPublic(bool $includeKeys = false, array $locations = ["board", "discard"]): array
+    {
+        $locations = implode("`, `", $locations);
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE `card_location` IN ('{$locations}')";
+
+        $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
+        $this->castCards($cards);
         return $cards;
     }
 

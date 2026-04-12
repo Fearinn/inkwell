@@ -59,6 +59,11 @@ export class Pages extends Cards {
       stocks.hands[playerId] = new BgaCards.LineStock(
         manager,
         document.getElementById(`ink_pageHand-${playerId}`),
+        {
+          autoPlace: ({ location, location_arg }) => {
+            return location === "hand" && location_arg === playerId;
+          },
+        },
       );
     });
 
@@ -70,16 +75,18 @@ export class Pages extends Cards {
 
   public async setup(): Promise<void> {
     this.build();
-    const { publicPageCards } = this.gamedatas;
+    const { publicPageCards, handPageCards } = this.gamedatas;
     const { _pages } = this.game;
 
     _pages.manager.placeCards(publicPageCards);
+    _pages.manager.placeCards(handPageCards);
   }
 }
 
 export interface PageDatas {
   PAGES: Record<number, PAGE>;
   publicPageCards: PageCard[];
+  handPageCards: PageCard[];
 }
 
 export interface _pages<T = PageCard> {
@@ -91,6 +98,7 @@ export interface _pages<T = PageCard> {
 
 interface PAGE {
   type: 1 | 2 | 3 | 4 | 5 | 6;
+  level: 1 | 2 | 3;
   label: string;
   spaces: Record<number, SPACE>;
 }
