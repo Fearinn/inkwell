@@ -4,6 +4,7 @@ namespace Bga\Games\Inkwell\components;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\Components\Deck;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 
 class Cards
@@ -174,7 +175,7 @@ class Cards
 
     public function getPublic(bool $includeKeys = false, array $locations = ["board", "discard"]): array
     {
-        $locations = implode("`, `", $locations);
+        $locations = implode("', '", $locations);
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE `card_location` IN ('{$locations}')";
 
         $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);

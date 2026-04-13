@@ -51,7 +51,7 @@ class Pages extends Cards {
                 });
                 element.insertAdjacentHTML("beforeend", 
                 /* html */
-                `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces">${spacesHTML}</div>`);
+                `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-pageId="${pageId}">${spacesHTML}</div>`);
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
             },
             setupBackDiv: ({ type }, element) => {
@@ -60,12 +60,12 @@ class Pages extends Cards {
         });
         const { players } = this.gamedatas;
         const stocks = {
-            hands: {},
+            boards: {},
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
+            stocks.boards[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageBoard-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
-                    return location === "hand" && location_arg === playerId;
+                    return location === "board" && location_arg === playerId;
                 },
             });
         });
@@ -76,10 +76,9 @@ class Pages extends Cards {
     }
     async setup() {
         this.build();
-        const { publicPageCards, handPageCards } = this.gamedatas;
+        const { publicPageCards } = this.gamedatas;
         const { _pages } = this.game;
         _pages.manager.placeCards(publicPageCards);
-        _pages.manager.placeCards(handPageCards);
     }
 }
 
@@ -136,7 +135,7 @@ class Game {
             `
         <div id="ink_playerZone-${playerId}" class="ink_playerZone">
           <div id="ink_workspaceContainer-${playerId}"></div>
-          <div id="ink_pageHand-${playerId}" class="ink_pageHand"></div>
+          <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
         </div>
         `);
         });

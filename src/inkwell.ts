@@ -79,7 +79,7 @@ export class Game {
         `
         <div id="ink_playerZone-${playerId}" class="ink_playerZone">
           <div id="ink_workspaceContainer-${playerId}"></div>
-          <div id="ink_pageHand-${playerId}" class="ink_pageHand"></div>
+          <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
         </div>
         `,
       );

@@ -56,7 +56,7 @@ export class Pages extends Cards {
         element.insertAdjacentHTML(
           "beforeend",
           /* html */
-          `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces">${spacesHTML}</div>`,
+          `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-pageId="${pageId}">${spacesHTML}</div>`,
         );
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
@@ -68,16 +68,16 @@ export class Pages extends Cards {
 
     const { players } = this.gamedatas;
     const stocks: _pages["stocks"] = {
-      hands: {},
+      boards: {},
     };
 
     this.game.keysToNumbers(players).forEach((playerId) => {
-      stocks.hands[playerId] = new BgaCards.LineStock(
+      stocks.boards[playerId] = new BgaCards.LineStock(
         manager,
-        document.getElementById(`ink_pageHand-${playerId}`),
+        document.getElementById(`ink_pageBoard-${playerId}`),
         {
           autoPlace: ({ location, location_arg }) => {
-            return location === "hand" && location_arg === playerId;
+            return location === "board" && location_arg === playerId;
           },
         },
       );
@@ -91,24 +91,21 @@ export class Pages extends Cards {
 
   public async setup(): Promise<void> {
     this.build();
-    const { publicPageCards, handPageCards } = this.gamedatas;
+    const { publicPageCards } = this.gamedatas;
     const { _pages } = this.game;
-
     _pages.manager.placeCards(publicPageCards);
-    _pages.manager.placeCards(handPageCards);
   }
 }
 
 export interface PageDatas {
   PAGES: Record<number, PAGE>;
   publicPageCards: PageCard[];
-  handPageCards: PageCard[];
 }
 
 export interface _pages<T = PageCard> {
   manager: Manager<T>;
   stocks: {
-    hands: Record<number, LineStock<T>>;
+    boards: Record<number, LineStock<T>>;
   };
 }
 
@@ -122,7 +119,7 @@ interface PAGE {
 
 interface PageCard extends Omit<Card, "type"> {
   type: PAGE["type"];
-  location: "hand" | "deck";
+  location: "board" | "deck_1" | "deck_2" | "deck_3";
 }
 
 interface SPACE {

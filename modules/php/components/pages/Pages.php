@@ -42,7 +42,7 @@ class Pages extends Cards
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $this->deck->pickCard("deck-1", $playerId);
+            $this->deck->pickCardForLocation("deck-1", "board", $playerId);
         }
     }
 
@@ -56,12 +56,11 @@ class Pages extends Cards
         $card["type"] = isset($card["type"]) ? (int) $card["type"] : null;
     }
 
-    public function getGamedatatas(int $playerId, bool $isSpectator): array
+    public function getGamedatatas(): array
     {
         return [
             "PAGES" => $this->PAGES,
             "publicPageCards" => $this->getPublic(),
-            "handPageCards" => !$isSpectator ? $this->getHand($playerId) : [],
         ];
     }
 }
