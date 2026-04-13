@@ -1,0 +1,11 @@
+.ink_pageSpaces {
+  position: relative;
+  height: 100%;
+  width: 100%;
+
+  .ink_space {
+    aspect-ratio: 1;
+    width: 10%;
+    background-color: blue;
+  }
+}

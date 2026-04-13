@@ -1,3 +1,14 @@
+.ink_pageSpaces {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+.ink_pageSpaces .ink_space {
+  aspect-ratio: 1;
+  width: 10%;
+  background-color: blue;
+}
+
 .ink_card {
   background-size: cover;
 }

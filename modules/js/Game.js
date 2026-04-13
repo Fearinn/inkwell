@@ -41,17 +41,17 @@ class Pages extends Cards {
                 }), "");
                 let spacesHTML = ``;
                 this.game.keysToNumbers(spaces).forEach((spaceId) => {
-                    const { illustrationId, colorId } = spaces[spaceId];
+                    const { colorId } = spaces[spaceId];
                     spacesHTML +=
                         /* html */
                         ` 
-          <div data-spaceId="${spaceId}" data-colorId="${colorId}" 
-            data-pageId="${pageId}" data-illustrationId="${illustrationId}"></div>
+          <div class="ink_space" data-space-id="${spaceId}" data-color-id="${colorId}" 
+            data-page-id="${pageId}"></div>
           `;
                 });
                 element.insertAdjacentHTML("beforeend", 
                 /* html */
-                `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-pageId="${pageId}">${spacesHTML}</div>`);
+                `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-page-id="${pageId}">${spacesHTML}</div>`);
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
             },
             setupBackDiv: ({ type }, element) => {
