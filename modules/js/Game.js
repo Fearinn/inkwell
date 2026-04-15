@@ -22,8 +22,8 @@ class Pages extends Cards {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "ink_page",
-            cardHeight: 300.5,
-            cardWidth: 205,
+            cardHeight: 361,
+            cardWidth: 246,
             isCardVisible: ({ type_arg: pageId }) => {
                 return !!pageId;
             },
@@ -45,8 +45,7 @@ class Pages extends Cards {
                     spacesHTML +=
                         /* html */
                         ` 
-          <div class="ink_space" data-space-id="${spaceId}" data-color-id="${colorId}" 
-            data-page-id="${pageId}"></div>
+          <div class="ink_space" data-space-id="${spaceId}" data-color-id="${colorId}" data-page-id="${pageId}"></div>
           `;
                 });
                 element.insertAdjacentHTML("beforeend", 
