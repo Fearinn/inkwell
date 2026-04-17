@@ -27,7 +27,7 @@ export class Pages extends Cards {
         if (!pageId) {
           return;
         }
-        
+
         const { label, sourceLabel, spaces } = this.PAGES[pageId];
 
         this.bga.gameui.addTooltip(
