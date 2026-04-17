@@ -11,6 +11,128 @@
   aspect-ratio: 1;
   width: 8.5%;
 
+  &[data-page-id="1"] {
+    &[data-space-id="1"] {
+      top: 8%;
+      left: 13.5%;
+    }
+
+    &[data-space-id="2"] {
+      top: 8.5%;
+      left: 73%;
+    }
+
+    &[data-space-id="3"] {
+      top: 22%;
+      left: 44.5%;
+    }
+
+    &[data-space-id="4"] {
+      top: 42%;
+      left: 65.5%;
+    }
+
+    &[data-space-id="5"] {
+      top: 10%;
+      left: 55%;
+    }
+
+    &[data-space-id="6"] {
+      top: 8.7%;
+      left: 34%;
+    }
+
+    &[data-space-id="7"] {
+      top: 31.5%;
+      left: 15.5%;
+    }
+
+    &[data-space-id="8"] {
+      top: 30.5%;
+      left: 74%;
+    }
+
+    &[data-space-id="9"] {
+      top: 56%;
+      left: 8%;
+    }
+
+    &[data-space-id="10"] {
+      top: 40%;
+      left: 9%;
+    }
+
+    &[data-space-id="11"] {
+      top: 40%;
+      left: 81%;
+    }
+
+    &[data-space-id="12"] {
+      top: 56.5%;
+      left: 82%;
+    }
+
+    &[data-space-id="13"] {
+      top: 82.5%;
+      left: 13%;
+    }
+
+    &[data-space-id="14"] {
+      top: 82%;
+      left: 80%;
+    }
+
+    &[data-space-id="15"] {
+      top: 58.5%;
+      left: 54%;
+    }
+
+    &[data-space-id="16"] {
+      top: 76%;
+      left: 35.5%;
+    }
+
+    &[data-space-id="17"] {
+      top: 30%;
+      left: 40%;
+    }
+
+    &[data-space-id="18"] {
+      top: 67%;
+      left: 46%;
+    }
+
+    &[data-space-id="19"] {
+      top: 76.5%;
+      left: 57.5%;
+    }
+
+    &[data-space-id="20"] {
+      top: 34%;
+      left: 53%;
+    }
+
+    &[data-space-id="21"] {
+      top: 52.5%;
+      left: 29%;
+    }
+
+    &[data-space-id="22"] {
+      top: 36.5%;
+      left: 27%;
+    }
+
+    &[data-space-id="23"] {
+      top: 65.5%;
+      left: 29%;
+    }
+
+    &[data-space-id="24"] {
+      top: 68%;
+      left: 60%;
+    }
+  }
+
   &[data-page-id="4"] {
     &[data-space-id="1"] {
       top: 7%;
