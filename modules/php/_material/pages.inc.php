@@ -846,7 +846,7 @@ $PAGES = [
         "label" => clienttranslate("Angels & Winds"),
         "sourceLabel" => clienttranslate("Apocalypse of Saint-Sever"),
         "multiplierColorId" => 0,
-        "standaloneAmount" => 2,
+        "standaloneAmount" => 3,
         "illustrations" => [
             1 => [
                 "points" => 3,
@@ -1147,7 +1147,7 @@ $PAGES = [
                     2 => 0,
                     3 => 2,
                     4 => 1,
-                    5 => 1,
+                    5 => 2,
                     6 => 0,
                 ]
             ],
@@ -1155,11 +1155,11 @@ $PAGES = [
                 "points" => 8,
                 "cost" => [
                     0 => 0,
-                    1 => 1,
+                    1 => 2,
                     2 => 4,
                     3 => 2,
                     4 => 1,
-                    5 => 0,
+                    5 => 1,
                     6 => 0,
                 ]
             ],
@@ -1271,7 +1271,6 @@ foreach ($PAGES as $pageId => $page) {
     $page["id"] = $pageId;
     $page["level"] = ($pageId - 1) % 3 + 1;
     $page["spaces"] = $spaces;
-
     $_pages[$pageId] = $page;
 }
 
