@@ -366,7 +366,7 @@ $PAGES = [
         "label" => clienttranslate("Noah's Ark"),
         "sourceLabel" => clienttranslate("The Crusader Bible"),
         "multiplierColorId" => 4,
-        "standaloneAmount" => 3,
+        "standaloneAmount" => 2,
         "illustrations" => [
             1 => [
                 "points" => 2,
@@ -412,7 +412,7 @@ $PAGES = [
                     2 => 1,
                     3 => 1,
                     4 => 0,
-                    5 => 1,
+                    5 => 0,
                     6 => 0,
                 ]
             ],
@@ -454,7 +454,7 @@ $PAGES = [
                 "cost" => [
                     0 => 0,
                     1 => 1,
-                    2 => 0,
+                    2 => 1,
                     3 => 0,
                     4 => 0,
                     5 => 0,
@@ -493,7 +493,7 @@ $PAGES = [
                     2 => 0,
                     3 => 1,
                     4 => 0,
-                    5 => 1,
+                    5 => 0,
                     6 => 0,
                 ]
             ],
@@ -515,7 +515,7 @@ $PAGES = [
                     0 => 0,
                     1 => 1,
                     2 => 0,
-                    3 => 3,
+                    3 => 1,
                     4 => 0,
                     5 => 0,
                     6 => 0,
