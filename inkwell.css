@@ -7,8 +7,8 @@
 
 .ink_space {
   position: absolute;
-  aspect-ratio: 1;
-  width: 8.5%;
+  height: var(--cubeSize);
+  width: var(--cubeSize);
 }
 .ink_space[data-page-id="1"][data-space-id="1"] {
   top: 8%;
@@ -633,6 +633,14 @@
 .ink_space[data-page-id="7"][data-space-id="22"] {
   top: 70%;
   left: 56%;
+}
+.ink_space[data-page-id="7"][data-space-id="23"] {
+  top: 70%;
+  left: 82.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="24"] {
+  top: 80.5%;
+  left: 82.5%;
 }
 .ink_space[data-page-id="8"][data-space-id="1"] {
   top: 7%;
@@ -1595,6 +1603,10 @@
   left: 73%;
 }
 
+:root {
+  --cubeSize: 21px;
+}
+
 .ink_card {
   background-size: cover;
 }
@@ -1665,9 +1677,7 @@
   flex-direction: column;
   gap: 4px;
   background-color: rgba(255, 255, 255, 0.5019607843);
-  border: 3px solid var(--playerColor);
   padding: 4px 12px 12px 12px;
-  box-shadow: 0 0 4px #000;
 }
 
 .ink_playerZoneTitle {
@@ -1679,6 +1689,18 @@
   text-shadow: 1px 0 1px #000, 0 -1px 1px #000, 0 1px 1px #000, -1px 0 1px #000;
 }
 
+:root {
+  --matSize: 600px;
+}
+
+.ink_mat {
+  background-image: url("img/mat.jpg");
+  background-size: cover;
+  height: var(--matSize);
+  width: var(--matSize);
+  box-shadow: 1px 1px 2px 1px rgba(0, 0, 0, 0.5019607843);
+}
+
 #bga-zoom-wrapper {
   direction: ltr;
 }
@@ -1686,6 +1708,7 @@
 .ink_gameArea {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 16px;
   padding: 8px;
 }

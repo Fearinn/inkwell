@@ -7,8 +7,8 @@
 
 .ink_space {
   position: absolute;
-  aspect-ratio: 1;
-  width: 8.5%;
+  height: var(--cubeSize);
+  width: var(--cubeSize);
 
   &[data-page-id="1"] {
     &[data-space-id="1"] {
@@ -801,6 +801,16 @@
     &[data-space-id="22"] {
       top: 70%;
       left: 56%;
+    }
+  
+    &[data-space-id="23"] {
+      top: 70%;
+      left: 82.5%;
+    }
+
+    &[data-space-id="24"] {
+      top: 80.5%;
+      left: 82.5%;
     }
   }
 

@@ -1,6 +1,7 @@
 @use "components/components.scss";
 @use "scss/libs/libs.scss";
 @use "scss/zones.scss";
+@use "scss/mat.scss";
 
 #bga-zoom-wrapper {
   direction: ltr;
@@ -9,6 +10,7 @@
 .ink_gameArea {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 16px;
   padding: 8px;
 }
