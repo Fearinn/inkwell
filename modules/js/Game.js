@@ -115,9 +115,7 @@ class Game {
         new BgaZoom.ZoomManager({
             element: gameArea,
             localStorageZoomKey: "bga-zoom_ink",
-            zoomLevels: [
-                0.3, 0.35, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5,
-            ],
+            zoomLevels: [0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5],
             defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
         });
         gameArea.insertAdjacentHTML("beforeend", 
@@ -129,12 +127,24 @@ class Game {
         const { players } = this.gamedatas;
         const playerZones = document.getElementById("ink_playerZones");
         this.keysToNumbers(players).forEach((playerId) => {
+            const { color } = players[playerId];
+            const name = this.bga.players.getFormattedPlayerName(playerId);
+            const title = playerId === this.bga.players.getCurrentPlayerId()
+                ? this.bga.gameui.format_string(_("${player_name} (You)"), {
+                    player_name: name,
+                })
+                : name;
             playerZones.insertAdjacentHTML("beforeend", 
             /* html */
             `
-        <div id="ink_playerZone-${playerId}" class="ink_playerZone">
-          <div id="ink_workspaceContainer-${playerId}"></div>
-          <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
+        <div id="ink_playerZone-${playerId}" class="ink_playerZone" style="--playerColor: #${color};">
+          <h3 id="ink_playerZoneTitle-${playerId}" class="ink_playerZoneTitle ink_title">
+            ${title}
+          </h3>
+          <div id="ink_playerZoneResources-${playerId}" class="ink_playerZoneResources">
+            <div id="ink_workspaceBoard-${playerId}"></div>
+            <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
+          </div>
         </div>
         `);
         });

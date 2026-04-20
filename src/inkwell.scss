@@ -1,5 +1,6 @@
 @use "components/components.scss";
 @use "scss/libs/libs.scss";
+@use "scss/zones.scss";
 
 #bga-zoom-wrapper {
   direction: ltr;
@@ -10,11 +11,4 @@
   flex-direction: column;
   gap: 16px;
   padding: 8px;
-}
-
-.ink_playerZones {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
 }
