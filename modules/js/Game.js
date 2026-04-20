@@ -34,7 +34,6 @@ class Pages extends Cards {
                 if (!pageId) {
                     return;
                 }
-                pageId = 14;
                 const { label, sourceLabel, spaces } = this.PAGES[pageId];
                 this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string_recursive("${sourceLabel} - ${pageLabel}", {
                     pageLabel: _(label),
