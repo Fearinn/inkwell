@@ -1686,7 +1686,7 @@
   color: var(--playerColor);
   width: 100%;
   margin: 0;
-  text-shadow: 1px 0 1px #000, 0 -1px 1px #000, 0 1px 1px #000, -1px 0 1px #000;
+  text-shadow: 1px 0 1px rgba(0, 0, 0, 0.2509803922), 0 -1px 1px rgba(0, 0, 0, 0.2509803922), 0 1px 1px rgba(0, 0, 0, 0.2509803922), -1px 0 1px rgba(0, 0, 0, 0.2509803922);
 }
 
 :root {
