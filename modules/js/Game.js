@@ -81,6 +81,60 @@ class Pages extends Cards {
     }
 }
 
+class Workspaces extends Cards {
+    constructor(game) {
+        super(game);
+        this.WORKSPACES = this.gamedatas.WORKSPACES;
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "ink_workspace",
+            cardHeight: 361,
+            cardWidth: 246,
+            isCardVisible: ({ id }) => {
+                return !!id;
+            },
+            setupDiv: (card, element) => {
+                element.classList.add("ink_card");
+            },
+            setupFrontDiv: ({ id }, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}A.jpg`)})`;
+            },
+            setupBackDiv: ({ id }, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}B.jpg`)})`;
+            },
+        });
+        const { players } = this.gamedatas;
+        const stocks = {
+            boards: {},
+        };
+        this.game.keysToNumbers(players).forEach((playerId) => {
+            stocks.boards[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_workspaceBoard-${playerId}`), {
+                autoPlace: ({ id }) => {
+                    const { workspaceId } = this.bga.players.getPlayer(playerId);
+                    return id === workspaceId;
+                },
+            });
+        });
+        this.game._workspaces = {
+            manager,
+            stocks,
+        };
+    }
+    async setup() {
+        this.build();
+        const { _workspaces, keysToNumbers, gamedatas } = this.game;
+        const cards = keysToNumbers(gamedatas.players).map((playerId) => {
+            const { workspaceId } = this.bga.players.getPlayer(playerId);
+            return {
+                id: workspaceId,
+            };
+        });
+        _workspaces.manager.placeCards(cards);
+    }
+}
+
 /// <reference path="../bga-framework.d.ts" />
 class Game {
     constructor(bga) {
@@ -152,6 +206,8 @@ class Game {
     setupStocks() {
         const _Pages = new Pages(this);
         _Pages.setup();
+        const _Workspaces = new Workspaces(this);
+        _Workspaces.setup();
     }
     registerStates() {
         const states = {};

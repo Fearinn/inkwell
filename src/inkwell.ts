@@ -2,6 +2,12 @@
 
 import type { Manager as AnimationManager } from "../bga-animations.d";
 import { _pages, PageDatas, Pages } from "./components/pages/Pages";
+import {
+  _workspaces,
+  WORKSPACE,
+  WorkspaceDatas,
+  Workspaces,
+} from "./components/workspaces/Workspaces";
 import { BgaAnimations, BgaZoom } from "./libs";
 
 export class Game {
@@ -9,6 +15,7 @@ export class Game {
   public gamedatas: InkGamedatas;
   public animations: AnimationManager;
   public _pages: _pages;
+  public _workspaces: _workspaces;
 
   constructor(bga: Bga<InkPlayer, InkGamedatas>) {
     this.bga = bga;
@@ -102,6 +109,9 @@ export class Game {
   private setupStocks() {
     const _Pages = new Pages(this);
     _Pages.setup();
+
+    const _Workspaces = new Workspaces(this);
+    _Workspaces.setup();
   }
 
   private registerStates(): void {
@@ -200,5 +210,9 @@ export class Game {
   }
 }
 
-export interface InkGamedatas extends Gamedatas<InkPlayer>, PageDatas {}
-export interface InkPlayer extends Player {}
+export interface InkGamedatas
+  extends Gamedatas<InkPlayer>, PageDatas, WorkspaceDatas {}
+
+export interface InkPlayer extends Player {
+  workspaceId: WORKSPACE["id"];
+}

@@ -70,10 +70,13 @@ class Game extends \Bga\GameFramework\Table
             "players" => $this->getPlayersData(),
         ];
 
-        $gamedatas = array_merge($gamedatas, $Pages->getGamedatatas(
-            $currentPlayerId,
-            $isSpectator
-        ));
+        $gamedatas = array_merge(
+            $gamedatas,
+            $Pages->getGamedatatas(
+                $currentPlayerId,
+                $isSpectator
+            ),
+        );
 
         return $gamedatas;
     }
@@ -85,16 +88,20 @@ class Game extends \Bga\GameFramework\Table
         shuffle($colors);
 
         foreach ($players as $playerId => $player) {
-            $query_values[] = vsprintf("('%s', '%s', '%s')", [
+            $color = array_shift($colors);
+            $workspaceId = array_search($color, $gameinfos["player_colors"]) + 1;
+
+            $query_values[] = vsprintf("('%s', '%s', '%s', '%s')", [
                 $playerId,
-                array_shift($colors),
+                $color,
                 addslashes($player["player_name"]),
+                $workspaceId,
             ]);
         }
 
         static::DbQuery(
             sprintf(
-                "INSERT INTO `player` (`player_id`, `player_color`, `player_name`) VALUES %s",
+                "INSERT INTO `player` (`player_id`, `player_color`, `player_name`, `workspaceId`) VALUES %s",
                 implode(",", $query_values)
             )
         );
@@ -113,7 +120,7 @@ class Game extends \Bga\GameFramework\Table
     public function getPlayersData(): array
     {
         return $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
-        `player_name` `name` FROM `player`");
+        `player_name` `name`, `workspaceId` FROM `player`");
     }
 
     public function checkPossibleAction(string $actionName): void

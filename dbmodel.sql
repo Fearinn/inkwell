@@ -13,3 +13,5 @@ CREATE TABLE IF NOT EXISTS `page` (
     `card_location_arg` INT NOT NULL,
     PRIMARY KEY (`card_id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 AUTO_INCREMENT = 1;
+ALTER TABLE `player`
+ADD `workspaceId` TINYINT;
