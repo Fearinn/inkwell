@@ -24,9 +24,15 @@ export class Workspaces extends Cards {
         element.classList.add("ink_card");
       },
       setupFrontDiv: ({ id }, element) => {
+        const { A } = this.WORKSPACES[id];
+        this.bga.gameui.addTooltip(element.id, _(A), "");
+
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}A.jpg`)})`;
       },
       setupBackDiv: ({ id }, element) => {
+        const { B } = this.WORKSPACES[id];
+        this.bga.gameui.addTooltip(element.id, _(B), "");
+
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}B.jpg`)})`;
       },
     });
@@ -86,6 +92,8 @@ export interface _workspaces<T = WorkspaceCard> {
 
 export interface WORKSPACE {
   id: 1 | 2 | 3 | 4 | 5;
+  A: string;
+  B: string;
 }
 
 interface WorkspaceCard {

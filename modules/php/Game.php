@@ -24,6 +24,7 @@ class Game extends \Bga\GameFramework\Table
 {
     public readonly array $PAGES;
     public readonly Deck $page_cards;
+    public readonly array $WORKSPACES;
 
     public function __construct()
     {
@@ -68,6 +69,7 @@ class Game extends \Bga\GameFramework\Table
 
         $gamedatas = [
             "players" => $this->getPlayersData(),
+            "WORKSPACES" => $this->WORKSPACES,
         ];
 
         $gamedatas = array_merge(
