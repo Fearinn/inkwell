@@ -13,6 +13,52 @@ class Cards {
     }
 }
 
+class Abbot extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "ink_abbot",
+            cardHeight: 50,
+            cardWidth: 50,
+            getId: () => {
+                return 1;
+            },
+            isCardVisible: () => {
+                return true;
+            },
+            setupDiv: (_, element) => {
+                element.classList.add("ink_card");
+            },
+            setupFrontDiv: (_, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`abbot.svg`)})`;
+            },
+        });
+        this.game._abbot = {
+            manager,
+            stocks: {
+                board: new BgaCards.SlotStock(manager, document.getElementById("ink_abbotSlots"), {
+                    slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    mapCardToSlot: ({ slot }) => {
+                        return slot;
+                    },
+                    autoPlace: () => {
+                        return true;
+                    },
+                }),
+            },
+        };
+    }
+    async setup() {
+        this.build();
+        const { _abbot, gamedatas } = this.game;
+        const { manager } = _abbot;
+        manager.placeCard({ slot: gamedatas.round });
+    }
+}
+
 class Pages extends Cards {
     constructor(game) {
         super(game);
@@ -179,7 +225,9 @@ class Game {
         gameArea.insertAdjacentHTML("beforeend", 
         /* html */
         `
-      <div id="ink_mat" class="ink_mat"></div>
+      <div id="ink_mat" class="ink_mat">
+        <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
+      </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
       `);
         const { players } = this.gamedatas;
@@ -212,6 +260,8 @@ class Game {
         _Pages.setup();
         const _Workspaces = new Workspaces(this);
         _Workspaces.setup();
+        const _Abbot = new Abbot(this);
+        _Abbot.setup();
     }
     registerStates() {
         const states = {};

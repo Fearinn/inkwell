@@ -79,10 +79,6 @@ export class Workspaces extends Cards {
   }
 }
 
-export interface WorkspaceDatas {
-  WORKSPACES: Record<number, WORKSPACE>;
-}
-
 export interface _workspaces<T = WorkspaceCard> {
   manager: Manager<T>;
   stocks: {
@@ -98,4 +94,8 @@ export interface WORKSPACE {
 
 interface WorkspaceCard {
   id: WORKSPACE["id"];
+}
+
+export interface WorkspaceDatas {
+  WORKSPACES: Record<number, WORKSPACE>;
 }

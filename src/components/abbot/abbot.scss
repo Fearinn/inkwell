@@ -1,0 +1,56 @@
+:root {
+  --abbotSize: 40px;
+}
+
+.ink_abbot {
+  .bga-cards_card-side {
+    box-shadow: none !important;
+    filter: drop-shadow(1px 1px 2px black);
+  }
+}
+
+.ink_abbotSlots {
+  top: 1%;
+  height: var(--abbotSize) !important;
+  width: 100%;
+
+  .slot {
+    position: absolute;
+
+    &[data-slot-id="1"] {
+      left: 14%;
+    }
+
+    &[data-slot-id="2"] {
+      left: 21%;
+    }
+
+    &[data-slot-id="3"] {
+      left: 28%;
+    }
+
+    &[data-slot-id="4"] {
+      left: 41.5%;
+    }
+
+    &[data-slot-id="5"] {
+      left: 48.3%;
+    }
+
+    &[data-slot-id="6"] {
+      left: 55.2%;
+    }
+
+    &[data-slot-id="7"] {
+      left: 68.3%;
+    }
+
+    &[data-slot-id="8"] {
+      left: 75.1%;
+    }
+
+    &[data-slot-id="9"] {
+      left: 82%;
+    }
+  }
+}

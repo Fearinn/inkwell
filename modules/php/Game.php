@@ -19,6 +19,7 @@ use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\States\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
+define("gRound", "gRound");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -69,6 +70,7 @@ class Game extends \Bga\GameFramework\Table
 
         $gamedatas = [
             "players" => $this->getPlayersData(),
+            "round" => $this->globals->get(gRound),
             "WORKSPACES" => $this->WORKSPACES,
         ];
 
@@ -110,6 +112,8 @@ class Game extends \Bga\GameFramework\Table
 
         $this->reloadPlayersBasicInfos();
         $this->activeNextPlayer();
+
+        $this->bga->globals->set(gRound, 1);
 
         $Pages = new Pages($this);
         $Pages->setup();

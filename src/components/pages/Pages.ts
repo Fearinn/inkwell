@@ -27,7 +27,7 @@ export class Pages extends Cards {
         if (!pageId) {
           return;
         }
-        
+
         const { label, sourceLabel, spaces } = this.PAGES[pageId];
 
         this.bga.gameui.addTooltip(
@@ -96,11 +96,6 @@ export class Pages extends Cards {
   }
 }
 
-export interface PageDatas {
-  PAGES: Record<number, PAGE>;
-  publicPageCards: PageCard[];
-}
-
 export interface _pages<T = PageCard> {
   manager: Manager<T>;
   stocks: {
@@ -125,4 +120,9 @@ interface SPACE {
   type: "illustration" | "standalone" | "multiplier";
   colorId: Color["id"];
   illustrationId: number;
+}
+
+export interface PageDatas {
+  PAGES: Record<number, PAGE>;
+  publicPageCards: PageCard[];
 }
