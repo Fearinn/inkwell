@@ -1,69 +1,74 @@
 <?php
 
-$this->INKWELLS = [
+$_inkwells = [
     1 => [
         "shape" => "star",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     2 => [
         "shape" => "star",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     3 => [
         "shape" => "star",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     4 => [
         "shape" => "circle",
-        "requirement" => 1,
-        "cubeAmount" => 1,
+        "minPlayers" => 1,
     ],
     5 => [
         "shape" => "circle",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     6 => [
         "shape" => "circle",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     7 => [
         "shape" => "circle",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     8 => [
         "shape" => "circle",
-        "requirement" => 3,
+        "minPlayers" => 3,
     ],
     9 => [
         "shape" => "circle",
-        "requirement" => 4,
+        "minPlayers" => 4,
     ],
     10 => [
         "shape" => "circle",
-        "requirement" => 5,
+        "minPlayers" => 5,
     ],
     11 => [
         "shape" => "diamond",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     12 => [
         "shape" => "diamond",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     13 => [
         "shape" => "diamond",
-        "requirement" => 1,
+        "minPlayers" => 1,
     ],
     14 => [
         "shape" => "diamond",
-        "requirement" => 3,
+        "minPlayers" => 3,
     ],
     15 => [
         "shape" => "diamond",
-        "requirement" => 4,
+        "minPlayers" => 4,
     ],
     16 => [
         "shape" => "diamond",
-        "requirement" => 5,
+        "minPlayers" => 5,
     ],
 ];
+
+$this->INKWELLS = array_map(function ($INKWELL) {
+    $shapeToCubes = ["star" => 1, "circle" => 3, "diamond" => 2];
+    $INKWELL["cubeAmount"] = $shapeToCubes[$INKWELL["shape"]];
+    return $INKWELL;
+}, $_inkwells);

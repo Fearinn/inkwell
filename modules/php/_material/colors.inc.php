@@ -1,9 +1,6 @@
 <?php
 
 $this->COLORS = [
-    0 => [
-        "label" => clienttranslate("any color"),
-    ],
     1 => [
         "label" => clienttranslate("blue"),
     ],

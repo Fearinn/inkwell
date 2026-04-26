@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell;
 
 use Bga\GameFramework\Components\Deck;
+use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\States\PlayerTurn;
 
@@ -23,9 +24,12 @@ define("gRound", "gRound");
 
 class Game extends \Bga\GameFramework\Table
 {
+    public readonly Deck $cube_cards;
     public readonly array $PAGES;
     public readonly Deck $page_cards;
     public readonly array $WORKSPACES;
+    public readonly array $INKWELLS;
+    public readonly array $COLORS;
 
     public function __construct()
     {
@@ -34,6 +38,7 @@ class Game extends \Bga\GameFramework\Table
         parent::__construct();
 
         $this->page_cards = $this->bga->deckFactory->createDeck("page");
+        $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
@@ -63,10 +68,11 @@ class Game extends \Bga\GameFramework\Table
         return 0;
     }
 
-    protected function getAllDatas(int $currentPlayerId): array | string
+    protected function getAllDatas(int $currentPlayerId): array
     {
         $isSpectator = $this->isSpectator();
         $Pages = new Pages($this);
+        $Cubes = new Cubes($this);
 
         $gamedatas = [
             "players" => $this->getPlayersData(),
@@ -76,10 +82,8 @@ class Game extends \Bga\GameFramework\Table
 
         $gamedatas = array_merge(
             $gamedatas,
-            $Pages->getGamedatatas(
-                $currentPlayerId,
-                $isSpectator
-            ),
+            $Pages->getGamedatatas(),
+            $Cubes->getGamedatatas(),
         );
 
         return $gamedatas;
@@ -117,6 +121,9 @@ class Game extends \Bga\GameFramework\Table
 
         $Pages = new Pages($this);
         $Pages->setup();
+
+        $Cubes = new Cubes($this);
+        $Cubes->setup();
 
         return PlayerTurn::class;
     }

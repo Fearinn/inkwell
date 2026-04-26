@@ -42,8 +42,8 @@ class Abbot extends Cards {
             stocks: {
                 board: new BgaCards.SlotStock(manager, document.getElementById("ink_abbotSlots"), {
                     slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-                    mapCardToSlot: ({ slot }) => {
-                        return slot;
+                    mapCardToSlot: ({ slotId }) => {
+                        return slotId;
                     },
                     autoPlace: () => {
                         return true;
@@ -56,7 +56,51 @@ class Abbot extends Cards {
         this.build();
         const { _abbot, gamedatas } = this.game;
         const { manager } = _abbot;
-        manager.placeCard({ slot: gamedatas.round });
+        manager.placeCard({ slotId: gamedatas.round });
+    }
+}
+
+class Cubes extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "ink_cube",
+            cardHeight: 21,
+            cardWidth: 21,
+            isCardVisible: () => {
+                return true;
+            },
+            setupDiv: (card, element) => {
+                element.classList.add("ink_card");
+            },
+            setupFrontDiv: ({ type_arg: colorId }, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)})`;
+            },
+        });
+        this.game._cubes = {
+            manager,
+            stocks: {
+                board: new BgaCards.SlotStock(manager, document.getElementById("ink_cubeInkwells"), {
+                    slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+                    mapCardToSlot: ({ location_arg: inkwellId }) => {
+                        return inkwellId;
+                    },
+                    autoPlace: ({ location }) => {
+                        return location === "board";
+                    },
+                }),
+            },
+        };
+    }
+    async setup() {
+        this.build();
+        const { _cubes, gamedatas } = this.game;
+        const { publicCubeCards } = gamedatas;
+        const { manager } = _cubes;
+        manager.placeCards(publicCubeCards);
     }
 }
 
@@ -228,6 +272,7 @@ class Game {
         `
       <div id="ink_mat" class="ink_mat">
         <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
+        <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
       `);
@@ -263,6 +308,8 @@ class Game {
         _Workspaces.setup();
         const _Abbot = new Abbot(this);
         _Abbot.setup();
+        const _Cubes = new Cubes(this);
+        _Cubes.setup();
     }
     registerStates() {
         const states = {};

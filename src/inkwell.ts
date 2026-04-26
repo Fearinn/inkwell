@@ -2,6 +2,7 @@
 
 import type { Manager as AnimationManager } from "../bga-animations.d";
 import { _abbot, Abbot, AbbotDatas } from "./components/abbot/Abbot";
+import { _cubes, CubeDatas, Cubes } from "./components/cubes/Cubes";
 import { _pages, PageDatas, Pages } from "./components/pages/Pages";
 import {
   _workspaces,
@@ -18,6 +19,7 @@ export class Game {
   public _pages: _pages;
   public _workspaces: _workspaces;
   public _abbot: _abbot;
+  public _cubes: _cubes;
 
   constructor(bga: Bga<InkPlayer, InkGamedatas>) {
     this.bga = bga;
@@ -73,6 +75,7 @@ export class Game {
       `
       <div id="ink_mat" class="ink_mat">
         <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
+        <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
       `,
@@ -119,6 +122,9 @@ export class Game {
 
     const _Abbot = new Abbot(this);
     _Abbot.setup();
+
+    const _Cubes = new Cubes(this);
+    _Cubes.setup();
   }
 
   private registerStates(): void {
@@ -218,7 +224,12 @@ export class Game {
 }
 
 export interface InkGamedatas
-  extends Gamedatas<InkPlayer>, PageDatas, WorkspaceDatas, AbbotDatas {}
+  extends
+    Gamedatas<InkPlayer>,
+    PageDatas,
+    WorkspaceDatas,
+    AbbotDatas,
+    CubeDatas {}
 
 export interface InkPlayer extends Player {
   workspaceId: WORKSPACE["id"];

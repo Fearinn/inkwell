@@ -37,8 +37,8 @@ export class Abbot extends Cards {
           document.getElementById("ink_abbotSlots"),
           {
             slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-            mapCardToSlot: ({ slot }) => {
-              return slot;
+            mapCardToSlot: ({ slotId }) => {
+              return slotId;
             },
             autoPlace: () => {
               return true;
@@ -53,7 +53,7 @@ export class Abbot extends Cards {
     this.build();
     const { _abbot, gamedatas } = this.game;
     const { manager } = _abbot;
-    manager.placeCard({ slot: gamedatas.round });
+    manager.placeCard({ slotId: gamedatas.round });
   }
 }
 
@@ -65,9 +65,9 @@ export interface _abbot<T = AbbotCard> {
 }
 
 interface AbbotCard {
-  slot: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  slotId: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 }
 
 export interface AbbotDatas {
-  round: AbbotCard["slot"];
+  round: AbbotCard["slotId"];
 }
