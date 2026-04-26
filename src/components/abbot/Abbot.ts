@@ -20,10 +20,11 @@ export class Abbot extends Cards {
       isCardVisible: () => {
         return true;
       },
-      setupDiv: (_, element) => {
+      setupDiv: (card, element) => {
         element.classList.add("ink_card");
+        this.bga.gameui.addTooltip(element.id, _("Abbot"), "");
       },
-      setupFrontDiv: (_, element) => {
+      setupFrontDiv: (card, element) => {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`abbot.svg`)})`;
       },
     });
