@@ -54,6 +54,7 @@ class Cubes extends Cards
     public function getGamedatatas(): array
     {
         return [
+            "COLORS" => $this->COLORS,
             "publicCubeCards" => $this->getPublic(),
         ];
     }

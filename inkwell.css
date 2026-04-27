@@ -1607,6 +1607,23 @@
   --cubeSize: 21px;
 }
 
+.ink_cubeInkwells {
+  height: 100%;
+  width: 100%;
+}
+.ink_cubeInkwells [data-shape=star] {
+  aspect-ratio: 1;
+  width: calc(var(--cubeSize) * 2);
+}
+.ink_cubeInkwells [data-shape=circle] {
+  aspect-ratio: 1;
+  width: calc(var(--cubeSize) * 3);
+}
+.ink_cubeInkwells [data-shape=diamond] {
+  aspect-ratio: 1.5;
+  width: calc(var(--cubeSize) * 3.5);
+}
+
 :root {
   --abbotSize: 40px;
 }

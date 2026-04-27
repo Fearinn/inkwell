@@ -4,8 +4,11 @@ import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
 
 export class Cubes extends Cards {
+  protected readonly COLORS: CubeDatas["COLORS"];
+
   constructor(game: Game) {
     super(game);
+    this.COLORS = this.gamedatas.COLORS;
   }
 
   private build(): void {
@@ -21,28 +24,47 @@ export class Cubes extends Cards {
         element.classList.add("ink_card");
       },
       setupFrontDiv: ({ type_arg: colorId }, element) => {
-        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)})`;
+        const { label } = this.COLORS[colorId];
+        this.bga.gameui.addTooltip(element.id, _(label), "");
+
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)}.png)`;
       },
     });
+
+    const inkwellsElement = document.getElementById("ink_cubeInkwells");
 
     this.game._cubes = {
       manager,
       stocks: {
-        board: new BgaCards.SlotStock(
-          manager,
-          document.getElementById("ink_cubeInkwells"),
-          {
-            slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-            mapCardToSlot: ({ location_arg: inkwellId }) => {
-              return inkwellId;
-            },
-            autoPlace: ({ location }) => {
-              return location === "board";
-            },
+        board: new BgaCards.SlotStock(manager, inkwellsElement, {
+          slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+          mapCardToSlot: ({ location_arg: inkwellId }) => {
+            return inkwellId;
           },
-        ),
+          autoPlace: ({ location }) => {
+            return location === "board";
+          },
+        }),
       },
     };
+
+    inkwellsElement
+      .querySelectorAll("[data-slot-id]")
+      .forEach((slotElement: HTMLElement) => {
+        const slotId = Number(slotElement.dataset.slotId);
+
+        if (slotId <= 3) {
+          slotElement.dataset.shape = "star";
+          return;
+        }
+
+        if (slotId <= 10) {
+          slotElement.dataset.shape = "circle";
+          return;
+        }
+
+        slotElement.dataset.shape = "diamond";
+      });
   }
 
   public async setup(): Promise<void> {
@@ -65,5 +87,11 @@ export interface _cubes<T = CubeCard> {
 interface CubeCard extends Card {}
 
 export interface CubeDatas {
+  COLORS: Record<COLOR["id"], COLOR>;
   publicCubeCards: CubeCard[];
+}
+
+export interface COLOR {
+  id: 1 | 2 | 3 | 4 | 5 | 6;
+  label: string;
 }

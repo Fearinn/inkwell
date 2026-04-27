@@ -63,6 +63,7 @@ class Abbot extends Cards {
 class Cubes extends Cards {
     constructor(game) {
         super(game);
+        this.COLORS = this.gamedatas.COLORS;
     }
     build() {
         const manager = new BgaCards.Manager({
@@ -77,13 +78,16 @@ class Cubes extends Cards {
                 element.classList.add("ink_card");
             },
             setupFrontDiv: ({ type_arg: colorId }, element) => {
-                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)})`;
+                const { label } = this.COLORS[colorId];
+                this.bga.gameui.addTooltip(element.id, _(label), "");
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)}.png)`;
             },
         });
+        const inkwellsElement = document.getElementById("ink_cubeInkwells");
         this.game._cubes = {
             manager,
             stocks: {
-                board: new BgaCards.SlotStock(manager, document.getElementById("ink_cubeInkwells"), {
+                board: new BgaCards.SlotStock(manager, inkwellsElement, {
                     slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
                     mapCardToSlot: ({ location_arg: inkwellId }) => {
                         return inkwellId;
@@ -94,6 +98,20 @@ class Cubes extends Cards {
                 }),
             },
         };
+        inkwellsElement
+            .querySelectorAll("[data-slot-id]")
+            .forEach((slotElement) => {
+            const slotId = Number(slotElement.dataset.slotId);
+            if (slotId <= 3) {
+                slotElement.dataset.shape = "star";
+                return;
+            }
+            if (slotId <= 10) {
+                slotElement.dataset.shape = "circle";
+                return;
+            }
+            slotElement.dataset.shape = "diamond";
+        });
     }
     async setup() {
         this.build();
