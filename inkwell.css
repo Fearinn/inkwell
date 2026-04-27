@@ -1611,17 +1611,95 @@
   height: 100%;
   width: 100%;
 }
+.ink_cubeInkwells .slot {
+  position: absolute;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+}
 .ink_cubeInkwells [data-shape=star] {
   aspect-ratio: 1;
+  border-radius: 50% !important;
   width: calc(var(--cubeSize) * 2);
 }
 .ink_cubeInkwells [data-shape=circle] {
   aspect-ratio: 1;
-  width: calc(var(--cubeSize) * 3);
+  border-radius: 50% !important;
+  width: calc(var(--cubeSize) * 2.5);
 }
 .ink_cubeInkwells [data-shape=diamond] {
   aspect-ratio: 1.5;
   width: calc(var(--cubeSize) * 3.5);
+}
+.ink_cubeInkwells [data-slot-id="1"] {
+  top: 39%;
+  left: 68.2%;
+}
+.ink_cubeInkwells [data-slot-id="2"] {
+  top: 31%;
+  left: 58%;
+}
+.ink_cubeInkwells [data-slot-id="3"] {
+  top: 39%;
+  left: 46.5%;
+}
+.ink_cubeInkwells [data-slot-id="4"] {
+  top: 54%;
+  left: 50%;
+}
+.ink_cubeInkwells [data-slot-id="5"] {
+  top: 60%;
+  left: 64%;
+}
+.ink_cubeInkwells [data-slot-id="6"] {
+  top: 52%;
+  left: 78%;
+}
+.ink_cubeInkwells [data-slot-id="7"] {
+  top: 38%;
+  left: 83%;
+}
+.ink_cubeInkwells [data-slot-id="8"] {
+  top: 22%;
+  left: 78%;
+}
+.ink_cubeInkwells [data-slot-id="9"] {
+  top: 13%;
+  left: 65%;
+}
+.ink_cubeInkwells [data-slot-id="10"] {
+  top: 13%;
+  left: 49%;
+}
+.ink_cubeInkwells [data-slot-id="11"] {
+  top: 25%;
+  left: 31%;
+  rotate: 45deg;
+}
+.ink_cubeInkwells [data-slot-id="12"] {
+  top: 33%;
+  left: 27%;
+  rotate: 20deg;
+}
+.ink_cubeInkwells [data-slot-id="13"] {
+  top: 43%;
+  left: 25%;
+}
+.ink_cubeInkwells [data-slot-id="14"] {
+  top: 54%;
+  left: 27%;
+  rotate: -20deg;
+}
+.ink_cubeInkwells [data-slot-id="15"] {
+  top: 64%;
+  left: 33%;
+  rotate: -35deg;
+}
+.ink_cubeInkwells [data-slot-id="16"] {
+  top: 72%;
+  left: 42%;
+  rotate: -45deg;
 }
 
 :root {

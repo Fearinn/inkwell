@@ -1,7 +1,8 @@
 import type { LineStock, Manager } from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
-import { Card, Cards, Color } from "../Cards";
+import { Card, Cards } from "../Cards";
+import { COLOR } from "../cubes/Cubes";
 
 export class Pages extends Cards {
   protected readonly PAGES: PageDatas["PAGES"];
@@ -118,7 +119,7 @@ interface PageCard extends Omit<Card, "type"> {
 
 interface SPACE {
   type: "illustration" | "standalone" | "multiplier";
-  colorId: Color["id"];
+  colorId: COLOR["id"];
   illustrationId: number;
 }
 
