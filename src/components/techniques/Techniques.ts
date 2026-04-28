@@ -4,16 +4,19 @@ import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
 
 export class Techniques extends Cards {
+  protected readonly TECHNIQUES: TechniqueDatas["TECHNIQUES"];
+
   constructor(game: Game) {
     super(game);
+    this.TECHNIQUES = this.gamedatas.TECHNIQUES;
   }
 
   private build(): void {
     const manager = new BgaCards.Manager<TechniqueCard>({
       animationManager: this.game.animations,
       type: "ink_technique",
-      cardHeight: 21,
-      cardWidth: 21,
+      cardHeight: 205.5,
+      cardWidth: 221.5,
       isCardVisible: () => {
         return true;
       },
@@ -21,6 +24,9 @@ export class Techniques extends Cards {
         element.classList.add("ink_card");
       },
       setupFrontDiv: ({ type_arg: techniqueId }, element) => {
+        const { description } = this.TECHNIQUES[techniqueId];
+        this.bga.gameui.addTooltip(element.id, _(description), "");
+
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
       },
     });
@@ -66,6 +72,12 @@ interface TechniqueCard extends Card {
   location: "board" | "hand";
 }
 
+interface TECHNIQUE {
+  id: number;
+  description: string;
+}
+
 export interface TechniqueDatas {
+  TECHNIQUES: Record<TECHNIQUE["id"], TECHNIQUE>;
   publicTechniqueCards: TechniqueCard[];
 }

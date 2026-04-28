@@ -193,13 +193,14 @@ class Pages extends Cards {
 class Techniques extends Cards {
     constructor(game) {
         super(game);
+        this.TECHNIQUES = this.gamedatas.TECHNIQUES;
     }
     build() {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "ink_technique",
-            cardHeight: 21,
-            cardWidth: 21,
+            cardHeight: 205.5,
+            cardWidth: 221.5,
             isCardVisible: () => {
                 return true;
             },
@@ -207,6 +208,8 @@ class Techniques extends Cards {
                 element.classList.add("ink_card");
             },
             setupFrontDiv: ({ type_arg: techniqueId }, element) => {
+                const { description } = this.TECHNIQUES[techniqueId];
+                this.bga.gameui.addTooltip(element.id, _(description), "");
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
             },
         });

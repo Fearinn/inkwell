@@ -101,6 +101,7 @@ class Game extends \Bga\GameFramework\Table
         $colors = $gameinfos["player_colors"];
         shuffle($colors);
 
+        $query_values = [];
         foreach ($players as $playerId => $player) {
             $color = array_shift($colors);
             $workspaceId = array_search($color, $gameinfos["player_colors"]) + 1;
@@ -130,6 +131,9 @@ class Game extends \Bga\GameFramework\Table
 
         $Cubes = new Cubes($this);
         $Cubes->setup();
+
+        $Techniques = new Techniques($this);
+        $Techniques->setup();
 
         return PlayerTurn::class;
     }

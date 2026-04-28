@@ -35,7 +35,7 @@ class Techniques extends Cards
         $this->deck->shuffle("deck");
 
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
-            if ($INKWELL["shape"] === "diamond" || $playerCount >= $INKWELL["minPlayers"]) {
+            if ($INKWELL["shape"] === "diamond" && $playerCount >= $INKWELL["minPlayers"]) {
                 $this->pickCardForLocation("deck", "board", $inkwellId);
             }
         }
@@ -44,6 +44,7 @@ class Techniques extends Cards
     public function getGamedatatas(): array
     {
         return [
+            "TECHNIQUES" => $this->TECHNIQUES,
             "publicTechniqueCards" => $this->getPublic(),
         ];
     }
