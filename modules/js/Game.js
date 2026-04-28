@@ -199,8 +199,8 @@ class Techniques extends Cards {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "ink_technique",
-            cardHeight: 100,
-            cardWidth: 138,
+            cardHeight: 90,
+            cardWidth: 124.2,
             isCardVisible: () => {
                 return true;
             },
@@ -210,6 +210,7 @@ class Techniques extends Cards {
             setupFrontDiv: ({ type_arg: techniqueId }, element) => {
                 const { description } = this.TECHNIQUES[techniqueId];
                 this.bga.gameui.addTooltip(element.id, _(description), "");
+                console.log(this.TECHNIQUES);
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
             },
         });

@@ -1,9 +1,41 @@
-.ink_techniqueSlots {
-    position: absolute !important;
-    height: 100%;
-    width: 100%;
+:root {
+  --techniqueWidth: 124.2px;
+}
 
-    .slot {
-        position: absolute;
-    }
+.ink_techniqueSlots {
+  position: absolute !important;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+
+  .slot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    left: 4%;
+    pointer-events: auto;
+  }
+
+  [data-slot-id="11"] {
+    top: 11%;
+  }
+
+  [data-slot-id="12"] {
+    top: 26.5%;
+  }
+
+  [data-slot-id="13"] {
+    top: 42%;
+  }
+
+  [data-slot-id="14"] {
+    top: 57.6%;
+  }
+
+  [data-slot-id="15"] {
+    top: 73.5%;
+  }
+
+  [data-slot-id="16"] {
+    top: 89%;
+  }
 }

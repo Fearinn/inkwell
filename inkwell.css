@@ -1611,6 +1611,7 @@
   position: absolute !important;
   height: 100%;
   width: 100%;
+  pointer-events: none;
 }
 .ink_cubeInkwells .slot {
   position: absolute;
@@ -1618,6 +1619,7 @@
   flex-wrap: wrap;
   gap: 4px;
   transform: translate(-50%, -50%);
+  pointer-events: auto;
 }
 .ink_cubeInkwells [data-shape=star] {
   aspect-ratio: 1;
@@ -1650,7 +1652,7 @@
   left: 50%;
 }
 .ink_cubeInkwells [data-slot-id="5"] {
-  top: 67%;
+  top: 66%;
   left: 64%;
 }
 .ink_cubeInkwells [data-slot-id="6"] {
@@ -1674,8 +1676,8 @@
   left: 49%;
 }
 .ink_cubeInkwells [data-slot-id="11"] {
-  top: 32%;
-  left: 31%;
+  top: 31%;
+  left: 32%;
   rotate: 45deg;
 }
 .ink_cubeInkwells [data-slot-id="12"] {
@@ -1688,13 +1690,13 @@
   left: 25%;
 }
 .ink_cubeInkwells [data-slot-id="14"] {
-  top: 61%;
-  left: 27%;
+  top: 60%;
+  left: 27.5%;
   rotate: -20deg;
 }
 .ink_cubeInkwells [data-slot-id="15"] {
-  top: 71%;
-  left: 33%;
+  top: 70%;
+  left: 32.5%;
   rotate: -35deg;
 }
 .ink_cubeInkwells [data-slot-id="16"] {
@@ -1749,13 +1751,39 @@
   left: 82%;
 }
 
+:root {
+  --techniqueWidth: 124.2px;
+}
+
 .ink_techniqueSlots {
   position: absolute !important;
   height: 100%;
   width: 100%;
+  pointer-events: none;
 }
 .ink_techniqueSlots .slot {
   position: absolute;
+  transform: translate(-50%, -50%);
+  left: 4%;
+  pointer-events: auto;
+}
+.ink_techniqueSlots [data-slot-id="11"] {
+  top: 11%;
+}
+.ink_techniqueSlots [data-slot-id="12"] {
+  top: 26.5%;
+}
+.ink_techniqueSlots [data-slot-id="13"] {
+  top: 42%;
+}
+.ink_techniqueSlots [data-slot-id="14"] {
+  top: 57.6%;
+}
+.ink_techniqueSlots [data-slot-id="15"] {
+  top: 73.5%;
+}
+.ink_techniqueSlots [data-slot-id="16"] {
+  top: 89%;
 }
 
 .ink_card {
