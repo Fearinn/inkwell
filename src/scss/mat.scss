@@ -3,6 +3,7 @@
 }
 
 .ink_mat {
+  position: relative;
   background-image: url("img/mat.jpg");
   background-size: cover;
   height: var(--matSize);

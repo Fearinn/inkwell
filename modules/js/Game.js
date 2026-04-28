@@ -199,8 +199,8 @@ class Techniques extends Cards {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "ink_technique",
-            cardHeight: 205.5,
-            cardWidth: 221.5,
+            cardHeight: 100,
+            cardWidth: 138,
             isCardVisible: () => {
                 return true;
             },
