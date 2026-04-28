@@ -21,5 +21,13 @@ CREATE TABLE IF NOT EXISTS `cube` (
     `card_location_arg` INT NOT NULL,
     PRIMARY KEY (`card_id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 AUTO_INCREMENT = 1;
+CREATE TABLE IF NOT EXISTS `technique` (
+    `card_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `card_type` VARCHAR(16) NOT NULL,
+    `card_type_arg` INT NOT NULL,
+    `card_location` VARCHAR(16) NOT NULL,
+    `card_location_arg` INT NOT NULL,
+    PRIMARY KEY (`card_id`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 AUTO_INCREMENT = 1;
 ALTER TABLE `player`
 ADD `workspaceId` TINYINT;

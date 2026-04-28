@@ -42,7 +42,7 @@ class Cubes extends Cards
                 continue;
             }
 
-            $this->deck->pickCardsForLocation(
+            $this->pickCardsForLocation(
                 $INKWELL["cubeAmount"],
                 "deck",
                 "board",

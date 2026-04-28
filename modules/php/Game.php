@@ -17,6 +17,7 @@ namespace Bga\Games\Inkwell;
 use Bga\GameFramework\Components\Deck;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
+use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\States\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
@@ -24,12 +25,14 @@ define("gRound", "gRound");
 
 class Game extends \Bga\GameFramework\Table
 {
-    public readonly Deck $cube_cards;
     public readonly array $PAGES;
     public readonly Deck $page_cards;
     public readonly array $WORKSPACES;
+    public readonly Deck $cube_cards;
     public readonly array $INKWELLS;
     public readonly array $COLORS;
+    public readonly array $TECHNIQUES;
+    public readonly Deck $technique_cards;
 
     public function __construct()
     {
@@ -39,6 +42,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->page_cards = $this->bga->deckFactory->createDeck("page");
         $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
+        $this->technique_cards = $this->bga->deckFactory->createDeck("technique");
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
@@ -73,6 +77,7 @@ class Game extends \Bga\GameFramework\Table
         $isSpectator = $this->isSpectator();
         $Pages = new Pages($this);
         $Cubes = new Cubes($this);
+        $Techniques = new Techniques($this);
 
         $gamedatas = [
             "players" => $this->getPlayersData(),
@@ -84,6 +89,7 @@ class Game extends \Bga\GameFramework\Table
             $gamedatas,
             $Pages->getGamedatatas(),
             $Cubes->getGamedatatas(),
+            $Techniques->getGamedatatas(),
         );
 
         return $gamedatas;

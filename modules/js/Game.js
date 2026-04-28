@@ -190,6 +190,50 @@ class Pages extends Cards {
     }
 }
 
+class Techniques extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "ink_technique",
+            cardHeight: 21,
+            cardWidth: 21,
+            isCardVisible: () => {
+                return true;
+            },
+            setupDiv: (card, element) => {
+                element.classList.add("ink_card");
+            },
+            setupFrontDiv: ({ type_arg: techniqueId }, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
+            },
+        });
+        this.game._techniques = {
+            manager,
+            stocks: {
+                board: new BgaCards.SlotStock(manager, document.getElementById("ink_techniqueSlots"), {
+                    slotsIds: [11, 12, 13, 14, 15, 16],
+                    mapCardToSlot: ({ location_arg: slotId }) => {
+                        return slotId;
+                    },
+                    autoPlace: ({ location }) => {
+                        return location === "board";
+                    },
+                }),
+            },
+        };
+    }
+    async setup() {
+        this.build();
+        const { _techniques, gamedatas } = this.game;
+        const { publicTechniqueCards } = gamedatas;
+        const { manager } = _techniques;
+        manager.placeCards(publicTechniqueCards);
+    }
+}
+
 class Workspaces extends Cards {
     constructor(game) {
         super(game);
@@ -290,6 +334,7 @@ class Game {
         `
       <div id="ink_mat" class="ink_mat">
         <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
+        <div id="ink_techniqueSlots" class="ink_techniqueSlots"></div>
         <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
@@ -328,6 +373,8 @@ class Game {
         _Abbot.setup();
         const _Cubes = new Cubes(this);
         _Cubes.setup();
+        const _Techniques = new Techniques(this);
+        _Techniques.setup();
     }
     registerStates() {
         const states = {};
