@@ -20,23 +20,25 @@ class Cubes extends Cards
 
     public function setup(): void
     {
-        $cards = [];
+        $commonCards = [];
+        $playerCount = $this->game->getPlayerCount();
+
         foreach ($this->COLORS as $colorId => $color) {
-            if ($colorId === 6) {
+            if ($colorId > 5) {
                 break;
             }
 
-            $cards[] = [
-                "type" => "normal",
+            $commonCards[] = [
+                "type" => "common",
                 "type_arg" => $colorId,
                 "nbr" => 30
             ];
         }
 
-        $this->deck->createCards($cards);
+        $this->deck->createCards($commonCards);
         $this->deck->shuffle("deck");
+        $this->deck->createCards([["type" => "gold", "type_arg" => 6, "nbr" => 20]], "gold");
 
-        $playerCount = $this->game->getPlayerCount();
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
             if ($playerCount < $INKWELL["minPlayers"]) {
                 continue;
@@ -44,7 +46,7 @@ class Cubes extends Cards
 
             $this->pickCardsForLocation(
                 $INKWELL["cubeAmount"],
-                "deck",
+                $INKWELL["shape"] === "star" ? "gold" : "deck",
                 "board",
                 $inkwellId
             );

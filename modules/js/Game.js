@@ -210,7 +210,6 @@ class Techniques extends Cards {
             setupFrontDiv: ({ type_arg: techniqueId }, element) => {
                 const { description } = this.TECHNIQUES[techniqueId];
                 this.bga.gameui.addTooltip(element.id, _(description), "");
-                console.log(this.TECHNIQUES);
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
             },
         });

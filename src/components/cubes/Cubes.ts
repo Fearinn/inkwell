@@ -84,7 +84,10 @@ export interface _cubes<T = CubeCard> {
   };
 }
 
-interface CubeCard extends Card {}
+interface CubeCard extends Card {
+  type: "common" | "gold";
+  location: "deck" | "gold" | "board" | "page";
+}
 
 export interface CubeDatas {
   COLORS: Record<COLOR["id"], COLOR>;

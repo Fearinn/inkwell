@@ -4,7 +4,7 @@ import type { Manager as AnimationManager } from "../bga-animations.d";
 import { _abbot, Abbot, AbbotDatas } from "./components/abbot/Abbot";
 import { _cubes, CubeDatas, Cubes } from "./components/cubes/Cubes";
 import { _pages, PageDatas, Pages } from "./components/pages/Pages";
-import { TechniqueDatas, Techniques } from "./components/techniques/Techniques";
+import { _techniques, TechniqueDatas, Techniques } from "./components/techniques/Techniques";
 import {
   _workspaces,
   WORKSPACE,
@@ -21,7 +21,7 @@ export class Game {
   public _workspaces: _workspaces;
   public _abbot: _abbot;
   public _cubes: _cubes;
-  public _techniques: _cubes;
+  public _techniques: _techniques;
 
   constructor(bga: Bga<InkPlayer, InkGamedatas>) {
     this.bga = bga;
