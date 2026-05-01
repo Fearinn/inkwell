@@ -9,1598 +9,1599 @@
   position: absolute;
   height: var(--cubeSize);
   width: var(--cubeSize);
+  transform: translate(-50%, -50%);
 }
 .ink_space[data-page-id="1"][data-space-id="1"] {
-  top: 8%;
-  left: 13.5%;
+  top: 11%;
+  left: 17.5%;
 }
 .ink_space[data-page-id="1"][data-space-id="2"] {
-  top: 8.5%;
-  left: 73%;
+  top: 11.5%;
+  left: 77%;
 }
 .ink_space[data-page-id="1"][data-space-id="3"] {
-  top: 22%;
-  left: 44.5%;
+  top: 25%;
+  left: 48.5%;
 }
 .ink_space[data-page-id="1"][data-space-id="4"] {
-  top: 42%;
-  left: 65.5%;
+  top: 45%;
+  left: 69.5%;
 }
 .ink_space[data-page-id="1"][data-space-id="5"] {
-  top: 10%;
-  left: 55%;
-}
-.ink_space[data-page-id="1"][data-space-id="6"] {
-  top: 8.7%;
-  left: 34%;
-}
-.ink_space[data-page-id="1"][data-space-id="7"] {
-  top: 31.5%;
-  left: 15.5%;
-}
-.ink_space[data-page-id="1"][data-space-id="8"] {
-  top: 30.5%;
-  left: 74%;
-}
-.ink_space[data-page-id="1"][data-space-id="9"] {
-  top: 56%;
-  left: 8%;
-}
-.ink_space[data-page-id="1"][data-space-id="10"] {
-  top: 40%;
-  left: 9%;
-}
-.ink_space[data-page-id="1"][data-space-id="11"] {
-  top: 40%;
-  left: 81%;
-}
-.ink_space[data-page-id="1"][data-space-id="12"] {
-  top: 56.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="1"][data-space-id="13"] {
-  top: 82.5%;
-  left: 13%;
-}
-.ink_space[data-page-id="1"][data-space-id="14"] {
-  top: 82%;
-  left: 80%;
-}
-.ink_space[data-page-id="1"][data-space-id="15"] {
-  top: 58.5%;
-  left: 54%;
-}
-.ink_space[data-page-id="1"][data-space-id="16"] {
-  top: 76%;
-  left: 35.5%;
-}
-.ink_space[data-page-id="1"][data-space-id="17"] {
-  top: 30%;
-  left: 40%;
-}
-.ink_space[data-page-id="1"][data-space-id="18"] {
-  top: 67%;
-  left: 46%;
-}
-.ink_space[data-page-id="1"][data-space-id="19"] {
-  top: 76.5%;
-  left: 57.5%;
-}
-.ink_space[data-page-id="1"][data-space-id="20"] {
-  top: 34%;
-  left: 53%;
-}
-.ink_space[data-page-id="1"][data-space-id="21"] {
-  top: 52.5%;
-  left: 29%;
-}
-.ink_space[data-page-id="1"][data-space-id="22"] {
-  top: 36.5%;
-  left: 27%;
-}
-.ink_space[data-page-id="1"][data-space-id="23"] {
-  top: 65.5%;
-  left: 29%;
-}
-.ink_space[data-page-id="1"][data-space-id="24"] {
-  top: 68%;
-  left: 60%;
-}
-.ink_space[data-page-id="2"][data-space-id="1"] {
-  top: 7.5%;
-  left: 14.5%;
-}
-.ink_space[data-page-id="2"][data-space-id="2"] {
-  top: 8%;
-  left: 51%;
-}
-.ink_space[data-page-id="2"][data-space-id="3"] {
-  top: 8%;
-  left: 76%;
-}
-.ink_space[data-page-id="2"][data-space-id="4"] {
-  top: 17.5%;
-  left: 24%;
-}
-.ink_space[data-page-id="2"][data-space-id="5"] {
-  top: 17.5%;
-  left: 67%;
-}
-.ink_space[data-page-id="2"][data-space-id="6"] {
-  top: 32%;
-  left: 36%;
-}
-.ink_space[data-page-id="2"][data-space-id="7"] {
-  top: 31.5%;
-  left: 53%;
-}
-.ink_space[data-page-id="2"][data-space-id="8"] {
-  top: 68%;
-  left: 12%;
-}
-.ink_space[data-page-id="2"][data-space-id="9"] {
-  top: 45%;
-  left: 9%;
-}
-.ink_space[data-page-id="2"][data-space-id="10"] {
-  top: 34.5%;
-  left: 10%;
-}
-.ink_space[data-page-id="2"][data-space-id="11"] {
-  top: 64%;
-  left: 77.5%;
-}
-.ink_space[data-page-id="2"][data-space-id="12"] {
-  top: 44%;
-  left: 81%;
-}
-.ink_space[data-page-id="2"][data-space-id="13"] {
-  top: 36%;
-  left: 81%;
-}
-.ink_space[data-page-id="2"][data-space-id="14"] {
-  top: 83%;
-  left: 44.5%;
-}
-.ink_space[data-page-id="2"][data-space-id="15"] {
-  top: 81.5%;
-  left: 31.5%;
-}
-.ink_space[data-page-id="2"][data-space-id="16"] {
-  top: 83%;
-  left: 60%;
-}
-.ink_space[data-page-id="2"][data-space-id="17"] {
-  top: 41.5%;
-  left: 31%;
-}
-.ink_space[data-page-id="2"][data-space-id="18"] {
-  top: 64%;
-  left: 58%;
-}
-.ink_space[data-page-id="2"][data-space-id="19"] {
-  top: 41.5%;
+  top: 13%;
   left: 59%;
 }
-.ink_space[data-page-id="2"][data-space-id="20"] {
-  top: 65%;
-  left: 32%;
+.ink_space[data-page-id="1"][data-space-id="6"] {
+  top: 11.7%;
+  left: 38%;
 }
-.ink_space[data-page-id="2"][data-space-id="21"] {
-  top: 42%;
-  left: 45%;
+.ink_space[data-page-id="1"][data-space-id="7"] {
+  top: 34.5%;
+  left: 19.5%;
 }
-.ink_space[data-page-id="2"][data-space-id="22"] {
-  top: 65.5%;
-  left: 45%;
+.ink_space[data-page-id="1"][data-space-id="8"] {
+  top: 33.5%;
+  left: 78%;
 }
-.ink_space[data-page-id="3"][data-space-id="1"] {
-  top: 7.5%;
-  left: 19%;
+.ink_space[data-page-id="1"][data-space-id="9"] {
+  top: 59%;
+  left: 12%;
 }
-.ink_space[data-page-id="3"][data-space-id="2"] {
-  top: 46%;
-  left: 46%;
+.ink_space[data-page-id="1"][data-space-id="10"] {
+  top: 43%;
+  left: 13%;
 }
-.ink_space[data-page-id="3"][data-space-id="3"] {
-  top: 8.5%;
-  left: 46.5%;
+.ink_space[data-page-id="1"][data-space-id="11"] {
+  top: 43%;
+  left: 85%;
 }
-.ink_space[data-page-id="3"][data-space-id="4"] {
-  top: 32.5%;
-  left: 32.5%;
+.ink_space[data-page-id="1"][data-space-id="12"] {
+  top: 59.5%;
+  left: 86%;
 }
-.ink_space[data-page-id="3"][data-space-id="5"] {
-  top: 22%;
+.ink_space[data-page-id="1"][data-space-id="13"] {
+  top: 85.5%;
+  left: 17%;
+}
+.ink_space[data-page-id="1"][data-space-id="14"] {
+  top: 85%;
+  left: 84%;
+}
+.ink_space[data-page-id="1"][data-space-id="15"] {
+  top: 61.5%;
+  left: 58%;
+}
+.ink_space[data-page-id="1"][data-space-id="16"] {
+  top: 79%;
+  left: 39.5%;
+}
+.ink_space[data-page-id="1"][data-space-id="17"] {
+  top: 33%;
+  left: 44%;
+}
+.ink_space[data-page-id="1"][data-space-id="18"] {
+  top: 70%;
+  left: 50%;
+}
+.ink_space[data-page-id="1"][data-space-id="19"] {
+  top: 79.5%;
+  left: 61.5%;
+}
+.ink_space[data-page-id="1"][data-space-id="20"] {
+  top: 37%;
+  left: 57%;
+}
+.ink_space[data-page-id="1"][data-space-id="21"] {
+  top: 55.5%;
   left: 33%;
 }
-.ink_space[data-page-id="3"][data-space-id="6"] {
-  top: 29%;
-  left: 10.5%;
+.ink_space[data-page-id="1"][data-space-id="22"] {
+  top: 39.5%;
+  left: 31%;
 }
-.ink_space[data-page-id="3"][data-space-id="7"] {
-  top: 17%;
+.ink_space[data-page-id="1"][data-space-id="23"] {
+  top: 68.5%;
+  left: 33%;
+}
+.ink_space[data-page-id="1"][data-space-id="24"] {
+  top: 71%;
+  left: 64%;
+}
+.ink_space[data-page-id="2"][data-space-id="1"] {
+  top: 10.5%;
+  left: 18.5%;
+}
+.ink_space[data-page-id="2"][data-space-id="2"] {
+  top: 11%;
+  left: 55%;
+}
+.ink_space[data-page-id="2"][data-space-id="3"] {
+  top: 11%;
+  left: 80%;
+}
+.ink_space[data-page-id="2"][data-space-id="4"] {
+  top: 20.5%;
+  left: 28%;
+}
+.ink_space[data-page-id="2"][data-space-id="5"] {
+  top: 20.5%;
+  left: 71%;
+}
+.ink_space[data-page-id="2"][data-space-id="6"] {
+  top: 35%;
+  left: 40%;
+}
+.ink_space[data-page-id="2"][data-space-id="7"] {
+  top: 34.5%;
+  left: 57%;
+}
+.ink_space[data-page-id="2"][data-space-id="8"] {
+  top: 71%;
+  left: 16%;
+}
+.ink_space[data-page-id="2"][data-space-id="9"] {
+  top: 48%;
+  left: 13%;
+}
+.ink_space[data-page-id="2"][data-space-id="10"] {
+  top: 37.5%;
   left: 14%;
 }
-.ink_space[data-page-id="3"][data-space-id="8"] {
-  top: 36%;
-  left: 20%;
+.ink_space[data-page-id="2"][data-space-id="11"] {
+  top: 67%;
+  left: 81.5%;
 }
-.ink_space[data-page-id="3"][data-space-id="9"] {
-  top: 18.5%;
+.ink_space[data-page-id="2"][data-space-id="12"] {
+  top: 47%;
+  left: 85%;
+}
+.ink_space[data-page-id="2"][data-space-id="13"] {
+  top: 39%;
+  left: 85%;
+}
+.ink_space[data-page-id="2"][data-space-id="14"] {
+  top: 86%;
+  left: 48.5%;
+}
+.ink_space[data-page-id="2"][data-space-id="15"] {
+  top: 84.5%;
+  left: 35.5%;
+}
+.ink_space[data-page-id="2"][data-space-id="16"] {
+  top: 86%;
+  left: 64%;
+}
+.ink_space[data-page-id="2"][data-space-id="17"] {
+  top: 44.5%;
+  left: 35%;
+}
+.ink_space[data-page-id="2"][data-space-id="18"] {
+  top: 67%;
+  left: 62%;
+}
+.ink_space[data-page-id="2"][data-space-id="19"] {
+  top: 44.5%;
   left: 63%;
 }
+.ink_space[data-page-id="2"][data-space-id="20"] {
+  top: 68%;
+  left: 36%;
+}
+.ink_space[data-page-id="2"][data-space-id="21"] {
+  top: 45%;
+  left: 49%;
+}
+.ink_space[data-page-id="2"][data-space-id="22"] {
+  top: 68.5%;
+  left: 49%;
+}
+.ink_space[data-page-id="3"][data-space-id="1"] {
+  top: 10.5%;
+  left: 23%;
+}
+.ink_space[data-page-id="3"][data-space-id="2"] {
+  top: 49%;
+  left: 50%;
+}
+.ink_space[data-page-id="3"][data-space-id="3"] {
+  top: 11.5%;
+  left: 50.5%;
+}
+.ink_space[data-page-id="3"][data-space-id="4"] {
+  top: 35.5%;
+  left: 36.5%;
+}
+.ink_space[data-page-id="3"][data-space-id="5"] {
+  top: 25%;
+  left: 37%;
+}
+.ink_space[data-page-id="3"][data-space-id="6"] {
+  top: 32%;
+  left: 14.5%;
+}
+.ink_space[data-page-id="3"][data-space-id="7"] {
+  top: 20%;
+  left: 18%;
+}
+.ink_space[data-page-id="3"][data-space-id="8"] {
+  top: 39%;
+  left: 24%;
+}
+.ink_space[data-page-id="3"][data-space-id="9"] {
+  top: 21.5%;
+  left: 67%;
+}
 .ink_space[data-page-id="3"][data-space-id="10"] {
-  top: 29.5%;
-  left: 71.5%;
+  top: 32.5%;
+  left: 75.5%;
 }
 .ink_space[data-page-id="3"][data-space-id="11"] {
-  top: 12.5%;
-  left: 81%;
+  top: 15.5%;
+  left: 85%;
 }
 .ink_space[data-page-id="3"][data-space-id="12"] {
-  top: 46%;
-  left: 9%;
+  top: 49%;
+  left: 13%;
 }
 .ink_space[data-page-id="3"][data-space-id="13"] {
+  top: 49.5%;
+  left: 87%;
+}
+.ink_space[data-page-id="3"][data-space-id="14"] {
+  top: 80.5%;
+  left: 27%;
+}
+.ink_space[data-page-id="3"][data-space-id="15"] {
+  top: 66%;
+  left: 14%;
+}
+.ink_space[data-page-id="3"][data-space-id="16"] {
+  top: 67%;
+  left: 38%;
+}
+.ink_space[data-page-id="3"][data-space-id="17"] {
+  top: 64%;
+  left: 64.5%;
+}
+.ink_space[data-page-id="3"][data-space-id="18"] {
+  top: 81%;
+  left: 85%;
+}
+.ink_space[data-page-id="3"][data-space-id="19"] {
+  top: 63%;
+  left: 85%;
+}
+.ink_space[data-page-id="3"][data-space-id="20"] {
+  top: 86.5%;
+  left: 50%;
+}
+.ink_space[data-page-id="3"][data-space-id="21"] {
+  top: 45%;
+  left: 49%;
+}
+.ink_space[data-page-id="3"][data-space-id="22"] {
+  top: 68.5%;
+  left: 49%;
+}
+.ink_space[data-page-id="4"][data-space-id="1"] {
+  top: 10%;
+  left: 17.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="2"] {
+  top: 10.5%;
+  left: 51%;
+}
+.ink_space[data-page-id="4"][data-space-id="3"] {
+  top: 10.5%;
+  left: 65.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="4"] {
+  top: 10.5%;
+  left: 80%;
+}
+.ink_space[data-page-id="4"][data-space-id="5"] {
+  top: 18.5%;
+  left: 13.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="6"] {
+  top: 18.5%;
+  left: 86%;
+}
+.ink_space[data-page-id="4"][data-space-id="7"] {
+  top: 32.5%;
+  left: 19%;
+}
+.ink_space[data-page-id="4"][data-space-id="8"] {
+  top: 28%;
+  left: 39%;
+}
+.ink_space[data-page-id="4"][data-space-id="9"] {
+  top: 46.5%;
+  left: 36.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="10"] {
+  top: 42.5%;
+  left: 19%;
+}
+.ink_space[data-page-id="4"][data-space-id="11"] {
+  top: 48%;
+  left: 61.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="12"] {
+  top: 47.5%;
+  left: 80%;
+}
+.ink_space[data-page-id="4"][data-space-id="13"] {
+  top: 30.5%;
+  left: 60.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="14"] {
+  top: 31.4%;
+  left: 82.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="15"] {
+  top: 57.5%;
+  left: 86%;
+}
+.ink_space[data-page-id="4"][data-space-id="16"] {
+  top: 57.5%;
+  left: 14%;
+}
+.ink_space[data-page-id="4"][data-space-id="17"] {
+  top: 69%;
+  left: 40%;
+}
+.ink_space[data-page-id="4"][data-space-id="18"] {
+  top: 85%;
+  left: 37%;
+}
+.ink_space[data-page-id="4"][data-space-id="19"] {
+  top: 85%;
+  left: 17.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="20"] {
+  top: 68.5%;
+  left: 17%;
+}
+.ink_space[data-page-id="4"][data-space-id="21"] {
+  top: 68.5%;
+  left: 60%;
+}
+.ink_space[data-page-id="4"][data-space-id="22"] {
+  top: 85%;
+  left: 60%;
+}
+.ink_space[data-page-id="4"][data-space-id="23"] {
+  top: 85%;
+  left: 80.5%;
+}
+.ink_space[data-page-id="4"][data-space-id="24"] {
+  top: 68%;
+  left: 80.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="1"] {
+  top: 11.5%;
+  left: 20%;
+}
+.ink_space[data-page-id="5"][data-space-id="2"] {
+  top: 11%;
+  left: 58.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="3"] {
+  top: 10.5%;
+  left: 74.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="4"] {
+  top: 18.5%;
+  left: 86%;
+}
+.ink_space[data-page-id="5"][data-space-id="5"] {
+  top: 18.5%;
+  left: 14%;
+}
+.ink_space[data-page-id="5"][data-space-id="6"] {
+  top: 48%;
+  left: 16%;
+}
+.ink_space[data-page-id="5"][data-space-id="7"] {
+  top: 32.8%;
+  left: 39%;
+}
+.ink_space[data-page-id="5"][data-space-id="8"] {
+  top: 48%;
+  left: 37%;
+}
+.ink_space[data-page-id="5"][data-space-id="9"] {
+  top: 37%;
+  left: 84%;
+}
+.ink_space[data-page-id="5"][data-space-id="10"] {
+  top: 30%;
+  left: 62%;
+}
+.ink_space[data-page-id="5"][data-space-id="11"] {
+  top: 43%;
+  left: 55%;
+}
+.ink_space[data-page-id="5"][data-space-id="12"] {
+  top: 47.5%;
+  left: 69%;
+}
+.ink_space[data-page-id="5"][data-space-id="13"] {
+  top: 57%;
+  left: 13%;
+}
+.ink_space[data-page-id="5"][data-space-id="14"] {
+  top: 57%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="15"] {
+  top: 77%;
+  left: 14.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="16"] {
+  top: 77.5%;
+  left: 48.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="17"] {
+  top: 65.5%;
+  left: 32%;
+}
+.ink_space[data-page-id="5"][data-space-id="18"] {
+  top: 85.7%;
+  left: 31%;
+}
+.ink_space[data-page-id="5"][data-space-id="19"] {
+  top: 83.5%;
+  left: 82.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="20"] {
+  top: 74%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="5"][data-space-id="21"] {
+  top: 72.5%;
+  left: 61%;
+}
+.ink_space[data-page-id="5"][data-space-id="22"] {
+  top: 83.5%;
+  left: 63%;
+}
+.ink_space[data-page-id="6"][data-space-id="1"] {
+  top: 10.5%;
+  left: 22.5%;
+}
+.ink_space[data-page-id="6"][data-space-id="2"] {
+  top: 10%;
+  left: 64%;
+}
+.ink_space[data-page-id="6"][data-space-id="3"] {
+  top: 19%;
+  left: 13.5%;
+}
+.ink_space[data-page-id="6"][data-space-id="4"] {
+  top: 18%;
+  left: 86%;
+}
+.ink_space[data-page-id="6"][data-space-id="5"] {
+  top: 32%;
+  left: 18%;
+}
+.ink_space[data-page-id="6"][data-space-id="6"] {
+  top: 44.5%;
+  left: 41%;
+}
+.ink_space[data-page-id="6"][data-space-id="7"] {
+  top: 47.5%;
+  left: 19.5%;
+}
+.ink_space[data-page-id="6"][data-space-id="8"] {
+  top: 31%;
+  left: 37%;
+}
+.ink_space[data-page-id="6"][data-space-id="9"] {
+  top: 32%;
+  left: 64%;
+}
+.ink_space[data-page-id="6"][data-space-id="10"] {
+  top: 45%;
+  left: 80%;
+}
+.ink_space[data-page-id="6"][data-space-id="11"] {
+  top: 31.5%;
+  left: 80%;
+}
+.ink_space[data-page-id="6"][data-space-id="12"] {
+  top: 46%;
+  left: 63.5%;
+}
+.ink_space[data-page-id="6"][data-space-id="13"] {
+  top: 56.8%;
+  left: 85%;
+}
+.ink_space[data-page-id="6"][data-space-id="14"] {
+  top: 57%;
+  left: 14%;
+}
+.ink_space[data-page-id="6"][data-space-id="15"] {
+  top: 85.5%;
+  left: 41.5%;
+}
+.ink_space[data-page-id="6"][data-space-id="16"] {
+  top: 70%;
+  left: 44%;
+}
+.ink_space[data-page-id="6"][data-space-id="17"] {
+  top: 70.5%;
+  left: 24.5%;
+}
+.ink_space[data-page-id="6"][data-space-id="18"] {
+  top: 86%;
+  left: 20%;
+}
+.ink_space[data-page-id="6"][data-space-id="19"] {
+  top: 84.5%;
+  left: 62%;
+}
+.ink_space[data-page-id="6"][data-space-id="20"] {
+  top: 67.5%;
+  left: 81%;
+}
+.ink_space[data-page-id="7"][data-space-id="1"] {
+  top: 9.5%;
+  left: 17.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="2"] {
+  top: 51%;
+  left: 40%;
+}
+.ink_space[data-page-id="7"][data-space-id="3"] {
+  top: 51%;
+  left: 54.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="4"] {
+  top: 51%;
+  left: 69%;
+}
+.ink_space[data-page-id="7"][data-space-id="5"] {
+  top: 41%;
+  left: 35.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="6"] {
+  top: 27%;
+  left: 17.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="7"] {
+  top: 42.5%;
+  left: 16.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="8"] {
+  top: 14.5%;
+  left: 50.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="9"] {
+  top: 40.5%;
+  left: 69.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="10"] {
+  top: 14%;
+  left: 67%;
+}
+.ink_space[data-page-id="7"][data-space-id="11"] {
+  top: 27%;
+  left: 51.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="12"] {
+  top: 30.5%;
+  left: 86%;
+}
+.ink_space[data-page-id="7"][data-space-id="13"] {
+  top: 39%;
+  left: 52%;
+}
+.ink_space[data-page-id="7"][data-space-id="14"] {
+  top: 41%;
+  left: 85%;
+}
+.ink_space[data-page-id="7"][data-space-id="15"] {
+  top: 68.5%;
+  left: 17%;
+}
+.ink_space[data-page-id="7"][data-space-id="16"] {
+  top: 62.5%;
+  left: 31%;
+}
+.ink_space[data-page-id="7"][data-space-id="17"] {
+  top: 83.5%;
+  left: 44%;
+}
+.ink_space[data-page-id="7"][data-space-id="18"] {
+  top: 83%;
+  left: 18.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="19"] {
+  top: 71%;
+  left: 45%;
+}
+.ink_space[data-page-id="7"][data-space-id="20"] {
+  top: 61%;
+  left: 59%;
+}
+.ink_space[data-page-id="7"][data-space-id="21"] {
+  top: 83.5%;
+  left: 72.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="22"] {
+  top: 73%;
+  left: 60%;
+}
+.ink_space[data-page-id="7"][data-space-id="23"] {
+  top: 73%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="7"][data-space-id="24"] {
+  top: 83.5%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="8"][data-space-id="1"] {
+  top: 10%;
+  left: 19.5%;
+}
+.ink_space[data-page-id="8"][data-space-id="2"] {
+  top: 21%;
+  left: 20.5%;
+}
+.ink_space[data-page-id="8"][data-space-id="3"] {
   top: 46.5%;
   left: 83%;
 }
-.ink_space[data-page-id="3"][data-space-id="14"] {
-  top: 77.5%;
-  left: 23%;
+.ink_space[data-page-id="8"][data-space-id="4"] {
+  top: 29%;
+  left: 72.5%;
 }
-.ink_space[data-page-id="3"][data-space-id="15"] {
-  top: 63%;
-  left: 10%;
-}
-.ink_space[data-page-id="3"][data-space-id="16"] {
-  top: 64%;
-  left: 34%;
-}
-.ink_space[data-page-id="3"][data-space-id="17"] {
-  top: 61%;
-  left: 60.5%;
-}
-.ink_space[data-page-id="3"][data-space-id="18"] {
-  top: 78%;
-  left: 81%;
-}
-.ink_space[data-page-id="3"][data-space-id="19"] {
-  top: 60%;
-  left: 81%;
-}
-.ink_space[data-page-id="3"][data-space-id="20"] {
-  top: 83.5%;
-  left: 46%;
-}
-.ink_space[data-page-id="3"][data-space-id="21"] {
-  top: 42%;
-  left: 45%;
-}
-.ink_space[data-page-id="3"][data-space-id="22"] {
-  top: 65.5%;
-  left: 45%;
-}
-.ink_space[data-page-id="4"][data-space-id="1"] {
-  top: 7%;
-  left: 13.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="2"] {
-  top: 7.5%;
-  left: 47%;
-}
-.ink_space[data-page-id="4"][data-space-id="3"] {
-  top: 7.5%;
-  left: 61.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="4"] {
-  top: 7.5%;
-  left: 76%;
-}
-.ink_space[data-page-id="4"][data-space-id="5"] {
-  top: 15.5%;
-  left: 9.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="6"] {
-  top: 15.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="4"][data-space-id="7"] {
-  top: 29.5%;
-  left: 15%;
-}
-.ink_space[data-page-id="4"][data-space-id="8"] {
-  top: 25%;
-  left: 35%;
-}
-.ink_space[data-page-id="4"][data-space-id="9"] {
-  top: 43.5%;
-  left: 32.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="10"] {
-  top: 39.5%;
-  left: 15%;
-}
-.ink_space[data-page-id="4"][data-space-id="11"] {
-  top: 45%;
-  left: 57.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="12"] {
-  top: 44.5%;
-  left: 76%;
-}
-.ink_space[data-page-id="4"][data-space-id="13"] {
-  top: 27.5%;
+.ink_space[data-page-id="8"][data-space-id="5"] {
+  top: 12%;
   left: 56.5%;
 }
-.ink_space[data-page-id="4"][data-space-id="14"] {
-  top: 28.4%;
-  left: 78.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="15"] {
-  top: 54.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="4"][data-space-id="16"] {
-  top: 54.5%;
-  left: 10%;
-}
-.ink_space[data-page-id="4"][data-space-id="17"] {
-  top: 66%;
-  left: 36%;
-}
-.ink_space[data-page-id="4"][data-space-id="18"] {
-  top: 82%;
-  left: 33%;
-}
-.ink_space[data-page-id="4"][data-space-id="19"] {
-  top: 82%;
-  left: 13.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="20"] {
-  top: 65.5%;
-  left: 13%;
-}
-.ink_space[data-page-id="4"][data-space-id="21"] {
-  top: 65.5%;
-  left: 56%;
-}
-.ink_space[data-page-id="4"][data-space-id="22"] {
-  top: 82%;
-  left: 56%;
-}
-.ink_space[data-page-id="4"][data-space-id="23"] {
-  top: 82%;
-  left: 76.5%;
-}
-.ink_space[data-page-id="4"][data-space-id="24"] {
-  top: 65%;
-  left: 76.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="1"] {
-  top: 8.5%;
-  left: 16%;
-}
-.ink_space[data-page-id="5"][data-space-id="2"] {
-  top: 8%;
-  left: 54.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="3"] {
-  top: 7.5%;
-  left: 70.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="4"] {
-  top: 15.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="5"][data-space-id="5"] {
-  top: 15.5%;
-  left: 10%;
-}
-.ink_space[data-page-id="5"][data-space-id="6"] {
-  top: 45%;
-  left: 12%;
-}
-.ink_space[data-page-id="5"][data-space-id="7"] {
-  top: 29.8%;
-  left: 35%;
-}
-.ink_space[data-page-id="5"][data-space-id="8"] {
-  top: 45%;
-  left: 33%;
-}
-.ink_space[data-page-id="5"][data-space-id="9"] {
-  top: 34%;
-  left: 80%;
-}
-.ink_space[data-page-id="5"][data-space-id="10"] {
-  top: 27%;
-  left: 58%;
-}
-.ink_space[data-page-id="5"][data-space-id="11"] {
-  top: 40%;
-  left: 51%;
-}
-.ink_space[data-page-id="5"][data-space-id="12"] {
-  top: 44.5%;
-  left: 65%;
-}
-.ink_space[data-page-id="5"][data-space-id="13"] {
-  top: 54%;
-  left: 9%;
-}
-.ink_space[data-page-id="5"][data-space-id="14"] {
-  top: 54%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="15"] {
-  top: 74%;
-  left: 10.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="16"] {
-  top: 74.5%;
-  left: 44.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="17"] {
-  top: 62.5%;
-  left: 28%;
-}
-.ink_space[data-page-id="5"][data-space-id="18"] {
-  top: 82.7%;
-  left: 27%;
-}
-.ink_space[data-page-id="5"][data-space-id="19"] {
-  top: 80.5%;
-  left: 78.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="20"] {
-  top: 71%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="5"][data-space-id="21"] {
-  top: 69.5%;
-  left: 57%;
-}
-.ink_space[data-page-id="5"][data-space-id="22"] {
-  top: 80.5%;
-  left: 59%;
-}
-.ink_space[data-page-id="6"][data-space-id="1"] {
-  top: 7.5%;
-  left: 18.5%;
-}
-.ink_space[data-page-id="6"][data-space-id="2"] {
-  top: 7%;
-  left: 60%;
-}
-.ink_space[data-page-id="6"][data-space-id="3"] {
-  top: 16%;
-  left: 9.5%;
-}
-.ink_space[data-page-id="6"][data-space-id="4"] {
-  top: 15%;
-  left: 82%;
-}
-.ink_space[data-page-id="6"][data-space-id="5"] {
-  top: 29%;
-  left: 14%;
-}
-.ink_space[data-page-id="6"][data-space-id="6"] {
-  top: 41.5%;
-  left: 37%;
-}
-.ink_space[data-page-id="6"][data-space-id="7"] {
-  top: 44.5%;
-  left: 15.5%;
-}
-.ink_space[data-page-id="6"][data-space-id="8"] {
-  top: 28%;
-  left: 33%;
-}
-.ink_space[data-page-id="6"][data-space-id="9"] {
-  top: 29%;
-  left: 60%;
-}
-.ink_space[data-page-id="6"][data-space-id="10"] {
-  top: 42%;
-  left: 76%;
-}
-.ink_space[data-page-id="6"][data-space-id="11"] {
-  top: 28.5%;
-  left: 76%;
-}
-.ink_space[data-page-id="6"][data-space-id="12"] {
-  top: 43%;
-  left: 59.5%;
-}
-.ink_space[data-page-id="6"][data-space-id="13"] {
-  top: 53.8%;
-  left: 81%;
-}
-.ink_space[data-page-id="6"][data-space-id="14"] {
-  top: 54%;
-  left: 10%;
-}
-.ink_space[data-page-id="6"][data-space-id="15"] {
-  top: 82.5%;
-  left: 37.5%;
-}
-.ink_space[data-page-id="6"][data-space-id="16"] {
-  top: 67%;
-  left: 40%;
-}
-.ink_space[data-page-id="6"][data-space-id="17"] {
-  top: 67.5%;
-  left: 20.5%;
-}
-.ink_space[data-page-id="6"][data-space-id="18"] {
-  top: 83%;
-  left: 16%;
-}
-.ink_space[data-page-id="6"][data-space-id="19"] {
-  top: 81.5%;
-  left: 58%;
-}
-.ink_space[data-page-id="6"][data-space-id="20"] {
-  top: 64.5%;
-  left: 77%;
-}
-.ink_space[data-page-id="7"][data-space-id="1"] {
-  top: 6.5%;
-  left: 13.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="2"] {
-  top: 48%;
-  left: 36%;
-}
-.ink_space[data-page-id="7"][data-space-id="3"] {
-  top: 48%;
-  left: 50.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="4"] {
-  top: 48%;
-  left: 65%;
-}
-.ink_space[data-page-id="7"][data-space-id="5"] {
-  top: 38%;
-  left: 31.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="6"] {
-  top: 24%;
-  left: 13.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="7"] {
-  top: 39.5%;
-  left: 12.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="8"] {
-  top: 11.5%;
-  left: 46.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="9"] {
-  top: 37.5%;
-  left: 65.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="10"] {
-  top: 11%;
-  left: 63%;
-}
-.ink_space[data-page-id="7"][data-space-id="11"] {
-  top: 24%;
-  left: 47.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="12"] {
-  top: 27.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="7"][data-space-id="13"] {
-  top: 36%;
-  left: 48%;
-}
-.ink_space[data-page-id="7"][data-space-id="14"] {
-  top: 38%;
-  left: 81%;
-}
-.ink_space[data-page-id="7"][data-space-id="15"] {
-  top: 65.5%;
-  left: 13%;
-}
-.ink_space[data-page-id="7"][data-space-id="16"] {
-  top: 59.5%;
-  left: 27%;
-}
-.ink_space[data-page-id="7"][data-space-id="17"] {
-  top: 80.5%;
-  left: 40%;
-}
-.ink_space[data-page-id="7"][data-space-id="18"] {
-  top: 80%;
-  left: 14.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="19"] {
-  top: 68%;
-  left: 41%;
-}
-.ink_space[data-page-id="7"][data-space-id="20"] {
+.ink_space[data-page-id="8"][data-space-id="6"] {
+  top: 12%;
+  left: 87.5%;
+}
+.ink_space[data-page-id="8"][data-space-id="7"] {
   top: 58%;
   left: 55%;
 }
-.ink_space[data-page-id="7"][data-space-id="21"] {
-  top: 80.5%;
-  left: 68.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="22"] {
-  top: 70%;
-  left: 56%;
-}
-.ink_space[data-page-id="7"][data-space-id="23"] {
-  top: 70%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="7"][data-space-id="24"] {
-  top: 80.5%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="8"][data-space-id="1"] {
-  top: 7%;
-  left: 15.5%;
-}
-.ink_space[data-page-id="8"][data-space-id="2"] {
-  top: 18%;
-  left: 16.5%;
-}
-.ink_space[data-page-id="8"][data-space-id="3"] {
-  top: 43.5%;
-  left: 79%;
-}
-.ink_space[data-page-id="8"][data-space-id="4"] {
-  top: 26%;
-  left: 68.5%;
-}
-.ink_space[data-page-id="8"][data-space-id="5"] {
-  top: 9%;
-  left: 52.5%;
-}
-.ink_space[data-page-id="8"][data-space-id="6"] {
-  top: 9%;
-  left: 83.5%;
-}
-.ink_space[data-page-id="8"][data-space-id="7"] {
-  top: 55%;
-  left: 51%;
-}
 .ink_space[data-page-id="8"][data-space-id="8"] {
-  top: 27.5%;
-  left: 34%;
+  top: 30.5%;
+  left: 38%;
 }
 .ink_space[data-page-id="8"][data-space-id="9"] {
-  top: 40%;
-  left: 56.5%;
+  top: 43%;
+  left: 60.5%;
 }
 .ink_space[data-page-id="8"][data-space-id="10"] {
-  top: 57.8%;
-  left: 33.5%;
+  top: 60.8%;
+  left: 37.5%;
 }
 .ink_space[data-page-id="8"][data-space-id="11"] {
-  top: 32%;
-  left: 16.5%;
+  top: 35%;
+  left: 20.5%;
 }
 .ink_space[data-page-id="8"][data-space-id="12"] {
-  top: 32%;
-  left: 50%;
+  top: 35%;
+  left: 54%;
 }
 .ink_space[data-page-id="8"][data-space-id="13"] {
-  top: 53.5%;
-  left: 16%;
+  top: 56.5%;
+  left: 20%;
 }
 .ink_space[data-page-id="8"][data-space-id="14"] {
-  top: 43%;
-  left: 11%;
+  top: 46%;
+  left: 15%;
 }
 .ink_space[data-page-id="8"][data-space-id="15"] {
-  top: 67.5%;
-  left: 11%;
+  top: 70.5%;
+  left: 15%;
 }
 .ink_space[data-page-id="8"][data-space-id="16"] {
-  top: 84.5%;
-  left: 39%;
+  top: 87.5%;
+  left: 43%;
 }
 .ink_space[data-page-id="8"][data-space-id="17"] {
-  top: 67.5%;
-  left: 39%;
+  top: 70.5%;
+  left: 43%;
 }
 .ink_space[data-page-id="8"][data-space-id="18"] {
-  top: 84%;
-  left: 13%;
-}
-.ink_space[data-page-id="8"][data-space-id="19"] {
-  top: 83%;
-  left: 81%;
-}
-.ink_space[data-page-id="8"][data-space-id="20"] {
-  top: 67.5%;
-  left: 53.5%;
-}
-.ink_space[data-page-id="8"][data-space-id="21"] {
-  top: 67.5%;
-  left: 81%;
-}
-.ink_space[data-page-id="8"][data-space-id="22"] {
-  top: 83%;
-  left: 54.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="1"] {
-  top: 8%;
-  left: 18.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="2"] {
-  top: 20.3%;
-  left: 22%;
-}
-.ink_space[data-page-id="9"][data-space-id="3"] {
-  top: 8.5%;
-  left: 44%;
-}
-.ink_space[data-page-id="9"][data-space-id="4"] {
-  top: 21.5%;
-  left: 79.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="5"] {
-  top: 23%;
-  left: 59.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="6"] {
-  top: 19%;
-  left: 43.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="7"] {
-  top: 8.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="9"][data-space-id="8"] {
-  top: 46.5%;
-  left: 38%;
-}
-.ink_space[data-page-id="9"][data-space-id="9"] {
-  top: 31.5%;
-  left: 11%;
-}
-.ink_space[data-page-id="9"][data-space-id="10"] {
-  top: 47%;
-  left: 11%;
-}
-.ink_space[data-page-id="9"][data-space-id="11"] {
-  top: 32%;
-  left: 54.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="12"] {
-  top: 47%;
-  left: 81%;
-}
-.ink_space[data-page-id="9"][data-space-id="13"] {
-  top: 47%;
-  left: 54.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="14"] {
-  top: 69%;
-  left: 10%;
-}
-.ink_space[data-page-id="9"][data-space-id="15"] {
-  top: 69.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="9"][data-space-id="16"] {
-  top: 84.5%;
-  left: 48.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="17"] {
-  top: 84%;
-  left: 11.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="18"] {
-  top: 56%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="9"][data-space-id="19"] {
-  top: 56%;
-  left: 11%;
-}
-.ink_space[data-page-id="9"][data-space-id="20"] {
-  top: 84%;
-  left: 82%;
-}
-.ink_space[data-page-id="10"][data-space-id="1"] {
-  top: 7%;
-  left: 13.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="2"] {
-  top: 10%;
-  left: 42%;
-}
-.ink_space[data-page-id="10"][data-space-id="3"] {
-  top: 56%;
-  left: 18.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="4"] {
-  top: 55.5%;
-  left: 79.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="5"] {
-  top: 22%;
-  left: 67%;
-}
-.ink_space[data-page-id="10"][data-space-id="6"] {
-  top: 10%;
-  left: 63%;
-}
-.ink_space[data-page-id="10"][data-space-id="7"] {
-  top: 8.5%;
-  left: 80.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="8"] {
-  top: 22%;
-  left: 78%;
-}
-.ink_space[data-page-id="10"][data-space-id="9"] {
-  top: 32%;
-  left: 10.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="10"] {
-  top: 20.5%;
-  left: 12%;
-}
-.ink_space[data-page-id="10"][data-space-id="11"] {
-  top: 40.5%;
-  left: 21%;
-}
-.ink_space[data-page-id="10"][data-space-id="12"] {
-  top: 33%;
-  left: 33.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="13"] {
-  top: 21.5%;
-  left: 33%;
-}
-.ink_space[data-page-id="10"][data-space-id="14"] {
-  top: 46.5%;
-  left: 37%;
-}
-.ink_space[data-page-id="10"][data-space-id="15"] {
-  top: 50%;
-  left: 62.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="16"] {
-  top: 65%;
-  left: 33%;
-}
-.ink_space[data-page-id="10"][data-space-id="17"] {
-  top: 60%;
-  left: 61%;
-}
-.ink_space[data-page-id="10"][data-space-id="18"] {
-  top: 79%;
-  left: 23%;
-}
-.ink_space[data-page-id="10"][data-space-id="19"] {
-  top: 82.5%;
-  left: 38%;
-}
-.ink_space[data-page-id="10"][data-space-id="20"] {
-  top: 82%;
-  left: 61%;
-}
-.ink_space[data-page-id="10"][data-space-id="21"] {
-  top: 70%;
-  left: 47%;
-}
-.ink_space[data-page-id="10"][data-space-id="22"] {
-  top: 30.5%;
-  left: 52.5%;
-}
-.ink_space[data-page-id="10"][data-space-id="23"] {
-  top: 39%;
-  left: 67%;
-}
-.ink_space[data-page-id="10"][data-space-id="24"] {
-  top: 70.5%;
-  left: 65.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="1"] {
-  top: 9.5%;
-  left: 15.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="2"] {
-  top: 20%;
-  left: 78%;
-}
-.ink_space[data-page-id="11"][data-space-id="3"] {
-  top: 33.5%;
-  left: 44.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="4"] {
-  top: 10%;
-  left: 63%;
-}
-.ink_space[data-page-id="11"][data-space-id="5"] {
-  top: 22%;
-  left: 62%;
-}
-.ink_space[data-page-id="11"][data-space-id="6"] {
-  top: 22.5%;
-  left: 48%;
-}
-.ink_space[data-page-id="11"][data-space-id="7"] {
-  top: 39%;
-  left: 10%;
-}
-.ink_space[data-page-id="11"][data-space-id="8"] {
-  top: 58.5%;
-  left: 9%;
-}
-.ink_space[data-page-id="11"][data-space-id="9"] {
-  top: 81%;
-  left: 11.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="10"] {
-  top: 81.5%;
-  left: 31.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="11"] {
-  top: 67%;
-  left: 27.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="12"] {
-  top: 56.5%;
-  left: 44%;
-}
-.ink_space[data-page-id="11"][data-space-id="13"] {
-  top: 65.5%;
-  left: 46%;
-}
-.ink_space[data-page-id="11"][data-space-id="14"] {
-  top: 74.5%;
-  left: 46%;
-}
-.ink_space[data-page-id="11"][data-space-id="15"] {
-  top: 35%;
-  left: 27.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="16"] {
-  top: 21.5%;
-  left: 18%;
-}
-.ink_space[data-page-id="11"][data-space-id="17"] {
-  top: 48%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="18"] {
-  top: 39.5%;
-  left: 58.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="19"] {
-  top: 32%;
-  left: 74.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="20"] {
-  top: 69%;
-  left: 80.5%;
-}
-.ink_space[data-page-id="11"][data-space-id="21"] {
-  top: 81%;
-  left: 72%;
-}
-.ink_space[data-page-id="11"][data-space-id="22"] {
-  top: 60%;
-  left: 67%;
-}
-.ink_space[data-page-id="12"][data-space-id="1"] {
-  top: 7.5%;
-  left: 19%;
-}
-.ink_space[data-page-id="12"][data-space-id="2"] {
-  top: 18.5%;
-  left: 16.5%;
-}
-.ink_space[data-page-id="12"][data-space-id="3"] {
-  top: 9%;
-  left: 50%;
-}
-.ink_space[data-page-id="12"][data-space-id="4"] {
-  top: 16.5%;
-  left: 34%;
-}
-.ink_space[data-page-id="12"][data-space-id="5"] {
-  top: 22%;
-  left: 56%;
-}
-.ink_space[data-page-id="12"][data-space-id="6"] {
-  top: 20.5%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="12"][data-space-id="7"] {
-  top: 8%;
-  left: 66%;
-}
-.ink_space[data-page-id="12"][data-space-id="8"] {
-  top: 9%;
-  left: 80.5%;
-}
-.ink_space[data-page-id="12"][data-space-id="9"] {
-  top: 65.5%;
-  left: 59.5%;
-}
-.ink_space[data-page-id="12"][data-space-id="10"] {
-  top: 33.5%;
+  top: 87%;
   left: 17%;
 }
-.ink_space[data-page-id="12"][data-space-id="11"] {
-  top: 39%;
-  left: 54.5%;
+.ink_space[data-page-id="8"][data-space-id="19"] {
+  top: 86%;
+  left: 85%;
 }
-.ink_space[data-page-id="12"][data-space-id="12"] {
-  top: 47.5%;
-  left: 79.5%;
+.ink_space[data-page-id="8"][data-space-id="20"] {
+  top: 70.5%;
+  left: 57.5%;
 }
-.ink_space[data-page-id="12"][data-space-id="13"] {
-  top: 34%;
-  left: 36.5%;
+.ink_space[data-page-id="8"][data-space-id="21"] {
+  top: 70.5%;
+  left: 85%;
 }
-.ink_space[data-page-id="12"][data-space-id="14"] {
-  top: 56%;
-  left: 19.5%;
+.ink_space[data-page-id="8"][data-space-id="22"] {
+  top: 86%;
+  left: 58.5%;
 }
-.ink_space[data-page-id="12"][data-space-id="15"] {
-  top: 82.5%;
-  left: 17.5%;
+.ink_space[data-page-id="9"][data-space-id="1"] {
+  top: 11%;
+  left: 22.5%;
 }
-.ink_space[data-page-id="12"][data-space-id="16"] {
-  top: 79%;
-  left: 71%;
+.ink_space[data-page-id="9"][data-space-id="2"] {
+  top: 23.3%;
+  left: 26%;
 }
-.ink_space[data-page-id="12"][data-space-id="17"] {
-  top: 33%;
-  left: 73%;
+.ink_space[data-page-id="9"][data-space-id="3"] {
+  top: 11.5%;
+  left: 48%;
 }
-.ink_space[data-page-id="12"][data-space-id="18"] {
-  top: 44%;
-  left: 9%;
+.ink_space[data-page-id="9"][data-space-id="4"] {
+  top: 24.5%;
+  left: 83.5%;
 }
-.ink_space[data-page-id="12"][data-space-id="19"] {
-  top: 67.5%;
-  left: 19%;
+.ink_space[data-page-id="9"][data-space-id="5"] {
+  top: 26%;
+  left: 63.5%;
 }
-.ink_space[data-page-id="12"][data-space-id="20"] {
-  top: 62%;
-  left: 37%;
+.ink_space[data-page-id="9"][data-space-id="6"] {
+  top: 22%;
+  left: 47.5%;
 }
-.ink_space[data-page-id="13"][data-space-id="1"] {
-  top: 8%;
+.ink_space[data-page-id="9"][data-space-id="7"] {
+  top: 11.5%;
+  left: 86%;
+}
+.ink_space[data-page-id="9"][data-space-id="8"] {
+  top: 49.5%;
+  left: 42%;
+}
+.ink_space[data-page-id="9"][data-space-id="9"] {
+  top: 34.5%;
+  left: 15%;
+}
+.ink_space[data-page-id="9"][data-space-id="10"] {
+  top: 50%;
+  left: 15%;
+}
+.ink_space[data-page-id="9"][data-space-id="11"] {
+  top: 35%;
+  left: 58.5%;
+}
+.ink_space[data-page-id="9"][data-space-id="12"] {
+  top: 50%;
+  left: 85%;
+}
+.ink_space[data-page-id="9"][data-space-id="13"] {
+  top: 50%;
+  left: 58.5%;
+}
+.ink_space[data-page-id="9"][data-space-id="14"] {
+  top: 72%;
   left: 14%;
 }
-.ink_space[data-page-id="13"][data-space-id="2"] {
-  top: 52%;
-  left: 9%;
+.ink_space[data-page-id="9"][data-space-id="15"] {
+  top: 72.5%;
+  left: 86%;
 }
-.ink_space[data-page-id="13"][data-space-id="3"] {
-  top: 77%;
-  left: 46.5%;
+.ink_space[data-page-id="9"][data-space-id="16"] {
+  top: 87.5%;
+  left: 52.5%;
 }
-.ink_space[data-page-id="13"][data-space-id="4"] {
-  top: 48.5%;
-  left: 80.2%;
+.ink_space[data-page-id="9"][data-space-id="17"] {
+  top: 87%;
+  left: 15.5%;
 }
-.ink_space[data-page-id="13"][data-space-id="5"] {
-  top: 20.5%;
-  left: 9%;
+.ink_space[data-page-id="9"][data-space-id="18"] {
+  top: 59%;
+  left: 86.5%;
 }
-.ink_space[data-page-id="13"][data-space-id="6"] {
-  top: 17%;
-  left: 25.5%;
+.ink_space[data-page-id="9"][data-space-id="19"] {
+  top: 59%;
+  left: 15%;
 }
-.ink_space[data-page-id="13"][data-space-id="7"] {
+.ink_space[data-page-id="9"][data-space-id="20"] {
+  top: 87%;
+  left: 86%;
+}
+.ink_space[data-page-id="10"][data-space-id="1"] {
+  top: 10%;
+  left: 17.5%;
+}
+.ink_space[data-page-id="10"][data-space-id="2"] {
+  top: 13%;
+  left: 46%;
+}
+.ink_space[data-page-id="10"][data-space-id="3"] {
+  top: 59%;
+  left: 22.5%;
+}
+.ink_space[data-page-id="10"][data-space-id="4"] {
+  top: 58.5%;
+  left: 83.5%;
+}
+.ink_space[data-page-id="10"][data-space-id="5"] {
+  top: 25%;
+  left: 71%;
+}
+.ink_space[data-page-id="10"][data-space-id="6"] {
+  top: 13%;
+  left: 67%;
+}
+.ink_space[data-page-id="10"][data-space-id="7"] {
+  top: 11.5%;
+  left: 84.5%;
+}
+.ink_space[data-page-id="10"][data-space-id="8"] {
+  top: 25%;
+  left: 82%;
+}
+.ink_space[data-page-id="10"][data-space-id="9"] {
+  top: 35%;
+  left: 14.5%;
+}
+.ink_space[data-page-id="10"][data-space-id="10"] {
+  top: 23.5%;
+  left: 16%;
+}
+.ink_space[data-page-id="10"][data-space-id="11"] {
+  top: 43.5%;
+  left: 25%;
+}
+.ink_space[data-page-id="10"][data-space-id="12"] {
+  top: 36%;
+  left: 37.5%;
+}
+.ink_space[data-page-id="10"][data-space-id="13"] {
   top: 24.5%;
   left: 37%;
 }
-.ink_space[data-page-id="13"][data-space-id="8"] {
-  top: 34.5%;
-  left: 14%;
+.ink_space[data-page-id="10"][data-space-id="14"] {
+  top: 49.5%;
+  left: 41%;
 }
-.ink_space[data-page-id="13"][data-space-id="9"] {
-  top: 7.5%;
-  left: 68%;
+.ink_space[data-page-id="10"][data-space-id="15"] {
+  top: 53%;
+  left: 66.5%;
 }
-.ink_space[data-page-id="13"][data-space-id="10"] {
-  top: 10.5%;
-  left: 81.5%;
+.ink_space[data-page-id="10"][data-space-id="16"] {
+  top: 68%;
+  left: 37%;
 }
-.ink_space[data-page-id="13"][data-space-id="11"] {
-  top: 15%;
-  left: 56%;
-}
-.ink_space[data-page-id="13"][data-space-id="12"] {
-  top: 26.5%;
-  left: 75%;
-}
-.ink_space[data-page-id="13"][data-space-id="13"] {
-  top: 35.5%;
-  left: 50%;
-}
-.ink_space[data-page-id="13"][data-space-id="14"] {
-  top: 48%;
-  left: 33%;
-}
-.ink_space[data-page-id="13"][data-space-id="15"] {
-  top: 55%;
-  left: 60%;
-}
-.ink_space[data-page-id="13"][data-space-id="16"] {
-  top: 61.5%;
-  left: 42%;
-}
-.ink_space[data-page-id="13"][data-space-id="17"] {
-  top: 64%;
-  left: 26.5%;
-}
-.ink_space[data-page-id="13"][data-space-id="18"] {
-  top: 65.5%;
-  left: 11%;
-}
-.ink_space[data-page-id="13"][data-space-id="19"] {
-  top: 79.5%;
-  left: 11%;
-}
-.ink_space[data-page-id="13"][data-space-id="20"] {
-  top: 80%;
-  left: 30.5%;
-}
-.ink_space[data-page-id="13"][data-space-id="21"] {
-  top: 66%;
+.ink_space[data-page-id="10"][data-space-id="17"] {
+  top: 63%;
   left: 65%;
 }
-.ink_space[data-page-id="13"][data-space-id="22"] {
-  top: 64%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="13"][data-space-id="23"] {
-  top: 80%;
-  left: 61%;
-}
-.ink_space[data-page-id="13"][data-space-id="24"] {
-  top: 80%;
-  left: 81%;
-}
-.ink_space[data-page-id="14"][data-space-id="1"] {
-  top: 8.5%;
-  left: 16.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="2"] {
-  top: 41%;
-  left: 77%;
-}
-.ink_space[data-page-id="14"][data-space-id="3"] {
-  top: 74.5%;
-  left: 69.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="4"] {
-  top: 9.5%;
-  left: 73%;
-}
-.ink_space[data-page-id="14"][data-space-id="5"] {
-  top: 16.5%;
-  left: 57%;
-}
-.ink_space[data-page-id="14"][data-space-id="6"] {
-  top: 16%;
-  left: 81.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="7"] {
-  top: 27%;
-  left: 58%;
-}
-.ink_space[data-page-id="14"][data-space-id="8"] {
-  top: 30%;
-  left: 76%;
-}
-.ink_space[data-page-id="14"][data-space-id="9"] {
-  top: 35%;
-  left: 13%;
-}
-.ink_space[data-page-id="14"][data-space-id="10"] {
-  top: 44.5%;
-  left: 16%;
-}
-.ink_space[data-page-id="14"][data-space-id="11"] {
-  top: 45.5%;
-  left: 34.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="12"] {
-  top: 25.5%;
-  left: 41%;
-}
-.ink_space[data-page-id="14"][data-space-id="13"] {
-  top: 46%;
-  left: 62%;
-}
-.ink_space[data-page-id="14"][data-space-id="14"] {
-  top: 61%;
-  left: 60.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="15"] {
-  top: 62%;
-  left: 81%;
-}
-.ink_space[data-page-id="14"][data-space-id="16"] {
-  top: 50%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="17"] {
-  top: 72.5%;
-  left: 46.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="18"] {
-  top: 61%;
-  left: 20%;
-}
-.ink_space[data-page-id="14"][data-space-id="19"] {
-  top: 67.5%;
-  left: 9.5%;
-}
-.ink_space[data-page-id="14"][data-space-id="20"] {
-  top: 78%;
-  left: 13%;
-}
-.ink_space[data-page-id="14"][data-space-id="21"] {
-  top: 79.4%;
-  left: 31.7%;
-}
-.ink_space[data-page-id="14"][data-space-id="22"] {
-  top: 61%;
-  left: 40%;
-}
-.ink_space[data-page-id="15"][data-space-id="1"] {
-  top: 8.5%;
-  left: 20.5%;
-}
-.ink_space[data-page-id="15"][data-space-id="2"] {
-  top: 43%;
-  left: 29%;
-}
-.ink_space[data-page-id="15"][data-space-id="3"] {
-  top: 8.5%;
-  left: 49%;
-}
-.ink_space[data-page-id="15"][data-space-id="4"] {
-  top: 8.7%;
-  left: 67.2%;
-}
-.ink_space[data-page-id="15"][data-space-id="5"] {
-  top: 10.5%;
-  left: 82.5%;
-}
-.ink_space[data-page-id="15"][data-space-id="6"] {
-  top: 36%;
-  left: 15%;
-}
-.ink_space[data-page-id="15"][data-space-id="7"] {
-  top: 19.5%;
-  left: 16.5%;
-}
-.ink_space[data-page-id="15"][data-space-id="8"] {
-  top: 38.5%;
-  left: 44%;
-}
-.ink_space[data-page-id="15"][data-space-id="9"] {
-  top: 23.5%;
-  left: 46%;
-}
-.ink_space[data-page-id="15"][data-space-id="10"] {
-  top: 41.5%;
-  left: 77.5%;
-}
-.ink_space[data-page-id="15"][data-space-id="11"] {
-  top: 25%;
-  left: 77.5%;
-}
-.ink_space[data-page-id="15"][data-space-id="12"] {
-  top: 74%;
-  left: 13%;
-}
-.ink_space[data-page-id="15"][data-space-id="13"] {
-  top: 55.5%;
-  left: 9%;
-}
-.ink_space[data-page-id="15"][data-space-id="14"] {
-  top: 54%;
+.ink_space[data-page-id="10"][data-space-id="18"] {
+  top: 82%;
   left: 27%;
 }
-.ink_space[data-page-id="15"][data-space-id="15"] {
-  top: 49.5%;
-  left: 49%;
+.ink_space[data-page-id="10"][data-space-id="19"] {
+  top: 85.5%;
+  left: 42%;
 }
-.ink_space[data-page-id="15"][data-space-id="16"] {
-  top: 66.5%;
-  left: 45%;
+.ink_space[data-page-id="10"][data-space-id="20"] {
+  top: 85%;
+  left: 65%;
 }
-.ink_space[data-page-id="15"][data-space-id="17"] {
-  top: 53%;
-  left: 81%;
+.ink_space[data-page-id="10"][data-space-id="21"] {
+  top: 73%;
+  left: 51%;
 }
-.ink_space[data-page-id="15"][data-space-id="18"] {
-  top: 72.5%;
-  left: 79%;
+.ink_space[data-page-id="10"][data-space-id="22"] {
+  top: 33.5%;
+  left: 56.5%;
 }
-.ink_space[data-page-id="15"][data-space-id="19"] {
-  top: 77%;
-  left: 32.5%;
+.ink_space[data-page-id="10"][data-space-id="23"] {
+  top: 42%;
+  left: 71%;
 }
-.ink_space[data-page-id="15"][data-space-id="20"] {
-  top: 77.5%;
-  left: 61%;
+.ink_space[data-page-id="10"][data-space-id="24"] {
+  top: 73.5%;
+  left: 69.5%;
 }
-.ink_space[data-page-id="16"][data-space-id="1"] {
-  top: 6%;
-  left: 14.5%;
+.ink_space[data-page-id="11"][data-space-id="1"] {
+  top: 12.5%;
+  left: 19.5%;
 }
-.ink_space[data-page-id="16"][data-space-id="2"] {
-  top: 15.5%;
-  left: 12%;
+.ink_space[data-page-id="11"][data-space-id="2"] {
+  top: 23%;
+  left: 82%;
 }
-.ink_space[data-page-id="16"][data-space-id="3"] {
-  top: 34.5%;
-  left: 48%;
+.ink_space[data-page-id="11"][data-space-id="3"] {
+  top: 36.5%;
+  left: 48.5%;
 }
-.ink_space[data-page-id="16"][data-space-id="4"] {
-  top: 52.5%;
-  left: 62%;
+.ink_space[data-page-id="11"][data-space-id="4"] {
+  top: 13%;
+  left: 67%;
 }
-.ink_space[data-page-id="16"][data-space-id="5"] {
-  top: 38%;
-  left: 10%;
+.ink_space[data-page-id="11"][data-space-id="5"] {
+  top: 25%;
+  left: 66%;
 }
-.ink_space[data-page-id="16"][data-space-id="6"] {
+.ink_space[data-page-id="11"][data-space-id="6"] {
   top: 25.5%;
-  left: 11.5%;
-}
-.ink_space[data-page-id="16"][data-space-id="7"] {
-  top: 20.5%;
-  left: 48%;
-}
-.ink_space[data-page-id="16"][data-space-id="8"] {
-  top: 18%;
-  left: 28%;
-}
-.ink_space[data-page-id="16"][data-space-id="9"] {
-  top: 23.5%;
-  left: 64.5%;
-}
-.ink_space[data-page-id="16"][data-space-id="10"] {
-  top: 35.5%;
-  left: 81%;
-}
-.ink_space[data-page-id="16"][data-space-id="11"] {
-  top: 15%;
-  left: 74%;
-}
-.ink_space[data-page-id="16"][data-space-id="12"] {
-  top: 45%;
-  left: 80%;
-}
-.ink_space[data-page-id="16"][data-space-id="13"] {
-  top: 7%;
   left: 52%;
 }
-.ink_space[data-page-id="16"][data-space-id="14"] {
-  top: 57.5%;
-  left: 80%;
+.ink_space[data-page-id="11"][data-space-id="7"] {
+  top: 42%;
+  left: 14%;
 }
-.ink_space[data-page-id="16"][data-space-id="15"] {
-  top: 81%;
-  left: 20%;
+.ink_space[data-page-id="11"][data-space-id="8"] {
+  top: 61.5%;
+  left: 13%;
 }
-.ink_space[data-page-id="16"][data-space-id="16"] {
-  top: 82%;
-  left: 37.5%;
-}
-.ink_space[data-page-id="16"][data-space-id="17"] {
-  top: 58.5%;
-  left: 16%;
-}
-.ink_space[data-page-id="16"][data-space-id="18"] {
-  top: 62.5%;
-  left: 52%;
-}
-.ink_space[data-page-id="16"][data-space-id="19"] {
-  top: 69%;
-  left: 23%;
-}
-.ink_space[data-page-id="16"][data-space-id="20"] {
-  top: 74%;
-  left: 47%;
-}
-.ink_space[data-page-id="16"][data-space-id="21"] {
-  top: 47%;
-  left: 43%;
-}
-.ink_space[data-page-id="16"][data-space-id="22"] {
-  top: 42.5%;
-  left: 29%;
-}
-.ink_space[data-page-id="16"][data-space-id="23"] {
-  top: 55.5%;
-  left: 34%;
-}
-.ink_space[data-page-id="16"][data-space-id="24"] {
-  top: 75%;
-  left: 60%;
-}
-.ink_space[data-page-id="17"][data-space-id="1"] {
-  top: 7%;
+.ink_space[data-page-id="11"][data-space-id="9"] {
+  top: 84%;
   left: 15.5%;
 }
-.ink_space[data-page-id="17"][data-space-id="2"] {
-  top: 20.5%;
-  left: 17%;
+.ink_space[data-page-id="11"][data-space-id="10"] {
+  top: 84.5%;
+  left: 35.5%;
 }
-.ink_space[data-page-id="17"][data-space-id="3"] {
-  top: 34.5%;
-  left: 17.5%;
+.ink_space[data-page-id="11"][data-space-id="11"] {
+  top: 70%;
+  left: 31.5%;
 }
-.ink_space[data-page-id="17"][data-space-id="4"] {
+.ink_space[data-page-id="11"][data-space-id="12"] {
+  top: 59.5%;
+  left: 48%;
+}
+.ink_space[data-page-id="11"][data-space-id="13"] {
+  top: 68.5%;
+  left: 50%;
+}
+.ink_space[data-page-id="11"][data-space-id="14"] {
+  top: 77.5%;
+  left: 50%;
+}
+.ink_space[data-page-id="11"][data-space-id="15"] {
+  top: 38%;
+  left: 31.5%;
+}
+.ink_space[data-page-id="11"][data-space-id="16"] {
+  top: 24.5%;
+  left: 22%;
+}
+.ink_space[data-page-id="11"][data-space-id="17"] {
+  top: 51%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="11"][data-space-id="18"] {
+  top: 42.5%;
+  left: 62.5%;
+}
+.ink_space[data-page-id="11"][data-space-id="19"] {
+  top: 35%;
+  left: 78.5%;
+}
+.ink_space[data-page-id="11"][data-space-id="20"] {
+  top: 72%;
+  left: 84.5%;
+}
+.ink_space[data-page-id="11"][data-space-id="21"] {
+  top: 84%;
+  left: 76%;
+}
+.ink_space[data-page-id="11"][data-space-id="22"] {
+  top: 63%;
+  left: 71%;
+}
+.ink_space[data-page-id="12"][data-space-id="1"] {
   top: 10.5%;
+  left: 23%;
+}
+.ink_space[data-page-id="12"][data-space-id="2"] {
+  top: 21.5%;
+  left: 20.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="3"] {
+  top: 12%;
+  left: 54%;
+}
+.ink_space[data-page-id="12"][data-space-id="4"] {
+  top: 19.5%;
+  left: 38%;
+}
+.ink_space[data-page-id="12"][data-space-id="5"] {
+  top: 25%;
+  left: 60%;
+}
+.ink_space[data-page-id="12"][data-space-id="6"] {
+  top: 23.5%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="7"] {
+  top: 11%;
+  left: 70%;
+}
+.ink_space[data-page-id="12"][data-space-id="8"] {
+  top: 12%;
+  left: 84.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="9"] {
+  top: 68.5%;
+  left: 63.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="10"] {
+  top: 36.5%;
+  left: 21%;
+}
+.ink_space[data-page-id="12"][data-space-id="11"] {
+  top: 42%;
+  left: 58.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="12"] {
+  top: 50.5%;
+  left: 83.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="13"] {
+  top: 37%;
+  left: 40.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="14"] {
+  top: 59%;
+  left: 23.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="15"] {
+  top: 85.5%;
+  left: 21.5%;
+}
+.ink_space[data-page-id="12"][data-space-id="16"] {
+  top: 82%;
+  left: 75%;
+}
+.ink_space[data-page-id="12"][data-space-id="17"] {
+  top: 36%;
+  left: 77%;
+}
+.ink_space[data-page-id="12"][data-space-id="18"] {
+  top: 47%;
+  left: 13%;
+}
+.ink_space[data-page-id="12"][data-space-id="19"] {
+  top: 70.5%;
+  left: 23%;
+}
+.ink_space[data-page-id="12"][data-space-id="20"] {
+  top: 65%;
   left: 41%;
 }
-.ink_space[data-page-id="17"][data-space-id="5"] {
-  top: 23.5%;
-  left: 68%;
+.ink_space[data-page-id="13"][data-space-id="1"] {
+  top: 11%;
+  left: 18%;
 }
-.ink_space[data-page-id="17"][data-space-id="6"] {
+.ink_space[data-page-id="13"][data-space-id="2"] {
+  top: 55%;
+  left: 13%;
+}
+.ink_space[data-page-id="13"][data-space-id="3"] {
+  top: 80%;
+  left: 50.5%;
+}
+.ink_space[data-page-id="13"][data-space-id="4"] {
+  top: 51.5%;
+  left: 84.2%;
+}
+.ink_space[data-page-id="13"][data-space-id="5"] {
+  top: 23.5%;
+  left: 13%;
+}
+.ink_space[data-page-id="13"][data-space-id="6"] {
   top: 20%;
+  left: 29.5%;
+}
+.ink_space[data-page-id="13"][data-space-id="7"] {
+  top: 27.5%;
+  left: 41%;
+}
+.ink_space[data-page-id="13"][data-space-id="8"] {
+  top: 37.5%;
+  left: 18%;
+}
+.ink_space[data-page-id="13"][data-space-id="9"] {
+  top: 10.5%;
+  left: 72%;
+}
+.ink_space[data-page-id="13"][data-space-id="10"] {
+  top: 13.5%;
+  left: 85.5%;
+}
+.ink_space[data-page-id="13"][data-space-id="11"] {
+  top: 18%;
+  left: 60%;
+}
+.ink_space[data-page-id="13"][data-space-id="12"] {
+  top: 29.5%;
+  left: 79%;
+}
+.ink_space[data-page-id="13"][data-space-id="13"] {
+  top: 38.5%;
+  left: 54%;
+}
+.ink_space[data-page-id="13"][data-space-id="14"] {
+  top: 51%;
+  left: 37%;
+}
+.ink_space[data-page-id="13"][data-space-id="15"] {
+  top: 58%;
+  left: 64%;
+}
+.ink_space[data-page-id="13"][data-space-id="16"] {
+  top: 64.5%;
+  left: 46%;
+}
+.ink_space[data-page-id="13"][data-space-id="17"] {
+  top: 67%;
+  left: 30.5%;
+}
+.ink_space[data-page-id="13"][data-space-id="18"] {
+  top: 68.5%;
+  left: 15%;
+}
+.ink_space[data-page-id="13"][data-space-id="19"] {
+  top: 82.5%;
+  left: 15%;
+}
+.ink_space[data-page-id="13"][data-space-id="20"] {
+  top: 83%;
+  left: 34.5%;
+}
+.ink_space[data-page-id="13"][data-space-id="21"] {
+  top: 69%;
+  left: 69%;
+}
+.ink_space[data-page-id="13"][data-space-id="22"] {
+  top: 67%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="13"][data-space-id="23"] {
+  top: 83%;
+  left: 65%;
+}
+.ink_space[data-page-id="13"][data-space-id="24"] {
+  top: 83%;
+  left: 85%;
+}
+.ink_space[data-page-id="14"][data-space-id="1"] {
+  top: 11.5%;
+  left: 20.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="2"] {
+  top: 44%;
+  left: 81%;
+}
+.ink_space[data-page-id="14"][data-space-id="3"] {
+  top: 77.5%;
+  left: 73.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="4"] {
+  top: 12.5%;
+  left: 77%;
+}
+.ink_space[data-page-id="14"][data-space-id="5"] {
+  top: 19.5%;
+  left: 61%;
+}
+.ink_space[data-page-id="14"][data-space-id="6"] {
+  top: 19%;
+  left: 85.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="7"] {
+  top: 30%;
+  left: 62%;
+}
+.ink_space[data-page-id="14"][data-space-id="8"] {
+  top: 33%;
+  left: 80%;
+}
+.ink_space[data-page-id="14"][data-space-id="9"] {
+  top: 38%;
+  left: 17%;
+}
+.ink_space[data-page-id="14"][data-space-id="10"] {
+  top: 47.5%;
+  left: 20%;
+}
+.ink_space[data-page-id="14"][data-space-id="11"] {
+  top: 48.5%;
+  left: 38.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="12"] {
+  top: 28.5%;
+  left: 45%;
+}
+.ink_space[data-page-id="14"][data-space-id="13"] {
+  top: 49%;
+  left: 66%;
+}
+.ink_space[data-page-id="14"][data-space-id="14"] {
+  top: 64%;
+  left: 64.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="15"] {
+  top: 65%;
+  left: 85%;
+}
+.ink_space[data-page-id="14"][data-space-id="16"] {
+  top: 53%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="17"] {
+  top: 75.5%;
+  left: 50.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="18"] {
+  top: 64%;
+  left: 24%;
+}
+.ink_space[data-page-id="14"][data-space-id="19"] {
+  top: 70.5%;
+  left: 13.5%;
+}
+.ink_space[data-page-id="14"][data-space-id="20"] {
+  top: 81%;
+  left: 17%;
+}
+.ink_space[data-page-id="14"][data-space-id="21"] {
+  top: 82.4%;
+  left: 35.7%;
+}
+.ink_space[data-page-id="14"][data-space-id="22"] {
+  top: 64%;
+  left: 44%;
+}
+.ink_space[data-page-id="15"][data-space-id="1"] {
+  top: 11.5%;
+  left: 24.5%;
+}
+.ink_space[data-page-id="15"][data-space-id="2"] {
+  top: 46%;
+  left: 33%;
+}
+.ink_space[data-page-id="15"][data-space-id="3"] {
+  top: 11.5%;
+  left: 53%;
+}
+.ink_space[data-page-id="15"][data-space-id="4"] {
+  top: 11.7%;
+  left: 71.2%;
+}
+.ink_space[data-page-id="15"][data-space-id="5"] {
+  top: 13.5%;
+  left: 86.5%;
+}
+.ink_space[data-page-id="15"][data-space-id="6"] {
+  top: 39%;
+  left: 19%;
+}
+.ink_space[data-page-id="15"][data-space-id="7"] {
+  top: 22.5%;
+  left: 20.5%;
+}
+.ink_space[data-page-id="15"][data-space-id="8"] {
+  top: 41.5%;
+  left: 48%;
+}
+.ink_space[data-page-id="15"][data-space-id="9"] {
+  top: 26.5%;
+  left: 50%;
+}
+.ink_space[data-page-id="15"][data-space-id="10"] {
+  top: 44.5%;
+  left: 81.5%;
+}
+.ink_space[data-page-id="15"][data-space-id="11"] {
+  top: 28%;
+  left: 81.5%;
+}
+.ink_space[data-page-id="15"][data-space-id="12"] {
+  top: 77%;
+  left: 17%;
+}
+.ink_space[data-page-id="15"][data-space-id="13"] {
+  top: 58.5%;
+  left: 13%;
+}
+.ink_space[data-page-id="15"][data-space-id="14"] {
+  top: 57%;
+  left: 31%;
+}
+.ink_space[data-page-id="15"][data-space-id="15"] {
+  top: 52.5%;
+  left: 53%;
+}
+.ink_space[data-page-id="15"][data-space-id="16"] {
+  top: 69.5%;
+  left: 49%;
+}
+.ink_space[data-page-id="15"][data-space-id="17"] {
+  top: 56%;
+  left: 85%;
+}
+.ink_space[data-page-id="15"][data-space-id="18"] {
+  top: 75.5%;
   left: 83%;
 }
-.ink_space[data-page-id="17"][data-space-id="7"] {
+.ink_space[data-page-id="15"][data-space-id="19"] {
+  top: 80%;
+  left: 36.5%;
+}
+.ink_space[data-page-id="15"][data-space-id="20"] {
+  top: 80.5%;
+  left: 65%;
+}
+.ink_space[data-page-id="16"][data-space-id="1"] {
+  top: 9%;
+  left: 18.5%;
+}
+.ink_space[data-page-id="16"][data-space-id="2"] {
+  top: 18.5%;
+  left: 16%;
+}
+.ink_space[data-page-id="16"][data-space-id="3"] {
+  top: 37.5%;
+  left: 52%;
+}
+.ink_space[data-page-id="16"][data-space-id="4"] {
+  top: 55.5%;
+  left: 66%;
+}
+.ink_space[data-page-id="16"][data-space-id="5"] {
+  top: 41%;
+  left: 14%;
+}
+.ink_space[data-page-id="16"][data-space-id="6"] {
+  top: 28.5%;
+  left: 15.5%;
+}
+.ink_space[data-page-id="16"][data-space-id="7"] {
+  top: 23.5%;
+  left: 52%;
+}
+.ink_space[data-page-id="16"][data-space-id="8"] {
+  top: 21%;
+  left: 32%;
+}
+.ink_space[data-page-id="16"][data-space-id="9"] {
+  top: 26.5%;
+  left: 68.5%;
+}
+.ink_space[data-page-id="16"][data-space-id="10"] {
+  top: 38.5%;
+  left: 85%;
+}
+.ink_space[data-page-id="16"][data-space-id="11"] {
+  top: 18%;
+  left: 78%;
+}
+.ink_space[data-page-id="16"][data-space-id="12"] {
+  top: 48%;
+  left: 84%;
+}
+.ink_space[data-page-id="16"][data-space-id="13"] {
   top: 10%;
   left: 56%;
 }
-.ink_space[data-page-id="17"][data-space-id="8"] {
-  top: 7.5%;
-  left: 71.5%;
+.ink_space[data-page-id="16"][data-space-id="14"] {
+  top: 60.5%;
+  left: 84%;
 }
-.ink_space[data-page-id="17"][data-space-id="9"] {
-  top: 30%;
-  left: 77.5%;
+.ink_space[data-page-id="16"][data-space-id="15"] {
+  top: 84%;
+  left: 24%;
 }
-.ink_space[data-page-id="17"][data-space-id="10"] {
-  top: 53%;
-  left: 31%;
+.ink_space[data-page-id="16"][data-space-id="16"] {
+  top: 85%;
+  left: 41.5%;
 }
-.ink_space[data-page-id="17"][data-space-id="11"] {
-  top: 62%;
-  left: 25%;
-}
-.ink_space[data-page-id="17"][data-space-id="12"] {
-  top: 58.5%;
-  left: 75%;
-}
-.ink_space[data-page-id="17"][data-space-id="13"] {
-  top: 67.5%;
-  left: 13%;
-}
-.ink_space[data-page-id="17"][data-space-id="14"] {
-  top: 78%;
-  left: 19%;
-}
-.ink_space[data-page-id="17"][data-space-id="15"] {
-  top: 69.5%;
-  left: 73%;
-}
-.ink_space[data-page-id="17"][data-space-id="16"] {
-  top: 83.5%;
-  left: 44.5%;
-}
-.ink_space[data-page-id="17"][data-space-id="17"] {
-  top: 78.5%;
-  left: 82%;
-}
-.ink_space[data-page-id="17"][data-space-id="18"] {
-  top: 48.5%;
-  left: 63.5%;
-}
-.ink_space[data-page-id="17"][data-space-id="19"] {
-  top: 73.5%;
-  left: 47.5%;
-}
-.ink_space[data-page-id="17"][data-space-id="20"] {
-  top: 34%;
-  left: 34.5%;
-}
-.ink_space[data-page-id="17"][data-space-id="21"] {
-  top: 22%;
-  left: 47%;
-}
-.ink_space[data-page-id="17"][data-space-id="22"] {
-  top: 37%;
-  left: 56%;
-}
-.ink_space[data-page-id="18"][data-space-id="1"] {
-  top: 8.5%;
-  left: 18.5%;
-}
-.ink_space[data-page-id="18"][data-space-id="2"] {
-  top: 49%;
-  left: 12%;
-}
-.ink_space[data-page-id="18"][data-space-id="3"] {
-  top: 21%;
-  left: 10.5%;
-}
-.ink_space[data-page-id="18"][data-space-id="4"] {
-  top: 32%;
-  left: 28%;
-}
-.ink_space[data-page-id="18"][data-space-id="5"] {
-  top: 17%;
-  left: 36%;
-}
-.ink_space[data-page-id="18"][data-space-id="6"] {
-  top: 13.5%;
-  left: 58%;
-}
-.ink_space[data-page-id="18"][data-space-id="7"] {
-  top: 24%;
-  left: 73%;
-}
-.ink_space[data-page-id="18"][data-space-id="8"] {
-  top: 78%;
-  left: 33%;
-}
-.ink_space[data-page-id="18"][data-space-id="9"] {
-  top: 79%;
-  left: 55%;
-}
-.ink_space[data-page-id="18"][data-space-id="10"] {
-  top: 70%;
-  left: 70.5%;
-}
-.ink_space[data-page-id="18"][data-space-id="11"] {
-  top: 57%;
-  left: 27%;
-}
-.ink_space[data-page-id="18"][data-space-id="12"] {
-  top: 47%;
-  left: 73%;
-}
-.ink_space[data-page-id="18"][data-space-id="13"] {
-  top: 58%;
-  left: 70.5%;
-}
-.ink_space[data-page-id="18"][data-space-id="14"] {
-  top: 66%;
-  left: 53%;
-}
-.ink_space[data-page-id="18"][data-space-id="15"] {
-  top: 40%;
-  left: 43%;
-}
-.ink_space[data-page-id="18"][data-space-id="16"] {
-  top: 38.5%;
-  left: 66%;
-}
-.ink_space[data-page-id="18"][data-space-id="17"] {
-  top: 46%;
-  left: 29%;
-}
-.ink_space[data-page-id="18"][data-space-id="18"] {
-  top: 66.5%;
-  left: 31.5%;
-}
-.ink_space[data-page-id="18"][data-space-id="19"] {
-  top: 77%;
+.ink_space[data-page-id="16"][data-space-id="17"] {
+  top: 61.5%;
   left: 20%;
 }
-.ink_space[data-page-id="18"][data-space-id="20"] {
+.ink_space[data-page-id="16"][data-space-id="18"] {
+  top: 65.5%;
+  left: 56%;
+}
+.ink_space[data-page-id="16"][data-space-id="19"] {
+  top: 72%;
+  left: 27%;
+}
+.ink_space[data-page-id="16"][data-space-id="20"] {
+  top: 77%;
+  left: 51%;
+}
+.ink_space[data-page-id="16"][data-space-id="21"] {
+  top: 50%;
+  left: 47%;
+}
+.ink_space[data-page-id="16"][data-space-id="22"] {
+  top: 45.5%;
+  left: 33%;
+}
+.ink_space[data-page-id="16"][data-space-id="23"] {
+  top: 58.5%;
+  left: 38%;
+}
+.ink_space[data-page-id="16"][data-space-id="24"] {
+  top: 78%;
+  left: 64%;
+}
+.ink_space[data-page-id="17"][data-space-id="1"] {
+  top: 10%;
+  left: 19.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="2"] {
+  top: 23.5%;
+  left: 21%;
+}
+.ink_space[data-page-id="17"][data-space-id="3"] {
+  top: 37.5%;
+  left: 21.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="4"] {
+  top: 13.5%;
+  left: 45%;
+}
+.ink_space[data-page-id="17"][data-space-id="5"] {
+  top: 26.5%;
+  left: 72%;
+}
+.ink_space[data-page-id="17"][data-space-id="6"] {
+  top: 23%;
+  left: 87%;
+}
+.ink_space[data-page-id="17"][data-space-id="7"] {
+  top: 13%;
+  left: 60%;
+}
+.ink_space[data-page-id="17"][data-space-id="8"] {
+  top: 10.5%;
+  left: 75.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="9"] {
+  top: 33%;
+  left: 81.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="10"] {
+  top: 56%;
+  left: 35%;
+}
+.ink_space[data-page-id="17"][data-space-id="11"] {
+  top: 65%;
+  left: 29%;
+}
+.ink_space[data-page-id="17"][data-space-id="12"] {
+  top: 61.5%;
+  left: 79%;
+}
+.ink_space[data-page-id="17"][data-space-id="13"] {
+  top: 70.5%;
+  left: 17%;
+}
+.ink_space[data-page-id="17"][data-space-id="14"] {
   top: 81%;
-  left: 73%;
+  left: 23%;
+}
+.ink_space[data-page-id="17"][data-space-id="15"] {
+  top: 72.5%;
+  left: 77%;
+}
+.ink_space[data-page-id="17"][data-space-id="16"] {
+  top: 86.5%;
+  left: 48.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="17"] {
+  top: 81.5%;
+  left: 86%;
+}
+.ink_space[data-page-id="17"][data-space-id="18"] {
+  top: 51.5%;
+  left: 67.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="19"] {
+  top: 76.5%;
+  left: 51.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="20"] {
+  top: 37%;
+  left: 38.5%;
+}
+.ink_space[data-page-id="17"][data-space-id="21"] {
+  top: 25%;
+  left: 51%;
+}
+.ink_space[data-page-id="17"][data-space-id="22"] {
+  top: 40%;
+  left: 60%;
+}
+.ink_space[data-page-id="18"][data-space-id="1"] {
+  top: 11.5%;
+  left: 22.5%;
+}
+.ink_space[data-page-id="18"][data-space-id="2"] {
+  top: 52%;
+  left: 16%;
+}
+.ink_space[data-page-id="18"][data-space-id="3"] {
+  top: 24%;
+  left: 14.5%;
+}
+.ink_space[data-page-id="18"][data-space-id="4"] {
+  top: 35%;
+  left: 32%;
+}
+.ink_space[data-page-id="18"][data-space-id="5"] {
+  top: 20%;
+  left: 40%;
+}
+.ink_space[data-page-id="18"][data-space-id="6"] {
+  top: 16.5%;
+  left: 62%;
+}
+.ink_space[data-page-id="18"][data-space-id="7"] {
+  top: 27%;
+  left: 77%;
+}
+.ink_space[data-page-id="18"][data-space-id="8"] {
+  top: 81%;
+  left: 37%;
+}
+.ink_space[data-page-id="18"][data-space-id="9"] {
+  top: 82%;
+  left: 59%;
+}
+.ink_space[data-page-id="18"][data-space-id="10"] {
+  top: 73%;
+  left: 74.5%;
+}
+.ink_space[data-page-id="18"][data-space-id="11"] {
+  top: 60%;
+  left: 31%;
+}
+.ink_space[data-page-id="18"][data-space-id="12"] {
+  top: 50%;
+  left: 77%;
+}
+.ink_space[data-page-id="18"][data-space-id="13"] {
+  top: 61%;
+  left: 74.5%;
+}
+.ink_space[data-page-id="18"][data-space-id="14"] {
+  top: 69%;
+  left: 57%;
+}
+.ink_space[data-page-id="18"][data-space-id="15"] {
+  top: 43%;
+  left: 47%;
+}
+.ink_space[data-page-id="18"][data-space-id="16"] {
+  top: 41.5%;
+  left: 70%;
+}
+.ink_space[data-page-id="18"][data-space-id="17"] {
+  top: 49%;
+  left: 33%;
+}
+.ink_space[data-page-id="18"][data-space-id="18"] {
+  top: 69.5%;
+  left: 35.5%;
+}
+.ink_space[data-page-id="18"][data-space-id="19"] {
+  top: 80%;
+  left: 24%;
+}
+.ink_space[data-page-id="18"][data-space-id="20"] {
+  top: 84%;
+  left: 77%;
 }
 
 :root {
