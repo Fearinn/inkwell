@@ -4,7 +4,11 @@ import type { Manager as AnimationManager } from "../bga-animations.d";
 import { _abbot, Abbot, AbbotDatas } from "./components/abbot/Abbot";
 import { _cubes, CubeDatas, Cubes } from "./components/cubes/Cubes";
 import { _pages, PageDatas, Pages } from "./components/pages/Pages";
-import { _techniques, TechniqueDatas, Techniques } from "./components/techniques/Techniques";
+import {
+  _techniques,
+  TechniqueDatas,
+  Techniques,
+} from "./components/techniques/Techniques";
 import {
   _workspaces,
   WORKSPACE,
@@ -67,7 +71,7 @@ export class Game {
     new BgaZoom.ZoomManager({
       element: gameArea,
       localStorageZoomKey: "bga-zoom_ink",
-      zoomLevels: [0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5],
+      zoomLevels: [0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.75, 2],
       defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
     });
 
@@ -75,30 +79,37 @@ export class Game {
       "beforeend",
       /* html */
       `
-      <div id="ink_mat" class="ink_mat">
-        <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
-        <div id="ink_techniqueSlots" class="ink_techniqueSlots"></div>
-        <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
+      <div id="ink_main" class="ink_main">
+        <div id="ink_mat" class="ink_mat">
+          <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
+          <div id="ink_techniqueSlots" class="ink_techniqueSlots"></div>
+          <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
+        </div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
       `,
     );
 
     const { players } = this.gamedatas;
-    const playerZones = document.getElementById("ink_playerZones");
 
     this.keysToNumbers(players).forEach((playerId) => {
+      const isCurrentPlayer =
+        playerId === this.bga.players.getCurrentPlayerId();
+
       const { color } = players[playerId];
       const name = this.bga.players.getFormattedPlayerName(playerId);
 
-      const title =
-        playerId === this.bga.players.getCurrentPlayerId()
-          ? this.bga.gameui.format_string(_("${player_name} (You)"), {
-              player_name: name,
-            })
-          : name;
+      const title = isCurrentPlayer
+        ? this.bga.gameui.format_string(_("${player_name} (You)"), {
+            player_name: name,
+          })
+        : name;
 
-      playerZones.insertAdjacentHTML(
+      const container = isCurrentPlayer
+        ? document.getElementById("ink_main")
+        : document.getElementById("ink_playerZones");
+
+      container.insertAdjacentHTML(
         "beforeend",
         /* html */
         `
