@@ -295,6 +295,40 @@ class Workspaces extends Cards {
     }
 }
 
+class State {
+    constructor(game) {
+        this.game = game;
+        this.bga = game.bga;
+    }
+    onEnteringState(args, isCurrentPlayerActive) { }
+    onPlayerActivationChange(args, isCurrentPlayerActive) { }
+    onLeavingState(args, isCurrentPlayerActive) { }
+    restoreButtons(args) {
+    }
+}
+
+class ChooseSide extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        const { boards } = this.game._workspaces.stocks;
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const board = boards[playerId];
+        board.setSelectionMode("single");
+        board.onCardClick = (card) => {
+            board.flipCard(card);
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+}
+
 /// <reference path="../bga-framework.d.ts" />
 class Game {
     constructor(bga) {
@@ -385,7 +419,9 @@ class Game {
         _Techniques.setup();
     }
     registerStates() {
-        const states = {};
+        const states = {
+            ChooseSide: new ChooseSide(this),
+        };
         for (const stateName in states) {
             const stateClass = states[stateName];
             this.bga.states.register(stateName, stateClass);

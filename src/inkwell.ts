@@ -16,6 +16,7 @@ import {
   Workspaces,
 } from "./components/workspaces/Workspaces";
 import { BgaAnimations, BgaZoom } from "./libs";
+import { ChooseSide } from "./states/ChooseSide";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -145,7 +146,9 @@ export class Game {
   }
 
   private registerStates(): void {
-    const states = {};
+    const states = {
+      ChooseSide: new ChooseSide(this),
+    };
 
     for (const stateName in states) {
       const stateClass = states[stateName];

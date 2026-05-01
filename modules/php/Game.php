@@ -18,7 +18,7 @@ use Bga\GameFramework\Components\Deck;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
-use Bga\Games\Inkwell\States\PlayerTurn;
+use Bga\Games\Inkwell\States\setup\Setup;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
 define("gRound", "gRound");
@@ -135,7 +135,7 @@ class Game extends \Bga\GameFramework\Table
         $Techniques = new Techniques($this);
         $Techniques->setup();
 
-        return PlayerTurn::class;
+        return Setup::class;
     }
 
     public function upgradeTableDb($from_version): void {}
