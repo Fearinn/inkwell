@@ -248,6 +248,9 @@ class Workspaces extends Cards {
             type: "ink_workspace",
             cardHeight: 361,
             cardWidth: 246,
+            selectableCardStyle: {
+                outlineColor: "darkorchid",
+            },
             isCardVisible: ({ id }) => {
                 return !!id;
             },
@@ -313,12 +316,28 @@ class ChooseSide extends State {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
-        const { boards } = this.game._workspaces.stocks;
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const board = boards[playerId];
+        const { stocks } = this.game._workspaces;
+        const board = stocks.boards[playerId];
         board.setSelectionMode("single");
-        board.onCardClick = (card) => {
+        let side = "A";
+        board.onSelectionChange = (selection, card) => {
+            board.unselectCard(card, true);
             board.flipCard(card);
+            side = side === "A" ? "B" : "A";
+            this.bga.statusBar.removeActionButtons();
+            this.game.addButton({
+                text: _("confirm (${side})"),
+                args: {
+                    side,
+                },
+            }, () => {
+                this.game.performAction("actChooseSide");
+            });
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
@@ -326,6 +345,14 @@ class ChooseSide extends State {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+        this.game.addButton({
+            text: _("confirm (${side})"),
+            args: {
+                side: "A",
+            },
+        }, () => {
+            this.game.performAction("actChooseSide");
+        });
     }
 }
 
@@ -437,7 +464,7 @@ class Game {
             this.bga.states.restoreServerGameState();
         });
     }
-    addButton(label, callback, params = {}) {
+    addButton(title, callback, params = {}) {
         let { type = "general" } = params;
         if (type === "alert" || type === "undo") {
             params.color = "alert";
@@ -446,10 +473,11 @@ class Game {
             }
         }
         document.getElementById(params.id)?.remove();
-        return this.bga.statusBar.addActionButton(label, callback, params);
+        title.args = !!title.args ? title.args : {};
+        return this.bga.statusBar.addActionButton(this.bga.gameui.format_string_recursive(_(title.text), title.args), callback, params);
     }
     addUndo(actionName) {
-        return this.addButton(`<i class="fa6 fa6-backward-fast"></i>`, () => {
+        return this.addButton({ text: `<i class="fa6 fa6-backward-fast"></i>` }, () => {
             this.bga.states.restoreServerGameState();
             this.performAction(actionName, {}, { checkAction: false, checkPossibleActions: true });
         }, {

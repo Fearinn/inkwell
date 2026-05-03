@@ -163,7 +163,7 @@ export class Game {
   }
 
   public async performAction(
-    actionName: "",
+    actionName: string,
     args?: Record<string, any>,
     params?: {
       checkAction: boolean;
@@ -176,7 +176,7 @@ export class Game {
   }
 
   public addButton(
-    label: string,
+    title: { text: string; args?: Record<string, string> },
     callback: () => void,
     params: {
       type?: "general" | "alert" | "undo";
@@ -200,12 +200,19 @@ export class Game {
     }
 
     document.getElementById(params.id)?.remove();
-    return this.bga.statusBar.addActionButton(label, callback, params);
+    title.args = !!title.args ? title.args : {};
+
+
+    return this.bga.statusBar.addActionButton(
+      this.bga.gameui.format_string_recursive(_(title.text), title.args),
+      callback,
+      params,
+    );
   }
 
-  public addUndo(actionName: ""): HTMLButtonElement {
+  public addUndo(actionName: string): HTMLButtonElement {
     return this.addButton(
-      `<i class="fa6 fa6-backward-fast"></i>`,
+      { text: `<i class="fa6 fa6-backward-fast"></i>` },
       () => {
         this.bga.states.restoreServerGameState();
 

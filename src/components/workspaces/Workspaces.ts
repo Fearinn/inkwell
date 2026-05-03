@@ -17,6 +17,9 @@ export class Workspaces extends Cards {
       type: "ink_workspace",
       cardHeight: 361,
       cardWidth: 246,
+      selectableCardStyle: {
+        outlineColor: "darkorchid",
+      },
       isCardVisible: ({ id }) => {
         return !!id;
       },

@@ -9,13 +9,37 @@ export class ChooseSide extends State<Args> {
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onEnteringState(args, isCurrentPlayerActive);
 
-    const { boards } = this.game._workspaces.stocks;
-    const playerId = this.bga.players.getCurrentPlayerId();
-    const board = boards[playerId];
+    if (!this.bga.players.isCurrentPlayerActive()) {
+      return;
+    }
 
+    this.restoreButtons(args);
+
+    const playerId = this.bga.players.getCurrentPlayerId();
+    const { stocks } = this.game._workspaces;
+
+    const board = stocks.boards[playerId];
     board.setSelectionMode("single");
-    board.onCardClick = (card) => {
+    let side = "A";
+
+    board.onSelectionChange = (selection, card) => {
+      board.unselectCard(card, true);
       board.flipCard(card);
+
+      side = side === "A" ? "B" : "A";
+      this.bga.statusBar.removeActionButtons();
+
+      this.game.addButton(
+        {
+          text: _("confirm (${side})"),
+          args: {
+            side,
+          },
+        },
+        () => {
+          this.game.performAction("actChooseSide");
+        },
+      );
     };
   }
 
@@ -25,6 +49,18 @@ export class ChooseSide extends State<Args> {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+
+    this.game.addButton(
+      {
+        text: _("confirm (${side})"),
+        args: {
+          side: "A",
+        },
+      },
+      () => {
+        this.game.performAction("actChooseSide");
+      },
+    );
   }
 }
 
