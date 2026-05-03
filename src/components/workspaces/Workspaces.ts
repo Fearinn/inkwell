@@ -1,5 +1,5 @@
 import type { LineStock, Manager } from "../../../bga-cards.d";
-import { Game } from "../../inkwell";
+import { Game, InkPlayer } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Cards } from "../Cards";
 
@@ -20,8 +20,8 @@ export class Workspaces extends Cards {
       selectableCardStyle: {
         outlineColor: "darkorchid",
       },
-      isCardVisible: ({ id }) => {
-        return !!id;
+      isCardVisible: ({ side }) => {
+        return side === "A";
       },
       setupDiv: (card, element) => {
         element.classList.add("ink_card");
@@ -70,10 +70,12 @@ export class Workspaces extends Cards {
 
     const cards: WorkspaceCard[] = keysToNumbers(gamedatas.players).map(
       (playerId) => {
-        const { workspaceId } = this.bga.players.getPlayer(playerId);
+        const { workspaceId, workspaceSide } =
+          this.bga.players.getPlayer(playerId);
 
         return {
           id: workspaceId,
+          side: workspaceSide,
         };
       },
     );
@@ -96,7 +98,8 @@ export interface WORKSPACE {
 }
 
 interface WorkspaceCard {
-  id: WORKSPACE["id"];
+  id: InkPlayer["workspaceId"];
+  side: InkPlayer["workspaceSide"];
 }
 
 export interface WorkspaceDatas {

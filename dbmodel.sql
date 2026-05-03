@@ -31,3 +31,5 @@ CREATE TABLE IF NOT EXISTS `technique` (
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 AUTO_INCREMENT = 1;
 ALTER TABLE `player`
 ADD `workspaceId` TINYINT;
+ALTER TABLE `player`
+ADD `workspaceSide` VARCHAR(1) NOT NULL DEFAULT "A";

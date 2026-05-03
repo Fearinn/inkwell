@@ -16,7 +16,7 @@ import {
   Workspaces,
 } from "./components/workspaces/Workspaces";
 import { BgaAnimations, BgaZoom } from "./libs";
-import { ChooseSide } from "./states/ChooseSide";
+import { ChooseSide } from "./states/setup/ChooseSide";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -48,7 +48,7 @@ export class Game {
 
   public setupNotifications() {
     this.bga.notifications.setupPromiseNotifications({
-      handlers: [],
+      handlers: this.bga.states.getStateClasses(),
     });
   }
 
@@ -202,7 +202,6 @@ export class Game {
     document.getElementById(params.id)?.remove();
     title.args = !!title.args ? title.args : {};
 
-
     return this.bga.statusBar.addActionButton(
       this.bga.gameui.format_string_recursive(_(title.text), title.args),
       callback,
@@ -261,4 +260,5 @@ export interface InkGamedatas
 
 export interface InkPlayer extends Player {
   workspaceId: WORKSPACE["id"];
+  workspaceSide: "A" | "B";
 }

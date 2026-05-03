@@ -143,7 +143,17 @@ class Game extends \Bga\GameFramework\Table
     public function getPlayersData(): array
     {
         return $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
-        `player_name` `name`, `workspaceId` FROM `player`");
+        `player_name` `name`, `workspaceId`, `workspaceSide` FROM `player`");
+    }
+
+    public function getWorkspaceId(int $playerId): int
+    {
+        return (int) $this->getUniqueValueFromDB("SELECT `workspaceId` FROM `player` WHERE `player_id`={$playerId}");
+    }
+
+    public function getWorkspaceSide(int $playerId): string
+    {
+        return (string) $this->getUniqueValueFromDB("SELECT `workspaceSide` FROM `player` WHERE `player_id`={$playerId}");
     }
 
     public function checkPossibleAction(string $actionName): void

@@ -9,7 +9,7 @@ $this->WORKSPACES = [
     2 => [
         "id" => 2,
         "A" => clienttranslate('A side: when scoring, score 1 more point for each green cube you have.'),
-        "B" => clienttranslate('B side: when scoing, gain 2 points each for the last common cube color you have.'),
+        "B" => clienttranslate('B side: when scoing, gain 2 points each for the least common cube color you have.'),
     ],
     3 => [
         "id" => 3,

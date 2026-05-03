@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell\States\setup;
 
+use Bga\GameFramework\Actions\Types\StringParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\Game;
 
 class ChooseSide extends GameState
@@ -21,9 +23,30 @@ class ChooseSide extends GameState
         );
     }
 
-    public function actChooseSide(): string
+    public function getArgs(int $currentPlayerId): array
     {
-        return ChooseSide::class;
+        return [
+            "workspaceSide" => $this->game->getWorkspaceSide($currentPlayerId),
+        ];
+    }
+
+    #[PossibleAction]
+    public function actChooseSide(
+        int $currentPlayerId,
+        #[StringParam(enum: ["A", "B"])] string $workspaceSide,
+    ): void {
+        $this->game->DbQuery("UPDATE `player` SET `workspaceSide`='{$workspaceSide}' WHERE `player_id`={$currentPlayerId}");
+
+        $this->notify->all(
+            "chooseSide",
+            "",
+            [
+                "playerId" => $currentPlayerId,
+                "workspaceSide" => $workspaceSide,
+            ]
+        );
+
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, ChooseSide::class);
     }
 
     function zombie(): void {}

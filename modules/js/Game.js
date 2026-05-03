@@ -251,8 +251,8 @@ class Workspaces extends Cards {
             selectableCardStyle: {
                 outlineColor: "darkorchid",
             },
-            isCardVisible: ({ id }) => {
-                return !!id;
+            isCardVisible: ({ side }) => {
+                return side === "A";
             },
             setupDiv: (card, element) => {
                 element.classList.add("ink_card");
@@ -289,9 +289,10 @@ class Workspaces extends Cards {
         this.build();
         const { _workspaces, keysToNumbers, gamedatas } = this.game;
         const cards = keysToNumbers(gamedatas.players).map((playerId) => {
-            const { workspaceId } = this.bga.players.getPlayer(playerId);
+            const { workspaceId, workspaceSide } = this.bga.players.getPlayer(playerId);
             return {
                 id: workspaceId,
+                side: workspaceSide,
             };
         });
         _workspaces.manager.placeCards(cards);
@@ -301,13 +302,12 @@ class Workspaces extends Cards {
 class State {
     constructor(game) {
         this.game = game;
-        this.bga = game.bga;
+        this.bga = this.game.bga;
     }
     onEnteringState(args, isCurrentPlayerActive) { }
     onPlayerActivationChange(args, isCurrentPlayerActive) { }
     onLeavingState(args, isCurrentPlayerActive) { }
-    restoreButtons(args) {
-    }
+    restoreButtons(args) { }
 }
 
 class ChooseSide extends State {
@@ -321,38 +321,50 @@ class ChooseSide extends State {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const { stocks } = this.game._workspaces;
-        const board = stocks.boards[playerId];
+        const board = this.game._workspaces.stocks.boards[playerId];
         board.setSelectionMode("single");
-        let side = "A";
+        let { workspaceSide } = args;
         board.onSelectionChange = (selection, card) => {
             board.unselectCard(card, true);
             board.flipCard(card);
-            side = side === "A" ? "B" : "A";
+            workspaceSide = workspaceSide === "A" ? "B" : "A";
             this.bga.statusBar.removeActionButtons();
             this.game.addButton({
-                text: _("confirm (${side})"),
+                text: _("confirm (${workspaceSide})"),
                 args: {
-                    side,
+                    workspaceSide,
                 },
             }, () => {
-                this.game.performAction("actChooseSide");
+                this.game.performAction("actChooseSide", { workspaceSide });
             });
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const board = this.game._workspaces.stocks.boards[playerId];
+        board.setSelectionMode("none");
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+        const { workspaceSide } = args;
         this.game.addButton({
-            text: _("confirm (${side})"),
+            text: _("confirm (${workspaceSide})"),
             args: {
-                side: "A",
+                workspaceSide,
             },
         }, () => {
-            this.game.performAction("actChooseSide");
+            this.game.performAction("actChooseSide", { workspaceSide });
         });
+    }
+    async notif_chooseSide(notif) {
+        const { playerId, workspaceSide } = notif;
+        const { gamedatas, _workspaces } = this.game;
+        const board = _workspaces.stocks.boards[playerId];
+        const player = gamedatas.players[playerId];
+        player.workspaceSide = workspaceSide;
+        console.log(this.bga.players.getCurrentPlayerId(), gamedatas.players);
+        board.setCardVisible({ id: player.workspaceId, side: workspaceSide }, workspaceSide === "A");
     }
 }
 
@@ -374,7 +386,7 @@ class Game {
     }
     setupNotifications() {
         this.bga.notifications.setupPromiseNotifications({
-            handlers: [],
+            handlers: this.bga.states.getStateClasses(),
         });
     }
     preloadImages() { }

@@ -1,4 +1,4 @@
-import { Game } from "../inkwell";
+import { Game, InkGamedatas } from "../inkwell";
 
 export class State<T = any> {
   protected readonly game: Game;
@@ -6,7 +6,7 @@ export class State<T = any> {
 
   constructor(game: Game) {
     this.game = game;
-    this.bga = game.bga;
+    this.bga = this.game.bga;
   }
 
   protected onEnteringState(args: T, isCurrentPlayerActive: boolean): void {}
@@ -18,6 +18,5 @@ export class State<T = any> {
 
   protected onLeavingState(args: T, isCurrentPlayerActive: boolean): void {}
 
-  protected restoreButtons(args: T): void {
-  }
+  protected restoreButtons(args: T): void {}
 }
