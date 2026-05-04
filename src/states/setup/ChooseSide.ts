@@ -77,7 +77,6 @@ export class ChooseSide extends State<Args> {
     const board = _workspaces.stocks.boards[playerId];
     const player = gamedatas.players[playerId];
     player.workspaceSide = workspaceSide;
-    console.log(this.bga.players.getCurrentPlayerId(), gamedatas.players);
 
     board.setCardVisible(
       { id: player.workspaceId, side: workspaceSide },

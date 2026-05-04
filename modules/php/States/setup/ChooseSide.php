@@ -23,8 +23,12 @@ class ChooseSide extends GameState
         );
     }
 
-    public function getArgs(int $currentPlayerId): array
+    public function getArgs(?int $currentPlayerId): array
     {
+        if (!$currentPlayerId) {
+            return [];
+        }
+
         return [
             "workspaceSide" => $this->game->getWorkspaceSide($currentPlayerId),
         ];
@@ -46,8 +50,14 @@ class ChooseSide extends GameState
             ]
         );
 
-        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, ChooseSide::class);
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
     }
 
-    function zombie(): void {}
+    public function zombie(int $playerId): void
+    {
+        $this->actChooseSide(
+            $playerId,
+            $this->getRandomZombieChoice(["A", "B"])
+        );
+    }
 }
