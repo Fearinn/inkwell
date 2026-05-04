@@ -76,25 +76,25 @@ class Cards
         return $cards;
     }
 
-    public function moveCard(int $cardId, string $location, ?int $location_arg = 0): array
+    public function moveCard(int $cardId, string $location, ?int $locationArg = 0): array
     {
-        $this->deck->moveCard($cardId, $location, $location_arg);
+        $this->deck->moveCard($cardId, $location, $locationArg);
         $card = $this->getCard($cardId);
         return $card;
     }
 
-    public function moveCards(array $cardsIds, string $location, ?int $location_arg = 0): array
+    public function moveCards(array $cardsIds, string $location, ?int $locationArg = 0): array
     {
-        $this->deck->moveCards($cardsIds, $location, $location_arg);
+        $this->deck->moveCards($cardsIds, $location, $locationArg);
         $cards = $this->getCards($cardsIds);
         return $cards;
     }
 
-    public function getAnyCard(string $location, ?int $location_arg = 0): ?array
+    public function getAnyCard(string $location, ?int $locationArg = 0): ?array
     {
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT 1";
-        if ($location_arg) {
-            $sql = str_replace("LIMIT 1", " AND card_location_arg={$location_arg} LIMIT 1", $sql);
+        if ($locationArg) {
+            $sql = str_replace("LIMIT 1", " AND card_location_arg={$locationArg} LIMIT 1", $sql);
         }
 
         $card = $this->game->getObjectFromDB($sql);
@@ -102,11 +102,11 @@ class Cards
         return $card;
     }
 
-    protected function getAnyCardId(string $location, ?int $location_arg = 0): int
+    protected function getAnyCardId(string $location, ?int $locationArg = 0): int
     {
         $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT 1";
-        if ($location_arg) {
-            $sql = str_replace("LIMIT 1", " AND card_location_arg={$location_arg} LIMIT 1", $sql);
+        if ($locationArg) {
+            $sql = str_replace("LIMIT 1", " AND card_location_arg={$locationArg} LIMIT 1", $sql);
         }
 
         $cardId = (int) $this->game->getUniqueValueFromDB($sql);
@@ -114,21 +114,21 @@ class Cards
     }
 
     public function moveAnyCard(
-        string $from_location,
-        string $to_location,
-        ?int $from_location_arg = 0,
-        ?int $to_location_arg = 0
+        string $fromLocation,
+        string $toLocation,
+        ?int $fromLocationArg = 0,
+        ?int $toLocationArg = 0
     ): array {
-        $cardId = $this->getAnyCardId($from_location, $from_location_arg);
-        $card = $this->moveCard($cardId, $to_location, $to_location_arg);
+        $cardId = $this->getAnyCardId($fromLocation, $fromLocationArg);
+        $card = $this->moveCard($cardId, $toLocation, $toLocationArg);
         return $card;
     }
 
-    protected function getAnyCardsIds(int $nbr, string $location, ?int $location_arg = 0): array
+    protected function getAnyCardsIds(int $nbr, string $location, ?int $locationArg = 0): array
     {
         $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT {$nbr}";
-        if ($location_arg) {
-            $sql = str_replace("LIMIT {$nbr}", " AND card_location_arg={$location_arg} LIMIT {$nbr}", $sql);
+        if ($locationArg) {
+            $sql = str_replace("LIMIT {$nbr}", " AND card_location_arg={$locationArg} LIMIT {$nbr}", $sql);
         }
 
         $cardsIds = $this->game->getObjectListFromDB($sql, true);
@@ -137,24 +137,24 @@ class Cards
 
     public function moveAnyCards(
         int $nbr,
-        string $from_location,
-        string $to_location,
-        ?int $from_location_arg = 0,
-        ?int $to_location_arg = 0
+        string $fromLocation,
+        string $toLocation,
+        ?int $fromLocationArg = 0,
+        ?int $toLocationArg = 0
     ): array {
-        $cardsIds = $this->getAnyCardsIds($nbr, $from_location, $from_location_arg);
-        $cards = $this->moveCards($cardsIds, $to_location, $to_location_arg);
+        $cardsIds = $this->getAnyCardsIds($nbr, $fromLocation, $fromLocationArg);
+        $cards = $this->moveCards($cardsIds, $toLocation, $toLocationArg);
         return $cards;
     }
 
     public function getCardsInLocation(
         string $location,
-        ?int $location_arg = 0,
+        ?int $locationArg = 0,
         ?bool $includeKeys = false
     ): array {
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='{$location}'";
-        if ($location_arg) {
-            $sql .= " AND card_location_arg={$location_arg}";
+        if ($locationArg) {
+            $sql .= " AND card_location_arg={$locationArg}";
         }
 
         $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
@@ -163,13 +163,13 @@ class Cards
     }
 
     public function moveAllCardsInLocation(
-        string $from_location,
-        string $to_location,
-        ?int $from_location_arg = null,
-        ?int $to_location_arg = 0
+        string $fromLocation,
+        string $toLocation,
+        ?int $fromLocationArg = null,
+        ?int $toLocationArg = 0
     ): array {
-        $this->deck->moveAllCardsInLocation($from_location, $to_location, $from_location_arg, $to_location_arg);
-        $cards = $this->getCardsInLocation($to_location, $to_location_arg);
+        $this->deck->moveAllCardsInLocation($fromLocation, $toLocation, $fromLocationArg, $toLocationArg);
+        $cards = $this->getCardsInLocation($toLocation, $toLocationArg);
         return $cards;
     }
 
@@ -193,21 +193,21 @@ class Cards
         return $this->getCardsInLocation("board", 0, $includeKeys);
     }
 
-    public function countCardsInLocation(string $location, ?int $location_arg = null): int
+    public function countCardsInLocation(string $location, ?int $locationArg = null): int
     {
-        return (int) $this->deck->countCardsInLocation($location, $location_arg);
+        return (int) $this->deck->countCardsInLocation($location, $locationArg);
     }
 
-    public function pickCardForLocation(string $from_location, string $to_location, ?int $location_arg = 0): array
+    public function pickCardForLocation(string $fromLocation, string $toLocation, ?int $locationArg = 0): array
     {
-        $card = $this->deck->pickCardForLocation($from_location, $to_location, $location_arg);
+        $card = $this->deck->pickCardForLocation($fromLocation, $toLocation, $locationArg);
         $this->castCard($card);
         return $card;
     }
 
-    public function pickCardsForLocation(int $nbr, string $from_location, string $to_location, ?int $location_arg = 0): array
+    public function pickCardsForLocation(int $nbr, string $fromLocation, string $toLocation, ?int $locationArg = 0): array
     {
-        $cards = $this->deck->pickCardsForLocation($nbr, $from_location, $to_location, $location_arg);
+        $cards = $this->deck->pickCardsForLocation($nbr, $fromLocation, $toLocation, $locationArg);
         $this->castCards($cards);
         return array_values($cards);
     }

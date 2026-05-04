@@ -100,25 +100,28 @@ export class Game {
       const { color } = players[playerId];
       const name = this.bga.players.getFormattedPlayerName(playerId);
 
+      const container = isCurrentPlayer
+        ? document.getElementById("ink_main")
+        : document.getElementById("ink_playerZones");
+
       const title = isCurrentPlayer
         ? this.bga.gameui.format_string(_("${player_name} (You)"), {
             player_name: name,
           })
         : name;
 
-      const container = isCurrentPlayer
-        ? document.getElementById("ink_main")
-        : document.getElementById("ink_playerZones");
-
       container.insertAdjacentHTML(
         "beforeend",
         /* html */
         `
         <div id="ink_playerZone-${playerId}" class="ink_playerZone" style="--playerColor: #${color};">
-          <h3 id="ink_playerZoneTitle-${playerId}" class="ink_playerZoneTitle ink_title">
-            ${title}
-          </h3>
-          <div id="ink_playerZoneResources-${playerId}" class="ink_playerZoneResources">
+          <div id="ink_playerZoneHeader" class="ink_playerZoneHeader">
+            <h3 id="ink_playerZoneTitle-${playerId}" class="ink_playerZoneTitle ink_title">
+              ${title}
+            </h3>
+            <div id="ink_cubeHand-${playerId}" class="ink_cubeHand"></div>
+          </div>
+          <div id="ink_playerResources-${playerId}" class="ink_playerResources">
             <div id="ink_workspaceBoard-${playerId}"></div>
             <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
           </div>

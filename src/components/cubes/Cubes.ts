@@ -1,4 +1,4 @@
-import { SlotStock, type Manager } from "../../../bga-cards.d";
+import { LineStock, SlotStock, type Manager } from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
@@ -32,20 +32,37 @@ export class Cubes extends Cards {
     });
 
     const inkwellsElement = document.getElementById("ink_cubeInkwells");
+    const { players } = this.gamedatas;
+
+    const stocks: _cubes["stocks"] = {
+      board: new BgaCards.SlotStock(manager, inkwellsElement, {
+        slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+        mapCardToSlot: ({ location_arg: inkwellId }) => {
+          return inkwellId;
+        },
+        autoPlace: ({ location }) => {
+          return location === "board";
+        },
+      }),
+      hand: {},
+    };
+
+    this.game.keysToNumbers(players).forEach((playerId) => {
+      stocks.hand[playerId] = new BgaCards.LineStock(
+        manager,
+        document.getElementById(`ink_cubeHand-${playerId}`),
+        {
+          gap: "4px",
+          autoPlace: ({ location, location_arg }) => {
+            return location === "hand" && location_arg === playerId;
+          },
+        },
+      );
+    });
 
     this.game._cubes = {
       manager,
-      stocks: {
-        board: new BgaCards.SlotStock(manager, inkwellsElement, {
-          slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-          mapCardToSlot: ({ location_arg: inkwellId }) => {
-            return inkwellId;
-          },
-          autoPlace: ({ location }) => {
-            return location === "board";
-          },
-        }),
-      },
+      stocks,
     };
 
     inkwellsElement
@@ -81,12 +98,13 @@ export interface _cubes<T = CubeCard> {
   manager: Manager<T>;
   stocks: {
     board: SlotStock<T>;
+    hand: Record<number, LineStock<T>>;
   };
 }
 
 interface CubeCard extends Card {
   type: "common" | "gold";
-  location: "deck" | "gold" | "board" | "page";
+  location: "deck" | "gold" | "board" | "hand" | "page";
 }
 
 export interface CubeDatas {

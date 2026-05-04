@@ -1861,16 +1861,22 @@
   padding: 4px 12px 12px 12px;
 }
 
+.ink_playerZoneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
 .ink_playerZoneTitle {
   font-size: 20px;
   font-weight: bold;
   color: var(--playerColor);
-  width: 100%;
   margin: 0;
   text-shadow: 1px 0 1px rgba(0, 0, 0, 0.2509803922), 0 -1px 1px rgba(0, 0, 0, 0.2509803922), 0 1px 1px rgba(0, 0, 0, 0.2509803922), -1px 0 1px rgba(0, 0, 0, 0.2509803922);
 }
 
-.ink_playerZoneResources {
+.ink_playerResources {
   display: flex;
   gap: 12px;
   align-items: center;
