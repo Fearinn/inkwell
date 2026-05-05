@@ -19,8 +19,18 @@ export class SetupCubes extends State<Args> {
     const hand = this.game._cubes.stocks.hands[playerId];
     hand.setSelectionMode("single");
 
-    hand.onCardClick = ({ id: cardId }) => {
-      this.game.performAction("actPlaceCube", { cardId, spaceId: 1 });
+    hand.onSelectionChange = (selection, { id: cardId }) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        this.restoreButtons(args);
+        return;
+      }
+
+      this.bga.states.setClientState("client_ChooseSpace", {
+        descriptionmyturn: _("${you} must choose a space"),
+        args: { cardId },
+      });
     };
   }
 

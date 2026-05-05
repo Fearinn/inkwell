@@ -2,7 +2,7 @@ import type { LineStock, Manager } from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
-import { COLOR } from "../cubes/Cubes";
+import { SPACE } from "../spaces/Spaces";
 
 export class Pages extends Cards {
   protected readonly PAGES: PageDatas["PAGES"];
@@ -115,12 +115,6 @@ interface PAGE {
 interface PageCard extends Omit<Card, "type"> {
   type: PAGE["type"];
   location: "board" | "deck_1" | "deck_2" | "deck_3";
-}
-
-interface SPACE {
-  type: "illustration" | "standalone" | "multiplier";
-  colorId: COLOR["id"];
-  illustrationId: number;
 }
 
 export interface PageDatas {

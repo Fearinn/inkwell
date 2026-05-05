@@ -1,23 +1,24 @@
 /// <reference path="../bga-framework.d.ts" />
-
 import type { Manager as AnimationManager } from "../bga-animations.d";
-import { _abbot, Abbot, AbbotDatas } from "./components/abbot/Abbot";
-import { _cubes, CubeDatas, Cubes } from "./components/cubes/Cubes";
-import { _pages, PageDatas, Pages } from "./components/pages/Pages";
 import {
+  _abbot,
+  _cubes,
+  _pages,
   _techniques,
+  _workspaces,
+  Abbot,
+  AbbotDatas,
+  CubeDatas,
+  Cubes,
+  PageDatas,
+  Pages,
   TechniqueDatas,
   Techniques,
-} from "./components/techniques/Techniques";
-import {
-  _workspaces,
   WORKSPACE,
   WorkspaceDatas,
   Workspaces,
-} from "./components/workspaces/Workspaces";
+} from "./components/Cards";
 import { BgaAnimations, BgaZoom } from "./libs";
-import { ChooseSide } from "./states/setup/ChooseSide";
-import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
 
 export class Game {
@@ -152,15 +153,8 @@ export class Game {
   }
 
   private registerStates(): void {
-    const states = {
-      ChooseSide: new ChooseSide(this),
-      SetupCubes: new SetupCubes(this),
-    };
-
-    for (const stateName in states) {
-      const stateClass = states[stateName];
-      this.bga.states.register(stateName, stateClass);
-    }
+    const state = new State(this);
+    state.registerStates();
   }
 
   public keysToNumbers(object: Record<string, any>): number[] {
