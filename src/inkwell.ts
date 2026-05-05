@@ -17,6 +17,8 @@ import {
 } from "./components/workspaces/Workspaces";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { ChooseSide } from "./states/setup/ChooseSide";
+import { SetupCubes } from "./states/setup/SetupCubes";
+import { State } from "./states/State";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -48,7 +50,7 @@ export class Game {
 
   public setupNotifications() {
     this.bga.notifications.setupPromiseNotifications({
-      handlers: this.bga.states.getStateClasses(),
+      handlers: [...this.bga.states.getStateClasses(), new State(this)],
     });
   }
 
@@ -124,6 +126,7 @@ export class Game {
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
             <div id="ink_workspaceBoard-${playerId}"></div>
             <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
+            <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
           </div>
         </div>
         `,
@@ -151,6 +154,7 @@ export class Game {
   private registerStates(): void {
     const states = {
       ChooseSide: new ChooseSide(this),
+      SetupCubes: new SetupCubes(this),
     };
 
     for (const stateName in states) {

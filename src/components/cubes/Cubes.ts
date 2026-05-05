@@ -1,4 +1,9 @@
-import { LineStock, SlotStock, type Manager } from "../../../bga-cards.d";
+import {
+  CardStock,
+  LineStock,
+  SlotStock,
+  type Manager,
+} from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
@@ -17,6 +22,12 @@ export class Cubes extends Cards {
       type: "ink_cube",
       cardHeight: 21,
       cardWidth: 21,
+      selectableCardStyle: {
+        outlineSize: 0,
+      },
+      selectedCardStyle: {
+        outlineSize: 1,
+      },
       isCardVisible: () => {
         return true;
       },
@@ -28,6 +39,22 @@ export class Cubes extends Cards {
         this.bga.gameui.addTooltip(element.id, _(label), "");
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)}.png)`;
+      },
+      autoPlace: {
+        addSettings: ({ location, location_arg: playerId, spaceId }) => {
+          if (location !== "page") {
+            return {};
+          }
+
+          const { id: pageId } =
+            this.game._pages.stocks.boards[playerId].getCards()[0];
+
+          return {
+            forceToElement: document
+              .getElementById(`ink_page-${pageId}`)
+              .querySelector(`[data-space-id="${spaceId}"]`),
+          };
+        },
       },
     });
 
@@ -44,17 +71,28 @@ export class Cubes extends Cards {
           return location === "board";
         },
       }),
-      hand: {},
+      hands: {},
+      pages: {},
     };
 
     this.game.keysToNumbers(players).forEach((playerId) => {
-      stocks.hand[playerId] = new BgaCards.LineStock(
+      stocks.hands[playerId] = new BgaCards.LineStock(
         manager,
         document.getElementById(`ink_cubeHand-${playerId}`),
         {
           gap: "4px",
           autoPlace: ({ location, location_arg }) => {
             return location === "hand" && location_arg === playerId;
+          },
+        },
+      );
+
+      stocks.pages[playerId] = new BgaCards.CardStock(
+        manager,
+        document.getElementById(`ink_cubePage-${playerId}`),
+        {
+          autoPlace: ({ location, location_arg }) => {
+            return location === "page" && location_arg === playerId;
           },
         },
       );
@@ -98,13 +136,15 @@ export interface _cubes<T = CubeCard> {
   manager: Manager<T>;
   stocks: {
     board: SlotStock<T>;
-    hand: Record<number, LineStock<T>>;
+    hands: Record<number, LineStock<T>>;
+    pages: Record<number, CardStock<T>>;
   };
 }
 
-interface CubeCard extends Card {
+export interface CubeCard extends Card {
   type: "common" | "gold";
   location: "deck" | "gold" | "board" | "hand" | "page";
+  spaceId: number;
 }
 
 export interface CubeDatas {

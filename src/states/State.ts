@@ -1,4 +1,5 @@
-import { Game, InkGamedatas } from "../inkwell";
+import { CubeCard } from "../components/cubes/Cubes";
+import { Game } from "../inkwell";
 
 export class State<T = any> {
   protected readonly game: Game;
@@ -19,4 +20,13 @@ export class State<T = any> {
   protected onLeavingState(args: T, isCurrentPlayerActive: boolean): void {}
 
   protected restoreButtons(args: T): void {}
+
+  public async notif_placeCube(notif: {
+    playerId: number;
+    cubeCard: CubeCard;
+  }): Promise<void> {
+    const { cubeCard } = notif;
+    const { manager } = this.game._cubes;
+    await manager.placeCard(cubeCard);
+  }
 }

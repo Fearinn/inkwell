@@ -14,6 +14,7 @@ class Cubes extends Cards
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->cube_cards, "cube");
+        $this->cardFields .= ", spaceId";
         $this->INKWELLS = $this->game->INKWELLS;
         $this->COLORS = $this->game->COLORS;
     }
@@ -64,7 +65,7 @@ class Cubes extends Cards
         }
     }
 
-    private function moveByColorId(
+    public function moveByColorId(
         int $nbr,
         int $colorId,
         string $fromLocation,
@@ -79,9 +80,26 @@ class Cubes extends Cards
         return $this->moveCards($cardIds, $toLocation, $toLocationArg);
     }
 
+    public function place(int $playerId, int $cardId, int $spaceId): void
+    {
+        $this->game->DbQuery("UPDATE `cube` SET card_location='page', card_location_arg={$playerId}, 
+        spaceId={$spaceId} WHERE card_id={$cardId}");
+
+        $cubeCard = $this->getCard($cardId);
+
+        $this->bga->notify->all(
+            "placeCube",
+            "",
+            [
+                "playerId" => $playerId,
+                "cubeCard" => $cubeCard,
+            ]
+        );
+    }
+
     public function getPublic(
         ?bool $includeKeys = false,
-        array $locations = ["board", "discard", "hand"]
+        array $locations = ["board", "discard", "hand", "page"]
     ): array {
         return parent::getPublic($includeKeys, $locations);
     }

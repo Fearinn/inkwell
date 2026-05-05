@@ -50,7 +50,7 @@ class ChooseSide extends GameState
             ]
         );
 
-        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
+        $this->gamestate->nextPrivateState($currentPlayerId, SetupCubes::class);
     }
 
     public function zombie(int $playerId): void

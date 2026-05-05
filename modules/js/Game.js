@@ -71,6 +71,12 @@ class Cubes extends Cards {
             type: "ink_cube",
             cardHeight: 21,
             cardWidth: 21,
+            selectableCardStyle: {
+                outlineSize: 0,
+            },
+            selectedCardStyle: {
+                outlineSize: 1,
+            },
             isCardVisible: () => {
                 return true;
             },
@@ -81,6 +87,19 @@ class Cubes extends Cards {
                 const { label } = this.COLORS[colorId];
                 this.bga.gameui.addTooltip(element.id, _(label), "");
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)}.png)`;
+            },
+            autoPlace: {
+                addSettings: ({ location, location_arg: playerId, spaceId }) => {
+                    if (location !== "page") {
+                        return {};
+                    }
+                    const { id: pageId } = this.game._pages.stocks.boards[playerId].getCards()[0];
+                    return {
+                        forceToElement: document
+                            .getElementById(`ink_page-${pageId}`)
+                            .querySelector(`[data-space-id="${spaceId}"]`),
+                    };
+                },
             },
         });
         const inkwellsElement = document.getElementById("ink_cubeInkwells");
@@ -95,13 +114,19 @@ class Cubes extends Cards {
                     return location === "board";
                 },
             }),
-            hand: {},
+            hands: {},
+            pages: {},
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.hand[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_cubeHand-${playerId}`), {
+            stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_cubeHand-${playerId}`), {
                 gap: "4px",
                 autoPlace: ({ location, location_arg }) => {
                     return location === "hand" && location_arg === playerId;
+                },
+            });
+            stocks.pages[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_cubePage-${playerId}`), {
+                autoPlace: ({ location, location_arg }) => {
+                    return location === "page" && location_arg === playerId;
                 },
             });
         });
@@ -319,6 +344,11 @@ class State {
     onPlayerActivationChange(args, isCurrentPlayerActive) { }
     onLeavingState(args, isCurrentPlayerActive) { }
     restoreButtons(args) { }
+    async notif_placeCube(notif) {
+        const { cubeCard } = notif;
+        const { manager } = this.game._cubes;
+        await manager.placeCard(cubeCard);
+    }
 }
 
 class ChooseSide extends State {
@@ -378,6 +408,34 @@ class ChooseSide extends State {
     }
 }
 
+class SetupCubes extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const hand = this.game._cubes.stocks.hands[playerId];
+        hand.setSelectionMode("single");
+        hand.onCardClick = ({ id: cardId }) => {
+            this.game.performAction("actPlaceCube", { cardId, spaceId: 1 });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const board = this.game._workspaces.stocks.boards[playerId];
+        board.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+}
+
 /// <reference path="../bga-framework.d.ts" />
 class Game {
     constructor(bga) {
@@ -396,7 +454,7 @@ class Game {
     }
     setupNotifications() {
         this.bga.notifications.setupPromiseNotifications({
-            handlers: this.bga.states.getStateClasses(),
+            handlers: [...this.bga.states.getStateClasses(), new State(this)],
         });
     }
     preloadImages() { }
@@ -453,6 +511,7 @@ class Game {
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
             <div id="ink_workspaceBoard-${playerId}"></div>
             <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
+            <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
           </div>
         </div>
         `);
@@ -473,6 +532,7 @@ class Game {
     registerStates() {
         const states = {
             ChooseSide: new ChooseSide(this),
+            SetupCubes: new SetupCubes(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

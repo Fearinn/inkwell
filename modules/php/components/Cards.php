@@ -4,16 +4,15 @@ namespace Bga\Games\Inkwell\components;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\Components\Deck;
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 
 class Cards
 {
     protected readonly Game $game;
     protected readonly Bga $bga;
-    public readonly Deck $deck;
+    protected readonly Deck $deck;
     protected readonly string $dbTable;
-    protected readonly string $cardFields;
+    protected string $cardFields;
 
     public function __construct(Game $game, Deck $deck, string $dbTable)
     {
