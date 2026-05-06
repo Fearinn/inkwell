@@ -5,6 +5,7 @@ import { Cards, Pages } from "../exports";
 export class Spaces extends Cards {
   protected readonly selectedClass = "ink_space-selected";
   protected readonly selectableClass = "ink_space-selectable";
+  protected readonly unselectableClass = "ink_space-unselectable";
   protected readonly _Pages: Pages;
 
   constructor(game: Game) {
@@ -34,6 +35,7 @@ export class Spaces extends Cards {
       spaceElements.forEach((spaceElement) => {
         spaceElement.classList.remove(this.selectableClass);
         spaceElement.classList.remove(this.selectedClass);
+        spaceElement.classList.remove(this.unselectableClass);
         spaceElement.onclick = undefined;
       });
 
@@ -45,6 +47,8 @@ export class Spaces extends Cards {
         const spaceId = Number(spaceElement.dataset.id);
 
         if (selectableSpacesIds && !selectableSpacesIds.includes(spaceId)) {
+          spaceElement.classList.add(this.unselectableClass);
+          spaceElement.onclick = undefined;
           return;
         }
 

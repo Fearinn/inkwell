@@ -182,9 +182,7 @@ export class Game {
       checkPossibleActions: boolean;
     },
   ): Promise<void> {
-    await this.bga.actions.performAction(actionName, args, params).catch(() => {
-      this.bga.states.restoreServerGameState();
-    });
+    await this.bga.actions.performAction(actionName, args, params);
   }
 
   public addButton(

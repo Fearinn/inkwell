@@ -89,7 +89,7 @@ class Cards
         return $cards;
     }
 
-    public function getAnyCard(string $location, ?int $locationArg = 0): ?array
+    public function getStrayCard(string $location, ?int $locationArg = 0): ?array
     {
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT 1";
         if ($locationArg) {
@@ -101,7 +101,7 @@ class Cards
         return $card;
     }
 
-    protected function getAnyCardId(string $location, ?int $locationArg = 0): int
+    protected function getStrayCardId(string $location, ?int $locationArg = 0): int
     {
         $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT 1";
         if ($locationArg) {
@@ -112,18 +112,18 @@ class Cards
         return $cardId;
     }
 
-    public function moveAnyCard(
+    public function moveStrayCard(
         string $fromLocation,
         string $toLocation,
         ?int $fromLocationArg = 0,
         ?int $toLocationArg = 0
     ): array {
-        $cardId = $this->getAnyCardId($fromLocation, $fromLocationArg);
+        $cardId = $this->getStrayCardId($fromLocation, $fromLocationArg);
         $card = $this->moveCard($cardId, $toLocation, $toLocationArg);
         return $card;
     }
 
-    protected function getAnyCardsIds(int $nbr, string $location, ?int $locationArg = 0): array
+    protected function getStrayCardsIds(int $nbr, string $location, ?int $locationArg = 0): array
     {
         $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT {$nbr}";
         if ($locationArg) {
@@ -134,14 +134,14 @@ class Cards
         return $cardsIds;
     }
 
-    public function moveAnyCards(
+    public function moveStrayCards(
         int $nbr,
         string $fromLocation,
         string $toLocation,
         ?int $fromLocationArg = 0,
         ?int $toLocationArg = 0
     ): array {
-        $cardsIds = $this->getAnyCardsIds($nbr, $fromLocation, $fromLocationArg);
+        $cardsIds = $this->getStrayCardsIds($nbr, $fromLocation, $fromLocationArg);
         $cards = $this->moveCards($cardsIds, $toLocation, $toLocationArg);
         return $cards;
     }
@@ -187,9 +187,9 @@ class Cards
         return $this->getCardsInLocation("hand", $playerId, $includeKeys);
     }
 
-    public function getBoard(?bool $includeKeys = false): array
+    public function countCardsInHand(int $playerId): int
     {
-        return $this->getCardsInLocation("board", 0, $includeKeys);
+        return $this->countCardsInLocation("hand", $playerId);
     }
 
     public function countCardsInLocation(string $location, ?int $locationArg = null): int

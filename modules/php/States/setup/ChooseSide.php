@@ -8,6 +8,7 @@ use Bga\GameFramework\Actions\Types\StringParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 
 class ChooseSide extends GameState
@@ -19,16 +20,13 @@ class ChooseSide extends GameState
             $game,
             id: 3,
             type: StateType::PRIVATE,
+            description: clienttranslate('Other player(s) must set up'),
             descriptionMyTurn: clienttranslate('You must choose a side (A or B) for your workspace'),
         );
     }
 
-    public function getArgs(?int $currentPlayerId): array
+    public function getArgs(int $currentPlayerId): array
     {
-        if (!$currentPlayerId) {
-            return [];
-        }
-
         return [
             "workspaceSide" => $this->game->getWorkspaceSide($currentPlayerId),
         ];

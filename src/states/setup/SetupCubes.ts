@@ -1,5 +1,8 @@
+import { CubeCard } from "../../components/cubes/Cubes";
+import { SPACE } from "../../components/spaces/Spaces";
 import { Game } from "../../inkwell";
 import { State } from "./../State";
+import { ChooseSpace } from "./ChooseSpace";
 
 export class SetupCubes extends State<Args> {
   constructor(game: Game) {
@@ -16,6 +19,8 @@ export class SetupCubes extends State<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
+    const { selectableSpacesIds } = args;
+
     const hand = this.game._cubes.stocks.hands[playerId];
     hand.setSelectionMode("single");
 
@@ -29,7 +34,7 @@ export class SetupCubes extends State<Args> {
 
       this.bga.states.setClientState("ChooseSpace", {
         descriptionmyturn: _("${you} must choose a space"),
-        args: { cardId },
+        args: { cardId, selectableSpacesIds: selectableSpacesIds[cardId] },
       });
     };
   }
@@ -47,4 +52,6 @@ export class SetupCubes extends State<Args> {
   }
 }
 
-interface Args {}
+interface Args {
+  selectableSpacesIds: Record<CubeCard["id"], SPACE["id"][]>;
+}

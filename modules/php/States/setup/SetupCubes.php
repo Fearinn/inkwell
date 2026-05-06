@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell\States\setup;
 
 use Bga\GameFramework\Actions\Types\IntParam;
-use Bga\GameFramework\Actions\Types\StringParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 
@@ -23,20 +23,28 @@ class SetupCubes extends GameState
             $game,
             id: 4,
             type: StateType::PRIVATE,
+            description: clienttranslate('Other player(s) must set up'),
             descriptionMyTurn: clienttranslate('You must place ${nbr} common cube(s) on your page'),
         );
 
         $this->Cubes = new Cubes($this->game);
     }
 
-    public function getArgs(?int $currentPlayerId): array
+    public function onEnteringState(int $currentPlayerId): void
     {
-        if (!$currentPlayerId) {
-            return [];
+        if ($this->Cubes->countCardsInHand($currentPlayerId) === 0) {
+            $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
         }
+    }
+
+    public function getArgs(int $currentPlayerId): array
+    {
+        $nbr = $this->Cubes->countCardsInHand($currentPlayerId);
+        $selectableSpacesIds = $this->Cubes->getValidSpacesIds($currentPlayerId, null);
 
         return [
-            "nbr" => $this->Cubes->countCardsInLocation("hand", $currentPlayerId),
+            "nbr" => $nbr,
+            "selectableSpacesIds" => $selectableSpacesIds,
         ];
     }
 
@@ -46,9 +54,15 @@ class SetupCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): void {
+        $this->Cubes->validatePlacement($currentPlayerId, $cardId, $spaceId);
         $this->Cubes->place($currentPlayerId, $cardId, $spaceId);
         $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
     }
 
-    public function zombie(int $playerId): void {}
+    public function zombie(int $currentPlayerId): void
+    {
+        $hand = $this->Cubes->getHand($currentPlayerId, true);
+        $cardsIds = array_keys($hand);
+        $cardId = $this->getRandomZombieChoice($cardsIds);
+    }
 }

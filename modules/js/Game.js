@@ -417,6 +417,7 @@ class Spaces extends Cards {
         super(game);
         this.selectedClass = "ink_space-selected";
         this.selectableClass = "ink_space-selectable";
+        this.unselectableClass = "ink_space-unselectable";
         this._Pages = new Pages(this.game);
     }
     getSpaceElements() {
@@ -433,6 +434,7 @@ class Spaces extends Cards {
             spaceElements.forEach((spaceElement) => {
                 spaceElement.classList.remove(this.selectableClass);
                 spaceElement.classList.remove(this.selectedClass);
+                spaceElement.classList.remove(this.unselectableClass);
                 spaceElement.onclick = undefined;
             });
             return;
@@ -441,6 +443,8 @@ class Spaces extends Cards {
             spaceElements.forEach((spaceElement) => {
                 const spaceId = Number(spaceElement.dataset.id);
                 if (selectableSpacesIds && !selectableSpacesIds.includes(spaceId)) {
+                    spaceElement.classList.add(this.unselectableClass);
+                    spaceElement.onclick = undefined;
                     return;
                 }
                 spaceElement.classList.add(this.selectableClass);
@@ -514,6 +518,7 @@ class SetupCubes extends State {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
+        const { selectableSpacesIds } = args;
         const hand = this.game._cubes.stocks.hands[playerId];
         hand.setSelectionMode("single");
         hand.onSelectionChange = (selection, { id: cardId }) => {
@@ -524,7 +529,7 @@ class SetupCubes extends State {
             }
             this.bga.states.setClientState("ChooseSpace", {
                 descriptionmyturn: _("${you} must choose a space"),
-                args: { cardId },
+                args: { cardId, selectableSpacesIds: selectableSpacesIds[cardId] },
             });
         };
     }
@@ -648,9 +653,7 @@ class Game {
         });
     }
     async performAction(actionName, args, params) {
-        await this.bga.actions.performAction(actionName, args, params).catch(() => {
-            this.bga.states.restoreServerGameState();
-        });
+        await this.bga.actions.performAction(actionName, args, params);
     }
     addButton(title, callback, params = {}) {
         let { type = "general" } = params;

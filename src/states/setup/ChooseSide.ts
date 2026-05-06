@@ -45,7 +45,7 @@ export class ChooseSide extends State<Args> {
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
     const playerId = this.bga.players.getCurrentPlayerId();
-    
+
     const board = this.game._workspaces.stocks.boards[playerId];
     board.setSelectionMode("none");
   }

@@ -24,6 +24,7 @@ class Setup extends GameState
 
     public function onEnteringState(): void
     {
+        $this->gamestate->unsetPrivateStateForAllPlayers();
         $this->gamestate->setAllPlayersMultiactive();
         $this->gamestate->initializePrivateStateForAllActivePlayers();
     }

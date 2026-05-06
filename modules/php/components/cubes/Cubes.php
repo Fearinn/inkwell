@@ -2,8 +2,10 @@
 
 namespace Bga\Games\Inkwell\components\cubes;
 
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
+use Bga\Games\Inkwell\components\pages\Pages;
 
 class Cubes extends Cards
 {
@@ -61,7 +63,7 @@ class Cubes extends Cards
                 continue;
             }
 
-            $cards = $this->moveAnyCards($playerNo - 1, "deck", "hand", null, $playerId);
+            $this->moveStrayCards($playerNo - 1, "deck", "hand", null, $playerId);
         }
     }
 
@@ -86,15 +88,100 @@ class Cubes extends Cards
         spaceId={$spaceId} WHERE card_id={$cardId}");
 
         $cubeCard = $this->getCard($cardId);
+        $cubeColorId = (int) $cubeCard["type_arg"];
+        $colorLabel = $this->COLORS[$cubeColorId]["label"];
 
         $this->bga->notify->all(
             "placeCube",
-            "",
+            clienttranslate('${player_name} places a ${colorLabel} cube on his page'),
             [
+                "i18n" => ["colorLabel"],
                 "playerId" => $playerId,
                 "cubeCard" => $cubeCard,
+                "colorLabel" => $colorLabel,
             ]
         );
+    }
+
+    public function isSpaceOccupied(int $playerId, int $spaceId): bool
+    {
+        return $this->game->getUniqueValueFromDB("SELECT COUNT(card_id) FROM `{$this->dbTable}`
+       WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`={$spaceId}") > 0;
+    }
+
+    private function isValidSpace(int $playerId, int $cardId, int $spaceId): bool
+    {
+        if ($this->isSpaceOccupied($playerId, $spaceId)) {
+            return false;
+        }
+
+        $Pages = new Pages($this->game);
+        $pageCard = $Pages->getStrayCard("board", $playerId);
+        $pageId = (int) $pageCard["type_arg"];
+
+        $SPACES = $Pages->PAGES[$pageId]["spaces"];
+        if (!array_key_exists($spaceId, $SPACES)) {
+            return false;
+        }
+        $spaceColorId = $SPACES[$spaceId]["colorId"];
+
+        $cubeCard = $this->getCard($cardId);
+        $cubeColorId = $cubeCard["type_arg"];
+
+        if (
+            $spaceColorId !== 0
+            && $cubeColorId !== 6
+            && $spaceColorId !== $cubeColorId
+        ) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public function getValidSpacesIds(int $playerId, ?int $cardId): array
+    {
+        $spacesIds = [];
+
+        if ($cardId) {
+            for ($spaceId = 1; $spaceId <= 24; $spaceId++) {
+                if ($this->isValidSpace($playerId, $cardId, $spaceId)) {
+                    $spacesIds[] = $spaceId;
+                }
+            }
+            return $spacesIds;
+        }
+
+        $hand = $this->getHand($playerId, true);
+
+        foreach ($hand as $cId => $card) {
+            for ($spaceId = 1; $spaceId <= 24; $spaceId++) {
+                if ($this->isValidSpace($playerId, $cId, $spaceId)) {
+                    $spacesIds[$cId] = $spaceId;
+                }
+            }
+        }
+
+        return $spacesIds;
+    }
+
+
+    private function validateHand(int $playerId, int $cardId): void
+    {
+        $card = $this->getCard($cardId);
+
+        if ($card["location"] !== "hand" || $card["location_arg"] !== $playerId) {
+            throw new UserException(cErrorMessage . "(code 2)");
+        }
+    }
+
+    public function validatePlacement(int $playerId, int $cardId, int $spaceId): void
+    {
+        $this->validateHand($playerId, $cardId);
+
+        if (!$this->isValidSpace($playerId, $cardId, $spaceId)) {
+            throw new UserException(cErrorMessage . "(code 3)");
+        }
     }
 
     public function getPublic(

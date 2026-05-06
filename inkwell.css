@@ -12,11 +12,15 @@
   transform: translate(-50%, -50%);
 }
 .ink_space-selectable {
-  background-color: rgba(0, 0, 0, 0.7490196078);
+  background-color: rgba(0, 0, 0, 0.5019607843);
   cursor: pointer;
 }
+.ink_space-unselectable {
+  background-color: rgba(128, 128, 128, 0.2509803922);
+  cursor: not-allowed;
+}
 .ink_space-selected {
-  background-color: rgba(255, 255, 255, 0.7490196078);
+  background-color: rgba(138, 43, 226, 0.7490196078);
 }
 .ink_space[data-page-id="1"][data-space-id="1"] {
   top: 11%;

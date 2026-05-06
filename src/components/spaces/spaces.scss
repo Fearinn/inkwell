@@ -12,12 +12,17 @@
   transform: translate(-50%, -50%);
 
   &-selectable {
-    background-color: #000000bf;
+    background-color: #00000080;
     cursor: pointer;
   }
 
+  &-unselectable {
+    background-color: #80808040;
+    cursor: not-allowed;
+  }
+
   &-selected {
-    background-color: #ffffffbf;
+    background-color: #8a2be2bf;
   }
 
   &[data-page-id="1"] {
