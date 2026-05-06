@@ -24,19 +24,6 @@ export class State<T = any> {
 
   protected restoreButtons(args: T): void {}
 
-  public registerStates(): void {
-    const states = {
-      ChooseSide: new ChooseSide(this.game),
-      SetupCubes: new SetupCubes(this.game),
-      ChooseSpace: new ChooseSpace(this.game),
-    };
-
-    for (const stateName in states) {
-      const stateClass = states[stateName];
-      this.bga.states.register(stateName, stateClass);
-    }
-  }
-
   public async notif_placeCube(notif: {
     playerId: number;
     cubeCard: CubeCard;

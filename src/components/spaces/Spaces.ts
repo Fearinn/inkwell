@@ -1,53 +1,93 @@
 import { Game } from "../../inkwell";
-import { Cards } from "../Cards";
 import { COLOR } from "../cubes/Cubes";
+import { Cards, Pages } from "../exports";
 
 export class Spaces extends Cards {
   protected readonly selectedClass = "ink_space-selected";
   protected readonly selectableClass = "ink_space-selectable";
+  protected readonly _Pages: Pages;
 
   constructor(game: Game) {
     super(game);
+    this._Pages = new Pages(this.game);
   }
 
-  public setSelectable(playerId: number): void {
-    const { id: pageId } =
-      this.game._pages.stocks.boards[playerId].getCards()[0];
+  private getSpaceElements(): NodeListOf<HTMLElement> {
+    const playerId = this.bga.players.getCurrentPlayerId();
+    const pageId = this._Pages.getPageId(playerId);
 
     const spaceElements: NodeListOf<HTMLElement> = document
       .getElementById(`ink_page-${pageId}`)
       .querySelectorAll("[data-space-id]");
 
-    spaceElements.forEach((spaceElement) => {
-      spaceElement.classList.add(this.selectableClass);
+    return spaceElements;
+  }
 
-      spaceElement.onclick = () => {
-        this.toggleSelection(spaceElement, spaceElements);
-      };
-    });
+  public setSelectionMode(
+    selectionMode: "none" | "single",
+    onSelectionChange = (spaceId: SPACE["id"], selected?: boolean) => {},
+    selectableSpacesIds?: SPACE["id"][],
+  ): void {
+    const spaceElements = this.getSpaceElements();
+
+    if (selectionMode === "none") {
+      spaceElements.forEach((spaceElement) => {
+        spaceElement.classList.remove(this.selectableClass);
+        spaceElement.classList.remove(this.selectedClass);
+        spaceElement.onclick = undefined;
+      });
+
+      return;
+    }
+
+    if (selectionMode === "single") {
+      spaceElements.forEach((spaceElement) => {
+        const spaceId = Number(spaceElement.dataset.id);
+
+        if (selectableSpacesIds && !selectableSpacesIds.includes(spaceId)) {
+          return;
+        }
+
+        spaceElement.classList.add(this.selectableClass);
+
+        spaceElement.onclick = () => {
+          this.toggleSelection(spaceElement, onSelectionChange);
+        };
+      });
+
+      return;
+    }
   }
 
   public toggleSelection(
     selectedElement: HTMLElement,
-    otherElements: NodeListOf<HTMLElement>,
-  ): number {
+    onSelectionChange: (spaceId: SPACE["id"], selected?: boolean) => void,
+  ): void {
     selectedElement.classList.toggle(this.selectedClass);
-    selectedElement.classList.toggle(this.selectableClass);
 
-    otherElements.forEach((otherElement) => {
-      if (otherElement.dataset.spaceId !== selectedElement.dataset.spaceId) {
-        otherElement.classList.add(this.selectableClass);
-        otherElement.classList.remove(this.selectedClass);
+    const selectedSpaceId = Number(selectedElement.dataset.spaceId);
+    const spaceElements = this.getSpaceElements();
+
+    spaceElements.forEach((spaceElement) => {
+      const spaceId = Number(spaceElement.dataset.spaceId);
+
+      if (spaceId !== selectedSpaceId) {
+        spaceElement.classList.add(this.selectableClass);
+        spaceElement.classList.remove(this.selectedClass);
       }
     });
 
     if (selectedElement.classList.contains(this.selectedClass)) {
-      return Number(selectedElement.dataset.spaceId);
+      onSelectionChange(selectedSpaceId, true);
+      return;
     }
+
+    onSelectionChange(selectedSpaceId, false);
   }
 }
 
 export interface SPACE {
+  id: number;
   type: "illustration" | "standalone" | "multiplier";
   colorId: COLOR["id"];
   illustrationId: number;

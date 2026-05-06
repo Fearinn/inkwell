@@ -27,7 +27,7 @@ export class SetupCubes extends State<Args> {
         return;
       }
 
-      this.bga.states.setClientState("client_ChooseSpace", {
+      this.bga.states.setClientState("ChooseSpace", {
         descriptionmyturn: _("${you} must choose a space"),
         args: { cardId },
       });

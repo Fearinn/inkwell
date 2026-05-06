@@ -9,7 +9,7 @@ export class Pages extends Cards {
 
   constructor(game: Game) {
     super(game);
-    this.PAGES = this.gamedatas.PAGES;
+    this.PAGES = this.game.gamedatas.PAGES;
   }
 
   private build(): void {
@@ -94,6 +94,13 @@ export class Pages extends Cards {
     const { publicPageCards } = this.gamedatas;
     const { _pages } = this.game;
     _pages.manager.placeCards(publicPageCards);
+  }
+
+  public getPageId(playerId: number): number {
+    const { id: pageId } =
+      this.game._pages.stocks.boards[playerId].getCards()[0];
+
+    return pageId;
   }
 }
 

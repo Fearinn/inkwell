@@ -8,8 +8,8 @@ export class Cards {
 
   constructor(game: Game) {
     this.game = game;
-    this.bga = game.bga;
-    this.gamedatas = game.gamedatas;
+    this.bga = this.game.bga;
+    this.gamedatas = this.game.gamedatas;
   }
 }
 
@@ -20,18 +20,3 @@ export interface Card {
   location?: string;
   location_arg?: number;
 }
-
-export { _abbot, Abbot, AbbotDatas } from "./abbot/Abbot";
-export { _cubes, CubeDatas, Cubes } from "./cubes/Cubes";
-export { _pages, PageDatas, Pages } from "./pages/Pages";
-export {
-  _techniques,
-  TechniqueDatas,
-  Techniques,
-} from "./techniques/Techniques";
-export {
-  _workspaces,
-  WORKSPACE,
-  WorkspaceDatas,
-  Workspaces,
-} from "./workspaces/Workspaces";

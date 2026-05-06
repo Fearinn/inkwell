@@ -41,7 +41,7 @@ class SetupCubes extends GameState
     }
 
     #[PossibleAction]
-    public function actPlaceCube(
+    public function actSetupCube(
         int $currentPlayerId,
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,

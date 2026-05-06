@@ -5,6 +5,14 @@ const [BgaHelp, BgaZoom] = (await globalThis.importDojoLibs([
     `${g_gamethemeurl}modules/js/bga-zoom.js`,
 ]));
 
+class Cards {
+    constructor(game) {
+        this.game = game;
+        this.bga = this.game.bga;
+        this.gamedatas = this.game.gamedatas;
+    }
+}
+
 class Abbot extends Cards {
     constructor(game) {
         super(game);
@@ -153,7 +161,7 @@ class Cubes extends Cards {
 class Pages extends Cards {
     constructor(game) {
         super(game);
-        this.PAGES = this.gamedatas.PAGES;
+        this.PAGES = this.game.gamedatas.PAGES;
     }
     build() {
         const manager = new BgaCards.Manager({
@@ -215,6 +223,10 @@ class Pages extends Cards {
         const { publicPageCards } = this.gamedatas;
         const { _pages } = this.game;
         _pages.manager.placeCards(publicPageCards);
+    }
+    getPageId(playerId) {
+        const { id: pageId } = this.game._pages.stocks.boards[playerId].getCards()[0];
+        return pageId;
     }
 }
 
@@ -327,11 +339,19 @@ class Workspaces extends Cards {
     }
 }
 
-class Cards {
+class State {
     constructor(game) {
         this.game = game;
-        this.bga = game.bga;
-        this.gamedatas = game.gamedatas;
+        this.bga = this.game.bga;
+    }
+    onEnteringState(args, isCurrentPlayerActive) { }
+    onPlayerActivationChange(args, isCurrentPlayerActive) { }
+    onLeavingState(args, isCurrentPlayerActive) { }
+    restoreButtons(args) { }
+    async notif_placeCube(notif) {
+        const { cubeCard } = notif;
+        const { manager } = this.game._cubes;
+        await manager.placeCard(cubeCard);
     }
 }
 
@@ -397,38 +417,62 @@ class Spaces extends Cards {
         super(game);
         this.selectedClass = "ink_space-selected";
         this.selectableClass = "ink_space-selectable";
+        this._Pages = new Pages(this.game);
     }
-    setSelectable(playerId) {
-        const { id: pageId } = this.game._pages.stocks.boards[playerId].getCards()[0];
+    getSpaceElements() {
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const pageId = this._Pages.getPageId(playerId);
         const spaceElements = document
             .getElementById(`ink_page-${pageId}`)
             .querySelectorAll("[data-space-id]");
-        spaceElements.forEach((spaceElement) => {
-            spaceElement.classList.add(this.selectableClass);
-            spaceElement.onclick = () => {
-                this.toggleSelection(spaceElement, spaceElements);
-            };
-        });
+        return spaceElements;
     }
-    toggleSelection(selectedElement, otherElements) {
+    setSelectionMode(selectionMode, onSelectionChange = (spaceId, selected) => { }, selectableSpacesIds) {
+        const spaceElements = this.getSpaceElements();
+        if (selectionMode === "none") {
+            spaceElements.forEach((spaceElement) => {
+                spaceElement.classList.remove(this.selectableClass);
+                spaceElement.classList.remove(this.selectedClass);
+                spaceElement.onclick = undefined;
+            });
+            return;
+        }
+        if (selectionMode === "single") {
+            spaceElements.forEach((spaceElement) => {
+                const spaceId = Number(spaceElement.dataset.id);
+                if (selectableSpacesIds && !selectableSpacesIds.includes(spaceId)) {
+                    return;
+                }
+                spaceElement.classList.add(this.selectableClass);
+                spaceElement.onclick = () => {
+                    this.toggleSelection(spaceElement, onSelectionChange);
+                };
+            });
+            return;
+        }
+    }
+    toggleSelection(selectedElement, onSelectionChange) {
         selectedElement.classList.toggle(this.selectedClass);
-        selectedElement.classList.toggle(this.selectableClass);
-        otherElements.forEach((otherElement) => {
-            if (otherElement.dataset.spaceId !== selectedElement.dataset.spaceId) {
-                otherElement.classList.add(this.selectableClass);
-                otherElement.classList.remove(this.selectedClass);
+        const selectedSpaceId = Number(selectedElement.dataset.spaceId);
+        const spaceElements = this.getSpaceElements();
+        spaceElements.forEach((spaceElement) => {
+            const spaceId = Number(spaceElement.dataset.spaceId);
+            if (spaceId !== selectedSpaceId) {
+                spaceElement.classList.add(this.selectableClass);
+                spaceElement.classList.remove(this.selectedClass);
             }
         });
         if (selectedElement.classList.contains(this.selectedClass)) {
-            return Number(selectedElement.dataset.spaceId);
+            onSelectionChange(selectedSpaceId, true);
+            return;
         }
+        onSelectionChange(selectedSpaceId, false);
     }
 }
 
 class ChooseSpace extends State {
     constructor(game) {
         super(game);
-        this._Spaces = new Spaces(this.game);
     }
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
@@ -436,12 +480,23 @@ class ChooseSpace extends State {
             return;
         }
         this.restoreButtons(args);
-        const playerId = this.bga.players.getCurrentPlayerId();
-        this._Spaces.setSelectable(playerId);
+        const { cardId } = args;
+        const _Spaces = new Spaces(this.game);
+        _Spaces.setSelectionMode("single", (spaceId, selected) => {
+            this.bga.statusBar.removeActionButtons();
+            if (!selected) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton({ text: _("confirm") }, () => {
+                this.game.performAction("actSetupCube", { cardId, spaceId });
+            });
+        });
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
-        const playerId = this.bga.players.getCurrentPlayerId();
+        const _Spaces = new Spaces(this.game);
+        _Spaces.setSelectionMode("none");
     }
     restoreButtons(args) {
         super.restoreButtons(args);
@@ -467,7 +522,7 @@ class SetupCubes extends State {
                 this.restoreButtons(args);
                 return;
             }
-            this.bga.states.setClientState("client_ChooseSpace", {
+            this.bga.states.setClientState("ChooseSpace", {
                 descriptionmyturn: _("${you} must choose a space"),
                 args: { cardId },
             });
@@ -481,33 +536,6 @@ class SetupCubes extends State {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
-    }
-}
-
-class State {
-    constructor(game) {
-        this.game = game;
-        this.bga = this.game.bga;
-    }
-    onEnteringState(args, isCurrentPlayerActive) { }
-    onPlayerActivationChange(args, isCurrentPlayerActive) { }
-    onLeavingState(args, isCurrentPlayerActive) { }
-    restoreButtons(args) { }
-    registerStates() {
-        const states = {
-            ChooseSide: new ChooseSide(this.game),
-            SetupCubes: new SetupCubes(this.game),
-            ChooseSpace: new ChooseSpace(this.game),
-        };
-        for (const stateName in states) {
-            const stateClass = states[stateName];
-            this.bga.states.register(stateName, stateClass);
-        }
-    }
-    async notif_placeCube(notif) {
-        const { cubeCard } = notif;
-        const { manager } = this.game._cubes;
-        await manager.placeCard(cubeCard);
     }
 }
 
@@ -604,8 +632,15 @@ class Game {
         _Techniques.setup();
     }
     registerStates() {
-        const state = new State(this);
-        state.registerStates();
+        const states = {
+            ChooseSide: new ChooseSide(this),
+            SetupCubes: new SetupCubes(this),
+            ChooseSpace: new ChooseSpace(this),
+        };
+        for (const stateName in states) {
+            const stateClass = states[stateName];
+            this.bga.states.register(stateName, stateClass);
+        }
     }
     keysToNumbers(object) {
         return Object.keys(object).map((key) => {

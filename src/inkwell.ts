@@ -17,8 +17,11 @@ import {
   WORKSPACE,
   WorkspaceDatas,
   Workspaces,
-} from "./components/Cards";
+} from "./components/exports";
 import { BgaAnimations, BgaZoom } from "./libs";
+import { ChooseSide } from "./states/setup/ChooseSide";
+import { ChooseSpace } from "./states/setup/ChooseSpace";
+import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
 
 export class Game {
@@ -153,8 +156,16 @@ export class Game {
   }
 
   private registerStates(): void {
-    const state = new State(this);
-    state.registerStates();
+    const states = {
+      ChooseSide: new ChooseSide(this),
+      SetupCubes: new SetupCubes(this),
+      ChooseSpace: new ChooseSpace(this),
+    };
+
+    for (const stateName in states) {
+      const stateClass = states[stateName];
+      this.bga.states.register(stateName, stateClass);
+    }
   }
 
   public keysToNumbers(object: Record<string, any>): number[] {

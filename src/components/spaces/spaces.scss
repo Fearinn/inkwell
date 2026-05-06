@@ -11,6 +11,15 @@
   width: var(--cubeSize);
   transform: translate(-50%, -50%);
 
+  &-selectable {
+    background-color: #000000bf;
+    cursor: pointer;
+  }
+
+  &-selected {
+    background-color: #ffffffbf;
+  }
+
   &[data-page-id="1"] {
     &[data-space-id="1"] {
       top: 11%;
@@ -695,8 +704,8 @@
 
   &[data-page-id="7"] {
     &[data-space-id="1"] {
-      top: 9.5%;
-      left: 17.5%;
+      top: 9.2%;
+      left: 18%;
     }
 
     &[data-space-id="2"] {
@@ -715,13 +724,13 @@
     }
 
     &[data-space-id="5"] {
-      top: 41%;
-      left: 35.5%;
+      top: 41.2%;
+      left: 36%;
     }
 
     &[data-space-id="6"] {
       top: 27%;
-      left: 17.5%;
+      left: 18%;
     }
 
     &[data-space-id="7"] {
@@ -730,23 +739,23 @@
     }
 
     &[data-space-id="8"] {
-      top: 14.5%;
-      left: 50.5%;
+      top: 14.2%;
+      left: 51%;
     }
 
     &[data-space-id="9"] {
       top: 40.5%;
-      left: 69.5%;
+      left: 69.8%;
     }
 
     &[data-space-id="10"] {
-      top: 14%;
-      left: 67%;
+      top: 13.7%;
+      left: 67.5%;
     }
 
     &[data-space-id="11"] {
-      top: 27%;
-      left: 51.5%;
+      top: 26.8%;
+      left: 52%;
     }
 
     &[data-space-id="12"] {
@@ -755,28 +764,28 @@
     }
 
     &[data-space-id="13"] {
-      top: 39%;
-      left: 52%;
+      top: 39.1%;
+      left: 52.5%;
     }
 
     &[data-space-id="14"] {
       top: 41%;
-      left: 85%;
+      left: 85.5%;
     }
 
     &[data-space-id="15"] {
       top: 68.5%;
-      left: 17%;
+      left: 16.5%;
     }
 
     &[data-space-id="16"] {
-      top: 62.5%;
-      left: 31%;
+      top: 62%;
+      left: 31.5%;
     }
 
     &[data-space-id="17"] {
       top: 83.5%;
-      left: 44%;
+      left: 44.5%;
     }
 
     &[data-space-id="18"] {
@@ -785,8 +794,8 @@
     }
 
     &[data-space-id="19"] {
-      top: 71%;
-      left: 45%;
+      top: 70.7%;
+      left: 45.5%;
     }
 
     &[data-space-id="20"] {
@@ -803,10 +812,10 @@
       top: 73%;
       left: 60%;
     }
-  
+
     &[data-space-id="23"] {
-      top: 73%;
-      left: 86.5%;
+      top: 72.8%;
+      left: 87%;
     }
 
     &[data-space-id="24"] {
