@@ -2,7 +2,6 @@ import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE } from "../../components/spaces/Spaces";
 import { Game } from "../../inkwell";
 import { State } from "./../State";
-import { ChooseSpace } from "./ChooseSpace";
 
 export class SetupCubes extends State<Args> {
   constructor(game: Game) {
@@ -43,7 +42,7 @@ export class SetupCubes extends State<Args> {
     super.onLeavingState(args, isCurrentPlayerActive);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const board = this.game._workspaces.stocks.boards[playerId];
+    const board = this.game._cubes.stocks.hands[playerId];
     board.setSelectionMode("none");
   }
 

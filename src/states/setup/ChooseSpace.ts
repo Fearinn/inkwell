@@ -16,22 +16,26 @@ export class ChooseSpace extends State<Args> {
     }
 
     this.restoreButtons(args);
-    const { cardId } = args;
 
+    const { cardId, selectableSpacesIds } = args;
     const _Spaces = new Spaces(this.game);
 
-    _Spaces.setSelectionMode("single", (spaceId, selected) => {
-      this.bga.statusBar.removeActionButtons();
+    _Spaces.setSelectionMode(
+      "single",
+      (spaceId, selected) => {
+        this.bga.statusBar.removeActionButtons();
 
-      if (!selected) {
-        this.restoreButtons(args);
-        return;
-      }
+        if (!selected) {
+          this.restoreButtons(args);
+          return;
+        }
 
-      this.game.addButton({ text: _("confirm") }, () => {
-        this.game.performAction("actSetupCube", { cardId, spaceId });
-      });
-    });
+        this.game.addButton({ text: _("confirm") }, () => {
+          this.game.performAction("actSetupCube", { cardId, spaceId });
+        });
+      },
+      selectableSpacesIds,
+    );
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {

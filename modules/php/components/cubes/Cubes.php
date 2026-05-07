@@ -157,7 +157,7 @@ class Cubes extends Cards
         foreach ($hand as $cId => $card) {
             for ($spaceId = 1; $spaceId <= 24; $spaceId++) {
                 if ($this->isValidSpace($playerId, $cId, $spaceId)) {
-                    $spacesIds[$cId] = $spaceId;
+                    $spacesIds[$cId][] = $spaceId;
                 }
             }
         }

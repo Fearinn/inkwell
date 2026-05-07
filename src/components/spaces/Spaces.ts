@@ -44,7 +44,7 @@ export class Spaces extends Cards {
 
     if (selectionMode === "single") {
       spaceElements.forEach((spaceElement) => {
-        const spaceId = Number(spaceElement.dataset.id);
+        const spaceId = Number(spaceElement.dataset.spaceId);
 
         if (selectableSpacesIds && !selectableSpacesIds.includes(spaceId)) {
           spaceElement.classList.add(this.unselectableClass);

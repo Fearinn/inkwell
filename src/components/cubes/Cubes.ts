@@ -26,7 +26,7 @@ export class Cubes extends Cards {
         outlineSize: 0,
       },
       selectedCardStyle: {
-        outlineSize: 1,
+        outlineSize: 2,
       },
       isCardVisible: () => {
         return true;

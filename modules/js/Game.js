@@ -75,7 +75,7 @@ class Cubes extends Cards {
                 outlineSize: 0,
             },
             selectedCardStyle: {
-                outlineSize: 1,
+                outlineSize: 2,
             },
             isCardVisible: () => {
                 return true;
@@ -441,7 +441,7 @@ class Spaces extends Cards {
         }
         if (selectionMode === "single") {
             spaceElements.forEach((spaceElement) => {
-                const spaceId = Number(spaceElement.dataset.id);
+                const spaceId = Number(spaceElement.dataset.spaceId);
                 if (selectableSpacesIds && !selectableSpacesIds.includes(spaceId)) {
                     spaceElement.classList.add(this.unselectableClass);
                     spaceElement.onclick = undefined;
@@ -484,7 +484,7 @@ class ChooseSpace extends State {
             return;
         }
         this.restoreButtons(args);
-        const { cardId } = args;
+        const { cardId, selectableSpacesIds } = args;
         const _Spaces = new Spaces(this.game);
         _Spaces.setSelectionMode("single", (spaceId, selected) => {
             this.bga.statusBar.removeActionButtons();
@@ -495,7 +495,7 @@ class ChooseSpace extends State {
             this.game.addButton({ text: _("confirm") }, () => {
                 this.game.performAction("actSetupCube", { cardId, spaceId });
             });
-        });
+        }, selectableSpacesIds);
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
@@ -536,7 +536,7 @@ class SetupCubes extends State {
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const board = this.game._workspaces.stocks.boards[playerId];
+        const board = this.game._cubes.stocks.hands[playerId];
         board.setSelectionMode("none");
     }
     restoreButtons(args) {

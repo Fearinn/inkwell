@@ -59,10 +59,15 @@ class SetupCubes extends GameState
         $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
     }
 
-    public function zombie(int $currentPlayerId): void
+    public function zombie(int $playerId): void
     {
-        $hand = $this->Cubes->getHand($currentPlayerId, true);
+        $hand = $this->Cubes->getHand($playerId, true);
         $cardsIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardsIds);
+
+        $spacesIds = $this->Cubes->getValidSpacesIds($playerId, $cardId);
+        $spaceId = $this->getRandomZombieChoice($spacesIds);
+
+        $this->actSetupCube($playerId, $cardId, $spaceId);
     }
 }
