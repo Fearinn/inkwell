@@ -1926,3 +1926,11 @@
   gap: 16px;
   flex-wrap: wrap;
 }
+
+.ink_undoActions {
+  position: relative;
+  top: 2px;
+  right: 2px;
+  float: right;
+  display: inline-flex;
+}

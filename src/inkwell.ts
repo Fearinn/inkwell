@@ -20,6 +20,7 @@ import {
 } from "./components/exports";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { ChooseSide } from "./states/setup/ChooseSide";
+import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
 
@@ -156,6 +157,7 @@ export class Game {
 
   private registerStates(): void {
     const states = {
+      Setup: new Setup(this),
       ChooseSide: new ChooseSide(this),
       SetupCubes: new SetupCubes(this),
     };
@@ -221,8 +223,6 @@ export class Game {
     return this.addButton(
       { text: `<i class="fa6 fa6-backward-fast"></i>` },
       () => {
-        this.bga.states.restoreServerGameState();
-
         this.performAction(
           actionName,
           {},

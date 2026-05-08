@@ -82,8 +82,12 @@ class Cubes extends Cards
         return $this->moveCards($cardIds, $toLocation, $toLocationArg);
     }
 
-    public function place(int $playerId, int $cardId, int $spaceId): void
-    {
+    public function place(
+        int $playerId,
+        int $cardId,
+        int $spaceId,
+        ?bool $silent = false
+    ): void {
         $this->game->DbQuery("UPDATE `cube` SET card_location='page', card_location_arg={$playerId}, 
         spaceId={$spaceId} WHERE card_id={$cardId}");
 
@@ -93,7 +97,7 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "placeCube",
-            clienttranslate('${player_name} places a ${colorLabel} cube on his page'),
+            $silent ? "" : clienttranslate('${player_name} places a ${colorLabel} cube on his page'),
             [
                 "i18n" => ["colorLabel"],
                 "playerId" => $playerId,

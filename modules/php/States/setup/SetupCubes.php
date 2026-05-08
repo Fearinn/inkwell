@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell\States\setup;
 
+use Bga\GameFramework\Actions\CheckAction;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
@@ -33,6 +34,11 @@ class SetupCubes extends GameState
     public function onEnteringState(int $currentPlayerId): void
     {
         if ($this->Cubes->countCardsInHand($currentPlayerId) === 0) {
+            $this->notify->all(
+                "message",
+                "",
+                ["playerId" => $currentPlayerId]
+            );
             $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
         }
     }
@@ -55,8 +61,15 @@ class SetupCubes extends GameState
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): void {
         $this->Cubes->validatePlacement($currentPlayerId, $cardId, $spaceId);
-        $this->Cubes->place($currentPlayerId, $cardId, $spaceId);
+        $this->Cubes->place($currentPlayerId, $cardId, $spaceId, true);
         $this->gamestate->nextPrivateState($currentPlayerId, SetupCubes::class);
+    }
+
+    #[PossibleAction]
+    public function actUndoSetup(int $currentPlayerId): void
+    {
+        $Setup = new Setup($this->game);
+        $Setup->actUndoSetup($currentPlayerId);
     }
 
     public function zombie(int $playerId): void

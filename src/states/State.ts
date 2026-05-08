@@ -17,7 +17,9 @@ export class State<T = any> {
     isCurrentPlayerActive: boolean,
   ): void {}
 
-  protected onLeavingState(args: T, isCurrentPlayerActive: boolean): void {}
+  protected onLeavingState(args: T, isCurrentPlayerActive: boolean): void {
+    this.game.removeUndo();
+  }
 
   protected restoreButtons(args: T): void {}
 

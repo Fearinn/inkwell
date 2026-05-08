@@ -35,6 +35,7 @@ export class SetupCubes extends State<Args> {
       if (selection.length === 0) {
         this.restoreButtons(args);
         _Spaces.setSelectionMode("none");
+
         actionArgs.cardId = null;
         actionArgs.spaceId = null;
         return;
@@ -85,6 +86,16 @@ export class SetupCubes extends State<Args> {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+    this.game.addUndo("actUndoSetup");
+  }
+
+  public async notif_resetSetup(notif: {
+    playerId: number;
+    cards: CubeCard[];
+  }): Promise<void> {
+    const { playerId, cards } = notif;
+    const hand = this.game._cubes.stocks.hands[playerId];
+    await hand.addCards(cards);
   }
 }
 
