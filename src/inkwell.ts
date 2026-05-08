@@ -20,7 +20,6 @@ import {
 } from "./components/exports";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { ChooseSide } from "./states/setup/ChooseSide";
-import { ChooseSpace } from "./states/setup/ChooseSpace";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
 
@@ -159,7 +158,6 @@ export class Game {
     const states = {
       ChooseSide: new ChooseSide(this),
       SetupCubes: new SetupCubes(this),
-      ChooseSpace: new ChooseSpace(this),
     };
 
     for (const stateName in states) {

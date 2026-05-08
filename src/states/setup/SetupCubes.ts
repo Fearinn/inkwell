@@ -1,5 +1,5 @@
 import { CubeCard } from "../../components/cubes/Cubes";
-import { SPACE } from "../../components/spaces/Spaces";
+import { SPACE, Spaces } from "../../components/spaces/Spaces";
 import { Game } from "../../inkwell";
 import { State } from "./../State";
 
@@ -19,9 +19,15 @@ export class SetupCubes extends State<Args> {
     const playerId = this.bga.players.getCurrentPlayerId();
 
     const { selectableSpacesIds } = args;
+    const _Spaces = new Spaces(this.game);
 
     const hand = this.game._cubes.stocks.hands[playerId];
     hand.setSelectionMode("single");
+
+    const actionArgs = {
+      cardId: null,
+      spaceId: null,
+    };
 
     hand.onSelectionChange = (selection, { id: cardId }) => {
       this.bga.statusBar.removeActionButtons();
@@ -31,10 +37,34 @@ export class SetupCubes extends State<Args> {
         return;
       }
 
-      this.bga.states.setClientState("ChooseSpace", {
-        descriptionmyturn: _("${you} must choose a space"),
-        args: { cardId, selectableSpacesIds: selectableSpacesIds[cardId] },
-      });
+      actionArgs.cardId = cardId;
+
+      if (actionArgs.spaceId) {
+        this.game.addButton({ text: _("confirm") }, () => {
+          this.game.performAction("actSetupCube", actionArgs);
+        });
+      }
+
+      _Spaces.setSelectionMode(
+        "single",
+        (spaceId, selected) => {
+          this.bga.statusBar.removeActionButtons();
+
+          if (!selected) {
+            this.restoreButtons(args);
+            return;
+          }
+
+          actionArgs.spaceId = spaceId;
+
+          if (actionArgs.cardId) {
+            this.game.addButton({ text: _("confirm") }, () => {
+              this.game.performAction("actSetupCube", actionArgs);
+            });
+          }
+        },
+        selectableSpacesIds[cardId],
+      );
     };
   }
 
@@ -44,6 +74,9 @@ export class SetupCubes extends State<Args> {
 
     const board = this.game._cubes.stocks.hands[playerId];
     board.setSelectionMode("none");
+
+    const _Spaces = new Spaces(this.game);
+    _Spaces.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {
