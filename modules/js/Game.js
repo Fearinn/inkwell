@@ -501,6 +501,9 @@ class SetupCubes extends State {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
                 this.restoreButtons(args);
+                _Spaces.setSelectionMode("none");
+                actionArgs.cardId = null;
+                actionArgs.spaceId = null;
                 return;
             }
             actionArgs.cardId = cardId;
@@ -513,6 +516,7 @@ class SetupCubes extends State {
                 this.bga.statusBar.removeActionButtons();
                 if (!selected) {
                     this.restoreButtons(args);
+                    actionArgs.spaceId = null;
                     return;
                 }
                 actionArgs.spaceId = spaceId;

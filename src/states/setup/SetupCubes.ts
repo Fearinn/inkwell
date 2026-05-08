@@ -34,6 +34,9 @@ export class SetupCubes extends State<Args> {
 
       if (selection.length === 0) {
         this.restoreButtons(args);
+        _Spaces.setSelectionMode("none");
+        actionArgs.cardId = null;
+        actionArgs.spaceId = null;
         return;
       }
 
@@ -52,6 +55,7 @@ export class SetupCubes extends State<Args> {
 
           if (!selected) {
             this.restoreButtons(args);
+            actionArgs.spaceId = null;
             return;
           }
 
