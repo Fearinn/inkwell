@@ -56,7 +56,7 @@ class SetupCubes extends GameState
     ): void {
         $this->Cubes->validatePlacement($currentPlayerId, $cardId, $spaceId);
         $this->Cubes->place($currentPlayerId, $cardId, $spaceId);
-        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
+        $this->gamestate->nextPrivateState($currentPlayerId, SetupCubes::class);
     }
 
     public function zombie(int $playerId): void
