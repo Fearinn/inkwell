@@ -1,5 +1,5 @@
 .ink_pageSpaces {
-  position: relative;
+  position: absolute;
   height: 100%;
   width: 100%;
   pointer-events: auto !important;
@@ -16,7 +16,7 @@
   cursor: pointer;
 }
 .ink_space-unselectable {
-  background-color: rgba(128, 128, 128, 0.2509803922);
+  background-color: rgba(128, 128, 128, 0.5019607843);
   cursor: not-allowed;
 }
 .ink_space-selected {
@@ -827,32 +827,32 @@
   left: 17.5%;
 }
 .ink_space[data-page-id="10"][data-space-id="2"] {
-  top: 13%;
-  left: 46%;
+  top: 12.7%;
+  left: 46.5%;
 }
 .ink_space[data-page-id="10"][data-space-id="3"] {
   top: 59%;
-  left: 22.5%;
+  left: 22.8%;
 }
 .ink_space[data-page-id="10"][data-space-id="4"] {
-  top: 58.5%;
-  left: 83.5%;
+  top: 58.2%;
+  left: 83.7%;
 }
 .ink_space[data-page-id="10"][data-space-id="5"] {
-  top: 25%;
-  left: 71%;
+  top: 24.7%;
+  left: 71.3%;
 }
 .ink_space[data-page-id="10"][data-space-id="6"] {
-  top: 13%;
+  top: 12.5%;
   left: 67%;
 }
 .ink_space[data-page-id="10"][data-space-id="7"] {
-  top: 11.5%;
-  left: 84.5%;
+  top: 11.2%;
+  left: 84.7%;
 }
 .ink_space[data-page-id="10"][data-space-id="8"] {
-  top: 25%;
-  left: 82%;
+  top: 24.9%;
+  left: 82.5%;
 }
 .ink_space[data-page-id="10"][data-space-id="9"] {
   top: 35%;
@@ -864,23 +864,23 @@
 }
 .ink_space[data-page-id="10"][data-space-id="11"] {
   top: 43.5%;
-  left: 25%;
+  left: 25.2%;
 }
 .ink_space[data-page-id="10"][data-space-id="12"] {
-  top: 36%;
-  left: 37.5%;
+  top: 36.2%;
+  left: 38%;
 }
 .ink_space[data-page-id="10"][data-space-id="13"] {
-  top: 24.5%;
+  top: 24.3%;
   left: 37%;
 }
 .ink_space[data-page-id="10"][data-space-id="14"] {
-  top: 49.5%;
-  left: 41%;
+  top: 49.3%;
+  left: 41.05%;
 }
 .ink_space[data-page-id="10"][data-space-id="15"] {
-  top: 53%;
-  left: 66.5%;
+  top: 52.8%;
+  left: 66.8%;
 }
 .ink_space[data-page-id="10"][data-space-id="16"] {
   top: 68%;
@@ -896,7 +896,7 @@
 }
 .ink_space[data-page-id="10"][data-space-id="19"] {
   top: 85.5%;
-  left: 42%;
+  left: 42.5%;
 }
 .ink_space[data-page-id="10"][data-space-id="20"] {
   top: 85%;
@@ -904,11 +904,11 @@
 }
 .ink_space[data-page-id="10"][data-space-id="21"] {
   top: 73%;
-  left: 51%;
+  left: 51.3%;
 }
 .ink_space[data-page-id="10"][data-space-id="22"] {
-  top: 33.5%;
-  left: 56.5%;
+  top: 33.7%;
+  left: 57%;
 }
 .ink_space[data-page-id="10"][data-space-id="23"] {
   top: 42%;
@@ -916,7 +916,7 @@
 }
 .ink_space[data-page-id="10"][data-space-id="24"] {
   top: 73.5%;
-  left: 69.5%;
+  left: 70%;
 }
 .ink_space[data-page-id="11"][data-space-id="1"] {
   top: 12.5%;

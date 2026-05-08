@@ -21,27 +21,14 @@ export class Pages extends Cards {
       isCardVisible: ({ type_arg: pageId }) => {
         return !!pageId;
       },
-      setupDiv: (card, element) => {
+      setupDiv: ({ type_arg: pageId }, element) => {
         element.classList.add("ink_card");
-      },
-      setupFrontDiv: ({ type_arg: pageId }, element) => {
+
         if (!pageId) {
           return;
         }
 
-        const { label, sourceLabel, spaces } = this.PAGES[pageId];
-
-        this.bga.gameui.addTooltip(
-          element.id,
-          this.bga.gameui.format_string_recursive(
-            "${sourceLabel} - ${pageLabel}",
-            {
-              pageLabel: _(label),
-              sourceLabel: _(sourceLabel),
-            },
-          ),
-          "",
-        );
+        const { spaces } = this.PAGES[pageId];
 
         let spacesHTML = ``;
         this.game.keysToNumbers(spaces).forEach((spaceId) => {
@@ -60,6 +47,25 @@ export class Pages extends Cards {
         );
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
+      },
+      setupFrontDiv: ({ type_arg: pageId }, element) => {
+        if (!pageId) {
+          return;
+        }
+
+        const { label, sourceLabel } = this.PAGES[pageId];
+
+        this.bga.gameui.addTooltip(
+          element.id,
+          this.bga.gameui.format_string_recursive(
+            "${sourceLabel} - ${pageLabel}",
+            {
+              pageLabel: _(label),
+              sourceLabel: _(sourceLabel),
+            },
+          ),
+          "",
+        );
       },
       setupBackDiv: ({ type }, element) => {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;

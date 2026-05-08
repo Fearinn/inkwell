@@ -1,8 +1,5 @@
 import { CubeCard } from "../components/cubes/Cubes";
 import { Game } from "../inkwell";
-import { ChooseSide } from "./setup/ChooseSide";
-import { ChooseSpace } from "./setup/ChooseSpace";
-import { SetupCubes } from "./setup/SetupCubes";
 
 export class State<T = any> {
   protected readonly game: Game;
