@@ -1,3 +1,4 @@
+import { CubeCard } from "../../components/cubes/Cubes";
 import { Spaces } from "../../components/spaces/Spaces";
 import { Game } from "../../inkwell";
 import { State } from "./../State";
@@ -44,6 +45,15 @@ export class Setup extends State<Args> {
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
     this.game.addUndo("actUndoSetup");
+  }
+
+  public async notif_undoSetup(notif: {
+    playerId: number;
+    cards: CubeCard[];
+  }): Promise<void> {
+    const { playerId, cards } = notif;
+    const hand = this.game._cubes.stocks.hands[playerId];
+    await hand.addCards(cards);
   }
 }
 

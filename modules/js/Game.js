@@ -510,6 +510,11 @@ class Setup extends State {
         super.restoreButtons(args);
         this.game.addUndo("actUndoSetup");
     }
+    async notif_undoSetup(notif) {
+        const { playerId, cards } = notif;
+        const hand = this.game._cubes.stocks.hands[playerId];
+        await hand.addCards(cards);
+    }
 }
 
 class SetupCubes extends State {
@@ -573,11 +578,6 @@ class SetupCubes extends State {
     restoreButtons(args) {
         super.restoreButtons(args);
         this.game.addUndo("actUndoSetup");
-    }
-    async notif_resetSetup(notif) {
-        const { playerId, cards } = notif;
-        const hand = this.game._cubes.stocks.hands[playerId];
-        await hand.addCards(cards);
     }
 }
 

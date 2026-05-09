@@ -88,15 +88,6 @@ export class SetupCubes extends State<Args> {
     super.restoreButtons(args);
     this.game.addUndo("actUndoSetup");
   }
-
-  public async notif_resetSetup(notif: {
-    playerId: number;
-    cards: CubeCard[];
-  }): Promise<void> {
-    const { playerId, cards } = notif;
-    const hand = this.game._cubes.stocks.hands[playerId];
-    await hand.addCards(cards);
-  }
 }
 
 interface Args {
