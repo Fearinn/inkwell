@@ -68,7 +68,21 @@ $_inkwells = [
 ];
 
 $this->INKWELLS = array_map(function ($INKWELL) {
-    $shapeToCubes = ["star" => 1, "circle" => 3, "diamond" => 2];
-    $INKWELL["cubeAmount"] = $shapeToCubes[$INKWELL["shape"]];
+    $shapeToCubes = [
+        "star" => 1,
+        "circle" => 3,
+        "diamond" => 2
+    ];
+
+    $shapeToLabels = [
+        "star" => clienttranslate('star'),
+        "circle" => clienttranslate('circle'),
+        "diamond" => clienttranslate('diamond'),
+    ];
+
+    $shape = $INKWELL["shape"];
+    $INKWELL["cubeAmount"] = $shapeToCubes[$shape];
+    $INKWELL["shapeLabel"] = $shapeToLabels[$shape];
+
     return $INKWELL;
 }, $_inkwells);

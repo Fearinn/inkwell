@@ -7,7 +7,6 @@ use Bga\Games\Inkwell\components\Cards;
 
 class Pages extends Cards
 {
-    protected readonly Game $game;
     public readonly array $PAGES;
 
     public function __construct(Game $game)

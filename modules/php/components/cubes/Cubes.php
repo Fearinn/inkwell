@@ -9,7 +9,6 @@ use Bga\Games\Inkwell\components\pages\Pages;
 
 class Cubes extends Cards
 {
-    protected readonly Game $game;
     protected readonly array $INKWELLS;
     protected readonly array $COLORS;
 

@@ -7,7 +7,6 @@ use Bga\Games\Inkwell\components\Cards;
 
 class Techniques extends Cards
 {
-    protected readonly Game $game;
     protected readonly array $INKWELLS;
     protected readonly array $TECHNIQUES;
 
