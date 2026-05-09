@@ -10,6 +10,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\TakeInkwell;
 
 class SetupCubes extends GameState
 {
@@ -32,12 +33,7 @@ class SetupCubes extends GameState
     public function onEnteringState(int $currentPlayerId): void
     {
         if ($this->Cubes->countCardsInHand($currentPlayerId) === 0) {
-            $this->notify->all(
-                "message",
-                "",
-                ["playerId" => $currentPlayerId]
-            );
-            $this->gamestate->setPlayerNonMultiactive($currentPlayerId, Setup::class);
+            $this->gamestate->setPlayerNonMultiactive($currentPlayerId, TakeInkwell::class);
         }
     }
 
@@ -60,6 +56,12 @@ class SetupCubes extends GameState
     ): void {
         $this->Cubes->validatePlacement($currentPlayerId, $cardId, $spaceId);
         $this->Cubes->place($currentPlayerId, $cardId, $spaceId, true);
+
+        if ($this->Cubes->countCardsInHand($currentPlayerId) === 0) {
+            $this->gamestate->setPlayerNonMultiactive($currentPlayerId, TakeInkwell::class);
+            return;
+        }
+
         $this->gamestate->nextPrivateState($currentPlayerId, SetupCubes::class);
     }
 

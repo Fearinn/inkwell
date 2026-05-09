@@ -22,7 +22,7 @@ class TakeInkwell extends GameState
         parent::__construct(
             $game,
             id: 5,
-            type: StateType::MULTIPLE_ACTIVE_PLAYER,
+            type: StateType::ACTIVE_PLAYER,
             description: clienttranslate('${actplayer} must take an inkwell'),
             descriptionMyTurn: clienttranslate('${you} must take an inkwell'),
         );
