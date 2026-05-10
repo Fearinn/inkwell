@@ -31,6 +31,11 @@ class TakeInkwell extends GameState
         $this->Inkwells = new Inkwells($this->game);
     }
 
+    public function onEnteringState(): void
+    {
+        $this->game->undoSavepoint();
+    }
+
     public function getArgs(int $activePlayerId): array
     {
         $selectableInkwellsIds = $this->Inkwells->getSelectableInkwellsIds($activePlayerId);

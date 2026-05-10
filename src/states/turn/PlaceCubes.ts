@@ -1,9 +1,9 @@
 import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE, Spaces } from "../../components/spaces/Spaces";
 import { Game } from "../../inkwell";
-import { State } from "./../State";
+import { Undo } from "./Undo";
 
-export class PlaceCubes extends State<Args> {
+export class PlaceCubes extends Undo<Args> {
   constructor(game: Game) {
     super(game);
   }

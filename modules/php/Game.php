@@ -14,7 +14,11 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell;
 
+use Bga\GameFramework\Actions\CheckAction;
 use Bga\GameFramework\Components\Deck;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
@@ -74,7 +78,6 @@ class Game extends \Bga\GameFramework\Table
 
     protected function getAllDatas(int $currentPlayerId): array
     {
-        $isSpectator = $this->isSpectator();
         $Pages = new Pages($this);
         $Cubes = new Cubes($this);
         $Techniques = new Techniques($this);
@@ -161,7 +164,7 @@ class Game extends \Bga\GameFramework\Table
         $this->gamestate->checkPossibleAction($actionName);
 
         if ($this->isSpectator() || $this->isCurrentPlayerZombie()) {
-            throw new \Bga\GameFramework\VisibleSystemException(cErrorMessage . "(code 0)");
+            throw new VisibleSystemException(cErrorMessage . "(code 0)");
         }
     }
 

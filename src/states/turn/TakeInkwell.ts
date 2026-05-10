@@ -1,6 +1,6 @@
 import { CubeCard } from "../../components/cubes/Cubes";
 import { Game } from "../../inkwell";
-import { State } from "./../State";
+import { State } from "../State";
 
 export class TakeInkwell extends State<Args> {
   constructor(game: Game) {

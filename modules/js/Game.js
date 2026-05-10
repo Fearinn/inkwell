@@ -588,7 +588,25 @@ class SetupCubes extends State {
     }
 }
 
-class PlaceCubes extends State {
+class Undo extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        this.game.removeUndo();
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        this.game.addUndo("actUndoTurn");
+    }
+    notif_undoTurn() { }
+}
+
+class PlaceCubes extends Undo {
     constructor(game) {
         super(game);
     }
