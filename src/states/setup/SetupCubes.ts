@@ -44,7 +44,7 @@ export class SetupCubes extends State<Args> {
       actionArgs.cardId = cardId;
 
       if (actionArgs.spaceId) {
-        this.game.addButton({ text: _("confirm") }, () => {
+        this.game.addButton(() => {
           this.game.performAction("actSetupCube", actionArgs);
         });
       }
@@ -63,7 +63,7 @@ export class SetupCubes extends State<Args> {
           actionArgs.spaceId = spaceId;
 
           if (actionArgs.cardId) {
-            this.game.addButton({ text: _("confirm") }, () => {
+            this.game.addButton(() => {
               this.game.performAction("actSetupCube", actionArgs);
             });
           }

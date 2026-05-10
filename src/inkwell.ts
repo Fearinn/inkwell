@@ -23,6 +23,7 @@ import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
+import { PlaceCubes } from "./states/turn/PlaceCubes";
 import { TakeInkwell } from "./states/turn/TakeInkwell";
 
 export class Game {
@@ -162,6 +163,7 @@ export class Game {
       ChooseSide: new ChooseSide(this),
       SetupCubes: new SetupCubes(this),
       TakeInkwell: new TakeInkwell(this),
+      PlaceCubes: new PlaceCubes(this),
     };
 
     for (const stateName in states) {
@@ -188,9 +190,10 @@ export class Game {
   }
 
   public addButton(
-    title: { text: string; args?: Record<string, string> },
     callback: () => void,
     params: {
+      text: string;
+      args?: Record<string, string>;
       type?: "general" | "alert" | "undo";
       color?: "primary" | "secondary" | "alert";
       id?: string;
@@ -199,7 +202,7 @@ export class Game {
       disabled?: boolean;
       tooltip?: string;
       confirm?: () => string | null;
-    } = {},
+    } = { text: _("confirm") },
   ): HTMLButtonElement {
     let { type = "general" } = params;
 
@@ -212,10 +215,12 @@ export class Game {
     }
 
     document.getElementById(params.id)?.remove();
-    title.args = !!title.args ? title.args : {};
 
     return this.bga.statusBar.addActionButton(
-      this.bga.gameui.format_string_recursive(_(title.text), title.args),
+      this.bga.gameui.format_string_recursive(
+        _(params.text),
+        params.args || {},
+      ),
       callback,
       params,
     );
@@ -223,7 +228,6 @@ export class Game {
 
   public addUndo(actionName: string): HTMLButtonElement {
     return this.addButton(
-      { text: `<i class="fa6 fa6-backward-fast"></i>` },
       () => {
         this.performAction(
           actionName,
@@ -232,6 +236,7 @@ export class Game {
         );
       },
       {
+        text: `<i class="fa6 fa6-backward-fast"></i>`,
         id: "ink_undoButton",
         type: "undo",
         confirm: () => {

@@ -387,13 +387,13 @@ class ChooseSide extends State {
             board.flipCard(card);
             workspaceSide = workspaceSide === "A" ? "B" : "A";
             this.bga.statusBar.removeActionButtons();
-            this.game.addButton({
+            this.game.addButton(() => {
+                this.game.performAction("actChooseSide", { workspaceSide });
+            }, {
                 text: _("confirm (${workspaceSide})"),
                 args: {
                     workspaceSide,
                 },
-            }, () => {
-                this.game.performAction("actChooseSide", { workspaceSide });
             });
         };
     }
@@ -406,13 +406,13 @@ class ChooseSide extends State {
     restoreButtons(args) {
         super.restoreButtons(args);
         const { workspaceSide } = args;
-        this.game.addButton({
+        this.game.addButton(() => {
+            this.game.performAction("actChooseSide", { workspaceSide });
+        }, {
             text: _("confirm (${workspaceSide})"),
             args: {
                 workspaceSide,
             },
-        }, () => {
-            this.game.performAction("actChooseSide", { workspaceSide });
         });
     }
     async notif_chooseSide(notif) {
@@ -554,7 +554,7 @@ class SetupCubes extends State {
             }
             actionArgs.cardId = cardId;
             if (actionArgs.spaceId) {
-                this.game.addButton({ text: _("confirm") }, () => {
+                this.game.addButton(() => {
                     this.game.performAction("actSetupCube", actionArgs);
                 });
             }
@@ -567,7 +567,7 @@ class SetupCubes extends State {
                 }
                 actionArgs.spaceId = spaceId;
                 if (actionArgs.cardId) {
-                    this.game.addButton({ text: _("confirm") }, () => {
+                    this.game.addButton(() => {
                         this.game.performAction("actSetupCube", actionArgs);
                     });
                 }
@@ -585,6 +585,69 @@ class SetupCubes extends State {
     restoreButtons(args) {
         super.restoreButtons(args);
         this.game.addUndo("actUndoSetup");
+    }
+}
+
+class PlaceCubes extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const { selectableSpacesIds } = args;
+        const _Spaces = new Spaces(this.game);
+        const hand = this.game._cubes.stocks.hands[playerId];
+        hand.setSelectionMode("single");
+        const actionArgs = {
+            cardId: null,
+            spaceId: null,
+        };
+        hand.onSelectionChange = (selection, { id: cardId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                _Spaces.setSelectionMode("none");
+                actionArgs.cardId = null;
+                actionArgs.spaceId = null;
+                return;
+            }
+            actionArgs.cardId = cardId;
+            if (actionArgs.spaceId) {
+                this.game.addButton(() => {
+                    this.game.performAction("actPlaceCube", actionArgs);
+                });
+            }
+            _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                this.bga.statusBar.removeActionButtons();
+                if (!selected) {
+                    this.restoreButtons(args);
+                    actionArgs.spaceId = null;
+                    return;
+                }
+                actionArgs.spaceId = spaceId;
+                if (actionArgs.cardId) {
+                    this.game.addButton(() => {
+                        this.game.performAction("actPlaceCube", actionArgs);
+                    });
+                }
+            }, selectableSpacesIds[cardId]);
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const board = this.game._cubes.stocks.hands[playerId];
+        board.setSelectionMode("none");
+        const _Spaces = new Spaces(this.game);
+        _Spaces.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
     }
 }
 
@@ -607,7 +670,7 @@ class TakeInkwell extends State {
                 this.restoreButtons(args);
                 return;
             }
-            this.game.addButton({ text: _("confirm") }, () => {
+            this.game.addButton(() => {
                 this.game.performAction("actTakeInkwell", { inkwellId });
             });
         };
@@ -725,6 +788,7 @@ class Game {
             ChooseSide: new ChooseSide(this),
             SetupCubes: new SetupCubes(this),
             TakeInkwell: new TakeInkwell(this),
+            PlaceCubes: new PlaceCubes(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];
@@ -739,7 +803,7 @@ class Game {
     async performAction(actionName, args, params) {
         await this.bga.actions.performAction(actionName, args, params);
     }
-    addButton(title, callback, params = {}) {
+    addButton(callback, params = { text: _("confirm") }) {
         let { type = "general" } = params;
         if (type === "alert" || type === "undo") {
             params.color = "alert";
@@ -748,13 +812,13 @@ class Game {
             }
         }
         document.getElementById(params.id)?.remove();
-        title.args = !!title.args ? title.args : {};
-        return this.bga.statusBar.addActionButton(this.bga.gameui.format_string_recursive(_(title.text), title.args), callback, params);
+        return this.bga.statusBar.addActionButton(this.bga.gameui.format_string_recursive(_(params.text), params.args || {}), callback, params);
     }
     addUndo(actionName) {
-        return this.addButton({ text: `<i class="fa6 fa6-backward-fast"></i>` }, () => {
+        return this.addButton(() => {
             this.performAction(actionName, {}, { checkAction: false, checkPossibleActions: true });
         }, {
+            text: `<i class="fa6 fa6-backward-fast"></i>`,
             id: "ink_undoButton",
             type: "undo",
             confirm: () => {

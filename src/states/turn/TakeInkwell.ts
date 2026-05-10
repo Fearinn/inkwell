@@ -28,7 +28,7 @@ export class TakeInkwell extends State<Args> {
         return;
       }
 
-      this.game.addButton({ text: _("confirm") }, () => {
+      this.game.addButton(() => {
         this.game.performAction("actTakeInkwell", { inkwellId });
       });
     };

@@ -11,6 +11,7 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class TakeInkwell extends GameState
 {
@@ -52,7 +53,7 @@ class TakeInkwell extends GameState
         }
 
         $this->Inkwells->take($activePlayerId, $inkwellId);
-        return TakeInkwell::class;
+        return PlaceCubes::class;
     }
 
     public function zombie(int $playerId, array $args): string

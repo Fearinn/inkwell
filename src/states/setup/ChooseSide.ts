@@ -29,14 +29,14 @@ export class ChooseSide extends State<Args> {
       this.bga.statusBar.removeActionButtons();
 
       this.game.addButton(
+        () => {
+          this.game.performAction("actChooseSide", { workspaceSide });
+        },
         {
           text: _("confirm (${workspaceSide})"),
           args: {
             workspaceSide,
           },
-        },
-        () => {
-          this.game.performAction("actChooseSide", { workspaceSide });
         },
       );
     };
@@ -55,14 +55,14 @@ export class ChooseSide extends State<Args> {
     const { workspaceSide } = args;
 
     this.game.addButton(
+      () => {
+        this.game.performAction("actChooseSide", { workspaceSide });
+      },
       {
         text: _("confirm (${workspaceSide})"),
         args: {
           workspaceSide,
         },
-      },
-      () => {
-        this.game.performAction("actChooseSide", { workspaceSide });
       },
     );
   }
