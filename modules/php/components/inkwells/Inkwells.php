@@ -29,7 +29,7 @@ class Inkwells
 
         $this->bga->notify->all(
             "takeInkwell",
-            clienttranslate('${player_name} takes a ${shapeLabel} inkwell'),
+            clienttranslate('${player_name} takes all cubes from a ${shapeLabel} inkwell'),
             [
                 "i18n" => ["shapeLabel"],
                 "playerId" => $playerId,

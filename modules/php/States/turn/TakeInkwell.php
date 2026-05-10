@@ -47,7 +47,7 @@ class TakeInkwell extends GameState
     ): string {
         $selectableInkwellsIds = $args["selectableInkwellsIds"];
 
-        if (!array_key_exists($inkwellId, $selectableInkwellsIds)) {
+        if (!in_array($inkwellId, $selectableInkwellsIds)) {
             throw new UserException(cErrorMessage . "(code 4)");
         }
 

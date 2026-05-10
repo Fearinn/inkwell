@@ -23,6 +23,7 @@ import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
+import { TakeInkwell } from "./states/turn/TakeInkwell";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -160,6 +161,7 @@ export class Game {
       Setup: new Setup(this),
       ChooseSide: new ChooseSide(this),
       SetupCubes: new SetupCubes(this),
+      TakeInkwell: new TakeInkwell(this),
     };
 
     for (const stateName in states) {

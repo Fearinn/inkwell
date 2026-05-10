@@ -58,11 +58,11 @@ export class Cubes extends Cards {
       },
     });
 
-    const inkwellsElement = document.getElementById("ink_cubeInkwells");
+    const inkwellContainer = document.getElementById("ink_cubeInkwells");
     const { players } = this.gamedatas;
 
     const stocks: _cubes["stocks"] = {
-      board: new BgaCards.SlotStock(manager, inkwellsElement, {
+      board: new BgaCards.SlotStock(manager, inkwellContainer, {
         slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
         mapCardToSlot: ({ location_arg: inkwellId }) => {
           return inkwellId;
@@ -70,6 +70,12 @@ export class Cubes extends Cards {
         autoPlace: ({ location }) => {
           return location === "board";
         },
+        selectableSlotStyle: {
+          class: "ink_inkwell-selectable",
+        },
+        selectedSlotStyle: {
+          class: "ink_inkwell-selected",
+        }
       }),
       hands: {},
       pages: {},
@@ -103,9 +109,10 @@ export class Cubes extends Cards {
       stocks,
     };
 
-    inkwellsElement
+    inkwellContainer
       .querySelectorAll("[data-slot-id]")
       .forEach((slotElement: HTMLElement) => {
+        slotElement.classList.add("ink_inkwell");
         const slotId = Number(slotElement.dataset.slotId);
 
         if (slotId <= 3) {

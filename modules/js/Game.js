@@ -102,10 +102,10 @@ class Cubes extends Cards {
                 },
             },
         });
-        const inkwellsElement = document.getElementById("ink_cubeInkwells");
+        const inkwellContainer = document.getElementById("ink_cubeInkwells");
         const { players } = this.gamedatas;
         const stocks = {
-            board: new BgaCards.SlotStock(manager, inkwellsElement, {
+            board: new BgaCards.SlotStock(manager, inkwellContainer, {
                 slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
                 mapCardToSlot: ({ location_arg: inkwellId }) => {
                     return inkwellId;
@@ -113,6 +113,12 @@ class Cubes extends Cards {
                 autoPlace: ({ location }) => {
                     return location === "board";
                 },
+                selectableSlotStyle: {
+                    class: "ink_inkwell-selectable",
+                },
+                selectedSlotStyle: {
+                    class: "ink_inkwell-selected",
+                }
             }),
             hands: {},
             pages: {},
@@ -134,9 +140,10 @@ class Cubes extends Cards {
             manager,
             stocks,
         };
-        inkwellsElement
+        inkwellContainer
             .querySelectorAll("[data-slot-id]")
             .forEach((slotElement) => {
+            slotElement.classList.add("ink_inkwell");
             const slotId = Number(slotElement.dataset.slotId);
             if (slotId <= 3) {
                 slotElement.dataset.shape = "star";
@@ -581,6 +588,45 @@ class SetupCubes extends State {
     }
 }
 
+class TakeInkwell extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { selectableInkwellsIds } = args;
+        const { board } = this.game._cubes.stocks;
+        board.setSlotSelectionMode("single", selectableInkwellsIds);
+        board.onSlotSelectionChange = (selection, inkwellId) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton({ text: _("confirm") }, () => {
+                this.game.performAction("actTakeInkwell", { inkwellId });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        const { board } = this.game._cubes.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+    async notif_takeInkwell(notif) {
+        const { playerId, cards } = notif;
+        const hand = this.game._cubes.stocks.hands[playerId];
+        await hand.addCards(cards);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -678,6 +724,7 @@ class Game {
             Setup: new Setup(this),
             ChooseSide: new ChooseSide(this),
             SetupCubes: new SetupCubes(this),
+            TakeInkwell: new TakeInkwell(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];
