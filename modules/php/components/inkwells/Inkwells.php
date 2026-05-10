@@ -51,4 +51,25 @@ class Inkwells
 
         return $inkwellIds;
     }
+
+    private function canPlace(int $playerId, int $inkwellId): bool
+    {
+
+        $cards = $this->Cubes->getCardsInLocation("board", $inkwellId, true);
+
+        return array_all($cards, function ($card, $cardId) use ($playerId) {
+            return !!$this->Cubes->getValidSpacesIds($playerId, $cardId);
+        });
+    }
+
+    public function getSelectableInkwellsIds(int $playerId): array
+    {
+        $inkwellsIds = $this->getNonEmptyIds();
+
+        array_filter($inkwellsIds, function ($inkwellId) use ($playerId) {
+            return $this->canPlace($playerId, $inkwellId);
+        });
+
+        return $inkwellsIds;
+    }
 }

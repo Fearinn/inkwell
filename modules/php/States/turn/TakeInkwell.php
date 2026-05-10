@@ -31,9 +31,9 @@ class TakeInkwell extends GameState
         $this->Inkwells = new Inkwells($this->game);
     }
 
-    public function getArgs(): array
+    public function getArgs(int $activePlayerId): array
     {
-        $selectableInkwellsIds = $this->Inkwells->getNonEmptyIds();
+        $selectableInkwellsIds = $this->Inkwells->getSelectableInkwellsIds($activePlayerId);
 
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,

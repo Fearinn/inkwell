@@ -55,6 +55,13 @@ class Pages extends Cards
         $card["type"] = isset($card["type"]) ? (int) $card["type"] : null;
     }
 
+    public function getPage(int $playerId): array
+    {
+        $card = $this->getStrayCard("page", $playerId);
+        $pageId = (int) $card["type_arg"];
+        return $this->PAGES[$pageId];
+    }
+
     public function getGamedatatas(): array
     {
         return [
