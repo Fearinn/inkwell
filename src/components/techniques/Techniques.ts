@@ -1,4 +1,4 @@
-import { SlotStock, type Manager } from "../../../bga-cards.d";
+import { CardStock, SlotStock, type Manager } from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
@@ -31,23 +31,35 @@ export class Techniques extends Cards {
       },
     });
 
+    const stocks = {
+      board: new BgaCards.SlotStock(
+        manager,
+        document.getElementById("ink_techniqueSlots"),
+        {
+          slotsIds: [11, 12, 13, 14, 15, 16],
+          mapCardToSlot: ({ location_arg: inkwellId }) => {
+            return inkwellId;
+          },
+          autoPlace: ({ location }) => {
+            return location === "board";
+          },
+        },
+      ),
+      hands: {},
+    };
+
+    const { players } = this.gamedatas;
+
+    this.game.keysToNumbers(players).forEach((playerId) => {
+      stocks.hands[playerId] = new BgaCards.CardStock(
+        manager,
+        document.getElementById(`ink_techniqueHand-${playerId}`),
+      );
+    });
+
     this.game._techniques = {
       manager,
-      stocks: {
-        board: new BgaCards.SlotStock(
-          manager,
-          document.getElementById("ink_techniqueSlots"),
-          {
-            slotsIds: [11, 12, 13, 14, 15, 16],
-            mapCardToSlot: ({ location_arg: slotId }) => {
-              return slotId;
-            },
-            autoPlace: ({ location }) => {
-              return location === "board";
-            },
-          },
-        ),
-      },
+      stocks,
     };
   }
 
@@ -65,10 +77,11 @@ export interface _techniques<T = TechniqueCard> {
   manager: Manager<T>;
   stocks: {
     board: SlotStock<T>;
+    hands: Record<number, CardStock<T>>;
   };
 }
 
-interface TechniqueCard extends Card {
+export interface TechniqueCard extends Card {
   location: "board" | "hand";
 }
 

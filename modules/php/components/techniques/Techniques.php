@@ -40,6 +40,23 @@ class Techniques extends Cards
         }
     }
 
+    public function take(int $playerId, int $inkwellId): array
+    {
+        $card = $this->moveStrayCard("board", $inkwellId, "hand", $playerId);
+
+        $this->bga->notify->all(
+            "takeTechnique",
+            clienttranslate('${player_name} takes a Technique'),
+            [
+                "playerId" => $playerId,
+                "card" => $card,
+
+            ]
+        );
+
+        return $card;
+    }
+
     public function getGamedatatas(): array
     {
         return [

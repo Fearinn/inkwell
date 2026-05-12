@@ -4,6 +4,7 @@ namespace Bga\Games\Inkwell\components\inkwells;
 
 use Bga\GameFramework\Bga;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
 
 class Inkwells
@@ -12,6 +13,7 @@ class Inkwells
     protected readonly Bga $bga;
     protected readonly array $INKWELLS;
     protected readonly Cubes $Cubes;
+    protected readonly Techniques $Techniques;
 
     public function __construct(Game $game)
     {
@@ -20,6 +22,7 @@ class Inkwells
 
         $this->INKWELLS = $this->game->INKWELLS;
         $this->Cubes = new Cubes($this->game);
+        $this->Techniques = new Techniques($this->game);
     }
 
     public function take(int $playerId, int $inkwellId): void
@@ -52,9 +55,8 @@ class Inkwells
         return $inkwellIds;
     }
 
-    private function canPlace(int $playerId, int $inkwellId): bool
+    private function canPlaceCubes(int $playerId, int $inkwellId): bool
     {
-
         $cards = $this->Cubes->getCardsInLocation("board", $inkwellId, true);
 
         return array_all($cards, function ($card, $cardId) use ($playerId) {
@@ -62,12 +64,27 @@ class Inkwells
         });
     }
 
+    private function canPlaceTechnique(int $playerId, int $inkwellId): bool
+    {
+        $INKWELL = $this->INKWELLS[$inkwellId];
+
+        if (
+            $INKWELL["shape"] === "diamond"
+            && $this->Techniques->countCardsInHand($playerId) >= 2
+        ) {
+            return false;
+        }
+
+        return true;
+    }
+
     public function getSelectableInkwellsIds(int $playerId): array
     {
         $inkwellsIds = $this->getNonEmptyIds();
 
         array_filter($inkwellsIds, function ($inkwellId) use ($playerId) {
-            return $this->canPlace($playerId, $inkwellId);
+            return $this->canPlaceTechnique($playerId, $inkwellId)
+                && $this->canPlaceCubes($playerId, $inkwellId);
         });
 
         return $inkwellsIds;

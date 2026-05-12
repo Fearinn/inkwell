@@ -264,19 +264,25 @@ class Techniques extends Cards {
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
             },
         });
+        const stocks = {
+            board: new BgaCards.SlotStock(manager, document.getElementById("ink_techniqueSlots"), {
+                slotsIds: [11, 12, 13, 14, 15, 16],
+                mapCardToSlot: ({ location_arg: inkwellId }) => {
+                    return inkwellId;
+                },
+                autoPlace: ({ location }) => {
+                    return location === "board";
+                },
+            }),
+            hands: {},
+        };
+        const { players } = this.gamedatas;
+        this.game.keysToNumbers(players).forEach((playerId) => {
+            stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_techniqueHand-${playerId}`));
+        });
         this.game._techniques = {
             manager,
-            stocks: {
-                board: new BgaCards.SlotStock(manager, document.getElementById("ink_techniqueSlots"), {
-                    slotsIds: [11, 12, 13, 14, 15, 16],
-                    mapCardToSlot: ({ location_arg: slotId }) => {
-                        return slotId;
-                    },
-                    autoPlace: ({ location }) => {
-                        return location === "board";
-                    },
-                }),
-            },
+            stocks,
         };
     }
     async setup() {
@@ -705,6 +711,11 @@ class TakeInkwell extends State {
         const hand = this.game._cubes.stocks.hands[playerId];
         await hand.addCards(cards);
     }
+    async notif_takeTechnique(notif) {
+        const { playerId, card } = notif;
+        const hand = this.game._techniques.stocks.hands[playerId];
+        await hand.addCard(card);
+    }
 }
 
 class Game {
@@ -779,7 +790,9 @@ class Game {
             <div id="ink_cubeHand-${playerId}" class="ink_cubeHand"></div>
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
-            <div id="ink_workspaceBoard-${playerId}"></div>
+            <div id="ink_workspaceBoard-${playerId}">
+              <div id="ink_techniqueHand" class="ink_techniqueHand"></div>
+            </div>
             <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
             <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
           </div>
