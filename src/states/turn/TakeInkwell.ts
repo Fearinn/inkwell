@@ -38,7 +38,7 @@ export class TakeInkwell extends State<Args> {
     super.onLeavingState(args, isCurrentPlayerActive);
 
     const { board } = this.game._cubes.stocks;
-    board.setSelectionMode("none");
+    board.setSlotSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {
