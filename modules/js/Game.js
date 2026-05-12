@@ -603,7 +603,6 @@ class Undo extends State {
         super.restoreButtons(args);
         this.game.addUndo("actUndoTurn");
     }
-    notif_undoTurn() { }
 }
 
 class PlaceCubes extends Undo {

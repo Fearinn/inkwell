@@ -62,19 +62,11 @@ class PlaceCubes extends GameState
 
     #[PossibleAction]
     #[CheckAction(false)]
-    public function actUndoTurn(int $activePlayerId): void
+    public function actUndoTurn(int $activePlayerId): string
     {
         $this->game->checkPossibleAction("actUndoTurn");
-
-        $this->bga->notify->all(
-            "undoTurn",
-            clienttranslate('${player_name} restarts his turn'),
-            [
-                "playerId" => $activePlayerId,
-            ]
-        );
-
         $this->game->undoRestorePoint();
+        return TakeInkwell::class;
     }
 
     public function zombie(int $playerId): string

@@ -19,6 +19,4 @@ export class Undo<T> extends State<T> {
     super.restoreButtons(args);
     this.game.addUndo("actUndoTurn");
   }
-
-  public notif_undoTurn(): void {}
 }
