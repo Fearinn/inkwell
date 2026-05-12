@@ -33,7 +33,8 @@ class PlaceCubes extends GameState
     public function onEnteringState(array $args)
     {
         if ($args["_no_notify"]) {
-            return PlaceCubes::class;
+            $this->game->activeNextPlayer();
+            return TakeInkwell::class;
         }
     }
 
