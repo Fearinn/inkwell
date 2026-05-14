@@ -67,6 +67,10 @@
     top: 30.7%;
     left: 60.8%;
     rotate: -49deg;
+
+    .ink_cube {
+      rotate: 49deg;
+    }
   }
 
   [data-slot-id="3"] {

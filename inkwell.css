@@ -1669,6 +1669,9 @@
   left: 60.8%;
   rotate: -49deg;
 }
+.ink_cubeInkwells [data-slot-id="2"] .ink_cube {
+  rotate: 49deg;
+}
 .ink_cubeInkwells [data-slot-id="3"] {
   top: 42.1%;
   left: 48.9%;
