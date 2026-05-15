@@ -16,7 +16,7 @@ export class ChooseSide extends State<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const board = this.game._workspaces.stocks.boards[playerId];
+    const board = this.game._workspaces.stocks.hands[playerId];
     board.setSelectionMode("single");
 
     let { workspaceSide } = args;
@@ -46,7 +46,7 @@ export class ChooseSide extends State<Args> {
     super.onLeavingState(args, isCurrentPlayerActive);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const board = this.game._workspaces.stocks.boards[playerId];
+    const board = this.game._workspaces.stocks.hands[playerId];
     board.setSelectionMode("none");
   }
 
@@ -74,7 +74,7 @@ export class ChooseSide extends State<Args> {
     const { playerId, workspaceSide } = notif;
     const { gamedatas, _workspaces } = this.game;
 
-    const board = _workspaces.stocks.boards[playerId];
+    const board = _workspaces.stocks.hands[playerId];
     const player = gamedatas.players[playerId];
     player.workspaceSide = workspaceSide;
 

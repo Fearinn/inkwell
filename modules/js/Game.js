@@ -93,7 +93,7 @@ class Cubes extends Cards {
                     if (location !== "page") {
                         return {};
                     }
-                    const { id: pageId } = this.game._pages.stocks.boards[playerId].getCards()[0];
+                    const { id: pageId } = this.game._pages.stocks.hands[playerId].getCards()[0];
                     return {
                         forceToElement: document
                             .getElementById(`ink_page-${pageId}`)
@@ -215,12 +215,12 @@ class Pages extends Cards {
         });
         const { players } = this.gamedatas;
         const stocks = {
-            boards: {},
+            hands: {},
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.boards[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageBoard-${playerId}`), {
+            stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
-                    return location === "board" && location_arg === playerId;
+                    return location === "hand" && location_arg === playerId;
                 },
             });
         });
@@ -236,7 +236,7 @@ class Pages extends Cards {
         _pages.manager.placeCards(publicPageCards);
     }
     getPageId(playerId) {
-        const { id: pageId } = this.game._pages.stocks.boards[playerId].getCards()[0];
+        const { id: pageId } = this.game._pages.stocks.hands[playerId].getCards()[0];
         return pageId;
     }
 }
@@ -331,10 +331,10 @@ class Workspaces extends Cards {
         });
         const { players } = this.gamedatas;
         const stocks = {
-            boards: {},
+            hands: {},
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.boards[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_workspaceBoard-${playerId}`), {
+            stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_workspaceHand-${playerId}`), {
                 autoPlace: ({ id }) => {
                     const { workspaceId } = this.bga.players.getPlayer(playerId);
                     return id === workspaceId;
@@ -389,7 +389,7 @@ class ChooseSide extends State {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const board = this.game._workspaces.stocks.boards[playerId];
+        const board = this.game._workspaces.stocks.hands[playerId];
         board.setSelectionMode("single");
         let { workspaceSide } = args;
         board.onSelectionChange = (selection, card) => {
@@ -410,7 +410,7 @@ class ChooseSide extends State {
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const board = this.game._workspaces.stocks.boards[playerId];
+        const board = this.game._workspaces.stocks.hands[playerId];
         board.setSelectionMode("none");
     }
     restoreButtons(args) {
@@ -428,7 +428,7 @@ class ChooseSide extends State {
     async notif_chooseSide(notif) {
         const { playerId, workspaceSide } = notif;
         const { gamedatas, _workspaces } = this.game;
-        const board = _workspaces.stocks.boards[playerId];
+        const board = _workspaces.stocks.hands[playerId];
         const player = gamedatas.players[playerId];
         player.workspaceSide = workspaceSide;
         board.setCardVisible({ id: player.workspaceId, side: workspaceSide }, workspaceSide === "A");
@@ -794,10 +794,10 @@ class Game {
             <div id="ink_cubeHand-${playerId}" class="ink_cubeHand"></div>
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
-            <div id="ink_workspaceBoard-${playerId}">
+            <div id="ink_workspaceHand-${playerId}">
               <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
-            <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
+            <div id="ink_pageHand-${playerId}" class="ink_pageHand"></div>
             <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
           </div>
         </div>

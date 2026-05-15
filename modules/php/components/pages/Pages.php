@@ -41,7 +41,7 @@ class Pages extends Cards
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $this->pickCardForLocation("deck-1", "board", $playerId);
+            $this->pickCardForLocation("deck-1", "hand", $playerId);
         }
     }
 

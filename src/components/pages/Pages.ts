@@ -74,16 +74,16 @@ export class Pages extends Cards {
 
     const { players } = this.gamedatas;
     const stocks: _pages["stocks"] = {
-      boards: {},
+      hands: {},
     };
 
     this.game.keysToNumbers(players).forEach((playerId) => {
-      stocks.boards[playerId] = new BgaCards.LineStock(
+      stocks.hands[playerId] = new BgaCards.LineStock(
         manager,
-        document.getElementById(`ink_pageBoard-${playerId}`),
+        document.getElementById(`ink_pageHand-${playerId}`),
         {
           autoPlace: ({ location, location_arg }) => {
-            return location === "board" && location_arg === playerId;
+            return location === "hand" && location_arg === playerId;
           },
         },
       );
@@ -104,7 +104,7 @@ export class Pages extends Cards {
 
   public getPageId(playerId: number): number {
     const { id: pageId } =
-      this.game._pages.stocks.boards[playerId].getCards()[0];
+      this.game._pages.stocks.hands[playerId].getCards()[0];
 
     return pageId;
   }
@@ -113,7 +113,7 @@ export class Pages extends Cards {
 export interface _pages<T = PageCard> {
   manager: Manager<T>;
   stocks: {
-    boards: Record<number, LineStock<T>>;
+    hands: Record<number, LineStock<T>>;
   };
 }
 
@@ -127,7 +127,7 @@ interface PAGE {
 
 interface PageCard extends Omit<Card, "type"> {
   type: PAGE["type"];
-  location: "board" | "deck_1" | "deck_2" | "deck_3";
+  location: "hand" | "deck-1" | "deck-2" | "deck-3";
 }
 
 export interface PageDatas {

@@ -130,10 +130,10 @@ export class Game {
             <div id="ink_cubeHand-${playerId}" class="ink_cubeHand"></div>
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
-            <div id="ink_workspaceBoard-${playerId}">
+            <div id="ink_workspaceHand-${playerId}">
               <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
-            <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
+            <div id="ink_pageHand-${playerId}" class="ink_pageHand"></div>
             <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
           </div>
         </div>

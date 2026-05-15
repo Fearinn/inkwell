@@ -42,13 +42,13 @@ export class Workspaces extends Cards {
 
     const { players } = this.gamedatas;
     const stocks: _workspaces["stocks"] = {
-      boards: {},
+      hands: {},
     };
 
     this.game.keysToNumbers(players).forEach((playerId) => {
-      stocks.boards[playerId] = new BgaCards.LineStock(
+      stocks.hands[playerId] = new BgaCards.LineStock(
         manager,
-        document.getElementById(`ink_workspaceBoard-${playerId}`),
+        document.getElementById(`ink_workspaceHand-${playerId}`),
         {
           autoPlace: ({ id }) => {
             const { workspaceId } = this.bga.players.getPlayer(playerId);
@@ -87,7 +87,7 @@ export class Workspaces extends Cards {
 export interface _workspaces<T = WorkspaceCard> {
   manager: Manager<T>;
   stocks: {
-    boards: Record<number, LineStock<T>>;
+    hands: Record<number, LineStock<T>>;
   };
 }
 

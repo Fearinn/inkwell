@@ -47,7 +47,7 @@ export class Cubes extends Cards {
           }
 
           const { id: pageId } =
-            this.game._pages.stocks.boards[playerId].getCards()[0];
+            this.game._pages.stocks.hands[playerId].getCards()[0];
 
           return {
             forceToElement: document
