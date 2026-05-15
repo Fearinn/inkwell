@@ -105,24 +105,43 @@ class Cubes extends Cards {
                 },
             },
         });
-        const inkwellContainer = document.getElementById("ink_cubeBoard");
+        const boardElement = document.getElementById("ink_cubeBoard");
         const { players } = this.gamedatas;
+        const board = new BgaCards.SlotStock(manager, boardElement, {
+            slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+            mapCardToSlot: ({ location_arg: inkwellId }) => {
+                return inkwellId;
+            },
+            autoPlace: ({ location }) => {
+                return location === "board";
+            },
+            selectableSlotStyle: {
+                class: "ink_inkwell-selectable",
+            },
+            selectedSlotStyle: {
+                class: "ink_inkwell-selected",
+            },
+        });
+        board.onCardAdded = ({ location_arg: inkwellId }) => {
+            const inkwellCards = board.getCards().filter((card) => {
+                return card.location_arg === inkwellId;
+            });
+            const cardCount = inkwellCards.length;
+            if (cardCount > 3) {
+                const cubeElements = inkwellCards.map((card) => {
+                    return board.getCardElement(card);
+                });
+                cubeElements.forEach((cubeElement) => {
+                    let scale = 1 - 0.05 * cardCount;
+                    if (scale < 0.70) {
+                        scale = 0.70;
+                    }
+                    cubeElement.style.zoom = `${scale}`;
+                });
+            }
+        };
         const stocks = {
-            board: new BgaCards.SlotStock(manager, inkwellContainer, {
-                slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-                mapCardToSlot: ({ location_arg: inkwellId }) => {
-                    return inkwellId;
-                },
-                autoPlace: ({ location }) => {
-                    return location === "board";
-                },
-                selectableSlotStyle: {
-                    class: "ink_inkwell-selectable",
-                },
-                selectedSlotStyle: {
-                    class: "ink_inkwell-selected",
-                },
-            }),
+            board,
             hands: {},
             pages: {},
         };
@@ -143,7 +162,7 @@ class Cubes extends Cards {
             manager,
             stocks,
         };
-        inkwellContainer
+        boardElement
             .querySelectorAll("[data-slot-id]")
             .forEach((slotElement) => {
             slotElement.classList.add("ink_inkwell");

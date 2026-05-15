@@ -41,7 +41,7 @@
   [data-shape="star"] {
     aspect-ratio: 1;
     border-radius: 50% !important;
-    width: calc(var(--cubeSize) * 2);
+    width: calc(var(--cubeSize) * 2.5);
     padding: var(--cubeSize);
 
     &::before {
@@ -60,7 +60,7 @@
 
   [data-shape="circle"] {
     aspect-ratio: 1;
-    width: calc(var(--cubeSize) * 2.5);
+    width: calc(var(--cubeSize) * 3);
     padding: calc(var(--cubeSize) / 2);
 
     &::before {
@@ -70,7 +70,7 @@
 
   [data-shape="diamond"] {
     aspect-ratio: 1.25;
-    width: calc(var(--cubeSize) * 3.5);
+    width: calc(var(--cubeSize) * 4);
     padding: 0 var(--cubeSize);
 
     &::before {
@@ -88,10 +88,6 @@
     top: 30.7%;
     left: 60.8%;
     rotate: -49deg;
-
-    .ink_cube {
-      rotate: 49deg;
-    }
   }
 
   [data-slot-id="3"] {

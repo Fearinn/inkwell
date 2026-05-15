@@ -1651,7 +1651,7 @@
 .ink_cubeBoard [data-shape=star] {
   aspect-ratio: 1;
   border-radius: 50% !important;
-  width: calc(var(--cubeSize) * 2);
+  width: calc(var(--cubeSize) * 2.5);
   padding: var(--cubeSize);
 }
 .ink_cubeBoard [data-shape=star]::before {
@@ -1659,7 +1659,7 @@
 }
 .ink_cubeBoard [data-shape=circle] {
   aspect-ratio: 1;
-  width: calc(var(--cubeSize) * 2.5);
+  width: calc(var(--cubeSize) * 3);
   padding: calc(var(--cubeSize) / 2);
 }
 .ink_cubeBoard [data-shape=circle]::before {
@@ -1667,7 +1667,7 @@
 }
 .ink_cubeBoard [data-shape=diamond] {
   aspect-ratio: 1.25;
-  width: calc(var(--cubeSize) * 3.5);
+  width: calc(var(--cubeSize) * 4);
   padding: 0 var(--cubeSize);
 }
 .ink_cubeBoard [data-shape=diamond]::before {
@@ -1682,9 +1682,6 @@
   top: 30.7%;
   left: 60.8%;
   rotate: -49deg;
-}
-.ink_cubeBoard [data-slot-id="2"] .ink_cube {
-  rotate: 49deg;
 }
 .ink_cubeBoard [data-slot-id="3"] {
   top: 42.1%;
