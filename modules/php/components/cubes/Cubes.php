@@ -90,9 +90,9 @@ class Cubes extends Cards
         $this->game->DbQuery("UPDATE `cube` SET card_location='page', card_location_arg={$playerId}, 
         spaceId={$spaceId} WHERE card_id={$cardId}");
 
-        $cubeCard = $this->getCard($cardId);
-        $cubeColorId = (int) $cubeCard["type_arg"];
-        $colorLabel = $this->COLORS[$cubeColorId]["label"];
+        $card = $this->getCard($cardId);
+        $colorId = (int) $card["type_arg"];
+        $colorLabel = $this->COLORS[$colorId]["label"];
 
         $this->bga->notify->all(
             "placeCube",
@@ -100,7 +100,7 @@ class Cubes extends Cards
             [
                 "i18n" => ["colorLabel"],
                 "playerId" => $playerId,
-                "cubeCard" => $cubeCard,
+                "card" => $card,
                 "colorLabel" => $colorLabel,
             ]
         );

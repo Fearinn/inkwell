@@ -41,19 +41,23 @@ export class Cubes extends Cards {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)}.png)`;
       },
       autoPlace: {
-        addSettings: ({ location, location_arg: playerId, spaceId }) => {
-          if (location !== "page") {
-            return {};
+        addSettings: ({ location, location_arg, spaceId }) => {
+          if (location === "page") {
+            const playerId = location_arg;
+
+            const { id: pageId } =
+              this.game._pages.stocks.hands[playerId].getCards()[0];
+
+            return {
+              forceToElement: document
+                .getElementById(`ink_page-${pageId}`)
+                .querySelector(`[data-space-id="${spaceId}"]`),
+            };
           }
 
-          const { id: pageId } =
-            this.game._pages.stocks.hands[playerId].getCards()[0];
-
-          return {
-            forceToElement: document
-              .getElementById(`ink_page-${pageId}`)
-              .querySelector(`[data-space-id="${spaceId}"]`),
-          };
+          if (location === "board") {
+            return { fromElement: document.getElementById("player_boards") };
+          }
         },
       },
     });
@@ -75,7 +79,7 @@ export class Cubes extends Cards {
         },
         selectedSlotStyle: {
           class: "ink_inkwell-selected",
-        }
+        },
       }),
       hands: {},
       pages: {},

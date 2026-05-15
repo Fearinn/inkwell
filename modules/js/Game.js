@@ -89,16 +89,19 @@ class Cubes extends Cards {
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)}.png)`;
             },
             autoPlace: {
-                addSettings: ({ location, location_arg: playerId, spaceId }) => {
-                    if (location !== "page") {
-                        return {};
+                addSettings: ({ location, location_arg, spaceId }) => {
+                    if (location === "page") {
+                        const playerId = location_arg;
+                        const { id: pageId } = this.game._pages.stocks.hands[playerId].getCards()[0];
+                        return {
+                            forceToElement: document
+                                .getElementById(`ink_page-${pageId}`)
+                                .querySelector(`[data-space-id="${spaceId}"]`),
+                        };
                     }
-                    const { id: pageId } = this.game._pages.stocks.hands[playerId].getCards()[0];
-                    return {
-                        forceToElement: document
-                            .getElementById(`ink_page-${pageId}`)
-                            .querySelector(`[data-space-id="${spaceId}"]`),
-                    };
+                    if (location === "board") {
+                        return { fromElement: document.getElementById("player_boards") };
+                    }
                 },
             },
         });
@@ -118,7 +121,7 @@ class Cubes extends Cards {
                 },
                 selectedSlotStyle: {
                     class: "ink_inkwell-selected",
-                }
+                },
             }),
             hands: {},
             pages: {},
@@ -372,9 +375,14 @@ class State {
     }
     restoreButtons(args) { }
     async notif_placeCube(notif) {
-        const { cubeCard } = notif;
+        const { card } = notif;
         const { manager } = this.game._cubes;
-        await manager.placeCard(cubeCard);
+        await manager.placeCard(card);
+    }
+    async notif_refillInkwell(notif) {
+        const { cards } = notif;
+        const { manager } = this.game._cubes;
+        await manager.placeCards(cards);
     }
 }
 

@@ -25,6 +25,43 @@ class Inkwells
         $this->Techniques = new Techniques($this->game);
     }
 
+    public function refill(): void
+    {
+        foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
+            if (
+                $this->Cubes->countCardsInLocation("board", $inkwellId) > 0
+                || $this->Techniques->countCardsInLocation("board", $inkwellId)
+            ) {
+                $cards = $this->Cubes->pickCardsForLocation(1, "deck", "board", $inkwellId);
+
+                $this->bga->notify->all(
+                    "refillInkwell",
+                    "",
+                    [
+                        "cards" => $cards,
+                    ]
+                );
+
+                continue;
+            }
+
+            $cards = $this->Cubes->pickCardsForLocation(
+                $INKWELL["cubeAmount"],
+                $INKWELL["shape"] === "star" ? "gold" : "deck",
+                "board",
+                $inkwellId
+            );
+
+            $this->bga->notify->all(
+                "refillInkwell",
+                "",
+                [
+                    "cards" => $cards,
+                ]
+            );
+        }
+    }
+
     public function take(int $playerId, int $inkwellId): void
     {
         $cards = $this->Cubes->moveAllCardsInLocation("board", "hand", $inkwellId, $playerId);

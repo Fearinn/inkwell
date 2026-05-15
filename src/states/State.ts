@@ -25,10 +25,18 @@ export class State<T = any> {
 
   public async notif_placeCube(notif: {
     playerId: number;
-    cubeCard: CubeCard;
+    card: CubeCard;
   }): Promise<void> {
-    const { cubeCard } = notif;
+    const { card } = notif;
     const { manager } = this.game._cubes;
-    await manager.placeCard(cubeCard);
+    await manager.placeCard(card);
+  }
+
+  public async notif_refillInkwell(notif: {
+    cards: CubeCard[];
+  }): Promise<void> {
+    const { cards } = notif;
+    const { manager } = this.game._cubes;
+    await manager.placeCards(cards);
   }
 }

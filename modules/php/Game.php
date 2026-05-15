@@ -17,6 +17,7 @@ namespace Bga\Games\Inkwell;
 use Bga\GameFramework\Components\Deck;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\States\setup\Setup;
@@ -173,5 +174,11 @@ class Game extends \Bga\GameFramework\Table
     public function debug_playOneMove()
     {
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
+    }
+
+    public function debug_refill(): void
+    {
+        $Inkwells = new Inkwells($this);
+        $Inkwells->refill();
     }
 }
