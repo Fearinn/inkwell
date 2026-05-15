@@ -34,7 +34,7 @@ export class Techniques extends Cards {
     const stocks = {
       board: new BgaCards.SlotStock(
         manager,
-        document.getElementById("ink_techniqueSlots"),
+        document.getElementById("ink_techniqueInkwells"),
         {
           slotsIds: [11, 12, 13, 14, 15, 16],
           mapCardToSlot: ({ location_arg: inkwellId }) => {
@@ -54,6 +54,11 @@ export class Techniques extends Cards {
       stocks.hands[playerId] = new BgaCards.CardStock(
         manager,
         document.getElementById(`ink_techniqueHand-${playerId}`),
+        {
+          autoPlace: ({ location, location_arg }) => {
+            return location === "hand" && location_arg === playerId;
+          },
+        },
       );
     });
 

@@ -91,7 +91,7 @@ export class Game {
       <div id="ink_main" class="ink_main">
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
-          <div id="ink_techniqueSlots" class="ink_techniqueSlots"></div>
+          <div id="ink_techniqueInkwells" class="ink_techniqueInkwells"></div>
           <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
         </div>
       </div>
@@ -131,7 +131,7 @@ export class Game {
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
             <div id="ink_workspaceBoard-${playerId}">
-              <div id="ink_techniqueHand" class="ink_techniqueHand"></div>
+              <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
             <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
             <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>

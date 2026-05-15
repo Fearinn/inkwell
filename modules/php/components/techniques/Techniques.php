@@ -4,6 +4,7 @@ namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
+use Override;
 
 class Techniques extends Cards
 {
@@ -42,7 +43,7 @@ class Techniques extends Cards
 
     public function take(int $playerId, int $inkwellId): array
     {
-        $card = $this->moveStrayCard("board", $inkwellId, "hand", $playerId);
+        $card = $this->moveStrayCard("board", "hand",  $inkwellId, $playerId);
 
         $this->bga->notify->all(
             "takeTechnique",

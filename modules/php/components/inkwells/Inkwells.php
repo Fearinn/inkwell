@@ -40,6 +40,10 @@ class Inkwells
                 "cards" => $cards,
             ]
         );
+
+        if ($INKWELL["shape"] === "diamond") {
+            $this->Techniques->take($playerId, $inkwellId);
+        }
     }
 
     public function getNonEmptyIds(): array

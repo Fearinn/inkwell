@@ -265,7 +265,7 @@ class Techniques extends Cards {
             },
         });
         const stocks = {
-            board: new BgaCards.SlotStock(manager, document.getElementById("ink_techniqueSlots"), {
+            board: new BgaCards.SlotStock(manager, document.getElementById("ink_techniqueInkwells"), {
                 slotsIds: [11, 12, 13, 14, 15, 16],
                 mapCardToSlot: ({ location_arg: inkwellId }) => {
                     return inkwellId;
@@ -278,7 +278,11 @@ class Techniques extends Cards {
         };
         const { players } = this.gamedatas;
         this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_techniqueHand-${playerId}`));
+            stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_techniqueHand-${playerId}`), {
+                autoPlace: ({ location, location_arg }) => {
+                    return location === "hand" && location_arg === playerId;
+                },
+            });
         });
         this.game._techniques = {
             manager,
@@ -760,7 +764,7 @@ class Game {
       <div id="ink_main" class="ink_main">
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
-          <div id="ink_techniqueSlots" class="ink_techniqueSlots"></div>
+          <div id="ink_techniqueInkwells" class="ink_techniqueInkwells"></div>
           <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
         </div>
       </div>
@@ -791,7 +795,7 @@ class Game {
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
             <div id="ink_workspaceBoard-${playerId}">
-              <div id="ink_techniqueHand" class="ink_techniqueHand"></div>
+              <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
             <div id="ink_pageBoard-${playerId}" class="ink_pageBoard"></div>
             <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>

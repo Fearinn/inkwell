@@ -2,7 +2,7 @@
   --techniqueWidth: 124.2px;
 }
 
-.ink_techniqueSlots {
+.ink_techniqueInkwells {
   position: absolute !important;
   height: 100%;
   width: 100%;
@@ -38,4 +38,16 @@
   [data-slot-id="16"] {
     top: 89%;
   }
+}
+
+.ink_techniqueHand {
+  position: absolute !important;
+  top: 68%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 48%;
+  width: var(--techniqueWidth);
+  transform: scale(1.5) translateY(-50%);
+  z-index: 1;
 }

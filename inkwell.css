@@ -1786,35 +1786,47 @@
   --techniqueWidth: 124.2px;
 }
 
-.ink_techniqueSlots {
+.ink_techniqueInkwells {
   position: absolute !important;
   height: 100%;
   width: 100%;
   pointer-events: none;
 }
-.ink_techniqueSlots .slot {
+.ink_techniqueInkwells .slot {
   position: absolute;
   transform: translate(-50%, -50%);
   left: 4%;
   pointer-events: auto;
 }
-.ink_techniqueSlots [data-slot-id="11"] {
+.ink_techniqueInkwells [data-slot-id="11"] {
   top: 11%;
 }
-.ink_techniqueSlots [data-slot-id="12"] {
+.ink_techniqueInkwells [data-slot-id="12"] {
   top: 26.5%;
 }
-.ink_techniqueSlots [data-slot-id="13"] {
+.ink_techniqueInkwells [data-slot-id="13"] {
   top: 42%;
 }
-.ink_techniqueSlots [data-slot-id="14"] {
+.ink_techniqueInkwells [data-slot-id="14"] {
   top: 57.6%;
 }
-.ink_techniqueSlots [data-slot-id="15"] {
+.ink_techniqueInkwells [data-slot-id="15"] {
   top: 73.5%;
 }
-.ink_techniqueSlots [data-slot-id="16"] {
+.ink_techniqueInkwells [data-slot-id="16"] {
   top: 89%;
+}
+
+.ink_techniqueHand {
+  position: absolute !important;
+  top: 68%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 48%;
+  width: var(--techniqueWidth);
+  transform: scale(1.5) translateY(-50%);
+  z-index: 1;
 }
 
 .ink_card {
