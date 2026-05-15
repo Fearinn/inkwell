@@ -92,7 +92,7 @@ export class Game {
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
           <div id="ink_techniqueInkwells" class="ink_techniqueInkwells"></div>
-          <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
+          <div id="ink_cubeBoard" class="ink_cubeBoard"></div>
         </div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>

@@ -105,7 +105,7 @@ class Cubes extends Cards {
                 },
             },
         });
-        const inkwellContainer = document.getElementById("ink_cubeInkwells");
+        const inkwellContainer = document.getElementById("ink_cubeBoard");
         const { players } = this.gamedatas;
         const stocks = {
             board: new BgaCards.SlotStock(manager, inkwellContainer, {
@@ -773,7 +773,7 @@ class Game {
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
           <div id="ink_techniqueInkwells" class="ink_techniqueInkwells"></div>
-          <div id="ink_cubeInkwells" class="ink_cubeInkwells"></div>
+          <div id="ink_cubeBoard" class="ink_cubeBoard"></div>
         </div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>

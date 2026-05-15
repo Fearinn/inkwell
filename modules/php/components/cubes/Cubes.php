@@ -119,7 +119,7 @@ class Cubes extends Cards
         }
 
         $Pages = new Pages($this->game);
-        $pageCard = $Pages->getStrayCard("board", $playerId);
+        $pageCard = $Pages->getStrayCard("hand", $playerId);
         $pageId = (int) $pageCard["type_arg"];
 
         $SPACES = $Pages->PAGES[$pageId]["spaces"];

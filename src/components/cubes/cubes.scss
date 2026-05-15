@@ -2,7 +2,7 @@
   --cubeSize: 21px;
 }
 
-.ink_cubeInkwells {
+.ink_cubeBoard {
   position: absolute !important;
   height: 100%;
   width: 100%;
@@ -16,13 +16,25 @@
     transform: translate(-50%, -50%);
     pointer-events: auto;
 
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
     &-selectable {
-      background-color: #00800080;
       cursor: pointer;
+
+      &::before {
+        background-color: #00800080;
+      }
     }
 
     &-selected {
-      background-color: #8a2be2bf;
+      &::before {
+        background-color: #8a2be2bf;
+      }
     }
   }
 
@@ -30,31 +42,40 @@
     aspect-ratio: 1;
     border-radius: 50% !important;
     width: calc(var(--cubeSize) * 2);
-    clip-path: polygon(
-      50% 0%,
-      65% 35%,
-      100% 50%,
-      65% 65%,
-      50% 100%,
-      35% 65%,
-      0% 50%,
-      35% 35%
-    );
     padding: var(--cubeSize);
+
+    &::before {
+      clip-path: polygon(
+        50% 0%,
+        65% 35%,
+        100% 50%,
+        65% 65%,
+        50% 100%,
+        35% 65%,
+        0% 50%,
+        35% 35%
+      );
+    }
   }
 
   [data-shape="circle"] {
     aspect-ratio: 1;
-    border-radius: 50% !important;
     width: calc(var(--cubeSize) * 2.5);
     padding: calc(var(--cubeSize) / 2);
+
+    &::before {
+      border-radius: 50%;
+    }
   }
 
   [data-shape="diamond"] {
     aspect-ratio: 1.25;
     width: calc(var(--cubeSize) * 3.5);
     padding: 0 var(--cubeSize);
-    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+
+    &::before {
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
   }
 
   [data-slot-id="1"] {

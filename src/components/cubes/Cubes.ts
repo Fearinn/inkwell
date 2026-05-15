@@ -62,7 +62,7 @@ export class Cubes extends Cards {
       },
     });
 
-    const inkwellContainer = document.getElementById("ink_cubeInkwells");
+    const inkwellContainer = document.getElementById("ink_cubeBoard");
     const { players } = this.gamedatas;
 
     const stocks: _cubes["stocks"] = {
