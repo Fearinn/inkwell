@@ -29,6 +29,15 @@ export class Techniques extends Cards {
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
       },
+      autoPlace: {
+        addSettings: ({ location }) => {
+          if (location === "board") {
+            return {
+              fromElement: document.getElementById("player_boards"),
+            };
+          }
+        },
+      },
     });
 
     const stocks = {

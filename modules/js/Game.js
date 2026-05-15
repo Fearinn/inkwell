@@ -285,6 +285,15 @@ class Techniques extends Cards {
                 this.bga.gameui.addTooltip(element.id, _(description), "");
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
             },
+            autoPlace: {
+                addSettings: ({ location }) => {
+                    if (location === "board") {
+                        return {
+                            fromElement: document.getElementById("player_boards"),
+                        };
+                    }
+                },
+            },
         });
         const stocks = {
             board: new BgaCards.SlotStock(manager, document.getElementById("ink_techniqueInkwells"), {
@@ -399,9 +408,13 @@ class State {
         await manager.placeCard(card);
     }
     async notif_refillInkwell(notif) {
-        const { cards } = notif;
-        const { manager } = this.game._cubes;
-        await manager.placeCards(cards);
+        const { cubeCards, techniqueCard } = notif;
+        const { _cubes, _techniques } = this.game;
+        await _cubes.manager.placeCards(cubeCards);
+        await this.bga.gameui.wait(500);
+        if (techniqueCard) {
+            await _techniques.manager.placeCard(techniqueCard);
+        }
     }
 }
 

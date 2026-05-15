@@ -30,33 +30,43 @@ class Inkwells
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
             if (
                 $this->Cubes->countCardsInLocation("board", $inkwellId) > 0
-                || $this->Techniques->countCardsInLocation("board", $inkwellId)
+                || $this->Techniques->countCardsInLocation("board", $inkwellId) > 0
             ) {
-                $cards = $this->Cubes->pickCardsForLocation(1, "deck", "board", $inkwellId);
+                $cubeCards = $this->Cubes->pickCardsForLocation(1, "deck", "board", $inkwellId);
 
                 $this->bga->notify->all(
                     "refillInkwell",
                     "",
                     [
-                        "cards" => $cards,
+                        "cubeCards" => $cubeCards,
                     ]
                 );
 
                 continue;
             }
 
-            $cards = $this->Cubes->pickCardsForLocation(
+            if ($this->game->getPlayerCount() < $INKWELL["minPlayers"]) {
+                continue;
+            }
+
+            $shape = $INKWELL["shape"];
+
+            $cubeCards = $this->Cubes->pickCardsForLocation(
                 $INKWELL["cubeAmount"],
-                $INKWELL["shape"] === "star" ? "gold" : "deck",
+                $shape === "star" ? "gold" : "deck",
                 "board",
                 $inkwellId
             );
+
+            $techniqueCard = $shape === "diamond"
+                ? $this->Techniques->pickCardForLocation("deck", "board", $inkwellId) : null;
 
             $this->bga->notify->all(
                 "refillInkwell",
                 "",
                 [
-                    "cards" => $cards,
+                    "cubeCards" => $cubeCards,
+                    "techniqueCard" => $techniqueCard,
                 ]
             );
         }

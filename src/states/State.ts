@@ -1,4 +1,5 @@
 import { CubeCard } from "../components/cubes/Cubes";
+import { TechniqueCard } from "../components/techniques/Techniques";
 import { Game } from "../inkwell";
 
 export class State<T = any> {
@@ -33,10 +34,17 @@ export class State<T = any> {
   }
 
   public async notif_refillInkwell(notif: {
-    cards: CubeCard[];
+    cubeCards: CubeCard[];
+    techniqueCard?: TechniqueCard;
   }): Promise<void> {
-    const { cards } = notif;
-    const { manager } = this.game._cubes;
-    await manager.placeCards(cards);
+    const { cubeCards, techniqueCard } = notif;
+    const { _cubes, _techniques } = this.game;
+
+    await _cubes.manager.placeCards(cubeCards);
+    await this.bga.gameui.wait(500);
+
+    if (techniqueCard) {
+      await _techniques.manager.placeCard(techniqueCard);
+    }
   }
 }
