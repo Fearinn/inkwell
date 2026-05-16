@@ -38,7 +38,7 @@ class Inkwells
                     "refillInkwell",
                     "",
                     [
-                        "cubeCards" => $cubeCards,
+                        "cards" => $cubeCards,
                     ]
                 );
 
@@ -50,6 +50,18 @@ class Inkwells
             }
 
             $shape = $INKWELL["shape"];
+            $techniqueCard = $shape === "diamond"
+                ? $this->Techniques->pickCardForLocation("deck", "board", $inkwellId) : null;
+
+            if ($techniqueCard) {
+                $this->bga->notify->all(
+                    "refillTechnique",
+                    "",
+                    [
+                        "card" => $techniqueCard,
+                    ]
+                );
+            }
 
             $cubeCards = $this->Cubes->pickCardsForLocation(
                 $INKWELL["cubeAmount"],
@@ -58,18 +70,24 @@ class Inkwells
                 $inkwellId
             );
 
-            $techniqueCard = $shape === "diamond"
-                ? $this->Techniques->pickCardForLocation("deck", "board", $inkwellId) : null;
-
             $this->bga->notify->all(
                 "refillInkwell",
                 "",
                 [
-                    "cubeCards" => $cubeCards,
-                    "techniqueCard" => $techniqueCard,
+                    "cards" => $cubeCards,
                 ]
             );
         }
+
+        $round = $this->bga->globals->inc(gRound, 1);
+
+        $this->bga->notify->all(
+            "advanceAbbot",
+            clienttranslate('The mat is refilled. The Abbot advances a space.'),
+            [
+                "round" => $round,
+            ]
+        );
     }
 
     public function take(int $playerId, int $inkwellId): void

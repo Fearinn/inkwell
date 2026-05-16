@@ -408,13 +408,17 @@ class State {
         await manager.placeCard(card);
     }
     async notif_refillInkwell(notif) {
-        const { cubeCards, techniqueCard } = notif;
-        const { _cubes, _techniques } = this.game;
-        await _cubes.manager.placeCards(cubeCards);
+        const { cards } = notif;
+        await this.game._cubes.manager.placeCards(cards);
         await this.bga.gameui.wait(500);
-        if (techniqueCard) {
-            await _techniques.manager.placeCard(techniqueCard);
-        }
+    }
+    async notif_refillTechnique(notif) {
+        const { card } = notif;
+        await this.game._techniques.manager.placeCard(card);
+    }
+    async notif_advanceAbbot(notif) {
+        const { round } = notif;
+        this.game._abbot.manager.placeCard({ slotId: round });
     }
 }
 

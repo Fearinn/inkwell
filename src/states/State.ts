@@ -1,6 +1,6 @@
 import { CubeCard } from "../components/cubes/Cubes";
 import { TechniqueCard } from "../components/techniques/Techniques";
-import { Game } from "../inkwell";
+import { Game, InkGamedatas } from "../inkwell";
 
 export class State<T = any> {
   protected readonly game: Game;
@@ -34,17 +34,25 @@ export class State<T = any> {
   }
 
   public async notif_refillInkwell(notif: {
-    cubeCards: CubeCard[];
-    techniqueCard?: TechniqueCard;
+    cards: CubeCard[];
   }): Promise<void> {
-    const { cubeCards, techniqueCard } = notif;
-    const { _cubes, _techniques } = this.game;
+    const { cards } = notif;
 
-    await _cubes.manager.placeCards(cubeCards);
+    await this.game._cubes.manager.placeCards(cards);
     await this.bga.gameui.wait(500);
+  }
 
-    if (techniqueCard) {
-      await _techniques.manager.placeCard(techniqueCard);
-    }
+  public async notif_refillTechnique(notif: {
+    card: TechniqueCard;
+  }): Promise<void> {
+    const { card } = notif;
+    await this.game._techniques.manager.placeCard(card);
+  }
+
+  public async notif_advanceAbbot(notif: {
+    round: InkGamedatas["round"];
+  }): Promise<void> {
+    const { round } = notif;
+    this.game._abbot.manager.placeCard({ slotId: round });
   }
 }
