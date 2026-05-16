@@ -1674,18 +1674,18 @@
   clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 .ink_cubeBoard [data-slot-id="1"] {
-  top: 48.3%;
-  left: 65.5%;
+  top: 48.5%;
+  left: 65.2%;
   rotate: 19.7deg;
 }
 .ink_cubeBoard [data-slot-id="2"] {
-  top: 30%;
-  left: 60.9%;
+  top: 29.7%;
+  left: 61.1%;
   rotate: -49deg;
 }
 .ink_cubeBoard [data-slot-id="3"] {
-  top: 41%;
-  left: 48.9%;
+  top: 41.6%;
+  left: 49.2%;
   rotate: -28.5deg;
 }
 .ink_cubeBoard [data-slot-id="4"] {
@@ -1717,13 +1717,13 @@
   left: 48.6%;
 }
 .ink_cubeBoard [data-slot-id="11"] {
-  top: 33.9%;
-  left: 29%;
+  top: 34.2%;
+  left: 28.2%;
   rotate: 47deg;
 }
 .ink_cubeBoard [data-slot-id="12"] {
-  top: 42%;
-  left: 25%;
+  top: 42.4%;
+  left: 24.5%;
   rotate: 27deg;
 }
 .ink_cubeBoard [data-slot-id="13"] {
@@ -1737,13 +1737,13 @@
   rotate: -15.5deg;
 }
 .ink_cubeBoard [data-slot-id="15"] {
-  top: 68.8%;
-  left: 33%;
+  top: 68.3%;
+  left: 33.2%;
   rotate: -34deg;
 }
 .ink_cubeBoard [data-slot-id="16"] {
-  top: 75%;
-  left: 41%;
+  top: 74%;
+  left: 41.2%;
   rotate: -52deg;
 }
 
