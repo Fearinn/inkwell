@@ -33,6 +33,7 @@ class TakeInkwell extends GameState
 
     public function onEnteringState(): void
     {
+        $this->Inkwells->refill();
         $this->game->undoSavepoint();
     }
 

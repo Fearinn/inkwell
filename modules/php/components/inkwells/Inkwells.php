@@ -25,8 +25,30 @@ class Inkwells
         $this->Techniques = new Techniques($this->game);
     }
 
+    private function mustRefill(): bool
+    {
+        $inkwellIds = $this->getNonEmptyIds();
+
+        return !array_all(
+            ["diamond", "circle", "star"],
+            function ($shape) use ($inkwellIds) {
+                return array_any(
+                    $inkwellIds,
+                    function ($inkwellId) use ($shape) {
+                        $INKWELL = $this->INKWELLS[$inkwellId];
+                        return $shape === $INKWELL["shape"];
+                    }
+                );
+            }
+        );
+    }
+
     public function refill(): void
     {
+        if (!$this->mustRefill()) {
+            return;
+        }
+
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
             if (
                 $this->Cubes->countCardsInLocation("board", $inkwellId) > 0
@@ -83,7 +105,7 @@ class Inkwells
 
         $this->bga->notify->all(
             "advanceAbbot",
-            clienttranslate('The mat is refilled. The Abbot advances a space.'),
+            clienttranslate('The mat is refilled and the Abbot advances a space.'),
             [
                 "round" => $round,
             ]
