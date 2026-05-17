@@ -66,21 +66,6 @@ class Cubes extends Cards
         }
     }
 
-    public function moveByColorId(
-        int $nbr,
-        int $colorId,
-        string $fromLocation,
-        string $toLocation,
-        ?int $fromLocationArg,
-        ?int $toLocationArg
-    ): array {
-        $cardIds = $this->game->getObjectListFromDB("SELECT card_id FROM `cube`
-        WHERE card_location='{$fromLocation}' AND card_location_arg={$fromLocationArg} AND card_type_arg={$colorId} 
-        LIMIT {$nbr}");
-
-        return $this->moveCards($cardIds, $toLocation, $toLocationArg);
-    }
-
     public function place(
         int $playerId,
         int $cardId,
@@ -119,10 +104,9 @@ class Cubes extends Cards
         }
 
         $Pages = new Pages($this->game);
-        $pageCard = $Pages->getStrayCard("hand", $playerId);
-        $pageId = (int) $pageCard["type_arg"];
+        $PAGE = $Pages->getPage($playerId);
+        $SPACES = $PAGE["spaces"];
 
-        $SPACES = $Pages->PAGES[$pageId]["spaces"];
         if (!array_key_exists($spaceId, $SPACES)) {
             return false;
         }
@@ -185,6 +169,54 @@ class Cubes extends Cards
         if (!$this->isValidSpace($playerId, $cardId, $spaceId)) {
             throw new UserException(cErrorMessage . "(code 3)");
         }
+    }
+
+    public function getByIllustrations(int $playerId): array
+    {
+        $Pages = new Pages($this->game);
+        $PAGE = $Pages->getPage($playerId);
+        $SPACES = $PAGE["spaces"];
+
+        $cards = $this->getCardsInLocation("page", $playerId);
+        $cardsByIllustrations = [];
+
+        foreach ($cards as $card) {
+            $spaceId = $card["spaceId"];
+            $SPACE = $SPACES[$spaceId];
+            $illustrationId = $SPACE["illustrationId"];
+
+            if ($illustrationId === 0) {
+                continue;
+            }
+
+            if (!array_key_exists($illustrationId, $cardsByIllustrations)) {
+                $cardsByIllustrations[$illustrationId] = 0;
+            }
+
+            $cardsByIllustrations[$illustrationId]++;
+        }
+
+        return $cardsByIllustrations;
+    }
+
+    private function getMultiplierColorId(int $playerId): int
+    {
+        return (int) $this->game->getUniqueValueFromDB("SELECT `card_type_arg` FROM `{$this->dbTable}`
+        WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`=1");
+    }
+
+    private function countByColorId(
+        int $colorId,
+        string $fromLocation,
+        ?int $fromLocationArg,
+    ): int {
+        return (int) $this->game->getUniqueValueFromDB("SELECT COUNT(card_id) FROM `{$this->dbTable}`
+        WHERE `card_location`='{$fromLocation}' AND `card_location_arg`={$fromLocationArg} AND (`card_type_arg`={$colorId} OR `card_type_arg`=6)");
+    }
+
+    public function countForMultiplier(int $playerId): int {
+        $colorId = $this->getMultiplierColorId($playerId);
+        return $this->countByColorId($colorId, "page", $playerId);
     }
 
     public function getPublic(

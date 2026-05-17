@@ -181,4 +181,10 @@ class Game extends \Bga\GameFramework\Table
         $Inkwells = new Inkwells($this);
         $Inkwells->refill();
     }
+
+    public function debug_turnPage(int $playerId): void
+    {
+        $Pages = new Pages($this);
+        $Pages->turn($playerId);
+    }
 }

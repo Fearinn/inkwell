@@ -1235,19 +1235,19 @@ $PAGES = [
 
 $_pages = [];
 
-foreach ($PAGES as $pageId => $page) {
-    $spaces = [
+foreach ($PAGES as $pageId => $PAGE) {
+    $SPACES = [
         1 => [
             "type" => "multiplier",
-            "colorId" => $page["multiplierColorId"],
+            "colorId" => $PAGE["multiplierColorId"],
             "illustrationId" => 0,
         ],
     ];
 
     $spaceId = 2;
 
-    for ($i = 1; $i <= $page["standaloneAmount"]; $i++) {
-        $spaces[$spaceId] = [
+    for ($i = 1; $i <= $PAGE["standaloneAmount"]; $i++) {
+        $SPACES[$spaceId] = [
             "type" => "standalone",
             "colorId" => 0,
             "illustrationId" => 0,
@@ -1255,23 +1255,29 @@ foreach ($PAGES as $pageId => $page) {
         $spaceId++;
     }
 
-    foreach ($page["illustrations"] as $illustrationId => $illustration) {
-        foreach ($illustration["cost"] as $colorId => $amount) {
+    foreach ($PAGE["illustrations"] as $illustrationId => $ILLUSTRATION) {
+        $totalCost = 0;
+
+        foreach ($ILLUSTRATION["cost"] as $colorId => $amount) {
+            $totalCost += $amount;
+
             for ($i = 1; $i <= $amount; $i++) {
-                $spaces[$spaceId] = [
+                $SPACES[$spaceId] = [
                     "type" => "illustration",
                     "colorId" => $colorId,
                     "illustrationId" => $illustrationId,
                 ];
                 $spaceId++;
             }
+
+            $ILLUSTRATION["totalCost"] = $totalCost;
         }
     }
 
-    $page["id"] = $pageId;
-    $page["level"] = ($pageId - 1) % 3 + 1;
-    $page["spaces"] = $spaces;
-    $_pages[$pageId] = $page;
+    $PAGE["id"] = $pageId;
+    $PAGE["level"] = ($pageId - 1) % 3 + 1;
+    $PAGE["spaces"] = $SPACES;
+    $_pages[$pageId] = $PAGE;
 }
 
 $this->PAGES = $_pages;

@@ -4,6 +4,7 @@ namespace Bga\Games\Inkwell\components\pages;
 
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
+use Bga\Games\Inkwell\components\cubes\Cubes;
 
 class Pages extends Cards
 {
@@ -57,9 +58,86 @@ class Pages extends Cards
 
     public function getPage(int $playerId): array
     {
-        $card = $this->getStrayCard("page", $playerId);
+        $card = $this->getStrayCard("hand", $playerId);
         $pageId = (int) $card["type_arg"];
         return $this->PAGES[$pageId];
+    }
+
+    private function scoreIllustrations(int $playerId): int
+    {
+        $points = 0;
+
+        $PAGE = $this->getPage($playerId);
+        $ILLUSTRATIONS = $PAGE["illustrations"];
+
+        $Cubes = new Cubes($this->game);
+        $cubesByIllustrations = $Cubes->getByIllustrations($playerId);
+
+        foreach ($ILLUSTRATIONS as $illustrationId => $ILLUSTRATION) {
+            if (!array_key_exists($illustrationId, $cubesByIllustrations)) {
+                continue;
+            }
+
+            $cards = $cubesByIllustrations[$illustrationId];
+
+            if ($ILLUSTRATION["totalCost"] > count($cards)) {
+                continue;
+            }
+
+            $points += $ILLUSTRATION["points"];
+        }
+
+        $this->bga->notify->all(
+            "scoreIllustrations",
+            clienttranslate('${player_name} scores ${points} point(s) from illustrations'),
+            [
+                "playerId" => $playerId,
+                "points" => $points,
+            ]
+        );
+
+        $this->bga->playerScore->inc($playerId, $points);
+        return $points;
+    }
+
+    private function scoreMultiplier(int $playerId): int
+    {
+        $Cubes = new Cubes($this->game);
+        $points = $Cubes->countForMultiplier($playerId);
+
+        $this->bga->notify->all(
+            "scoreMultiplier",
+            clienttranslate('${player_name} scores ${points} point(s) from his page multiplier'),
+            [
+                "playerId" => $playerId,
+                "points" => $points,
+            ]
+        );
+
+        $this->bga->playerScore->inc($playerId, $points);
+        return $points;
+    }
+
+    public function turn(int $playerId): void
+    {
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} turns his page'),
+            [
+                "playerId" => $playerId,
+            ]
+        );
+
+        $this->scoreIllustrations($playerId);
+        $this->scoreMultiplier($playerId);
+
+        $this->bga->notify->all(
+            "turnPage",
+            "",
+            [
+                "playerId" => $playerId,
+            ]
+        );
     }
 
     public function getGamedatatas(): array
