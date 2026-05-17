@@ -121,14 +121,6 @@ class Pages extends Cards
 
     public function turn(int $playerId): void
     {
-        $this->bga->notify->all(
-            "message",
-            clienttranslate('${player_name} turns his page'),
-            [
-                "playerId" => $playerId,
-            ]
-        );
-
         $points = $this->scoreIllustrations($playerId) + $this->scoreMultiplier($playerId);
 
         $this->bga->notify->all(
@@ -142,13 +134,17 @@ class Pages extends Cards
 
         $Cubes = new Cubes($this->game);
         $Cubes->clearPage($playerId);
-        $card = $this->moveStrayCard("hand", "box", $playerId, $playerId);
+
+        $PAGE = $this->getPage($playerId);
+        $card = $this->getStrayCard("hand", $playerId);
 
         $this->bga->notify->all(
             "turnPage",
-            "",
+            clienttranslate('${player_name} turns his page (${pageLabel})'),
             [
+                "i18n" => ["pageLabel"],
                 "playerId" => $playerId,
+                "pageLabel" => $PAGE["label"],
                 "card" => $card,
             ]
         );

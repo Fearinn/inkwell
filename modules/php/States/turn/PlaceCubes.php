@@ -34,7 +34,7 @@ class PlaceCubes extends GameState
     {
         if ($args["_no_notify"]) {
             $this->game->activeNextPlayer();
-            return TakeInkwell::class;
+            return PlayerTurn::class;
         }
     }
 
@@ -67,7 +67,7 @@ class PlaceCubes extends GameState
     {
         $this->game->checkPossibleAction("actUndoTurn");
         $this->game->undoRestorePoint();
-        return TakeInkwell::class;
+        return PlayerTurn::class;
     }
 
     public function zombie(int $playerId): string

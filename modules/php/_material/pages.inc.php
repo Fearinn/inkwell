@@ -282,7 +282,7 @@ $PAGES = [
     ],
     4 => [
         "type" => 2,
-        "label" => clienttranslate("God Forms The Wolrd"),
+        "label" => clienttranslate("God Forms The World"),
         "sourceLabel" => clienttranslate("The Crusader Bible"),
         "multiplierColorId" => 0,
         "standaloneAmount" => 3,

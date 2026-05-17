@@ -10,12 +10,14 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
+use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
-class TakeInkwell extends GameState
+class PlayerTurn extends GameState
 {
     protected readonly Inkwells $Inkwells;
+    protected readonly Pages $Pages;
 
     function __construct(
         protected Game $game,
@@ -24,16 +26,23 @@ class TakeInkwell extends GameState
             $game,
             id: 5,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} must take an inkwell'),
-            descriptionMyTurn: clienttranslate('${you} must take an inkwell'),
+            description: clienttranslate('${actplayer} must take an inkwell or turn his page'),
+            descriptionMyTurn: clienttranslate('${you} must take an inkwell or turn your page'),
         );
 
         $this->Inkwells = new Inkwells($this->game);
+        $this->Pages = new Pages($this->game);
     }
 
-    public function onEnteringState(): void
+    public function onEnteringState(int $activePlayerId, array $args): void
     {
         $this->Inkwells->refill();
+
+        if (!$args["selectableInkwellsIds"]) {
+            $this->actTurnPage($activePlayerId);
+            return;
+        }
+
         $this->game->undoSavepoint();
     }
 
@@ -60,6 +69,13 @@ class TakeInkwell extends GameState
 
         $this->Inkwells->take($activePlayerId, $inkwellId);
         return PlaceCubes::class;
+    }
+
+    #[PossibleAction]
+    public function actTurnPage(int $activePlayerId): string
+    {
+        $this->Pages->turn($activePlayerId);
+        return ChoosePage::class;
     }
 
     public function zombie(int $playerId, array $args): string

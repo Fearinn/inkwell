@@ -24,7 +24,7 @@ import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
 import { PlaceCubes } from "./states/turn/PlaceCubes";
-import { TakeInkwell } from "./states/turn/TakeInkwell";
+import { PlayerTurn } from "./states/turn/PlayerTurn";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -164,7 +164,7 @@ export class Game {
       Setup: new Setup(this),
       ChooseSide: new ChooseSide(this),
       SetupCubes: new SetupCubes(this),
-      TakeInkwell: new TakeInkwell(this),
+      PlayerTurn: new PlayerTurn(this),
       PlaceCubes: new PlaceCubes(this),
     };
 
@@ -261,6 +261,12 @@ export class Game {
     } catch (error) {
       console.error(error);
     }
+
+    Object.keys(args).forEach((key) => {
+      if (key.includes("Label")) {
+        args[key] = `<span style="font-weight: bold;">${_(args[key])}</span>`;
+      }
+    });
 
     return { log, args };
   }

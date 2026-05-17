@@ -3,7 +3,7 @@ import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { State } from "../State";
 
-export class TakeInkwell extends State<Args> {
+export class PlayerTurn extends State<Args> {
   constructor(game: Game) {
     super(game);
   }
@@ -44,6 +44,18 @@ export class TakeInkwell extends State<Args> {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+
+    this.game.addButton(
+      () => {
+        this.game.performAction("actTurnPage");
+      },
+      {
+        text: _("turn page"),
+        confirm: () => {
+          return _("You'll score your page as it is");
+        },
+      },
+    );
   }
 
   public async notif_takeInkwell(notif: {

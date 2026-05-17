@@ -744,7 +744,7 @@ class PlaceCubes extends Undo {
     }
 }
 
-class TakeInkwell extends State {
+class PlayerTurn extends State {
     constructor(game) {
         super(game);
     }
@@ -775,6 +775,14 @@ class TakeInkwell extends State {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+        this.game.addButton(() => {
+            this.game.performAction("actTurnPage");
+        }, {
+            text: _("turn page"),
+            confirm: () => {
+                return _("You'll score your page as it is");
+            },
+        });
     }
     async notif_takeInkwell(notif) {
         const { playerId, cards } = notif;
@@ -887,7 +895,7 @@ class Game {
             Setup: new Setup(this),
             ChooseSide: new ChooseSide(this),
             SetupCubes: new SetupCubes(this),
-            TakeInkwell: new TakeInkwell(this),
+            PlayerTurn: new PlayerTurn(this),
             PlaceCubes: new PlaceCubes(this),
         };
         for (const stateName in states) {
@@ -936,6 +944,11 @@ class Game {
         catch (error) {
             console.error(error);
         }
+        Object.keys(args).forEach((key) => {
+            if (key.includes("Label")) {
+                args[key] = `<span style="font-weight: bold;">${_(args[key])}</span>`;
+            }
+        });
         return { log, args };
     }
 }
