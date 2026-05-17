@@ -133,8 +133,8 @@ class Cubes extends Cards {
                 });
                 cubeElements.forEach((cubeElement) => {
                     let scale = 1 - 0.05 * cardCount;
-                    if (scale < 0.70) {
-                        scale = 0.70;
+                    if (scale < 0.7) {
+                        scale = 0.7;
                     }
                     cubeElement.style.zoom = `${scale}`;
                 });
@@ -219,7 +219,6 @@ class Pages extends Cards {
                 element.insertAdjacentHTML("beforeend", 
                 /* html */
                 `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-page-id="${pageId}">${spacesHTML}</div>`);
-                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
             },
             setupFrontDiv: ({ type_arg: pageId }, element) => {
                 if (!pageId) {
@@ -230,6 +229,7 @@ class Pages extends Cards {
                     pageLabel: _(label),
                     sourceLabel: _(sourceLabel),
                 }), "");
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
             },
             setupBackDiv: ({ type }, element) => {
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
@@ -419,6 +419,28 @@ class State {
     async notif_advanceAbbot(notif) {
         const { round } = notif;
         this.game._abbot.manager.placeCard({ slotId: round });
+    }
+    async notif_clearPage(notif) {
+        const { playerId } = notif;
+        const { manager, stocks } = this.game._cubes;
+        const page = stocks.pages[playerId];
+        const cards = page.getCards();
+        cards.forEach((card) => {
+            manager.removeCard(card, {
+                slideTo: document.getElementById("player_boards"),
+            });
+        });
+        await this.bga.gameui.wait(500);
+    }
+    async notif_scorePage(notif) {
+        const { playerId, points } = notif;
+        this.bga.gameui.displayScoring(`ink_pageHand-${playerId}`, "000000", points);
+        await this.bga.gameui.wait(500);
+    }
+    async notif_turnPage(notif) {
+        const { card } = notif;
+        this.game._pages.manager.flipCard(card);
+        await this.bga.gameui.wait(500);
     }
 }
 

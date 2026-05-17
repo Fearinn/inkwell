@@ -1,4 +1,6 @@
 import { CubeCard } from "../components/cubes/Cubes";
+import { Pages } from "../components/exports";
+import { PageCard } from "../components/pages/Pages";
 import { TechniqueCard } from "../components/techniques/Techniques";
 import { Game, InkGamedatas } from "../inkwell";
 
@@ -54,5 +56,40 @@ export class State<T = any> {
   }): Promise<void> {
     const { round } = notif;
     this.game._abbot.manager.placeCard({ slotId: round });
+  }
+
+  public async notif_clearPage(notif: { playerId: number }): Promise<void> {
+    const { playerId } = notif;
+    const { manager, stocks } = this.game._cubes;
+
+    const page = stocks.pages[playerId];
+    const cards = page.getCards();
+
+    cards.forEach((card) => {
+      manager.removeCard(card, {
+        slideTo: document.getElementById("player_boards"),
+      });
+    });
+
+    await this.bga.gameui.wait(500);
+  }
+
+  public async notif_scorePage(notif: {
+    playerId: number;
+    points: number;
+  }): Promise<void> {
+    const { playerId, points } = notif;
+    this.bga.gameui.displayScoring(
+      `ink_pageHand-${playerId}`,
+      "000000",
+      points,
+    );
+    await this.bga.gameui.wait(500);
+  }
+
+  public async notif_turnPage(notif: { card: PageCard }): Promise<void> {
+    const { card } = notif;
+    this.game._pages.manager.flipCard(card);
+    await this.bga.gameui.wait(500);
   }
 }

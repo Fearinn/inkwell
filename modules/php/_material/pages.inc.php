@@ -1270,7 +1270,7 @@ foreach ($PAGES as $pageId => $PAGE) {
                 $spaceId++;
             }
 
-            $ILLUSTRATION["totalCost"] = $totalCost;
+            $PAGE["illustrations"][$illustrationId]["totalCost"] = $totalCost;
         }
     }
 

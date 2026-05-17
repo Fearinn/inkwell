@@ -171,14 +171,14 @@ class Cubes extends Cards
         }
     }
 
-    public function getByIllustrations(int $playerId): array
+    public function countByIllustrations(int $playerId): array
     {
         $Pages = new Pages($this->game);
         $PAGE = $Pages->getPage($playerId);
         $SPACES = $PAGE["spaces"];
 
         $cards = $this->getCardsInLocation("page", $playerId);
-        $cardsByIllustrations = [];
+        $counts = [];
 
         foreach ($cards as $card) {
             $spaceId = $card["spaceId"];
@@ -189,14 +189,14 @@ class Cubes extends Cards
                 continue;
             }
 
-            if (!array_key_exists($illustrationId, $cardsByIllustrations)) {
-                $cardsByIllustrations[$illustrationId] = 0;
+            if (!array_key_exists($illustrationId, $counts)) {
+                $counts[$illustrationId] = 0;
             }
 
-            $cardsByIllustrations[$illustrationId]++;
+            $counts[$illustrationId]++;
         }
 
-        return $cardsByIllustrations;
+        return $counts;
     }
 
     private function getMultiplierColorId(int $playerId): int
@@ -214,9 +214,30 @@ class Cubes extends Cards
         WHERE `card_location`='{$fromLocation}' AND `card_location_arg`={$fromLocationArg} AND (`card_type_arg`={$colorId} OR `card_type_arg`=6)");
     }
 
-    public function countForMultiplier(int $playerId): int {
+    public function countForMultiplier(int $playerId): int
+    {
         $colorId = $this->getMultiplierColorId($playerId);
         return $this->countByColorId($colorId, "page", $playerId);
+    }
+
+    public function clearPage(int $playerId): void
+    {
+        $cards = $this->getCardsInLocation("page", $playerId, true);
+
+        foreach ($cards as $cardId => $card) {
+            $location = $card["type_arg"] === 6 ? "gold" : "deck";
+            $this->moveCard($cardId, $location);
+        }
+
+        $this->bga->notify->all(
+            "clearPage",
+            "",
+            [
+                "playerId" => $playerId,
+            ]
+        );
+
+        $this->deck->shuffle("deck");
     }
 
     public function getPublic(

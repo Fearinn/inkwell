@@ -45,8 +45,6 @@ export class Pages extends Cards {
           /* html */
           `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-page-id="${pageId}">${spacesHTML}</div>`,
         );
-
-        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
       },
       setupFrontDiv: ({ type_arg: pageId }, element) => {
         if (!pageId) {
@@ -66,6 +64,8 @@ export class Pages extends Cards {
           ),
           "",
         );
+
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
       },
       setupBackDiv: ({ type }, element) => {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
@@ -117,7 +117,7 @@ export interface _pages<T = PageCard> {
   };
 }
 
-interface PAGE {
+export interface PAGE {
   type: 1 | 2 | 3 | 4 | 5 | 6;
   level: 1 | 2 | 3;
   label: string;
@@ -125,7 +125,7 @@ interface PAGE {
   spaces: Record<number, SPACE>;
 }
 
-interface PageCard extends Omit<Card, "type"> {
+export interface PageCard extends Omit<Card, "type"> {
   type: PAGE["type"];
   location: "hand" | "deck-1" | "deck-2" | "deck-3";
 }

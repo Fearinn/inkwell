@@ -71,16 +71,16 @@ class Pages extends Cards
         $ILLUSTRATIONS = $PAGE["illustrations"];
 
         $Cubes = new Cubes($this->game);
-        $cubesByIllustrations = $Cubes->getByIllustrations($playerId);
+        $counts = $Cubes->countByIllustrations($playerId);
 
         foreach ($ILLUSTRATIONS as $illustrationId => $ILLUSTRATION) {
-            if (!array_key_exists($illustrationId, $cubesByIllustrations)) {
+            if (!array_key_exists($illustrationId, $counts)) {
                 continue;
             }
 
-            $cards = $cubesByIllustrations[$illustrationId];
+            $count = $counts[$illustrationId];
 
-            if ($ILLUSTRATION["totalCost"] > count($cards)) {
+            if ($ILLUSTRATION["totalCost"] > $count) {
                 continue;
             }
 
@@ -118,6 +118,7 @@ class Pages extends Cards
         return $points;
     }
 
+
     public function turn(int $playerId): void
     {
         $this->bga->notify->all(
@@ -128,14 +129,27 @@ class Pages extends Cards
             ]
         );
 
-        $this->scoreIllustrations($playerId);
-        $this->scoreMultiplier($playerId);
+        $points = $this->scoreIllustrations($playerId) + $this->scoreMultiplier($playerId);
+
+        $this->bga->notify->all(
+            "scorePage",
+            "",
+            [
+                "playerId" => $playerId,
+                "points" => $points,
+            ]
+        );
+
+        $Cubes = new Cubes($this->game);
+        $Cubes->clearPage($playerId);
+        $card = $this->moveStrayCard("hand", "box", $playerId, $playerId);
 
         $this->bga->notify->all(
             "turnPage",
             "",
             [
                 "playerId" => $playerId,
+                "card" => $card,
             ]
         );
     }
