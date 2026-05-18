@@ -5,6 +5,7 @@ namespace Bga\Games\Inkwell\components\pages;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\workspaces\Workspaces;
 
 class Pages extends Cards
 {
@@ -131,6 +132,9 @@ class Pages extends Cards
                 "points" => $points,
             ]
         );
+
+        $Workspaces = new Workspaces($this->game);
+        $Workspaces->score($playerId);
 
         $Cubes = new Cubes($this->game);
         $Cubes->clearPage($playerId);

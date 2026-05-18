@@ -8,11 +8,13 @@ use Bga\GameFramework\Actions\Types\StringParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
+use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 
 class ChooseSide extends GameState
 {
+    protected readonly Workspaces $Workspaces;
+
     function __construct(
         protected Game $game,
     ) {
@@ -23,12 +25,16 @@ class ChooseSide extends GameState
             description: clienttranslate('Other player(s) must set up'),
             descriptionMyTurn: clienttranslate('You must choose a side (A or B) for your workspace'),
         );
+
+        $this->Workspaces = new Workspaces($this->game);
     }
 
     public function getArgs(int $currentPlayerId): array
     {
+        $workspaceSide = $this->Workspaces->getWorkspaceSide($currentPlayerId);
+
         return [
-            "workspaceSide" => $this->game->getWorkspaceSide($currentPlayerId),
+            "workspaceSide" => $workspaceSide,
         ];
     }
 

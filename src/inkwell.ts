@@ -253,6 +253,19 @@ export class Game {
     document.getElementById("ink_undoActions").innerHTML = "";
   }
 
+  public async displayScoring(
+    elementId: string,
+    playerId: number,
+    score: number,
+  ): Promise<void> {
+    this.bga.gameui.displayScoring(
+      elementId,
+      this.bga.players.getPlayer(playerId).color,
+      score,
+    );
+    await this.bga.gameui.wait(500);
+  }
+
   public bgaFormatText(
     log: string,
     args: Record<string, any>,

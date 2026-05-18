@@ -434,8 +434,11 @@ class State {
     }
     async notif_scorePage(notif) {
         const { playerId, points } = notif;
-        this.bga.gameui.displayScoring(`ink_pageHand-${playerId}`, "000000", points);
-        await this.bga.gameui.wait(500);
+        await this.game.displayScoring(`ink_pageHand-${playerId}`, playerId, points);
+    }
+    async notif_scoreWorkspace(notif) {
+        const { playerId, points } = notif;
+        await this.game.displayScoring(`ink_workspaceHand-${playerId}`, playerId, points);
     }
     async notif_turnPage(notif) {
         const { card } = notif;
@@ -937,6 +940,10 @@ class Game {
     }
     removeUndo() {
         document.getElementById("ink_undoActions").innerHTML = "";
+    }
+    async displayScoring(elementId, playerId, score) {
+        this.bga.gameui.displayScoring(elementId, this.bga.players.getPlayer(playerId).color, score);
+        await this.bga.gameui.wait(500);
     }
     bgaFormatText(log, args) {
         try {

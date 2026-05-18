@@ -79,12 +79,23 @@ export class State<T = any> {
     points: number;
   }): Promise<void> {
     const { playerId, points } = notif;
-    this.bga.gameui.displayScoring(
+    await this.game.displayScoring(
       `ink_pageHand-${playerId}`,
-      "000000",
+      playerId,
       points,
     );
-    await this.bga.gameui.wait(500);
+  }
+
+  public async notif_scoreWorkspace(notif: {
+    playerId: number;
+    points: number;
+  }): Promise<void> {
+    const { playerId, points } = notif;
+    await this.game.displayScoring(
+      `ink_workspaceHand-${playerId}`,
+      playerId,
+      points,
+    );
   }
 
   public async notif_turnPage(notif: { card: PageCard }): Promise<void> {

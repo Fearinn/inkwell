@@ -147,16 +147,6 @@ class Game extends \Bga\GameFramework\Table
         `player_name` `name`, `workspaceId`, `workspaceSide` FROM `player`");
     }
 
-    public function getWorkspaceId(int $playerId): int
-    {
-        return (int) $this->getUniqueValueFromDB("SELECT `workspaceId` FROM `player` WHERE `player_id`={$playerId}");
-    }
-
-    public function getWorkspaceSide(int $playerId): string
-    {
-        return (string) $this->getUniqueValueFromDB("SELECT `workspaceSide` FROM `player` WHERE `player_id`={$playerId}");
-    }
-
     public function checkPossibleAction(string $actionName): void
     {
         $this->gamestate->checkPossibleAction($actionName);

@@ -205,7 +205,7 @@ class Cubes extends Cards
         WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`=1");
     }
 
-    private function countByColorId(
+    public function countByColorId(
         int $colorId,
         string $fromLocation,
         ?int $fromLocationArg,
