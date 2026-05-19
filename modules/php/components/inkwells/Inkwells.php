@@ -5,6 +5,7 @@ namespace Bga\Games\Inkwell\components\inkwells;
 use Bga\GameFramework\Bga;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\techniques\Techniques;
+use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 
 class Inkwells
@@ -116,6 +117,7 @@ class Inkwells
     {
         $cards = $this->Cubes->moveAllCardsInLocation("board", "hand", $inkwellId, $playerId);
         $INKWELL = $this->INKWELLS[$inkwellId];
+        $inkwellShape = $INKWELL["shape"];
 
         $this->bga->notify->all(
             "takeInkwell",
@@ -127,6 +129,10 @@ class Inkwells
                 "cards" => $cards,
             ]
         );
+
+        $Workspaces = new Workspaces($this->game);
+        $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
+        $this->bga->globals->set(gLastInkwellShape, $inkwellShape);
 
         if ($INKWELL["shape"] === "diamond") {
             $this->Techniques->take($playerId, $inkwellId);

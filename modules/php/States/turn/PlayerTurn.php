@@ -74,6 +74,7 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actTurnPage(int $activePlayerId): string
     {
+        $this->bga->globals->set(gLastInkwellShape, null);
         $this->Pages->turn($activePlayerId);
         return ChoosePage::class;
     }

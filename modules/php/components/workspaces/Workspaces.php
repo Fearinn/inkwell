@@ -3,6 +3,7 @@
 namespace Bga\Games\Inkwell\components\workspaces;
 
 use Bga\GameFramework\Bga;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 
@@ -32,51 +33,79 @@ class Workspaces
         return (string) $this->game->getUniqueValueFromDB("SELECT `workspaceSide` FROM `player` WHERE `player_id`={$playerId}");
     }
 
+    private function notifyScore(int $playerId, int $points): void
+    {
+        if ($points === 0) {
+            return;
+        }
+
+        $this->bga->notify->all(
+            "scoreWorkspace",
+            clienttranslate('${player_name} scores ${points} point(s) from his workspace'),
+            [
+                "playerId" => $playerId,
+                "points" => $points,
+            ],
+        );
+
+        $this->bga->playerScore->inc($playerId, $points);
+    }
+
     public function score(int $playerId): int
     {
         $workspaceSide = $this->getWorkspaceSide($playerId);
 
-        if ($workspaceSide === "B") {
+        if ($workspaceSide === "A") {
             $workspaceId = $this->getWorkspaceId($playerId);
             $points = $this->Cubes->countByColorId($workspaceId, "page", $playerId);
         } else {
-            $points = $this->scoreSideB($playerId);
+            $points = $this->scoreLeastCommon($playerId);
         }
 
-        if ($points > 0) {
-            $this->bga->notify->all(
-                "scoreWorkspace",
-                clienttranslate('${player_name} scores ${points} point(s) from his workspace'),
-                [
-                    "playerId" => $playerId,
-                    "points" => $points,
-                ],
-            );
-
-            $this->bga->playerScore->inc($playerId, $points);
-        }
-
+        $this->notifyScore($playerId, $points);
         return $points;
-    }
-
-    private function scoreSideB(int $playerId): int
-    {
-        $workspaceId = $this->getWorkspaceId($playerId);
-
-        return match ($workspaceId) {
-            2 => $this->scoreLeastCommon($playerId),
-            default => 0,
-        };
     }
 
     private function scoreLeastCommon(int $playerId): int
     {
+        $workspaceId = $this->getWorkspaceId($playerId);
+        $workspaceSide = $this->getWorkspaceSide($playerId);
+
+        if ($workspaceId !== 2 || $workspaceSide !== "B") {
+            return 0;
+        }
+
         $counts = [];
 
         foreach ($this->COLORS as $colorId => $color) {
             $counts[] = $this->Cubes->countByColorId($colorId, "page", $playerId);
         }
 
-        return min($counts) * 2;
+        $points = min($counts) * 2;
+        $this->notifyScore($playerId, $points);
+        return $points;
+    }
+
+    public function scoreLastInkwell(int $playerId, string $inkwellShape): int
+    {
+        $workspaceId = $this->getWorkspaceId($playerId);
+        $workspaceSide = $this->getWorkspaceSide($playerId);
+
+        if ($workspaceId !== 3 || $workspaceSide !== "B") {
+            return 0;
+        }
+
+        $points = 0;
+        $lastInkwellShape = $this->bga->globals->get(gLastInkwellShape);
+
+        if (
+            $workspaceId === 3 &&
+            $lastInkwellShape && $lastInkwellShape !== $inkwellShape
+        ) {
+            $points = 1;
+            $this->notifyScore($playerId, $points);
+        }
+
+        return $points;;
     }
 }

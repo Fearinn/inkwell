@@ -24,6 +24,7 @@ use Bga\Games\Inkwell\States\setup\Setup;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
 define("gRound", "gRound");
+define("gLastInkwellShape", "gLastInkwellShape");
 
 class Game extends \Bga\GameFramework\Table
 {
