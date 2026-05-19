@@ -753,14 +753,17 @@ class PlayerTurn extends State {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
+        const playerId = this.bga.players.getCurrentPlayerId();
         if (!this.bga.players.isCurrentPlayerActive()) {
             return;
         }
         this.restoreButtons(args);
         const { selectableInkwellsIds } = args;
-        const { board } = this.game._cubes.stocks;
-        board.setSlotSelectionMode("single", selectableInkwellsIds);
-        board.onSlotSelectionChange = (selection, inkwellId) => {
+        const { _cubes, _pages, _workspaces } = this.game;
+        const { board: cubeBoard } = _cubes.stocks;
+        const pageHand = _pages.stocks.hands[playerId];
+        cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
+        cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
                 this.restoreButtons(args);
@@ -768,24 +771,39 @@ class PlayerTurn extends State {
             }
             this.game.addButton(() => {
                 this.game.performAction("actTakeInkwell", { inkwellId });
+            }, { text: _("take inkwell") });
+            pageHand.unselectAll(true);
+        };
+        pageHand.setSelectionMode("single");
+        pageHand.onSelectionChange = (selection, card) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            cubeBoard.unselectAllSlots();
+            pageHand.selectCard(card, true);
+            this.game.addButton(() => {
+                this.game.performAction("actTurnPage");
+            }, {
+                text: _("turn page"),
+                confirm: () => {
+                    return _("You'll score your page as it is");
+                },
             });
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
-        const { board } = this.game._cubes.stocks;
-        board.setSlotSelectionMode("none");
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const { _cubes, _pages, _workspaces } = this.game;
+        const { board: cubeBoard } = _cubes.stocks;
+        const pageHand = _pages.stocks.hands[playerId];
+        cubeBoard.setSelectionMode("none");
+        pageHand.setSelectionMode("none");
     }
     restoreButtons(args) {
         super.restoreButtons(args);
-        this.game.addButton(() => {
-            this.game.performAction("actTurnPage");
-        }, {
-            text: _("turn page"),
-            confirm: () => {
-                return _("You'll score your page as it is");
-            },
-        });
     }
     async notif_takeInkwell(notif) {
         const { playerId, cards } = notif;
