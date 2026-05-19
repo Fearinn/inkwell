@@ -1620,13 +1620,11 @@
   --cubeSize: 21px;
 }
 
-.ink_cubeBoard {
+.ink_cubePage {
   position: absolute !important;
-  height: 100%;
-  width: 100%;
-  pointer-events: none;
 }
-.ink_cubeBoard .ink_inkwell {
+
+.ink_inkwell {
   position: absolute;
   align-content: center;
   flex-wrap: wrap;
@@ -1634,20 +1632,27 @@
   transform: translate(-50%, -50%);
   pointer-events: auto;
 }
-.ink_cubeBoard .ink_inkwell::before {
+.ink_inkwell::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
 }
-.ink_cubeBoard .ink_inkwell-selectable {
+.ink_inkwell-selectable {
   cursor: pointer;
 }
-.ink_cubeBoard .ink_inkwell-selectable::before {
+.ink_inkwell-selectable::before {
   background-color: rgba(0, 128, 0, 0.5019607843);
 }
-.ink_cubeBoard .ink_inkwell-selected::before {
+.ink_inkwell-selected::before {
   background-color: rgba(138, 43, 226, 0.7490196078);
+}
+
+.ink_cubeBoard {
+  position: absolute !important;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
 }
 .ink_cubeBoard [data-shape=star] {
   aspect-ratio: 1;
@@ -1839,6 +1844,7 @@
   width: var(--techniqueWidth);
   transform: scale(1.5) translateY(-50%);
   z-index: 1;
+  pointer-events: none;
 }
 
 .ink_card {
@@ -1932,9 +1938,8 @@
 
 .ink_playerResources {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
-  justify-content: center;
 }
 
 :root {

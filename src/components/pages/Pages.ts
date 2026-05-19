@@ -18,6 +18,9 @@ export class Pages extends Cards {
       type: "ink_page",
       cardHeight: 361,
       cardWidth: 246,
+      selectableCardStyle: {
+        outlineColor: "darkorchid",
+      },
       isCardVisible: ({ type_arg: pageId }) => {
         return !!pageId;
       },

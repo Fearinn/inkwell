@@ -18,11 +18,12 @@ export class PlayerTurn extends State<Args> {
 
     this.restoreButtons(args);
 
-    const { selectableInkwellsIds } = args;
-
+    const { selectableInkwellsIds, mayDiscardTechnique } = args;
     const { _cubes, _pages, _workspaces } = this.game;
+
     const { board: cubeBoard } = _cubes.stocks;
     const pageHand = _pages.stocks.hands[playerId];
+    const workspaceHand = _workspaces.stocks.hands[playerId];
 
     cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
     cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
@@ -41,6 +42,7 @@ export class PlayerTurn extends State<Args> {
       );
 
       pageHand.unselectAll(true);
+      workspaceHand.unselectAll(true);
     };
 
     pageHand.setSelectionMode("single");
@@ -53,6 +55,7 @@ export class PlayerTurn extends State<Args> {
       }
 
       cubeBoard.unselectAllSlots();
+      workspaceHand.unselectAll(true);
       pageHand.selectCard(card, true);
 
       this.game.addButton(
@@ -67,18 +70,33 @@ export class PlayerTurn extends State<Args> {
         },
       );
     };
+
+    workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
+    workspaceHand.onCardClick = (card) => {
+      cubeBoard.unselectAllSlots();
+      pageHand.unselectAll();
+
+      this.bga.states.setClientState("DiscardTechnique", {
+        descriptionmyturn: _(
+          "${you} may discard a technique to score 3 point(s)",
+        ),
+      });
+    };
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-    const playerId = this.bga.players.getCurrentPlayerId();
 
+    const playerId = this.bga.players.getCurrentPlayerId();
     const { _cubes, _pages, _workspaces } = this.game;
+
     const { board: cubeBoard } = _cubes.stocks;
     const pageHand = _pages.stocks.hands[playerId];
+    const workspaceHand = _workspaces.stocks.hands[playerId];
 
     cubeBoard.setSelectionMode("none");
     pageHand.setSelectionMode("none");
+    workspaceHand.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {
@@ -106,4 +124,5 @@ export class PlayerTurn extends State<Args> {
 
 interface Args {
   selectableInkwellsIds: number[];
+  mayDiscardTechnique: boolean;
 }

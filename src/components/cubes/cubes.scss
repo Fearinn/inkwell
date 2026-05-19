@@ -2,41 +2,45 @@
   --cubeSize: 21px;
 }
 
+.ink_cubePage {
+  position: absolute !important;
+}
+
+.ink_inkwell {
+  position: absolute;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  &-selectable {
+    cursor: pointer;
+
+    &::before {
+      background-color: #00800080;
+    }
+  }
+
+  &-selected {
+    &::before {
+      background-color: #8a2be2bf;
+    }
+  }
+}
+
 .ink_cubeBoard {
   position: absolute !important;
   height: 100%;
   width: 100%;
   pointer-events: none;
-
-  .ink_inkwell {
-    position: absolute;
-    align-content: center;
-    flex-wrap: wrap;
-    gap: 4px;
-    transform: translate(-50%, -50%);
-    pointer-events: auto;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-    }
-
-    &-selectable {
-      cursor: pointer;
-
-      &::before {
-        background-color: #00800080;
-      }
-    }
-
-    &-selected {
-      &::before {
-        background-color: #8a2be2bf;
-      }
-    }
-  }
 
   [data-shape="star"] {
     aspect-ratio: 1;

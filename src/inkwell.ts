@@ -23,6 +23,7 @@ import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
+import { DiscardTechnique } from "./states/turn/DiscardTechnique";
 import { PlaceCubes } from "./states/turn/PlaceCubes";
 import { PlayerTurn } from "./states/turn/PlayerTurn";
 
@@ -166,6 +167,7 @@ export class Game {
       SetupCubes: new SetupCubes(this),
       PlayerTurn: new PlayerTurn(this),
       PlaceCubes: new PlaceCubes(this),
+      DiscardTechnique: new DiscardTechnique(this),
     };
 
     for (const stateName in states) {

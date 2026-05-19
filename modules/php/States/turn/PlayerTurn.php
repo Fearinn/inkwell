@@ -27,8 +27,8 @@ class PlayerTurn extends GameState
             $game,
             id: 5,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} must take an inkwell or turn his page'),
-            descriptionMyTurn: clienttranslate('${you} must take an inkwell or turn your page'),
+            description: clienttranslate('${actplayer} may take an inkwell or turn his page'),
+            descriptionMyTurn: clienttranslate('${you} may take an inkwell or turn your page'),
         );
 
         $this->Inkwells = new Inkwells($this->game);
@@ -53,6 +53,7 @@ class PlayerTurn extends GameState
 
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,
+            "mayDiscardTechnique" => true,
         ];
     }
 

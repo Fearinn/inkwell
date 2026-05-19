@@ -198,6 +198,9 @@ class Pages extends Cards {
             type: "ink_page",
             cardHeight: 361,
             cardWidth: 246,
+            selectableCardStyle: {
+                outlineColor: "darkorchid",
+            },
             isCardVisible: ({ type_arg: pageId }) => {
                 return !!pageId;
             },
@@ -684,6 +687,30 @@ class Undo extends State {
     }
 }
 
+class DiscardTechnique extends Undo {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const playerId = this.bga.players.getCurrentPlayerId();
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        const playerId = this.bga.players.getCurrentPlayerId();
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        this.game.addButton(() => {
+            this.bga.states.restoreServerGameState();
+        }, { text: _("cancel"), type: "alert" });
+    }
+}
+
 class PlaceCubes extends Undo {
     constructor(game) {
         super(game);
@@ -758,10 +785,11 @@ class PlayerTurn extends State {
             return;
         }
         this.restoreButtons(args);
-        const { selectableInkwellsIds } = args;
+        const { selectableInkwellsIds, mayDiscardTechnique } = args;
         const { _cubes, _pages, _workspaces } = this.game;
         const { board: cubeBoard } = _cubes.stocks;
         const pageHand = _pages.stocks.hands[playerId];
+        const workspaceHand = _workspaces.stocks.hands[playerId];
         cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
         cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
             this.bga.statusBar.removeActionButtons();
@@ -773,6 +801,7 @@ class PlayerTurn extends State {
                 this.game.performAction("actTakeInkwell", { inkwellId });
             }, { text: _("take inkwell") });
             pageHand.unselectAll(true);
+            workspaceHand.unselectAll(true);
         };
         pageHand.setSelectionMode("single");
         pageHand.onSelectionChange = (selection, card) => {
@@ -782,6 +811,7 @@ class PlayerTurn extends State {
                 return;
             }
             cubeBoard.unselectAllSlots();
+            workspaceHand.unselectAll(true);
             pageHand.selectCard(card, true);
             this.game.addButton(() => {
                 this.game.performAction("actTurnPage");
@@ -792,6 +822,14 @@ class PlayerTurn extends State {
                 },
             });
         };
+        workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
+        workspaceHand.onCardClick = (card) => {
+            cubeBoard.unselectAllSlots();
+            pageHand.unselectAll();
+            this.bga.states.setClientState("DiscardTechnique", {
+                descriptionmyturn: _("${you} may discard a technique to score 3 point(s)"),
+            });
+        };
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
@@ -799,8 +837,10 @@ class PlayerTurn extends State {
         const { _cubes, _pages, _workspaces } = this.game;
         const { board: cubeBoard } = _cubes.stocks;
         const pageHand = _pages.stocks.hands[playerId];
+        const workspaceHand = _workspaces.stocks.hands[playerId];
         cubeBoard.setSelectionMode("none");
         pageHand.setSelectionMode("none");
+        workspaceHand.setSelectionMode("none");
     }
     restoreButtons(args) {
         super.restoreButtons(args);
@@ -918,6 +958,7 @@ class Game {
             SetupCubes: new SetupCubes(this),
             PlayerTurn: new PlayerTurn(this),
             PlaceCubes: new PlaceCubes(this),
+            DiscardTechnique: new DiscardTechnique(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

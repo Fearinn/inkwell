@@ -1,0 +1,37 @@
+import { Game } from "../../inkwell";
+import { Undo } from "./Undo";
+
+export class DiscardTechnique extends Undo<Args> {
+  constructor(game: Game) {
+    super(game);
+  }
+
+  protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
+    super.onEnteringState(args, isCurrentPlayerActive);
+
+    if (!this.bga.players.isCurrentPlayerActive()) {
+      return;
+    }
+
+    this.restoreButtons(args);
+    const playerId = this.bga.players.getCurrentPlayerId();
+  }
+
+  protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    super.onLeavingState(args, isCurrentPlayerActive);
+    const playerId = this.bga.players.getCurrentPlayerId();
+  }
+
+  protected restoreButtons(args: Args): void {
+    super.restoreButtons(args);
+
+    this.game.addButton(
+      () => {
+        this.bga.states.restoreServerGameState();
+      },
+      { text: _("cancel"), type: "alert" },
+    );
+  }
+}
+
+interface Args {}

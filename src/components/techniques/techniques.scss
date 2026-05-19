@@ -50,4 +50,5 @@
   width: var(--techniqueWidth);
   transform: scale(1.5) translateY(-50%);
   z-index: 1;
+  pointer-events: none;
 }
