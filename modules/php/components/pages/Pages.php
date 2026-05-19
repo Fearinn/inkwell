@@ -85,12 +85,17 @@ class Pages extends Cards
                 continue;
             }
 
-            $points += $ILLUSTRATION["points"];
+            $illustrationPoints = $ILLUSTRATION["points"];
+
+            $Workspaces = new Workspaces($this->game);
+            $Workspaces->scoreUniqueValue($playerId, $illustrationId);
+
+            $points += $illustrationPoints;
         }
 
         $this->bga->notify->all(
-            "scoreIllustrations",
-            clienttranslate('${player_name} scores ${points} point(s) from illustrations'),
+            "message",
+            clienttranslate('${player_name} scores ${points} point(s) from a illustration'),
             [
                 "playerId" => $playerId,
                 "points" => $points,

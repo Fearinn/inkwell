@@ -98,14 +98,34 @@ class Workspaces
         $points = 0;
         $lastInkwellShape = $this->bga->globals->get(gLastInkwellShape);
 
-        if (
-            $workspaceId === 3 &&
-            $lastInkwellShape && $lastInkwellShape !== $inkwellShape
-        ) {
+        if ($lastInkwellShape && $lastInkwellShape !== $inkwellShape) {
             $points = 1;
             $this->notifyScore($playerId, $points);
         }
 
         return $points;;
+    }
+
+    public function scoreUniqueValue(int $playerId, int $illustrationId): int
+    {
+        $workspaceId = $this->getWorkspaceId($playerId);
+        $workspaceSide = $this->getWorkspaceSide($playerId);
+
+        if ($workspaceId !== 3 || $workspaceSide !== "B") {
+            return 0;
+        }
+
+        $points = 0;
+        $uniqueValues = $this->bga->globals->get(gUniqueValues, []);
+
+        if (!in_array($illustrationId, $uniqueValues)) {
+            $points = 4;
+            $this->notifyScore($playerId, $points);
+
+            $uniqueValues[] = $illustrationId;
+            $this->bga->globals->set(gUniqueValues, $uniqueValues);
+        }
+
+        return $points;
     }
 }
