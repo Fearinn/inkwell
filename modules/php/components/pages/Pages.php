@@ -104,7 +104,8 @@ class Pages extends Cards
     private function scoreMultiplier(int $playerId): int
     {
         $Cubes = new Cubes($this->game);
-        $points = $Cubes->countForMultiplier($playerId);
+        $colorId = $Cubes->getPageMultiplierId($playerId);
+        $points = $Cubes->countByColorId($colorId, true, "page", $playerId);
 
         $this->bga->notify->all(
             "scoreMultiplier",

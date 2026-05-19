@@ -199,7 +199,7 @@ class Cubes extends Cards
         return $counts;
     }
 
-    private function getMultiplierColorId(int $playerId): int
+    public function getPageMultiplierId(int $playerId): int
     {
         return (int) $this->game->getUniqueValueFromDB("SELECT `card_type_arg` FROM `{$this->dbTable}`
         WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`=1");
@@ -207,18 +207,18 @@ class Cubes extends Cards
 
     public function countByColorId(
         int $colorId,
+        bool $includeGold,
         string $fromLocation,
         ?int $fromLocationArg,
     ): int {
-        return (int) $this->game->getUniqueValueFromDB("SELECT COUNT(card_id) FROM `{$this->dbTable}`
-        WHERE `card_location`='{$fromLocation}' AND `card_location_arg`={$fromLocationArg} AND (`card_type_arg`={$colorId} OR `card_type_arg`=6)");
+        $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE `card_location`='{$fromLocation}' 
+        AND `card_location_arg`={$fromLocationArg} AND ";
+
+        $sql .= $includeGold ? "(`card_type_arg`={$colorId} OR `card_type_arg`=6)" : "`card_type_arg`={$colorId}";
+
+        return (int) $this->game->getUniqueValueFromDB($sql);
     }
 
-    public function countForMultiplier(int $playerId): int
-    {
-        $colorId = $this->getMultiplierColorId($playerId);
-        return $this->countByColorId($colorId, "page", $playerId);
-    }
 
     public function clearPage(int $playerId): void
     {
