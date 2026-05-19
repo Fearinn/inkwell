@@ -11,6 +11,7 @@ class Workspaces
     protected readonly Game $game;
     protected readonly Bga $bga;
     protected readonly Cubes $Cubes;
+    protected readonly array $COLORS;
 
     public function __construct(Game $game)
     {
@@ -18,6 +19,7 @@ class Workspaces
         $this->bga = $this->game->bga;
 
         $this->Cubes = new Cubes($this->game);
+        $this->COLORS = $this->game->COLORS;
     }
 
     public function getWorkspaceId(int $playerId): int
@@ -62,9 +64,19 @@ class Workspaces
         $workspaceId = $this->getWorkspaceId($playerId);
 
         return match ($workspaceId) {
-            1 => 0,
-            2 => 0,
+            2 => $this->scoreLeastCommon($playerId),
             default => 0,
         };
+    }
+
+    private function scoreLeastCommon(int $playerId): int
+    {
+        $counts = [];
+
+        foreach ($this->COLORS as $colorId => $color) {
+            $counts[] = $this->Cubes->countByColorId($colorId, "page", $playerId);
+        }
+
+        return min($counts) * 2;
     }
 }
