@@ -26,7 +26,7 @@ class Inkwells
         $this->Techniques = new Techniques($this->game);
     }
 
-    private function mustRefill(): bool
+    public function mustRefill(): bool
     {
         $inkwellIds = $this->getNonEmptyIds();
 
@@ -131,6 +131,7 @@ class Inkwells
         );
 
         $Workspaces = new Workspaces($this->game);
+        $Workspaces->scoreRefill($playerId);
         $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
         $this->bga->globals->set(gLastInkwellShape, $inkwellShape);
 

@@ -5,6 +5,7 @@ namespace Bga\Games\Inkwell\components\workspaces;
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
 
 class Workspaces
@@ -124,6 +125,26 @@ class Workspaces
 
             $uniqueValues[] = $illustrationId;
             $this->bga->globals->set(gUniqueValues, $uniqueValues);
+        }
+
+        return $points;
+    }
+
+    public function scoreRefill(int $playerId): int
+    {
+        $workspaceId = $this->getWorkspaceId($playerId);
+        $workspaceSide = $this->getWorkspaceSide($playerId);
+
+        if ($workspaceId !== 4 || $workspaceSide !== "B") {
+            return 0;
+        }
+
+        $points = 0;
+        $Inkwells = new Inkwells($this->game);
+
+        if ($Inkwells->mustRefill()) {
+            $points = 5;
+            $this->notifyScore($playerId, $points);
         }
 
         return $points;
