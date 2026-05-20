@@ -14,7 +14,23 @@ export class DiscardTechnique extends Undo<Args> {
     }
 
     this.restoreButtons(args);
+
     const playerId = this.bga.players.getCurrentPlayerId();
+    const hand = this.game._techniques.stocks.hands[playerId];
+
+    hand.setSelectionMode("single");
+    hand.onSelectionChange = (selection, { id: cardId }) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        this.restoreButtons(args);
+        return;
+      }
+
+      this.game.addButton(() => {
+        this.game.performAction("actDiscardTechnique", { cardId });
+      });
+    };
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {

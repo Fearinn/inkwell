@@ -152,16 +152,6 @@ class Cubes extends Cards
         return $spacesIds;
     }
 
-
-    private function validateHand(int $playerId, int $cardId): void
-    {
-        $card = $this->getCard($cardId);
-
-        if ($card["location"] !== "hand" || $card["location_arg"] !== $playerId) {
-            throw new UserException(cErrorMessage . "(code 2)");
-        }
-    }
-
     public function validatePlacement(int $playerId, int $cardId, int $spaceId): void
     {
         $this->validateHand($playerId, $cardId);

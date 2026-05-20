@@ -73,9 +73,6 @@ export class PlayerTurn extends State<Args> {
 
     workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
     workspaceHand.onCardClick = (card) => {
-      cubeBoard.unselectAllSlots();
-      pageHand.unselectAll();
-
       this.bga.states.setClientState("DiscardTechnique", {
         descriptionmyturn: _(
           "${you} may discard a technique to score 3 point(s)",
@@ -94,7 +91,7 @@ export class PlayerTurn extends State<Args> {
     const pageHand = _pages.stocks.hands[playerId];
     const workspaceHand = _workspaces.stocks.hands[playerId];
 
-    cubeBoard.setSelectionMode("none");
+    cubeBoard.setSlotSelectionMode("none");
     pageHand.setSelectionMode("none");
     workspaceHand.setSelectionMode("none");
   }

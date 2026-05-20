@@ -10,11 +10,13 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 
 class PlaceCubes extends GameState
 {
     protected readonly Cubes $Cubes;
+    protected readonly Workspaces $Workspaces;
 
     function __construct(
         protected Game $game,
@@ -28,6 +30,7 @@ class PlaceCubes extends GameState
         );
 
         $this->Cubes = new Cubes($this->game);
+        $this->Workspaces = new Workspaces($this->game);
     }
 
     public function onEnteringState(array $args)
@@ -46,6 +49,7 @@ class PlaceCubes extends GameState
         return [
             "nbr" => $nbr,
             "selectableSpacesIds" => $selectableSpacesIds,
+            "mayDiscardTechnique" => true,
             "_no_notify" => $nbr === 0,
         ];
     }
@@ -62,8 +66,17 @@ class PlaceCubes extends GameState
     }
 
     #[PossibleAction]
+    public function actDiscardTechnique(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 32)] int $cardId
+    ): string {
+        $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
+        return PlaceCubes::class;
+    }
+
+    #[PossibleAction]
     #[CheckAction(false)]
-    public function actUndoTurn(int $activePlayerId): string
+    public function actUndoTurn(): string
     {
         $this->game->checkPossibleAction("actUndoTurn");
         $this->game->undoRestorePoint();

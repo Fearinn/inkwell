@@ -4,8 +4,10 @@ namespace Bga\Games\Inkwell\components\workspaces;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
+use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
 
 class Workspaces
@@ -146,6 +148,35 @@ class Workspaces
             $points = 5;
             $this->notifyScore($playerId, $points);
         }
+
+        return $points;
+    }
+
+    public function scoreDiscardedTechnique(int $playerId, int $techniqueCardId): int
+    {
+        $workspaceId = $this->getWorkspaceId($playerId);
+        $workspaceSide = $this->getWorkspaceSide($playerId);
+
+        if ($workspaceId !== 5 || $workspaceSide !== "B") {
+            throw new VisibleSystemException(cErrorMessage . "(code 5)");
+        }
+
+        $Techniques = new Techniques($this->game);
+        $Techniques->validateHand($playerId, $techniqueCardId);
+        $card = $Techniques->moveCard($techniqueCardId, "discard", $playerId);
+
+        $this->bga->notify->all(
+            "discardTechnique",
+            clienttranslate('${player_name} discards a technique'),
+            [
+                "playerId" => $playerId,
+                "card" => $card
+            ]
+        );
+
+        $points = 3;
+        $this->notifyScore($playerId, $points);
+        $this->bga->playerScore->inc($playerId, $points);
 
         return $points;
     }

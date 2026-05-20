@@ -1847,6 +1847,10 @@
   pointer-events: none;
 }
 
+.ink_technique {
+  pointer-events: auto;
+}
+
 .ink_card {
   background-size: cover;
 }

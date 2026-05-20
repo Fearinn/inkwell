@@ -19,6 +19,7 @@ class PlayerTurn extends GameState
 {
     protected readonly Inkwells $Inkwells;
     protected readonly Pages $Pages;
+    protected readonly Workspaces $Workspaces;
 
     function __construct(
         protected Game $game,
@@ -33,6 +34,7 @@ class PlayerTurn extends GameState
 
         $this->Inkwells = new Inkwells($this->game);
         $this->Pages = new Pages($this->game);
+        $this->Workspaces = new Workspaces($this->game);
     }
 
     public function onEnteringState(int $activePlayerId, array $args): void
@@ -79,6 +81,15 @@ class PlayerTurn extends GameState
         $this->bga->globals->set(gLastInkwellShape, null);
         $this->Pages->turn($activePlayerId);
         return ChoosePage::class;
+    }
+
+    #[PossibleAction]
+    public function actDiscardTechnique(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 32)] int $cardId
+    ): string {
+        $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
+        return PlaceCubes::class;
     }
 
     public function zombie(int $playerId, array $args): string

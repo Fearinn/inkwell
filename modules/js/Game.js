@@ -698,6 +698,18 @@ class DiscardTechnique extends Undo {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
+        const hand = this.game._techniques.stocks.hands[playerId];
+        hand.setSelectionMode("single");
+        hand.onSelectionChange = (selection, { id: cardId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton(() => {
+                this.game.performAction("actDiscardTechnique", { cardId });
+            });
+        };
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
@@ -722,15 +734,23 @@ class PlaceCubes extends Undo {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const { selectableSpacesIds } = args;
+        const { selectableSpacesIds, mayDiscardTechnique } = args;
+        const { _cubes, _workspaces } = this.game;
         const _Spaces = new Spaces(this.game);
-        const hand = this.game._cubes.stocks.hands[playerId];
-        hand.setSelectionMode("single");
+        const cubeHand = _cubes.stocks.hands[playerId];
+        cubeHand.setSelectionMode("single");
+        const workspaceHand = _workspaces.stocks.hands[playerId];
+        workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
+        workspaceHand.onCardClick = (card) => {
+            this.bga.states.setClientState("DiscardTechnique", {
+                descriptionmyturn: _("${you} may discard a technique to score 3 point(s)"),
+            });
+        };
         const actionArgs = {
             cardId: null,
             spaceId: null,
         };
-        hand.onSelectionChange = (selection, { id: cardId }) => {
+        cubeHand.onSelectionChange = (selection, { id: cardId }) => {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
                 this.restoreButtons(args);
@@ -739,6 +759,7 @@ class PlaceCubes extends Undo {
                 actionArgs.spaceId = null;
                 return;
             }
+            workspaceHand.unselectAll(true);
             actionArgs.cardId = cardId;
             if (actionArgs.spaceId) {
                 this.game.addButton(() => {
@@ -764,8 +785,11 @@ class PlaceCubes extends Undo {
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const board = this.game._cubes.stocks.hands[playerId];
-        board.setSelectionMode("none");
+        const { _cubes, _workspaces } = this.game;
+        const cubeHand = _cubes.stocks.hands[playerId];
+        cubeHand.setSelectionMode("none");
+        const workspaceHand = _workspaces.stocks.hands[playerId];
+        workspaceHand.setSelectionMode("none");
         const _Spaces = new Spaces(this.game);
         _Spaces.setSelectionMode("none");
     }
@@ -824,8 +848,6 @@ class PlayerTurn extends State {
         };
         workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
         workspaceHand.onCardClick = (card) => {
-            cubeBoard.unselectAllSlots();
-            pageHand.unselectAll();
             this.bga.states.setClientState("DiscardTechnique", {
                 descriptionmyturn: _("${you} may discard a technique to score 3 point(s)"),
             });
@@ -838,7 +860,7 @@ class PlayerTurn extends State {
         const { board: cubeBoard } = _cubes.stocks;
         const pageHand = _pages.stocks.hands[playerId];
         const workspaceHand = _workspaces.stocks.hands[playerId];
-        cubeBoard.setSelectionMode("none");
+        cubeBoard.setSlotSelectionMode("none");
         pageHand.setSelectionMode("none");
         workspaceHand.setSelectionMode("none");
     }

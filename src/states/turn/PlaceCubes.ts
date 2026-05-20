@@ -18,18 +18,30 @@ export class PlaceCubes extends Undo<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const { selectableSpacesIds } = args;
-    const _Spaces = new Spaces(this.game);
+    const { selectableSpacesIds, mayDiscardTechnique } = args;
+    const { _cubes, _workspaces } = this.game;
 
-    const hand = this.game._cubes.stocks.hands[playerId];
-    hand.setSelectionMode("single");
+    const _Spaces = new Spaces(this.game);
+    const cubeHand = _cubes.stocks.hands[playerId];
+    cubeHand.setSelectionMode("single");
+
+    const workspaceHand = _workspaces.stocks.hands[playerId];
+    workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
+
+    workspaceHand.onCardClick = (card) => {
+      this.bga.states.setClientState("DiscardTechnique", {
+        descriptionmyturn: _(
+          "${you} may discard a technique to score 3 point(s)",
+        ),
+      });
+    };
 
     const actionArgs = {
       cardId: null,
       spaceId: null,
     };
 
-    hand.onSelectionChange = (selection, { id: cardId }) => {
+    cubeHand.onSelectionChange = (selection, { id: cardId }) => {
       this.bga.statusBar.removeActionButtons();
 
       if (selection.length === 0) {
@@ -41,6 +53,7 @@ export class PlaceCubes extends Undo<Args> {
         return;
       }
 
+      workspaceHand.unselectAll(true);
       actionArgs.cardId = cardId;
 
       if (actionArgs.spaceId) {
@@ -75,10 +88,15 @@ export class PlaceCubes extends Undo<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
+    
     const playerId = this.bga.players.getCurrentPlayerId();
+    const { _cubes, _workspaces } = this.game;
 
-    const board = this.game._cubes.stocks.hands[playerId];
-    board.setSelectionMode("none");
+    const cubeHand = _cubes.stocks.hands[playerId];
+    cubeHand.setSelectionMode("none");
+
+    const workspaceHand = _workspaces.stocks.hands[playerId];
+    workspaceHand.setSelectionMode("none");
 
     const _Spaces = new Spaces(this.game);
     _Spaces.setSelectionMode("none");
@@ -91,4 +109,5 @@ export class PlaceCubes extends Undo<Args> {
 
 interface Args {
   selectableSpacesIds: Record<CubeCard["id"], SPACE["id"][]>;
+  mayDiscardTechnique: boolean;
 }

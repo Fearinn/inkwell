@@ -4,6 +4,7 @@ namespace Bga\Games\Inkwell\components;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\Components\Deck;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 
 class Cards
@@ -209,5 +210,14 @@ class Cards
         $cards = $this->deck->pickCardsForLocation($nbr, $fromLocation, $toLocation, $locationArg);
         $this->castCards($cards);
         return array_values($cards);
+    }
+
+    public function validateHand(int $playerId, int $cardId): void
+    {
+        $card = $this->getCard($cardId);
+
+        if ($card["location"] !== "hand" || $card["location_arg"] !== $playerId) {
+            throw new UserException(cErrorMessage . "(code 2)");
+        }
     }
 }
