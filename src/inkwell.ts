@@ -80,7 +80,7 @@ export class Game {
 
     new BgaZoom.ZoomManager({
       element: gameArea,
-      localStorageZoomKey: "bga-zoom_ink",
+      localStorageZoomKey: "bga-zoom_inkwell",
       zoomLevels: [0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.75, 2],
       defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
     });
@@ -89,6 +89,7 @@ export class Game {
       "beforeend",
       /* html */
       `
+      <div id="ink_pageBoard" class="ink_pageBoard"></div>
       <div id="ink_main" class="ink_main">
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>

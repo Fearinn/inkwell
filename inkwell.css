@@ -10,7 +10,6 @@
   height: var(--cubeSize);
   width: var(--cubeSize);
   transform: translate(-50%, -50%);
-  pointer-events: auto;
 }
 .ink_space-selectable {
   background-color: rgba(0, 0, 0, 0.5019607843);
@@ -1618,6 +1617,10 @@
 
 :root {
   --cubeSize: 21px;
+}
+
+.ink_cube {
+  pointer-events: auto;
 }
 
 .ink_cubePage {

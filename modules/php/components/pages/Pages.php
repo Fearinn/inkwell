@@ -158,6 +158,45 @@ class Pages extends Cards
                 "card" => $card,
             ]
         );
+
+        $nextLevel = $PAGE["level"] + 1;
+        $cards = $this->moveAllCardsInLocation("deck-{$nextLevel}", "board", null, $playerId);
+
+        $this->bga->notify->all(
+            "revealPageDeck",
+            "",
+            [
+                "playerId" => $playerId,
+                "cards" => $cards,
+            ],
+        );
+    }
+
+    public function selectablePageCards(int $playerId): array
+    {
+        $selectablePageCards = $this->getCardsInLocation("board", $playerId);
+        return $selectablePageCards;
+    }
+
+    public function choose(int $playerId, int $cardId): void
+    {
+        $oldCard = $this->moveStrayCard("hand", "box", $playerId);
+        $newCard = $this->moveCard($cardId, "hand", $playerId);
+
+        $pageId = (int) $newCard["type_arg"];
+        $PAGE = $this->PAGES[$pageId];
+
+        $this->bga->notify->all(
+            "choosePage",
+            clienttranslate('${player_name} chooses a new page ({$sourceLabel} - ${pageLabel})'),
+            [
+                "i18n" => ["sourceLabel", "pageLabel"],
+                "sourceLabel" => $PAGE["sourceLabel"],
+                "pageLabel" => $PAGE["label"],
+                "oldCard" => $oldCard,
+                "newCard" => $newCard,
+            ]
+        );
     }
 
     public function getGamedatatas(): array

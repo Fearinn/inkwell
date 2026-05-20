@@ -238,10 +238,15 @@ class Pages extends Cards {
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
             },
         });
-        const { players } = this.gamedatas;
         const stocks = {
             hands: {},
+            board: new BgaCards.LineStock(manager, document.getElementById("ink_pageBoard"), {
+                autoPlace: ({ location }) => {
+                    return location === "board";
+                },
+            }),
         };
+        const { players } = this.gamedatas;
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
@@ -925,13 +930,14 @@ class Game {
         const gameArea = document.getElementById("ink_gameArea");
         new BgaZoom.ZoomManager({
             element: gameArea,
-            localStorageZoomKey: "bga-zoom_ink",
+            localStorageZoomKey: "bga-zoom_inkwell",
             zoomLevels: [0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.75, 2],
             defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
         });
         gameArea.insertAdjacentHTML("beforeend", 
         /* html */
         `
+      <div id="ink_pageBoard" class="ink_pageBoard"></div>
       <div id="ink_main" class="ink_main">
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>

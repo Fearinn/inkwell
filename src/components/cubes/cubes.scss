@@ -2,6 +2,10 @@
   --cubeSize: 21px;
 }
 
+.ink_cube {
+  pointer-events: auto;
+}
+
 .ink_cubePage {
   position: absolute !important;
 }
