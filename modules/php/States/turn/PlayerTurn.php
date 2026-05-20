@@ -52,10 +52,11 @@ class PlayerTurn extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $selectableInkwellsIds = $this->Inkwells->getSelectableInkwellsIds($activePlayerId);
+        $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,
-            "mayDiscardTechnique" => true,
+            "mayDiscardTechnique" => $mayDiscardTechnique,
         ];
     }
 
@@ -89,7 +90,7 @@ class PlayerTurn extends GameState
         #[IntParam(min: 1, max: 32)] int $cardId
     ): string {
         $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
-        return PlaceCubes::class;
+        return PlayerTurn::class;
     }
 
     public function zombie(int $playerId, array $args): string

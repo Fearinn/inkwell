@@ -316,6 +316,12 @@ class Techniques extends Cards {
                 autoPlace: ({ location, location_arg }) => {
                     return location === "hand" && location_arg === playerId;
                 },
+                selectableCardStyle: {
+                    outlineSize: 3,
+                },
+                selectedCardStyle: {
+                    outlineSize: 3,
+                },
             });
         });
         this.game._techniques = {
@@ -714,12 +720,20 @@ class DiscardTechnique extends Undo {
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
+        const hand = this.game._techniques.stocks.hands[playerId];
+        hand.setSelectionMode("none");
     }
     restoreButtons(args) {
         super.restoreButtons(args);
         this.game.addButton(() => {
             this.bga.states.restoreServerGameState();
         }, { text: _("cancel"), type: "alert" });
+    }
+    async notif_discardTechnique(notif) {
+        const { card } = notif;
+        await this.game._techniques.manager.removeCard(card, {
+            slideTo: document.getElementById("player_boards"),
+        });
     }
 }
 

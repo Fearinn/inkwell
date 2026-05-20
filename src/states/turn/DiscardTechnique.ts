@@ -1,3 +1,4 @@
+import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "./Undo";
 
@@ -36,6 +37,9 @@ export class DiscardTechnique extends Undo<Args> {
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
     const playerId = this.bga.players.getCurrentPlayerId();
+
+    const hand = this.game._techniques.stocks.hands[playerId];
+    hand.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {
@@ -47,6 +51,16 @@ export class DiscardTechnique extends Undo<Args> {
       },
       { text: _("cancel"), type: "alert" },
     );
+  }
+
+  public async notif_discardTechnique(notif: {
+    card: TechniqueCard;
+  }): Promise<void> {
+    const { card } = notif;
+
+    await this.game._techniques.manager.removeCard(card, {
+      slideTo: document.getElementById("player_boards"),
+    });
   }
 }
 

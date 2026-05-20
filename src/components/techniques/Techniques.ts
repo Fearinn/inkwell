@@ -67,6 +67,12 @@ export class Techniques extends Cards {
           autoPlace: ({ location, location_arg }) => {
             return location === "hand" && location_arg === playerId;
           },
+          selectableCardStyle: {
+            outlineSize: 3,
+          },
+          selectedCardStyle: {
+            outlineSize: 3,
+          },
         },
       );
     });
