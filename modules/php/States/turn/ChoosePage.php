@@ -31,11 +31,7 @@ class ChoosePage extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $selectablePageCards = $this->Pages->selectablePageCards($activePlayerId);
-
-        return [
-            "selectablePageCards" => $selectablePageCards,
-        ];
+        return [];
     }
 
     #[PossibleAction]
@@ -44,8 +40,13 @@ class ChoosePage extends GameState
         #[IntParam(min: 7, max: 18)] int $cardId
     ): string {
         $this->Pages->choose($activePlayerId, $cardId);
+        $this->game->activeNextPlayer();
         return PlayerTurn::class;
     }
 
-    public function zombie(int $playerId, array $args): void {}
+    public function zombie(int $playerId): string {
+        $cards = $this->Pages->getCardsInLocation("board", null, true);
+        $cardsIds = array_keys($cards);
+        return $this->actChoosePage($playerId, $this->getRandomZombieChoice($cardsIds));
+    }
 }

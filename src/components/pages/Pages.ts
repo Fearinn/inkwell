@@ -1,4 +1,4 @@
-import type { LineStock, Manager } from "../../../bga-cards.d";
+import type { CardStock, LineStock, Manager } from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
@@ -84,6 +84,9 @@ export class Pages extends Cards {
           autoPlace: ({ location }) => {
             return location === "board";
           },
+          selectableCardStyle: {
+            outlineSize: 0,
+          }
         },
       ),
     };
@@ -91,7 +94,7 @@ export class Pages extends Cards {
     const { players } = this.gamedatas;
 
     this.game.keysToNumbers(players).forEach((playerId) => {
-      stocks.hands[playerId] = new BgaCards.LineStock(
+      stocks.hands[playerId] = new BgaCards.CardStock(
         manager,
         document.getElementById(`ink_pageHand-${playerId}`),
         {
@@ -127,7 +130,7 @@ export interface _pages<T = PageCard> {
   manager: Manager<T>;
   stocks: {
     board: LineStock<T>;
-    hands: Record<number, LineStock<T>>;
+    hands: Record<number, CardStock<T>>;
   };
 }
 

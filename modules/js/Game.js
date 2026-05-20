@@ -244,11 +244,14 @@ class Pages extends Cards {
                 autoPlace: ({ location }) => {
                     return location === "board";
                 },
+                selectableCardStyle: {
+                    outlineSize: 0,
+                }
             }),
         };
         const { players } = this.gamedatas;
         this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
+            stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
                     return location === "hand" && location_arg === playerId;
                 },
@@ -698,6 +701,49 @@ class Undo extends State {
     }
 }
 
+class ChoosePage extends Undo {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { board } = this.game._pages.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { id: cardId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton(() => {
+                this.game.performAction("actChoosePage", { cardId });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        const { board } = this.game._pages.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+    async notif_choosePage(notif) {
+        const { oldCard, newCard } = notif;
+        const { manager, stocks } = this.game._pages;
+        const playerPanels = document.getElementById("player_boards");
+        await manager.removeCard(oldCard, {
+            slideTo: playerPanels,
+        });
+        await manager.placeCard(newCard);
+        await stocks.board.removeAll({ slideTo: playerPanels });
+    }
+}
+
 class DiscardTechnique extends Undo {
     constructor(game) {
         super(game);
@@ -1001,6 +1047,7 @@ class Game {
             PlayerTurn: new PlayerTurn(this),
             PlaceCubes: new PlaceCubes(this),
             DiscardTechnique: new DiscardTechnique(this),
+            ChoosePage: new ChoosePage(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];
