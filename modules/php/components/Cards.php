@@ -173,7 +173,7 @@ class Cards
         return $cards;
     }
 
-    public function getPublic(bool $includeKeys = false, array $locations = ["board", "discard", "hand"]): array
+    public function getPublicCards(bool $includeKeys = false, array $locations = ["board", "discard", "hand"]): array
     {
         $locations = implode("', '", $locations);
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE `card_location` IN ('{$locations}')";

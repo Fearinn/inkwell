@@ -74,16 +74,16 @@ class Techniques extends Cards
         return $cards;
     }
 
-    public function getPublic(bool $includeKeys = false, array $locations = ["board", "hand", "permanent"]): array
+    public function getPublicCards(bool $includeKeys = false, array $locations = ["board", "hand", "permanent"]): array
     {
-        return parent::getPublic($includeKeys, $locations);
+        return parent::getPublicCards($includeKeys, $locations);
     }
 
     public function getGamedatatas(): array
     {
         return [
             "TECHNIQUES" => $this->TECHNIQUES,
-            "publicTechniqueCards" => $this->getPublic(),
+            "publicTechniqueCards" => $this->getPublicCards(),
         ];
     }
 }

@@ -105,6 +105,19 @@ export class Cubes extends Cards {
 
     const stocks: _cubes["stocks"] = {
       board,
+      scoreTrack: new BgaCards.SlotStock(
+        manager,
+        document.getElementById("ink_scoreTrack"),
+        {
+          autoPlace: ({ location }) => {
+            return location === "scoreTrack";
+          },
+          slotsIds: Array.from({ length: 50 }, (_, i) => i + 1),
+          mapCardToSlot: ({ location_arg }) => {
+            return location_arg;
+          },
+        },
+      ),
       hands: {},
       pages: {},
     };
@@ -171,6 +184,7 @@ export interface _cubes<T = CubeCard> {
   manager: Manager<T>;
   stocks: {
     board: SlotStock<T>;
+    scoreTrack: SlotStock<T>;
     hands: Record<number, LineStock<T>>;
     pages: Record<number, CardStock<T>>;
   };
@@ -178,7 +192,7 @@ export interface _cubes<T = CubeCard> {
 
 export interface CubeCard extends Card {
   type: "common" | "gold";
-  location: "deck" | "gold" | "board" | "hand" | "page";
+  location: "deck" | "gold" | "board" | "hand" | "page" | "scoreTrack";
   spaceId: number;
 }
 

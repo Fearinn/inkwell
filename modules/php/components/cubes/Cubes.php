@@ -230,18 +230,18 @@ class Cubes extends Cards
         $this->deck->shuffle("deck");
     }
 
-    public function getPublic(
+    public function getPublicCards(
         ?bool $includeKeys = false,
         array $locations = ["board", "discard", "hand", "page"]
     ): array {
-        return parent::getPublic($includeKeys, $locations);
+        return parent::getPublicCards($includeKeys, $locations);
     }
 
     public function getGamedatatas(): array
     {
         return [
             "COLORS" => $this->COLORS,
-            "publicCubeCards" => $this->getPublic(),
+            "publicCubeCards" => $this->getPublicCards(),
         ];
     }
 }

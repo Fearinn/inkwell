@@ -142,6 +142,15 @@ class Cubes extends Cards {
         };
         const stocks = {
             board,
+            scoreTrack: new BgaCards.SlotStock(manager, document.getElementById("ink_scoreTrack"), {
+                autoPlace: ({ location }) => {
+                    return location === "scoreTrack";
+                },
+                slotsIds: Array.from({ length: 50 }, (_, i) => i + 1),
+                mapCardToSlot: ({ location_arg }) => {
+                    return location_arg;
+                },
+            }),
             hands: {},
             pages: {},
         };
@@ -999,6 +1008,7 @@ class Game {
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
           <div id="ink_techniqueInkwells" class="ink_techniqueInkwells"></div>
           <div id="ink_cubeBoard" class="ink_cubeBoard"></div>
+          <div id="ink_scoreTrack" class="ink_scoreTrack"></div>
         </div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>

@@ -204,7 +204,7 @@ class Pages extends Cards
     {
         return [
             "PAGES" => $this->PAGES,
-            "publicPageCards" => $this->getPublic(),
+            "publicPageCards" => $this->getPublicCards(),
         ];
     }
 }
