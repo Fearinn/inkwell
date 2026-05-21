@@ -136,9 +136,11 @@ export class Game {
             <div id="ink_workspaceHand-${playerId}">
               <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
-            <div id="ink_pageHand-${playerId}" class="ink_pageHand"></div>
-            <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
+            <div id="ink_pageHand-${playerId}" class="ink_pageHand">
+              <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
+            </div>
           </div>
+          <div id="ink_techniquePermanent-${playerId}" class="ink_techniquePermanent"></div>
         </div>
         `,
       );
@@ -268,7 +270,7 @@ export class Game {
       this.bga.players.getPlayer(playerId).color,
       score,
     );
-    await this.bga.gameui.wait(500);
+    await this.bga.gameui.wait(1000);
   }
 
   public bgaFormatText(

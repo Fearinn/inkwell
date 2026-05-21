@@ -58,6 +58,13 @@ export class State<T = any> {
     this.game._abbot.manager.placeCard({ slotId: round });
   }
 
+  public async notif_clearWorkspace(notif: {
+    cards: TechniqueCard[];
+  }): Promise<void> {
+    const { cards } = notif;
+    await this.game._techniques.manager.placeCards(cards);
+  }
+
   public async notif_clearPage(notif: { playerId: number }): Promise<void> {
     const { playerId } = notif;
     const { manager, stocks } = this.game._cubes;

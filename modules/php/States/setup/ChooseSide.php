@@ -31,7 +31,7 @@ class ChooseSide extends GameState
 
     public function getArgs(int $currentPlayerId): array
     {
-        $workspaceSide = $this->Workspaces->getWorkspaceSide($currentPlayerId);
+        $workspaceSide = $this->Workspaces->getSide($currentPlayerId);
 
         return [
             "workspaceSide" => $workspaceSide,
@@ -43,17 +43,7 @@ class ChooseSide extends GameState
         int $currentPlayerId,
         #[StringParam(enum: ["A", "B"])] string $workspaceSide,
     ): void {
-        $this->game->DbQuery("UPDATE `player` SET `workspaceSide`='{$workspaceSide}' WHERE `player_id`={$currentPlayerId}");
-
-        $this->notify->all(
-            "chooseSide",
-            "",
-            [
-                "playerId" => $currentPlayerId,
-                "workspaceSide" => $workspaceSide,
-            ]
-        );
-
+        $this->Workspaces->chooseSide($currentPlayerId, $workspaceSide);
         $this->gamestate->nextPrivateState($currentPlayerId, SetupCubes::class);
     }
 

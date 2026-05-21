@@ -25,12 +25,26 @@ class Workspaces
         $this->COLORS = $this->game->COLORS;
     }
 
-    public function getWorkspaceId(int $playerId): int
+    public function chooseSide(int $playerId, string $side): void
+    {
+        $this->game->DbQuery("UPDATE `player` SET `workspaceSide`='{$side}' WHERE `player_id`={$playerId}");
+
+        $this->bga->notify->all(
+            "chooseSide",
+            "",
+            [
+                "playerId" => $playerId,
+                "workspaceSide" => $side,
+            ]
+        );
+    }
+
+    public function getId(int $playerId): int
     {
         return (int) $this->game->getUniqueValueFromDB("SELECT `workspaceId` FROM `player` WHERE `player_id`={$playerId}");
     }
 
-    public function getWorkspaceSide(int $playerId): string
+    public function getSide(int $playerId): string
     {
         return (string) $this->game->getUniqueValueFromDB("SELECT `workspaceSide` FROM `player` WHERE `player_id`={$playerId}");
     }
@@ -55,10 +69,10 @@ class Workspaces
 
     public function score(int $playerId): int
     {
-        $workspaceSide = $this->getWorkspaceSide($playerId);
+        $workspaceSide = $this->getSide($playerId);
 
         if ($workspaceSide === "A") {
-            $workspaceId = $this->getWorkspaceId($playerId);
+            $workspaceId = $this->getId($playerId);
             $points = $this->Cubes->countByColorId($workspaceId, true, "page", $playerId);
         } else {
             $points = $this->scoreLeastCommon($playerId);
@@ -70,8 +84,8 @@ class Workspaces
 
     private function scoreLeastCommon(int $playerId): int
     {
-        $workspaceId = $this->getWorkspaceId($playerId);
-        $workspaceSide = $this->getWorkspaceSide($playerId);
+        $workspaceId = $this->getId($playerId);
+        $workspaceSide = $this->getSide($playerId);
 
         if ($workspaceId !== 2 || $workspaceSide !== "B") {
             return 0;
@@ -90,8 +104,8 @@ class Workspaces
 
     public function scoreLastInkwell(int $playerId, string $inkwellShape): int
     {
-        $workspaceId = $this->getWorkspaceId($playerId);
-        $workspaceSide = $this->getWorkspaceSide($playerId);
+        $workspaceId = $this->getId($playerId);
+        $workspaceSide = $this->getSide($playerId);
 
         if ($workspaceId !== 3 || $workspaceSide !== "B") {
             return 0;
@@ -110,8 +124,8 @@ class Workspaces
 
     public function scoreUniqueValue(int $playerId, int $illustrationId): int
     {
-        $workspaceId = $this->getWorkspaceId($playerId);
-        $workspaceSide = $this->getWorkspaceSide($playerId);
+        $workspaceId = $this->getId($playerId);
+        $workspaceSide = $this->getSide($playerId);
 
         if ($workspaceId !== 3 || $workspaceSide !== "B") {
             return 0;
@@ -133,8 +147,8 @@ class Workspaces
 
     public function scoreRefill(int $playerId): int
     {
-        $workspaceId = $this->getWorkspaceId($playerId);
-        $workspaceSide = $this->getWorkspaceSide($playerId);
+        $workspaceId = $this->getId($playerId);
+        $workspaceSide = $this->getSide($playerId);
 
         if ($workspaceId !== 4 || $workspaceSide !== "B") {
             return 0;
@@ -153,8 +167,8 @@ class Workspaces
 
     public function mayDiscardTechnique(int $playerId): bool
     {
-        $workspaceId = $this->getWorkspaceId($playerId);
-        $workspaceSide = $this->getWorkspaceSide($playerId);
+        $workspaceId = $this->getId($playerId);
+        $workspaceSide = $this->getSide($playerId);
 
         if ($workspaceId !== 5 || $workspaceSide !== "B") {
             return false;

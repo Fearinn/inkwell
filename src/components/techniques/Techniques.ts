@@ -1,4 +1,9 @@
-import { CardStock, SlotStock, type Manager } from "../../../bga-cards.d";
+import {
+  CardStock,
+  LineStock,
+  SlotStock,
+  type Manager,
+} from "../../../bga-cards.d";
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
@@ -40,7 +45,7 @@ export class Techniques extends Cards {
       },
     });
 
-    const stocks = {
+    const stocks: _techniques["stocks"] = {
       board: new BgaCards.SlotStock(
         manager,
         document.getElementById("ink_techniqueInkwells"),
@@ -55,6 +60,7 @@ export class Techniques extends Cards {
         },
       ),
       hands: {},
+      permanents: {},
     };
 
     const { players } = this.gamedatas;
@@ -72,6 +78,16 @@ export class Techniques extends Cards {
           },
           selectedCardStyle: {
             outlineSize: 3,
+          },
+        },
+      );
+
+      stocks.permanents[playerId] = new BgaCards.LineStock(
+        manager,
+        document.getElementById(`ink_techniquePermanent-${playerId}`),
+        {
+          autoPlace: ({ location, location_arg }) => {
+            return location === "permanent" && location_arg === playerId;
           },
         },
       );
@@ -98,11 +114,12 @@ export interface _techniques<T = TechniqueCard> {
   stocks: {
     board: SlotStock<T>;
     hands: Record<number, CardStock<T>>;
+    permanents: Record<number, LineStock<T>>;
   };
 }
 
 export interface TechniqueCard extends Card {
-  location: "board" | "hand";
+  location: "board" | "hand" | "permanent";
 }
 
 interface TECHNIQUE {

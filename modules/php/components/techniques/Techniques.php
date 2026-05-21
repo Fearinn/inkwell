@@ -58,6 +58,27 @@ class Techniques extends Cards
         return $card;
     }
 
+    public function clearWorkspace(int $playerId): array
+    {
+        $cards = $this->moveAllCardsInLocation("hand", "permanent", $playerId, $playerId);
+
+        $this->bga->notify->all(
+            "clearWorkspace",
+            "",
+            [
+                "playerId" => $playerId,
+                "cards" => $cards,
+            ]
+        );
+
+        return $cards;
+    }
+
+    public function getPublic(bool $includeKeys = false, array $locations = ["board", "hand", "permanent"]): array
+    {
+        return parent::getPublic($includeKeys, $locations);
+    }
+
     public function getGamedatatas(): array
     {
         return [

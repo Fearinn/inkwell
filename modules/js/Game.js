@@ -317,6 +317,7 @@ class Techniques extends Cards {
                 },
             }),
             hands: {},
+            permanents: {},
         };
         const { players } = this.gamedatas;
         this.game.keysToNumbers(players).forEach((playerId) => {
@@ -329,6 +330,11 @@ class Techniques extends Cards {
                 },
                 selectedCardStyle: {
                     outlineSize: 3,
+                },
+            });
+            stocks.permanents[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_techniquePermanent-${playerId}`), {
+                autoPlace: ({ location, location_arg }) => {
+                    return location === "permanent" && location_arg === playerId;
                 },
             });
         });
@@ -436,6 +442,10 @@ class State {
     async notif_advanceAbbot(notif) {
         const { round } = notif;
         this.game._abbot.manager.placeCard({ slotId: round });
+    }
+    async notif_clearWorkspace(notif) {
+        const { cards } = notif;
+        await this.game._techniques.manager.placeCards(cards);
     }
     async notif_clearPage(notif) {
         const { playerId } = notif;
@@ -1020,9 +1030,11 @@ class Game {
             <div id="ink_workspaceHand-${playerId}">
               <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
-            <div id="ink_pageHand-${playerId}" class="ink_pageHand"></div>
-            <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
+            <div id="ink_pageHand-${playerId}" class="ink_pageHand">
+              <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
+            </div>
           </div>
+          <div id="ink_techniquePermanent-${playerId}" class="ink_techniquePermanent"></div>
         </div>
         `);
         });
@@ -1091,7 +1103,7 @@ class Game {
     }
     async displayScoring(elementId, playerId, score) {
         this.bga.gameui.displayScoring(elementId, this.bga.players.getPlayer(playerId).color, score);
-        await this.bga.gameui.wait(500);
+        await this.bga.gameui.wait(1000);
     }
     bgaFormatText(log, args) {
         try {
