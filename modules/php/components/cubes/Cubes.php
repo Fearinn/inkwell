@@ -33,7 +33,7 @@ class Cubes extends Cards
             $commonCards[] = [
                 "type" => "common",
                 "type_arg" => $colorId,
-                "nbr" => 30
+                "nbr" => 28,
             ];
         }
 

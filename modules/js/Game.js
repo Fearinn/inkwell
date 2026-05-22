@@ -150,6 +150,7 @@ class Cubes extends Cards {
                 mapCardToSlot: ({ location_arg }) => {
                     return location_arg;
                 },
+                gap: "4px",
             }),
             hands: {},
             pages: {},
@@ -189,10 +190,23 @@ class Cubes extends Cards {
     }
     async setup() {
         this.build();
-        const { _cubes, gamedatas } = this.game;
-        const { publicCubeCards } = gamedatas;
-        const { manager } = _cubes;
+        const { _cubes, gamedatas, keysToNumbers } = this.game;
+        const { publicCubeCards, players } = gamedatas;
+        const { manager, stocks } = _cubes;
         manager.placeCards(publicCubeCards);
+        keysToNumbers(players).forEach((playerId) => {
+            const player = this.bga.players.getPlayerById(playerId);
+            const score = Number(player.score);
+            const workspaceId = player.workspaceId;
+            if (score > 0) {
+                stocks.scoreTrack.addCard({
+                    id: playerId,
+                    type: "common",
+                    type_arg: workspaceId,
+                    location_arg: score,
+                });
+            }
+        });
     }
 }
 

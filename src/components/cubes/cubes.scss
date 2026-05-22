@@ -6,6 +6,35 @@
   pointer-events: auto;
 }
 
+.ink_scoreTrack {
+  position: absolute !important;
+  top: 78.8%;
+  left: 49.5%;
+  display: grid !important;
+  grid-template-columns: repeat(10, calc(var(--cubeSize) * 1.15));
+  grid-template-rows: repeat(5, calc(var(--cubeSize) * 0.81));
+  width: fit-content;
+
+  @for $i from 1 through 50 {
+    [data-slot-id="#{$i}"] {
+      $column: (($i - 1) % 10) + 1;
+      $row-from-bottom: ceil($i / 10);
+      $row: 6 - $row-from-bottom;
+
+      grid-column: #{$column};
+      grid-row: #{$row};
+    }
+  }
+
+  .ink_cube {
+    zoom: 0.7;
+
+    &:not(:first-child) {
+      margin-left: calc(var(--cubeSize) * -0.8);
+    }
+  }
+}
+
 .ink_cubePage {
   position: absolute !important;
 }
