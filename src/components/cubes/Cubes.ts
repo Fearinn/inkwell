@@ -181,45 +181,12 @@ export class Cubes extends Cards {
     const { _cubes, gamedatas, keysToNumbers } = this.game;
     const { publicCubeCards, players } = gamedatas;
 
-    const { manager, stocks } = _cubes;
+    const { manager } = _cubes;
     manager.placeCards(publicCubeCards);
 
     keysToNumbers(players).forEach((playerId) => {
       const player = this.bga.players.getPlayerById(playerId);
-
-      let score = Number(player.score);
-      const colorId = player.workspaceId;
-
-      if (score === 0) {
-        return;
-      }
-
-      if (score > 100) {
-        stocks.extraScore100.addCard({
-          id: `${playerId}100`,
-          type: "common",
-          type_arg: colorId,
-        });
-
-        score -= 100;
-      }
-
-      if (score > 50) {
-        stocks.extraScore50.addCard({
-          id: `${playerId}50`,
-          type: "common",
-          type_arg: colorId,
-        });
-
-        score -= 50;
-      }
-
-      stocks.scoreTrack.addCard({
-        id: playerId,
-        type: "common",
-        type_arg: colorId,
-        location_arg: score,
-      });
+      this.game.updateScore(playerId, Number(player.score));
     });
   }
 }

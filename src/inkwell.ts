@@ -293,6 +293,44 @@ export class Game {
 
     return { log, args };
   }
+
+  public updateScore(playerId: number, score: number): void {
+    if (score === 0) {
+      return;
+    }
+
+    const { scoreTrack, extraScore50, extraScore100 } = this._cubes.stocks;
+
+    const player = this.bga.players.getPlayerById(playerId);
+    const colorId = player.workspaceId;
+
+    if (score > 100) {
+      extraScore100.addCard({
+        id: `${playerId}100`,
+        type: "common",
+        type_arg: colorId,
+      });
+
+      score -= 100;
+    }
+
+    if (score > 50) {
+      extraScore50.addCard({
+        id: `${playerId}50`,
+        type: "common",
+        type_arg: colorId,
+      });
+
+      score -= 50;
+    }
+
+    scoreTrack.addCard({
+      id: playerId,
+      type: "common",
+      type_arg: colorId,
+      location_arg: score,
+    });
+  }
 }
 
 export interface InkGamedatas

@@ -110,4 +110,16 @@ export class State<T = any> {
     this.game._pages.manager.flipCard(card);
     await this.bga.gameui.wait(500);
   }
+
+  public async notif_setPlayerCounter(notif: {
+    playerId: number;
+    name: string;
+    value: number;
+  }): Promise<void> {
+    const { playerId, name, value } = notif;
+
+    if (name === "player_score") {
+      this.game.updateScore(playerId, value);
+    }
+  }
 }

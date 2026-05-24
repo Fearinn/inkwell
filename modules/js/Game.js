@@ -191,37 +191,11 @@ class Cubes extends Cards {
         this.build();
         const { _cubes, gamedatas, keysToNumbers } = this.game;
         const { publicCubeCards, players } = gamedatas;
-        const { manager, stocks } = _cubes;
+        const { manager } = _cubes;
         manager.placeCards(publicCubeCards);
         keysToNumbers(players).forEach((playerId) => {
             const player = this.bga.players.getPlayerById(playerId);
-            let score = Number(player.score);
-            const colorId = player.workspaceId;
-            if (score === 0) {
-                return;
-            }
-            if (score > 100) {
-                stocks.extraScore100.addCard({
-                    id: `${playerId}100`,
-                    type: "common",
-                    type_arg: colorId,
-                });
-                score -= 100;
-            }
-            if (score > 50) {
-                stocks.extraScore50.addCard({
-                    id: `${playerId}50`,
-                    type: "common",
-                    type_arg: colorId,
-                });
-                score -= 50;
-            }
-            stocks.scoreTrack.addCard({
-                id: playerId,
-                type: "common",
-                type_arg: colorId,
-                location_arg: score,
-            });
+            this.game.updateScore(playerId, Number(player.score));
         });
     }
 }
@@ -510,6 +484,12 @@ class State {
         const { card } = notif;
         this.game._pages.manager.flipCard(card);
         await this.bga.gameui.wait(500);
+    }
+    async notif_setPlayerCounter(notif) {
+        const { playerId, name, value } = notif;
+        if (name === "player_score") {
+            this.game.updateScore(playerId, value);
+        }
     }
 }
 
@@ -1159,6 +1139,36 @@ class Game {
             }
         });
         return { log, args };
+    }
+    updateScore(playerId, score) {
+        if (score === 0) {
+            return;
+        }
+        const { scoreTrack, extraScore50, extraScore100 } = this._cubes.stocks;
+        const player = this.bga.players.getPlayerById(playerId);
+        const colorId = player.workspaceId;
+        if (score > 100) {
+            extraScore100.addCard({
+                id: `${playerId}100`,
+                type: "common",
+                type_arg: colorId,
+            });
+            score -= 100;
+        }
+        if (score > 50) {
+            extraScore50.addCard({
+                id: `${playerId}50`,
+                type: "common",
+                type_arg: colorId,
+            });
+            score -= 50;
+        }
+        scoreTrack.addCard({
+            id: playerId,
+            type: "common",
+            type_arg: colorId,
+            location_arg: score,
+        });
     }
 }
 

@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell;
 
 use Bga\GameFramework\Components\Deck;
+use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
@@ -178,5 +179,10 @@ class Game extends \Bga\GameFramework\Table
     {
         $Pages = new Pages($this);
         $Pages->turn($playerId);
+    }
+
+    public function debug_score(int $playerId): void
+    {
+        $this->playerScore->inc($playerId, 102, new NotificationMessage(""));
     }
 }
