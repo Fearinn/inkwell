@@ -74,7 +74,10 @@ class Game extends \Bga\GameFramework\Table
 
     public function getGameProgression(): int
     {
-        return 0;
+        $round = $this->globals->get(gRound);
+        $progression = ($round - 1) / 8 * 99;
+
+        return (int) floor($progression);
     }
 
     protected function getAllDatas(int $currentPlayerId): array
