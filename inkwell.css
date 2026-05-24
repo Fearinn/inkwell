@@ -1628,6 +1628,15 @@
   pointer-events: auto;
 }
 
+.ink_scoreTrack .ink_cube,
+.ink_extraScore .ink_cube {
+  zoom: 0.7;
+}
+.ink_scoreTrack .ink_cube:not(:first-child),
+.ink_extraScore .ink_cube:not(:first-child) {
+  margin-left: calc(var(--cubeSize) * -0.8);
+}
+
 .ink_scoreTrack {
   position: absolute !important;
   top: 78.8%;
@@ -1837,11 +1846,17 @@
   grid-column: 10;
   grid-row: 1;
 }
-.ink_scoreTrack .ink_cube {
-  zoom: 0.7;
+
+.ink_extraScore {
+  position: absolute !important;
+  left: 90%;
+  transform: translate(-50%, -50%);
 }
-.ink_scoreTrack .ink_cube:not(:first-child) {
-  margin-left: calc(var(--cubeSize) * -0.8);
+.ink_extraScore-50 {
+  top: 76%;
+}
+.ink_extraScore-100 {
+  top: 72.3%;
 }
 
 .ink_cubePage {

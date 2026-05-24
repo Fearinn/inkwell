@@ -109,15 +109,20 @@ export class Cubes extends Cards {
         manager,
         document.getElementById("ink_scoreTrack"),
         {
-          autoPlace: ({ location }) => {
-            return location === "scoreTrack";
-          },
           slotsIds: Array.from({ length: 50 }, (_, i) => i + 1),
           mapCardToSlot: ({ location_arg }) => {
             return location_arg;
           },
           gap: "4px",
         },
+      ),
+      extraScore50: new BgaCards.LineStock(
+        manager,
+        document.getElementById("ink_extraScore-50"),
+      ),
+      extraScore100: new BgaCards.LineStock(
+        manager,
+        document.getElementById("ink_extraScore-100"),
       ),
       hands: {},
       pages: {},
@@ -182,17 +187,39 @@ export class Cubes extends Cards {
     keysToNumbers(players).forEach((playerId) => {
       const player = this.bga.players.getPlayerById(playerId);
 
-      const score = Number(player.score);
-      const workspaceId = player.workspaceId;
+      let score = Number(player.score);
+      const colorId = player.workspaceId;
 
-      if (score > 0) {
-        stocks.scoreTrack.addCard({
-          id: playerId,
-          type: "common",
-          type_arg: workspaceId,
-          location_arg: score,
-        });
+      if (score === 0) {
+        return;
       }
+
+      if (score > 100) {
+        stocks.extraScore100.addCard({
+          id: `${playerId}100`,
+          type: "common",
+          type_arg: colorId,
+        });
+
+        score -= 100;
+      }
+
+      if (score > 50) {
+        stocks.extraScore50.addCard({
+          id: `${playerId}50`,
+          type: "common",
+          type_arg: colorId,
+        });
+
+        score -= 50;
+      }
+
+      stocks.scoreTrack.addCard({
+        id: playerId,
+        type: "common",
+        type_arg: colorId,
+        location_arg: score,
+      });
     });
   }
 }
@@ -202,14 +229,17 @@ export interface _cubes<T = CubeCard> {
   stocks: {
     board: SlotStock<T>;
     scoreTrack: SlotStock<T>;
+    extraScore50: LineStock<T>;
+    extraScore100: LineStock<T>;
     hands: Record<number, LineStock<T>>;
     pages: Record<number, CardStock<T>>;
   };
 }
 
-export interface CubeCard extends Card {
+export interface CubeCard extends Omit<Card, "id"> {
+  id: number | string;
   type: "common" | "gold";
-  location?: "deck" | "gold" | "board" | "hand" | "page" | "scoreTrack";
+  location?: "deck" | "gold" | "board" | "hand" | "page";
   spaceId?: number;
 }
 

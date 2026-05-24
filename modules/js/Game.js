@@ -143,15 +143,14 @@ class Cubes extends Cards {
         const stocks = {
             board,
             scoreTrack: new BgaCards.SlotStock(manager, document.getElementById("ink_scoreTrack"), {
-                autoPlace: ({ location }) => {
-                    return location === "scoreTrack";
-                },
                 slotsIds: Array.from({ length: 50 }, (_, i) => i + 1),
                 mapCardToSlot: ({ location_arg }) => {
                     return location_arg;
                 },
                 gap: "4px",
             }),
+            extraScore50: new BgaCards.LineStock(manager, document.getElementById("ink_extraScore-50")),
+            extraScore100: new BgaCards.LineStock(manager, document.getElementById("ink_extraScore-100")),
             hands: {},
             pages: {},
         };
@@ -196,16 +195,33 @@ class Cubes extends Cards {
         manager.placeCards(publicCubeCards);
         keysToNumbers(players).forEach((playerId) => {
             const player = this.bga.players.getPlayerById(playerId);
-            const score = Number(player.score);
-            const workspaceId = player.workspaceId;
-            if (score > 0) {
-                stocks.scoreTrack.addCard({
-                    id: playerId,
-                    type: "common",
-                    type_arg: workspaceId,
-                    location_arg: score,
-                });
+            let score = Number(player.score);
+            const colorId = player.workspaceId;
+            if (score === 0) {
+                return;
             }
+            if (score > 100) {
+                stocks.extraScore100.addCard({
+                    id: `${playerId}100`,
+                    type: "common",
+                    type_arg: colorId,
+                });
+                score -= 100;
+            }
+            if (score > 50) {
+                stocks.extraScore50.addCard({
+                    id: `${playerId}50`,
+                    type: "common",
+                    type_arg: colorId,
+                });
+                score -= 50;
+            }
+            stocks.scoreTrack.addCard({
+                id: playerId,
+                type: "common",
+                type_arg: colorId,
+                location_arg: score,
+            });
         });
     }
 }
@@ -1022,6 +1038,8 @@ class Game {
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
           <div id="ink_techniqueInkwells" class="ink_techniqueInkwells"></div>
           <div id="ink_cubeBoard" class="ink_cubeBoard"></div>
+          <div id="ink_extraScore-50" class="ink_extraScore ink_extraScore-50"></div>
+          <div id="ink_extraScore-100" class="ink_extraScore ink_extraScore-100"></div>
           <div id="ink_scoreTrack" class="ink_scoreTrack"></div>
         </div>
       </div>

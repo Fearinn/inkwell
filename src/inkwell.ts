@@ -96,6 +96,8 @@ export class Game {
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
           <div id="ink_techniqueInkwells" class="ink_techniqueInkwells"></div>
           <div id="ink_cubeBoard" class="ink_cubeBoard"></div>
+          <div id="ink_extraScore-50" class="ink_extraScore ink_extraScore-50"></div>
+          <div id="ink_extraScore-100" class="ink_extraScore ink_extraScore-100"></div>
           <div id="ink_scoreTrack" class="ink_scoreTrack"></div>
         </div>
       </div>

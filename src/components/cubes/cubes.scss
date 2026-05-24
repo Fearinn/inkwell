@@ -1,9 +1,22 @@
+@use "sass:math";
+
 :root {
   --cubeSize: 21px;
 }
 
 .ink_cube {
   pointer-events: auto;
+}
+
+.ink_scoreTrack,
+.ink_extraScore {
+  .ink_cube {
+    zoom: 0.7;
+
+    &:not(:first-child) {
+      margin-left: calc(var(--cubeSize) * -0.8);
+    }
+  }
 }
 
 .ink_scoreTrack {
@@ -18,20 +31,26 @@
   @for $i from 1 through 50 {
     [data-slot-id="#{$i}"] {
       $column: (($i - 1) % 10) + 1;
-      $row-from-bottom: ceil($i / 10);
+      $row-from-bottom: math.ceil(calc($i / 10));
       $row: 6 - $row-from-bottom;
 
       grid-column: #{$column};
       grid-row: #{$row};
     }
   }
+}
 
-  .ink_cube {
-    zoom: 0.7;
+.ink_extraScore {
+  position: absolute !important;
+  left: 90%;
+  transform: translate(-50%, -50%);
 
-    &:not(:first-child) {
-      margin-left: calc(var(--cubeSize) * -0.8);
-    }
+  &-50 {
+    top: 76%;
+  }
+
+  &-100 {
+    top: 72.3%;
   }
 }
 
