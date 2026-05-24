@@ -4,7 +4,7 @@ namespace Bga\Games\Inkwell\components;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\Components\Deck;
-use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\Game;
 
 class Cards
@@ -217,7 +217,7 @@ class Cards
         $card = $this->getCard($cardId);
 
         if ($card["location"] !== "hand" || $card["location_arg"] !== $playerId) {
-            throw new UserException(cErrorMessage . "(code 2)");
+            throw new VisibleSystemException(cErrorMessage . "(code 2)");
         }
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Bga\Games\Inkwell\components\cubes;
 
-use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 use Bga\Games\Inkwell\components\pages\Pages;
@@ -157,7 +157,7 @@ class Cubes extends Cards
         $this->validateHand($playerId, $cardId);
 
         if (!$this->isValidSpace($playerId, $cardId, $spaceId)) {
-            throw new UserException(cErrorMessage . "(code 3)");
+            throw new VisibleSystemException(cErrorMessage . "(code 3)");
         }
     }
 

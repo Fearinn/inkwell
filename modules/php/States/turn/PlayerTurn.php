@@ -8,7 +8,7 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
@@ -70,7 +70,7 @@ class PlayerTurn extends GameState
         $selectableInkwellsIds = $args["selectableInkwellsIds"];
 
         if (!in_array($inkwellId, $selectableInkwellsIds)) {
-            throw new UserException(cErrorMessage . "(code 4)");
+            throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
         $this->Inkwells->take($activePlayerId, $inkwellId);
