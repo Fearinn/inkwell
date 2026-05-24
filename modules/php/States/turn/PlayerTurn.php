@@ -30,6 +30,7 @@ class PlayerTurn extends GameState
             type: StateType::ACTIVE_PLAYER,
             description: clienttranslate('${actplayer} may take an inkwell or turn his page'),
             descriptionMyTurn: clienttranslate('${you} may take an inkwell or turn your page'),
+            updateGameProgression: true,
         );
 
         $this->Inkwells = new Inkwells($this->game);
