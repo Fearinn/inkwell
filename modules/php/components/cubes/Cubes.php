@@ -104,7 +104,7 @@ class Cubes extends Cards
         }
 
         $Pages = new Pages($this->game);
-        $PAGE = $Pages->getPage($playerId);
+        $PAGE = $Pages->getPlayerPage($playerId);
         $SPACES = $PAGE["spaces"];
 
         if (!array_key_exists($spaceId, $SPACES)) {
@@ -164,7 +164,7 @@ class Cubes extends Cards
     public function countByIllustrations(int $playerId): array
     {
         $Pages = new Pages($this->game);
-        $PAGE = $Pages->getPage($playerId);
+        $PAGE = $Pages->getPlayerPage($playerId);
         $SPACES = $PAGE["spaces"];
 
         $cards = $this->getCardsInLocation("page", $playerId);

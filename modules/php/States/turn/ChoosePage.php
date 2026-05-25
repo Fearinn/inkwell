@@ -22,8 +22,8 @@ class ChoosePage extends GameState
             $game,
             id: 7,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} must choose a new page'),
-            descriptionMyTurn: clienttranslate('${you} must choose a new page'),
+            description: clienttranslate('${actplayer} must choose a new Page'),
+            descriptionMyTurn: clienttranslate('${you} must choose a new Page'),
         );
 
         $this->Pages = new Pages($this->game);

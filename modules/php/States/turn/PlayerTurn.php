@@ -28,8 +28,8 @@ class PlayerTurn extends GameState
             $game,
             id: 5,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} may take an inkwell or turn his page'),
-            descriptionMyTurn: clienttranslate('${you} may take an inkwell or turn your page'),
+            description: clienttranslate('${actplayer} may take an inkwell or turn his Page'),
+            descriptionMyTurn: clienttranslate('${you} may take an inkwell or turn your Page'),
             updateGameProgression: true,
         );
 
@@ -38,15 +38,9 @@ class PlayerTurn extends GameState
         $this->Workspaces = new Workspaces($this->game);
     }
 
-    public function onEnteringState(int $activePlayerId, array $args): void
+    public function onEnteringState(): void
     {
         $this->Inkwells->refill();
-
-        if (!$args["selectableInkwellsIds"]) {
-            $this->actTurnPage($activePlayerId);
-            return;
-        }
-
         $this->game->undoSavepoint();
     }
 
@@ -55,9 +49,16 @@ class PlayerTurn extends GameState
         $selectableInkwellsIds = $this->Inkwells->getSelectableInkwellsIds($activePlayerId);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
+        $round = $this->globals->get(gRound);
+        $level = ($round - 1) / 3;
+
+        $PAGE = $this->Pages->getPlayerPage($activePlayerId);
+        $forcedToTurn = $level >= $PAGE["level"];
+
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,
             "mayDiscardTechnique" => $mayDiscardTechnique,
+            "mustTurn" => !$selectableInkwellsIds || $forcedToTurn,
         ];
     }
 

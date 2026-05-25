@@ -23,7 +23,7 @@ class ChooseSide extends GameState
             id: 3,
             type: StateType::PRIVATE,
             description: clienttranslate('Other player(s) must set up'),
-            descriptionMyTurn: clienttranslate('You must choose a side (A or B) for your workspace'),
+            descriptionMyTurn: clienttranslate('You must choose a side (A or B) for your Workspace'),
         );
 
         $this->Workspaces = new Workspaces($this->game);

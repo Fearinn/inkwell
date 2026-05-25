@@ -58,7 +58,7 @@ class Pages extends Cards
         $card["type"] = isset($card["type"]) ? (int) $card["type"] : null;
     }
 
-    public function getPage(int $playerId): array
+    public function getPlayerPage(int $playerId): array
     {
         $card = $this->getStrayCard("hand", $playerId);
         $pageId = (int) $card["type_arg"];
@@ -69,7 +69,7 @@ class Pages extends Cards
     {
         $points = 0;
 
-        $PAGE = $this->getPage($playerId);
+        $PAGE = $this->getPlayerPage($playerId);
         $ILLUSTRATIONS = $PAGE["illustrations"];
 
         $Cubes = new Cubes($this->game);
@@ -149,7 +149,7 @@ class Pages extends Cards
         $Techniques = new Techniques($this->game);
         $Techniques->clearWorkspace($playerId);
 
-        $PAGE = $this->getPage($playerId);
+        $PAGE = $this->getPlayerPage($playerId);
         $card = $this->getStrayCard("hand", $playerId);
 
         $this->bga->notify->all(

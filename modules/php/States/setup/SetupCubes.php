@@ -24,7 +24,7 @@ class SetupCubes extends GameState
             id: 4,
             type: StateType::PRIVATE,
             description: clienttranslate('Other player(s) must set up'),
-            descriptionMyTurn: clienttranslate('You must place ${nbr} common cube(s) on your page'),
+            descriptionMyTurn: clienttranslate('You must place ${nbr} common cube(s) on your Page'),
         );
 
         $this->Cubes = new Cubes($this->game);

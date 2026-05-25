@@ -11,39 +11,28 @@ export class PlayerTurn extends State<Args> {
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onEnteringState(args, isCurrentPlayerActive);
     const playerId = this.bga.players.getCurrentPlayerId();
+    isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
 
-    if (!this.bga.players.isCurrentPlayerActive()) {
+    const { selectableInkwellsIds, mayDiscardTechnique, mustTurn } = args;
+
+    if (mustTurn) {
+      const title = isCurrentPlayerActive
+        ? _("${you} must turn your Page")
+        : _("${actplayer} must turn his Page");
+      this.bga.statusBar.setTitle(title);
+    }
+
+    if (isCurrentPlayerActive) {
       return;
     }
 
     this.restoreButtons(args);
 
-    const { selectableInkwellsIds, mayDiscardTechnique } = args;
     const { _cubes, _pages, _workspaces } = this.game;
 
     const { board: cubeBoard } = _cubes.stocks;
     const pageHand = _pages.stocks.hands[playerId];
     const workspaceHand = _workspaces.stocks.hands[playerId];
-
-    cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
-    cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
-      this.bga.statusBar.removeActionButtons();
-
-      if (selection.length === 0) {
-        this.restoreButtons(args);
-        return;
-      }
-
-      this.game.addButton(
-        () => {
-          this.game.performAction("actTakeInkwell", { inkwellId });
-        },
-        { text: _("take inkwell") },
-      );
-
-      pageHand.unselectAll(true);
-      workspaceHand.unselectAll(true);
-    };
 
     pageHand.setSelectionMode("single");
     pageHand.onSelectionChange = (selection, card) => {
@@ -63,9 +52,9 @@ export class PlayerTurn extends State<Args> {
           this.game.performAction("actTurnPage");
         },
         {
-          text: _("turn page"),
+          text: _("turn Page"),
           confirm: () => {
-            return _("You'll score your page as it is");
+            return _("You'll score your Page as it is");
           },
         },
       );
@@ -79,6 +68,28 @@ export class PlayerTurn extends State<Args> {
         ),
       });
     };
+
+    if (mustTurn) {
+      cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
+      cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
+        this.bga.statusBar.removeActionButtons();
+
+        if (selection.length === 0) {
+          this.restoreButtons(args);
+          return;
+        }
+
+        this.game.addButton(
+          () => {
+            this.game.performAction("actTakeInkwell", { inkwellId });
+          },
+          { text: _("take inkwell") },
+        );
+
+        pageHand.unselectAll(true);
+        workspaceHand.unselectAll(true);
+      };
+    }
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
@@ -122,4 +133,5 @@ export class PlayerTurn extends State<Args> {
 interface Args {
   selectableInkwellsIds: number[];
   mayDiscardTechnique: boolean;
+  mustTurn: boolean;
 }
