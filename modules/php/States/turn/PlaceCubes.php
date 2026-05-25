@@ -39,11 +39,6 @@ class PlaceCubes extends GameState
     public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            if ($this->globals->get(gVoluntaryTurn)) {
-                $this->Pages->turn($activePlayerId);
-                return ChoosePage::class;
-            }
-
             return BetweenTurns::class;
         }
     }
@@ -69,7 +64,7 @@ class PlaceCubes extends GameState
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
-        $this->Cubes->place($activePlayerId, $cardId, $spaceId, true);
+        $this->Cubes->place($activePlayerId, $cardId, $spaceId);
         return PlaceCubes::class;
     }
 

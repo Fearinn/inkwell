@@ -87,8 +87,8 @@ class PlayerTurn extends GameState
         $this->globals->set(gLastInkwellShape, null);
         $this->globals->set(gVoluntaryTurn, true);
         
-        $this->Cubes->takeByColorId($activePlayerId, 6);
-        return PlaceCubes::class;
+        $this->Pages->turn($activePlayerId);
+        return ChoosePage::class;
     }
 
     #[PossibleAction]
