@@ -88,7 +88,7 @@ class Inkwells
 
             $cubeCards = $this->Cubes->pickCardsForLocation(
                 $INKWELL["cubeAmount"],
-                $shape === "star" ? "gold" : "deck",
+                $shape === "star" ? "goldSupply" : "deck",
                 "board",
                 $inkwellId
             );
@@ -120,13 +120,14 @@ class Inkwells
         $inkwellShape = $INKWELL["shape"];
 
         $this->bga->notify->all(
-            "takeInkwell",
+            "takeCubes",
             clienttranslate('${player_name} takes all cubes from a ${shapeLabel} inkwell'),
             [
                 "i18n" => ["shapeLabel"],
                 "playerId" => $playerId,
                 "shapeLabel" => $INKWELL["shapeLabel"],
                 "cards" => $cards,
+                "fromSupply" => false,
             ]
         );
 

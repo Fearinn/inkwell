@@ -39,7 +39,7 @@ class Cubes extends Cards
 
         $this->deck->createCards($commonCards);
         $this->deck->shuffle("deck");
-        $this->deck->createCards([["type" => "gold", "type_arg" => 6, "nbr" => 20]], "gold");
+        $this->deck->createCards([["type" => "gold", "type_arg" => 6, "nbr" => 20]], "goldSupply");
 
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
             if ($playerCount < $INKWELL["minPlayers"]) {
@@ -48,7 +48,7 @@ class Cubes extends Cards
 
             $this->pickCardsForLocation(
                 $INKWELL["cubeAmount"],
-                $INKWELL["shape"] === "star" ? "gold" : "deck",
+                $INKWELL["shape"] === "star" ? "goldSupply" : "deck",
                 "board",
                 $inkwellId
             );
@@ -81,7 +81,7 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "placeCube",
-            $silent ? "" : clienttranslate('${player_name} places a ${colorLabel} cube on his page'),
+            $silent ? "" : clienttranslate('${player_name} places a ${colorLabel} cube on his Page'),
             [
                 "i18n" => ["colorLabel"],
                 "playerId" => $playerId,
@@ -215,7 +215,7 @@ class Cubes extends Cards
         $cards = $this->getCardsInLocation("page", $playerId, true);
 
         foreach ($cards as $cardId => $card) {
-            $location = $card["type_arg"] === 6 ? "gold" : "deck";
+            $location = $card["type_arg"] === 6 ? "goldSupply" : "deck";
             $this->moveCard($cardId, $location);
         }
 
@@ -228,6 +228,26 @@ class Cubes extends Cards
         );
 
         $this->deck->shuffle("deck");
+    }
+
+    public function takeByColorId(int $playerId, int $colorId, int $nbr = 1): void
+    {
+        $sql = "UPDATE `{$this->dbTable}` SET `card_location`='hand', `card_location_arg`={$playerId} 
+        WHERE `card_location` IN ('deck', 'goldSupply') AND `card_type_arg`={$colorId} LIMIT {$nbr}";
+
+        $this->game->DbQuery($sql);
+        $cards = $this->getHand($playerId);
+
+        $this->bga->notify->all(
+            "takeCubes",
+            '',
+            [
+                "i18n" => ["shapeLabel"],
+                "playerId" => $playerId,
+                "cards" => $cards,
+                "fromSupply" => true,
+            ]
+        );
     }
 
     public function getPublicCards(

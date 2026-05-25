@@ -9,6 +9,7 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
+use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
@@ -20,6 +21,7 @@ class PlayerTurn extends GameState
     protected readonly Inkwells $Inkwells;
     protected readonly Pages $Pages;
     protected readonly Workspaces $Workspaces;
+    protected readonly Cubes $Cubes;
 
     function __construct(
         protected Game $game,
@@ -36,6 +38,7 @@ class PlayerTurn extends GameState
         $this->Inkwells = new Inkwells($this->game);
         $this->Pages = new Pages($this->game);
         $this->Workspaces = new Workspaces($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function onEnteringState(): void
@@ -81,9 +84,11 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actTurnPage(int $activePlayerId): string
     {
-        $this->bga->globals->set(gLastInkwellShape, null);
-        $this->Pages->turn($activePlayerId);
-        return ChoosePage::class;
+        $this->globals->set(gLastInkwellShape, null);
+        $this->globals->set(gVoluntaryTurn, true);
+        
+        $this->Cubes->takeByColorId($activePlayerId, 6);
+        return PlaceCubes::class;
     }
 
     #[PossibleAction]

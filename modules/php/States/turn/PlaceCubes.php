@@ -10,6 +10,7 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 
@@ -17,6 +18,7 @@ class PlaceCubes extends GameState
 {
     protected readonly Cubes $Cubes;
     protected readonly Workspaces $Workspaces;
+    protected readonly Pages $Pages;
 
     function __construct(
         protected Game $game,
@@ -31,13 +33,18 @@ class PlaceCubes extends GameState
 
         $this->Cubes = new Cubes($this->game);
         $this->Workspaces = new Workspaces($this->game);
+        $this->Pages = new Pages($this->game);
     }
 
-    public function onEnteringState(array $args)
+    public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            $this->game->activeNextPlayer();
-            return PlayerTurn::class;
+            if ($this->globals->get(gVoluntaryTurn)) {
+                $this->Pages->turn($activePlayerId);
+                return ChoosePage::class;
+            }
+
+            return BetweenTurns::class;
         }
     }
 

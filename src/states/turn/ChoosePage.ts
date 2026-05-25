@@ -45,6 +45,13 @@ export class ChoosePage extends Undo<Args> {
     super.restoreButtons(args);
   }
 
+  public async notif_revealPageDeck(notif: {
+    cards: PageCard[];
+  }): Promise<void> {
+    const { cards } = notif;
+    await this.game._pages.manager.placeCards(cards);
+  }
+
   public async notif_choosePage(notif: {
     oldCard: PageCard;
     newCard: PageCard;

@@ -40,8 +40,7 @@ class ChoosePage extends GameState
         #[IntParam(min: 7, max: 18)] int $cardId
     ): string {
         $this->Pages->choose($activePlayerId, $cardId);
-        $this->game->activeNextPlayer();
-        return PlayerTurn::class;
+        return BetweenTurns::class;
     }
 
     public function zombie(int $playerId): string {

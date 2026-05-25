@@ -111,13 +111,19 @@ export class PlayerTurn extends State<Args> {
     super.restoreButtons(args);
   }
 
-  public async notif_takeInkwell(notif: {
+  public async notif_takeCubes(notif: {
     playerId: number;
     cards: CubeCard[];
+    fromSupply: boolean;
   }): Promise<void> {
-    const { playerId, cards } = notif;
+    const { playerId, cards, fromSupply } = notif;
     const hand = this.game._cubes.stocks.hands[playerId];
-    await hand.addCards(cards);
+
+    await hand.addCards(cards, {
+      fromElement: fromSupply
+        ? document.getElementById("player_boards")
+        : undefined,
+    });
   }
 
   public async notif_takeTechnique(notif: {

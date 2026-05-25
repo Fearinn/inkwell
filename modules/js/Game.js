@@ -761,6 +761,10 @@ class ChoosePage extends Undo {
     restoreButtons(args) {
         super.restoreButtons(args);
     }
+    async notif_revealPageDeck(notif) {
+        const { cards } = notif;
+        await this.game._pages.manager.placeCards(cards);
+    }
     async notif_choosePage(notif) {
         const { oldCard, newCard } = notif;
         const { manager, stocks } = this.game._pages;
@@ -899,28 +903,22 @@ class PlayerTurn extends State {
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
-        if (!this.bga.players.isCurrentPlayerActive()) {
+        isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
+        const { selectableInkwellsIds, mayDiscardTechnique, mustTurn } = args;
+        if (mustTurn) {
+            const title = isCurrentPlayerActive
+                ? _("${you} must turn your Page")
+                : _("${actplayer} must turn his Page");
+            this.bga.statusBar.setTitle(title);
+        }
+        if (isCurrentPlayerActive) {
             return;
         }
         this.restoreButtons(args);
-        const { selectableInkwellsIds, mayDiscardTechnique } = args;
         const { _cubes, _pages, _workspaces } = this.game;
         const { board: cubeBoard } = _cubes.stocks;
         const pageHand = _pages.stocks.hands[playerId];
         const workspaceHand = _workspaces.stocks.hands[playerId];
-        cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
-        cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
-            this.bga.statusBar.removeActionButtons();
-            if (selection.length === 0) {
-                this.restoreButtons(args);
-                return;
-            }
-            this.game.addButton(() => {
-                this.game.performAction("actTakeInkwell", { inkwellId });
-            }, { text: _("take inkwell") });
-            pageHand.unselectAll(true);
-            workspaceHand.unselectAll(true);
-        };
         pageHand.setSelectionMode("single");
         pageHand.onSelectionChange = (selection, card) => {
             this.bga.statusBar.removeActionButtons();
@@ -934,9 +932,9 @@ class PlayerTurn extends State {
             this.game.addButton(() => {
                 this.game.performAction("actTurnPage");
             }, {
-                text: _("turn page"),
+                text: _("turn Page"),
                 confirm: () => {
-                    return _("You'll score your page as it is");
+                    return _("You'll score your Page as it is");
                 },
             });
         };
@@ -946,6 +944,21 @@ class PlayerTurn extends State {
                 descriptionmyturn: _("${you} may discard a technique to score 3 point(s)"),
             });
         };
+        if (mustTurn) {
+            cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
+            cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
+                this.bga.statusBar.removeActionButtons();
+                if (selection.length === 0) {
+                    this.restoreButtons(args);
+                    return;
+                }
+                this.game.addButton(() => {
+                    this.game.performAction("actTakeInkwell", { inkwellId });
+                }, { text: _("take inkwell") });
+                pageHand.unselectAll(true);
+                workspaceHand.unselectAll(true);
+            };
+        }
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
@@ -961,10 +974,14 @@ class PlayerTurn extends State {
     restoreButtons(args) {
         super.restoreButtons(args);
     }
-    async notif_takeInkwell(notif) {
-        const { playerId, cards } = notif;
+    async notif_takeCubes(notif) {
+        const { playerId, cards, fromSupply } = notif;
         const hand = this.game._cubes.stocks.hands[playerId];
-        await hand.addCards(cards);
+        await hand.addCards(cards, {
+            fromElement: fromSupply
+                ? document.getElementById("player_boards")
+                : undefined,
+        });
     }
     async notif_takeTechnique(notif) {
         const { playerId, card } = notif;
