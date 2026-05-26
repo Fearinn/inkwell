@@ -79,7 +79,7 @@ class PlayerTurn extends GameState
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
         $round = $this->globals->get(gRound);
-        $currentLevel = ($round - 1) / 3;
+        $currentLevel = floor(($round - 1) / 3);
 
         $playerLevel = $this->game->getPlayerLevel($activePlayerId);
         $forcedToTurn = $currentLevel >= $playerLevel;
@@ -130,6 +130,10 @@ class PlayerTurn extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
+        if ($args["mustTurn"]) {
+            return $this->actTurnPage($playerId);
+        }
+
         $selectableInkwellsIds = $args["selectableInkwellsIds"];
         $inkwellId = $this->getRandomZombieChoice($selectableInkwellsIds);
         return $this->actTakeInkwell($playerId, $inkwellId, $args);
