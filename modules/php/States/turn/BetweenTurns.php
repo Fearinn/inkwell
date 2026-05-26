@@ -6,6 +6,7 @@ namespace Bga\Games\Inkwell\States\turn;
 
 use Bga\GameFramework\StateType;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\EndScore;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class BetweenTurns extends \Bga\GameFramework\States\GameState
@@ -21,8 +22,21 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
         );
     }
 
-    public function onEnteringState()
+    public function onEnteringState(): string
     {
+        $players = $this->game->loadPlayersBasicInfos();
+
+        $allFinished = array_all(
+            $players,
+            function ($player, $playerId) {
+                return $this->game->getPlayerLevel($playerId) === 4;
+            }
+        );
+
+        if ($allFinished) {
+            return EndScore::class;
+        }
+
         $this->globals->set(gVoluntaryTurn, false);
         $this->game->activeNextPlayer();
         return PlayerTurn::class;
