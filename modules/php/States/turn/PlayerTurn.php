@@ -112,7 +112,7 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actTurnPage(int $activePlayerId): string
     {
-        $this->globals->set(gLastInkwellShape, null);
+        $this->globals->set(gLastTakenShape, null);
         $this->globals->set(gVoluntaryTurn, true);
 
         $this->Pages->turn($activePlayerId);

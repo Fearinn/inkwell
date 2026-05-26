@@ -74,8 +74,26 @@ class Techniques extends Cards
         return $cards;
     }
 
-    public function getPublicCards(bool $includeKeys = false, array $locations = ["board", "hand", "permanent"]): array
+    public function getUsableCards(int $playerId): array
     {
+        $cards = $this->getHand($playerId, true);
+
+        $cards = array_filter(
+            $cards,
+            function ($cardId) use ($playerId) {
+                $Technique = new Technique($this->game, $cardId);
+                return $Technique->isUsable($playerId);
+            },
+            ARRAY_FILTER_USE_KEY
+        );
+
+        return $cards;
+    }
+
+    public function getPublicCards(
+        bool $includeKeys = false,
+        array $locations = ["board", "hand", "permanent"]
+    ): array {
         return parent::getPublicCards($includeKeys, $locations);
     }
 

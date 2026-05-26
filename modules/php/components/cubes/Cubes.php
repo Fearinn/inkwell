@@ -110,6 +110,7 @@ class Cubes extends Cards
         if (!array_key_exists($spaceId, $SPACES)) {
             return false;
         }
+
         $spaceColorId = $SPACES[$spaceId]["colorId"];
 
         $cubeCard = $this->getCard($cardId);
@@ -141,10 +142,10 @@ class Cubes extends Cards
 
         $hand = $this->getHand($playerId, true);
 
-        foreach ($hand as $cId => $card) {
+        foreach ($hand as $cubeCardId => $card) {
             for ($spaceId = 1; $spaceId <= 24; $spaceId++) {
-                if ($this->isValidSpace($playerId, $cId, $spaceId)) {
-                    $spacesIds[$cId][] = $spaceId;
+                if ($this->isValidSpace($playerId, $cubeCardId, $spaceId)) {
+                    $spacesIds[$cubeCardId][] = $spaceId;
                 }
             }
         }
@@ -159,6 +160,39 @@ class Cubes extends Cards
         if (!$this->isValidSpace($playerId, $cardId, $spaceId)) {
             throw new VisibleSystemException(cErrorMessage . "(code 3)");
         }
+    }
+
+    private function isValidSpaceByColor(int $playerId, int $colorId, int $spaceId): bool
+    {
+        if ($this->isSpaceOccupied($playerId, $spaceId)) {
+            return false;
+        }
+
+        $Pages = new Pages($this->game);
+        $PAGE = $Pages->getPlayerPage($playerId);
+        $SPACES = $PAGE["spaces"];
+
+        if (!array_key_exists($spaceId, $SPACES)) {
+            return false;
+        }
+
+        $spaceColorId = $SPACES[$spaceId]["colorId"];
+
+        if (
+            $spaceColorId !== 0
+            && $colorId !== 6
+            && $spaceColorId !== $colorId
+        ) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public function canPlaceColor(int $playerId, int $colorId): bool {
+        return array_any(range(1, 24), function ($spaceId) use ($colorId, $playerId) {
+            return $this->isValidSpaceByColor($playerId, $colorId, $spaceId);
+        }); 
     }
 
     public function countByIllustrations(int $playerId): array
@@ -230,6 +264,8 @@ class Cubes extends Cards
         $this->deck->shuffle("deck");
     }
 
+    public function canTakeColor(int $playerId): void {}
+
     public function takeByColorId(int $playerId, int $colorId, int $nbr = 1): void
     {
         $sql = "UPDATE `{$this->dbTable}` SET `card_location`='hand', `card_location_arg`={$playerId} 
@@ -240,7 +276,7 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "takeCubes",
-            '',
+            "",
             [
                 "i18n" => ["shapeLabel"],
                 "playerId" => $playerId,

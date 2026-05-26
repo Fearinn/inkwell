@@ -117,7 +117,6 @@ class Inkwells
     {
         $cards = $this->Cubes->moveAllCardsInLocation("board", "hand", $inkwellId, $playerId);
         $INKWELL = $this->INKWELLS[$inkwellId];
-        $inkwellShape = $INKWELL["shape"];
 
         $this->bga->notify->all(
             "takeCubes",
@@ -131,12 +130,14 @@ class Inkwells
             ]
         );
 
+        $inkwellShape = $INKWELL["shape"];
+        $this->bga->globals->set(gLastTakenShape, $inkwellShape);
+
         $Workspaces = new Workspaces($this->game);
         $Workspaces->scoreRefill($playerId);
         $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
-        $this->bga->globals->set(gLastInkwellShape, $inkwellShape);
 
-        if ($INKWELL["shape"] === "diamond") {
+        if ($inkwellShape === "diamond") {
             $this->Techniques->take($playerId, $inkwellId);
         }
     }

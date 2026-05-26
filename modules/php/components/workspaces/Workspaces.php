@@ -112,7 +112,7 @@ class Workspaces
         }
 
         $points = 0;
-        $lastInkwellShape = $this->bga->globals->get(gLastInkwellShape);
+        $lastInkwellShape = $this->bga->globals->get(gLastTakenShape);
 
         if ($lastInkwellShape && $lastInkwellShape !== $inkwellShape) {
             $points = 1;

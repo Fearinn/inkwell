@@ -25,9 +25,10 @@ use Bga\Games\Inkwell\States\setup\Setup;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
 define("gRound", "gRound");
-define("gLastInkwellShape", "gLastInkwellShape");
+define("gLastTakenShape", "gLastTakenShape");
 define("gUniqueValues", "gUniqueValues");
 define("gVoluntaryTurn", "gVoluntaryTurn");
+define("gLastTakenColorsIds", "gLastTakenColorsIds");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -133,6 +134,7 @@ class Game extends \Bga\GameFramework\Table
         $this->activeNextPlayer();
 
         $this->bga->globals->set(gRound, 1);
+        $this->bga->globals->set(gLastTakenColorsIds, []);
 
         $Pages = new Pages($this);
         $Pages->setup();
