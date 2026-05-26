@@ -55,8 +55,12 @@ class Abbot extends Cards {
     async setup() {
         this.build();
         const { _abbot, gamedatas } = this.game;
+        const { round } = gamedatas;
+        if (round === 10) {
+            return;
+        }
         const { manager } = _abbot;
-        manager.placeCard({ slotId: gamedatas.round });
+        manager.placeCard({ slotId: round });
     }
 }
 
@@ -454,7 +458,15 @@ class State {
     }
     async notif_advanceAbbot(notif) {
         const { round } = notif;
-        this.game._abbot.manager.placeCard({ slotId: round });
+        const { manager } = this.game._abbot;
+        const card = { slotId: round };
+        if (round === 10) {
+            await manager.removeCard(card, {
+                slideTo: document.getElementById("player_boards"),
+            });
+            return;
+        }
+        await manager.placeCard(card);
     }
     async notif_clearWorkspace(notif) {
         const { cards } = notif;

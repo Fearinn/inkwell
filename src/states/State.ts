@@ -55,7 +55,17 @@ export class State<T = any> {
     round: InkGamedatas["round"];
   }): Promise<void> {
     const { round } = notif;
-    this.game._abbot.manager.placeCard({ slotId: round });
+    const { manager } = this.game._abbot;
+    const card = { slotId: round };
+
+    if (round === 10) {
+      await manager.removeCard(card, {
+        slideTo: document.getElementById("player_boards"),
+      });
+      return;
+    }
+
+    await manager.placeCard(card);
   }
 
   public async notif_clearWorkspace(notif: {

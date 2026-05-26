@@ -52,8 +52,14 @@ export class Abbot extends Cards {
   public async setup(): Promise<void> {
     this.build();
     const { _abbot, gamedatas } = this.game;
+    const { round } = gamedatas;
+
+    if (round === 10) {
+      return;
+    }
+
     const { manager } = _abbot;
-    manager.placeCard({ slotId: gamedatas.round });
+    manager.placeCard({ slotId: round });
   }
 }
 
@@ -65,7 +71,7 @@ export interface _abbot<T = AbbotCard> {
 }
 
 interface AbbotCard {
-  slotId: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  slotId: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 }
 
 export interface AbbotDatas {
