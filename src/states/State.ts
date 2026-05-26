@@ -1,5 +1,4 @@
 import { CubeCard } from "../components/cubes/Cubes";
-import { Pages } from "../components/exports";
 import { PageCard } from "../components/pages/Pages";
 import { TechniqueCard } from "../components/techniques/Techniques";
 import { Game, InkGamedatas } from "../inkwell";
@@ -117,7 +116,11 @@ export class State<T = any> {
 
   public async notif_turnPage(notif: { card: PageCard }): Promise<void> {
     const { card } = notif;
-    this.game._pages.manager.flipCard(card);
+    const { manager } = this.game._pages;
+
+    manager.updateCardInformations(card);
+    manager.flipCard(card);
+    
     await this.bga.gameui.wait(500);
   }
 

@@ -1,23 +1,19 @@
 /// <reference path="../bga-framework.d.ts" />
 import type { Manager as AnimationManager } from "../bga-animations.d";
+import { _abbot, Abbot, AbbotDatas } from "./components/abbot/Abbot";
+import { _cubes, Cubes, CubeDatas } from "./components/cubes/Cubes";
 import {
-  _abbot,
-  _cubes,
-  _pages,
   _techniques,
-  _workspaces,
-  Abbot,
-  AbbotDatas,
-  CubeDatas,
-  Cubes,
-  PageDatas,
-  Pages,
   TechniqueDatas,
   Techniques,
+} from "./components/techniques/Techniques";
+import {
+  _workspaces,
   WORKSPACE,
   WorkspaceDatas,
   Workspaces,
-} from "./components/exports";
+} from "./components/workspaces/Workspaces";
+import { _pages, PageDatas, Pages } from "./components/pages/Pages";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";

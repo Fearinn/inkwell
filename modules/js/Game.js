@@ -64,6 +64,106 @@ class Abbot extends Cards {
     }
 }
 
+class Pages extends Cards {
+    constructor(game) {
+        super(game);
+        this.PAGES = this.game.gamedatas.PAGES;
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "ink_page",
+            cardHeight: 361,
+            cardWidth: 246,
+            selectableCardStyle: {
+                outlineColor: "darkorchid",
+            },
+            isCardVisible: ({ type_arg: pageId, location }) => {
+                if (location === "discard") {
+                    return false;
+                }
+                if (location === "hand") {
+                    return true;
+                }
+                return !!pageId;
+            },
+            setupDiv: ({ type_arg: pageId }, element) => {
+                element.classList.add("ink_card");
+                if (!pageId) {
+                    return;
+                }
+                const { spaces } = this.PAGES[pageId];
+                let spacesHTML = ``;
+                this.game.keysToNumbers(spaces).forEach((spaceId) => {
+                    const { colorId } = spaces[spaceId];
+                    spacesHTML +=
+                        /* html */
+                        ` 
+          <div class="ink_space" data-space-id="${spaceId}" data-color-id="${colorId}" data-page-id="${pageId}"></div>
+          `;
+                });
+                element.insertAdjacentHTML("beforeend", 
+                /* html */
+                `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-page-id="${pageId}">${spacesHTML}</div>`);
+            },
+            setupFrontDiv: ({ type_arg: pageId }, element) => {
+                if (!pageId) {
+                    return;
+                }
+                const { label, sourceLabel } = this.PAGES[pageId];
+                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string_recursive("${sourceLabel} - ${pageLabel}", {
+                    pageLabel: _(label),
+                    sourceLabel: _(sourceLabel),
+                }), "");
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
+            },
+            setupBackDiv: ({ type }, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
+            },
+        });
+        const stocks = {
+            hands: {},
+            board: new BgaCards.LineStock(manager, document.getElementById("ink_pageBoard"), {
+                autoPlace: ({ location }) => {
+                    return location === "board";
+                },
+                selectableCardStyle: {
+                    outlineSize: 0,
+                },
+            }),
+        };
+        const { players } = this.gamedatas;
+        this.game.keysToNumbers(players).forEach((playerId) => {
+            stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
+                autoPlace: ({ location, location_arg }) => {
+                    return ((location === "hand" || location === "discard") &&
+                        location_arg === playerId);
+                },
+                sort: ({ type_arg: a }, { type_arg: b }) => {
+                    return this.PAGES[a].level - this.PAGES[b].level;
+                },
+            });
+        });
+        this.game._pages = {
+            manager,
+            stocks,
+        };
+    }
+    async setup() {
+        this.build();
+        const { publicPageCards } = this.gamedatas;
+        const { _pages } = this.game;
+        _pages.manager.placeCards(publicPageCards);
+    }
+    getPageCardId(playerId) {
+        const hand = this.game._pages.stocks.hands[playerId];
+        const { id } = hand.getCards().find((card) => {
+            return card.location === "hand";
+        });
+        return id;
+    }
+}
+
 class Cubes extends Cards {
     constructor(game) {
         super(game);
@@ -96,10 +196,11 @@ class Cubes extends Cards {
                 addSettings: ({ location, location_arg, spaceId }) => {
                     if (location === "page") {
                         const playerId = location_arg;
-                        const { id: pageId } = this.game._pages.stocks.hands[playerId].getCards()[0];
+                        const _Pages = new Pages(this.game);
+                        const pageCardId = _Pages.getPageCardId(playerId);
                         return {
                             forceToElement: document
-                                .getElementById(`ink_page-${pageId}`)
+                                .getElementById(`ink_page-${pageCardId}`)
                                 .querySelector(`[data-space-id="${spaceId}"]`),
                         };
                     }
@@ -201,97 +302,6 @@ class Cubes extends Cards {
             const player = this.bga.players.getPlayerById(playerId);
             this.game.updateScore(playerId, Number(player.score));
         });
-    }
-}
-
-class Pages extends Cards {
-    constructor(game) {
-        super(game);
-        this.PAGES = this.game.gamedatas.PAGES;
-    }
-    build() {
-        const manager = new BgaCards.Manager({
-            animationManager: this.game.animations,
-            type: "ink_page",
-            cardHeight: 361,
-            cardWidth: 246,
-            selectableCardStyle: {
-                outlineColor: "darkorchid",
-            },
-            isCardVisible: ({ type_arg: pageId }) => {
-                return !!pageId;
-            },
-            setupDiv: ({ type_arg: pageId }, element) => {
-                element.classList.add("ink_card");
-                if (!pageId) {
-                    return;
-                }
-                const { spaces } = this.PAGES[pageId];
-                let spacesHTML = ``;
-                this.game.keysToNumbers(spaces).forEach((spaceId) => {
-                    const { colorId } = spaces[spaceId];
-                    spacesHTML +=
-                        /* html */
-                        ` 
-          <div class="ink_space" data-space-id="${spaceId}" data-color-id="${colorId}" data-page-id="${pageId}"></div>
-          `;
-                });
-                element.insertAdjacentHTML("beforeend", 
-                /* html */
-                `<div id="ink_pageSpaces-${pageId}" class="ink_pageSpaces" data-page-id="${pageId}">${spacesHTML}</div>`);
-            },
-            setupFrontDiv: ({ type_arg: pageId }, element) => {
-                if (!pageId) {
-                    return;
-                }
-                const { label, sourceLabel } = this.PAGES[pageId];
-                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string_recursive("${sourceLabel} - ${pageLabel}", {
-                    pageLabel: _(label),
-                    sourceLabel: _(sourceLabel),
-                }), "");
-                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
-            },
-            setupBackDiv: ({ type }, element) => {
-                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
-            },
-        });
-        const stocks = {
-            hands: {},
-            board: new BgaCards.LineStock(manager, document.getElementById("ink_pageBoard"), {
-                autoPlace: ({ location }) => {
-                    return location === "board";
-                },
-                selectableCardStyle: {
-                    outlineSize: 0,
-                },
-            }),
-        };
-        const { players } = this.gamedatas;
-        this.game.keysToNumbers(players).forEach((playerId) => {
-            stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
-                autoPlace: ({ location, location_arg }) => {
-                    return ((location === "hand" || location === "discard") &&
-                        location_arg === playerId);
-                },
-                sort: ({ type_arg: a }, { type_arg: b }) => {
-                    return this.PAGES[a].level - this.PAGES[b].level;
-                },
-            });
-        });
-        this.game._pages = {
-            manager,
-            stocks,
-        };
-    }
-    async setup() {
-        this.build();
-        const { publicPageCards } = this.gamedatas;
-        const { _pages } = this.game;
-        _pages.manager.placeCards(publicPageCards);
-    }
-    getPageId(playerId) {
-        const { id: pageId } = this.game._pages.stocks.hands[playerId].getCards()[0];
-        return pageId;
     }
 }
 
@@ -498,7 +508,9 @@ class State {
     }
     async notif_turnPage(notif) {
         const { card } = notif;
-        this.game._pages.manager.flipCard(card);
+        const { manager } = this.game._pages;
+        manager.updateCardInformations(card);
+        manager.flipCard(card);
         await this.bga.gameui.wait(500);
     }
     async notif_setPlayerCounter(notif) {
@@ -576,9 +588,9 @@ class Spaces extends Cards {
     }
     getSpaceElements() {
         const playerId = this.bga.players.getCurrentPlayerId();
-        const pageId = this._Pages.getPageId(playerId);
+        const pageCardId = this._Pages.getPageCardId(playerId);
         const spaceElements = document
-            .getElementById(`ink_page-${pageId}`)
+            .getElementById(`ink_page-${pageCardId}`)
             .querySelectorAll("[data-space-id]");
         return spaceElements;
     }
@@ -784,9 +796,10 @@ class ChoosePage extends Undo {
     async notif_choosePage(notif) {
         const { card } = notif;
         const { manager, stocks } = this.game._pages;
-        const playerPanels = document.getElementById("player_boards");
         await manager.placeCard(card);
-        await stocks.board.removeAll({ slideTo: playerPanels });
+        await stocks.board.removeAll({
+            slideTo: document.getElementById("player_boards"),
+        });
     }
 }
 

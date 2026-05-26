@@ -1,6 +1,7 @@
 import { Game } from "../../inkwell";
 import { COLOR } from "../cubes/Cubes";
-import { Cards, Pages } from "../exports";
+import { Cards } from "../Cards";
+import { Pages } from "../pages/Pages";
 
 export class Spaces extends Cards {
   protected readonly selectedClass = "ink_space-selected";
@@ -15,10 +16,10 @@ export class Spaces extends Cards {
 
   private getSpaceElements(): NodeListOf<HTMLElement> {
     const playerId = this.bga.players.getCurrentPlayerId();
-    const pageId = this._Pages.getPageId(playerId);
+    const pageCardId = this._Pages.getPageCardId(playerId);
 
     const spaceElements: NodeListOf<HTMLElement> = document
-      .getElementById(`ink_page-${pageId}`)
+      .getElementById(`ink_page-${pageCardId}`)
       .querySelectorAll("[data-space-id]");
 
     return spaceElements;

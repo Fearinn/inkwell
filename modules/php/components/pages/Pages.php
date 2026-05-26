@@ -150,7 +150,7 @@ class Pages extends Cards
         $Techniques->clearWorkspace($playerId);
 
         $PAGE = $this->getPlayerPage($playerId);
-        $card = $this->getStrayCard("hand", $playerId);
+        $card = $this->moveStrayCard("hand", "discard", $playerId, $playerId);
 
         $this->bga->notify->all(
             "turnPage",
@@ -178,7 +178,6 @@ class Pages extends Cards
 
     public function choose(int $playerId, int $cardId): void
     {
-        $this->moveStrayCard("hand", "discard", $playerId, $playerId);
         $card = $this->moveCard($cardId, "hand", $playerId);
 
         $pageId = (int) $card["type_arg"];

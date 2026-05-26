@@ -7,6 +7,7 @@ import {
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
+import { Pages } from "../pages/Pages";
 
 export class Cubes extends Cards {
   protected readonly COLORS: CubeDatas["COLORS"];
@@ -45,12 +46,12 @@ export class Cubes extends Cards {
           if (location === "page") {
             const playerId = location_arg;
 
-            const { id: pageId } =
-              this.game._pages.stocks.hands[playerId].getCards()[0];
+            const _Pages = new Pages(this.game);
+            const pageCardId = _Pages.getPageCardId(playerId);
 
             return {
               forceToElement: document
-                .getElementById(`ink_page-${pageId}`)
+                .getElementById(`ink_page-${pageCardId}`)
                 .querySelector(`[data-space-id="${spaceId}"]`),
             };
           }

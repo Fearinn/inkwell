@@ -21,7 +21,15 @@ export class Pages extends Cards {
       selectableCardStyle: {
         outlineColor: "darkorchid",
       },
-      isCardVisible: ({ type_arg: pageId }) => {
+      isCardVisible: ({ type_arg: pageId, location }) => {
+        if (location === "discard") {
+          return false;
+        }
+
+        if (location === "hand") {
+          return true;
+        }
+
         return !!pageId;
       },
       setupDiv: ({ type_arg: pageId }, element) => {
@@ -124,11 +132,14 @@ export class Pages extends Cards {
     _pages.manager.placeCards(publicPageCards);
   }
 
-  public getPageId(playerId: number): number {
-    const { id: pageId } =
-      this.game._pages.stocks.hands[playerId].getCards()[0];
+  public getPageCardId(playerId: number): number {
+    const hand = this.game._pages.stocks.hands[playerId];
 
-    return pageId;
+    const { id } = hand.getCards().find((card) => {
+      return card.location === "hand";
+    });
+
+    return id;
   }
 }
 
