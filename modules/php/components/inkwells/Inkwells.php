@@ -106,7 +106,7 @@ class Inkwells
 
         $this->bga->notify->all(
             "advanceAbbot",
-            clienttranslate('The mat is refilled and the Abbot advances a space.'),
+            clienttranslate('The mat is refilled and the Abbot advances one space.'),
             [
                 "round" => $round,
             ]

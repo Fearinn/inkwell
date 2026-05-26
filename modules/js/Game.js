@@ -841,7 +841,7 @@ class PlaceCubes extends Undo {
         workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
         workspaceHand.onCardClick = (card) => {
             this.bga.states.setClientState("DiscardTechnique", {
-                descriptionmyturn: _("${you} may discard a technique to score 3 point(s)"),
+                descriptionmyturn: _("${you} may discard a Technique to score 3 point(s)"),
             });
         };
         const actionArgs = {
@@ -941,7 +941,7 @@ class PlayerTurn extends State {
         workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
         workspaceHand.onCardClick = (card) => {
             this.bga.states.setClientState("DiscardTechnique", {
-                descriptionmyturn: _("${you} may discard a technique to score 3 point(s)"),
+                descriptionmyturn: _("${you} may discard a Technique to score 3 point(s)"),
             });
         };
         if (mustTurn) {

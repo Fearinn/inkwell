@@ -191,7 +191,7 @@ class Workspaces
 
         $this->bga->notify->all(
             "discardTechnique",
-            clienttranslate('${player_name} discards a technique'),
+            clienttranslate('${player_name} discards a Technique'),
             [
                 "playerId" => $playerId,
                 "card" => $card

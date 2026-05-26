@@ -115,7 +115,7 @@ class Pages extends Cards
 
         $this->bga->notify->all(
             "scoreMultiplier",
-            clienttranslate('${player_name} scores ${points} point(s) from his page multiplier'),
+            clienttranslate('${player_name} scores ${points} point(s) from his Page multiplier'),
             [
                 "playerId" => $playerId,
                 "points" => $points,
@@ -154,7 +154,7 @@ class Pages extends Cards
 
         $this->bga->notify->all(
             "turnPage",
-            clienttranslate('${player_name} turns his page (${pageLabel})'),
+            clienttranslate('${player_name} turns his Page (${pageLabel})'),
             [
                 "i18n" => ["pageLabel"],
                 "playerId" => $playerId,
@@ -186,7 +186,7 @@ class Pages extends Cards
 
         $this->bga->notify->all(
             "choosePage",
-            clienttranslate('${player_name} chooses a new page (${pageLabel})'),
+            clienttranslate('${player_name} chooses a new Page (${pageLabel})'),
             [
                 "i18n" => ["pageLabel"],
                 "playerId" => $playerId,

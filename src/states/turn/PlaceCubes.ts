@@ -31,7 +31,7 @@ export class PlaceCubes extends Undo<Args> {
     workspaceHand.onCardClick = (card) => {
       this.bga.states.setClientState("DiscardTechnique", {
         descriptionmyturn: _(
-          "${you} may discard a technique to score 3 point(s)",
+          "${you} may discard a Technique to score 3 point(s)",
         ),
       });
     };

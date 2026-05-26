@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell\States\turn;
 
 use Bga\GameFramework\Actions\Types\IntParam;
+use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
@@ -41,9 +42,34 @@ class PlayerTurn extends GameState
         $this->Cubes = new Cubes($this->game);
     }
 
-    public function onEnteringState(): void
+    public function onEnteringState(int $activePlayerId, array $args)
     {
         $this->Inkwells->refill();
+
+        if ($args["hasFinished"]) {
+            $this->playerScore->inc(
+                $activePlayerId,
+                3,
+                new NotificationMessage('${player_name} scores ${absInc} bonus point(s)')
+            );
+
+            $round = $this->globals->get(gRound);
+
+            if ($round < 10) {
+                $round = $this->globals->inc(gRound, 1);
+
+                $this->bga->notify->all(
+                    "advanceAbbot",
+                    clienttranslate('${player_name} advances the Abbot one space.'),
+                    [
+                        "round" => $round,
+                    ]
+                );
+            }
+
+            return BetweenTurns::class;
+        }
+
         $this->game->undoSavepoint();
     }
 
@@ -52,16 +78,18 @@ class PlayerTurn extends GameState
         $selectableInkwellsIds = $this->Inkwells->getSelectableInkwellsIds($activePlayerId);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
-        $round = $this->globals->get(gRound);
-        $level = ($round - 1) / 3;
-
         $PAGE = $this->Pages->getPlayerPage($activePlayerId);
-        $forcedToTurn = $level >= $PAGE["level"];
+        $round = $this->globals->get(gRound);
+        $currentLevel = ($round - 1) / 3;
+
+        $playerLevel = $PAGE["level"];
+        $forcedToTurn = $currentLevel >= $playerLevel;
 
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,
             "mayDiscardTechnique" => $mayDiscardTechnique,
             "mustTurn" => !$selectableInkwellsIds || $forcedToTurn,
+            "hasFinished" => $playerLevel === 3,
         ];
     }
 
@@ -71,9 +99,10 @@ class PlayerTurn extends GameState
         #[IntParam(min: 1, max: 16)] int $inkwellId,
         array $args
     ): string {
+        $mustTurn = $args["mustTurn"];
         $selectableInkwellsIds = $args["selectableInkwellsIds"];
 
-        if (!in_array($inkwellId, $selectableInkwellsIds)) {
+        if ($mustTurn || !in_array($inkwellId, $selectableInkwellsIds)) {
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
@@ -86,7 +115,7 @@ class PlayerTurn extends GameState
     {
         $this->globals->set(gLastInkwellShape, null);
         $this->globals->set(gVoluntaryTurn, true);
-        
+
         $this->Pages->turn($activePlayerId);
         return ChoosePage::class;
     }

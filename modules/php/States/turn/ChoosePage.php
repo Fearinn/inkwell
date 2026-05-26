@@ -34,8 +34,22 @@ class ChoosePage extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        return [];
+        $PAGE = $this->Pages->getPlayerPage($activePlayerId);
+        $playerLevel = $PAGE["level"];
+
+        return [
+            "playerLevel" => $playerLevel,
+            "_no_notify" => $playerLevel === 3,
+        ];
     }
+
+    public function onEnteringState(array $args)
+    {
+        if ($args["_no_notify"]) {
+            return BetweenTurns::class;
+        }
+    }
+
 
     #[PossibleAction]
     public function actChoosePage(
