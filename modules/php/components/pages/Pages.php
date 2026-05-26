@@ -178,10 +178,10 @@ class Pages extends Cards
 
     public function choose(int $playerId, int $cardId): void
     {
-        $oldCard = $this->moveStrayCard("hand", "box", $playerId);
-        $newCard = $this->moveCard($cardId, "hand", $playerId);
+        $this->moveStrayCard("hand", "discard", $playerId, $playerId);
+        $card = $this->moveCard($cardId, "hand", $playerId);
 
-        $pageId = (int) $newCard["type_arg"];
+        $pageId = (int) $card["type_arg"];
         $PAGE = $this->PAGES[$pageId];
 
         $this->bga->notify->all(
@@ -191,8 +191,7 @@ class Pages extends Cards
                 "i18n" => ["pageLabel"],
                 "playerId" => $playerId,
                 "pageLabel" => $PAGE["label"],
-                "oldCard" => $oldCard,
-                "newCard" => $newCard,
+                "card" => $card,
             ]
         );
 

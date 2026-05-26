@@ -263,14 +263,18 @@ class Pages extends Cards {
                 },
                 selectableCardStyle: {
                     outlineSize: 0,
-                }
+                },
             }),
         };
         const { players } = this.gamedatas;
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_pageHand-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
-                    return location === "hand" && location_arg === playerId;
+                    return ((location === "hand" || location === "discard") &&
+                        location_arg === playerId);
+                },
+                sort: ({ type_arg: a }, { type_arg: b }) => {
+                    return this.PAGES[a].level - this.PAGES[b].level;
                 },
             });
         });
@@ -778,13 +782,10 @@ class ChoosePage extends Undo {
         await this.game._pages.manager.placeCards(cards);
     }
     async notif_choosePage(notif) {
-        const { oldCard, newCard } = notif;
+        const { card } = notif;
         const { manager, stocks } = this.game._pages;
         const playerPanels = document.getElementById("player_boards");
-        await manager.removeCard(oldCard, {
-            slideTo: playerPanels,
-        });
-        await manager.placeCard(newCard);
+        await manager.placeCard(card);
         await stocks.board.removeAll({ slideTo: playerPanels });
     }
 }

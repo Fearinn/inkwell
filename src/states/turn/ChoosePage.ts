@@ -53,19 +53,14 @@ export class ChoosePage extends Undo<Args> {
   }
 
   public async notif_choosePage(notif: {
-    oldCard: PageCard;
-    newCard: PageCard;
+    card: PageCard;
   }): Promise<void> {
-    const { oldCard, newCard } = notif;
+    const { card } = notif;
     const { manager, stocks } = this.game._pages;
 
     const playerPanels = document.getElementById("player_boards");
 
-    await manager.removeCard(oldCard, {
-      slideTo: playerPanels,
-    });
-
-    await manager.placeCard(newCard);
+    await manager.placeCard(card);
     await stocks.board.removeAll({ slideTo: playerPanels });
   }
 }

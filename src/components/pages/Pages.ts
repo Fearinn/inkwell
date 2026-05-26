@@ -86,7 +86,7 @@ export class Pages extends Cards {
           },
           selectableCardStyle: {
             outlineSize: 0,
-          }
+          },
         },
       ),
     };
@@ -99,7 +99,13 @@ export class Pages extends Cards {
         document.getElementById(`ink_pageHand-${playerId}`),
         {
           autoPlace: ({ location, location_arg }) => {
-            return location === "hand" && location_arg === playerId;
+            return (
+              (location === "hand" || location === "discard") &&
+              location_arg === playerId
+            );
+          },
+          sort: ({ type_arg: a }, { type_arg: b }) => {
+            return this.PAGES[a].level - this.PAGES[b].level;
           },
         },
       );
@@ -144,7 +150,7 @@ export interface PAGE {
 
 export interface PageCard extends Omit<Card, "type"> {
   type: PAGE["type"];
-  location: "board" | "hand" | "deck-1" | "deck-2" | "deck-3";
+  location: "board" | "hand" | "discard";
 }
 
 export interface PageDatas {

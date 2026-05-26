@@ -3,6 +3,14 @@
   --pageWidth: 246px;
 }
 
+.ink_pageHand {
+  height: var(--pageHeight);
+  width: var(--pageWidth);
+}
+.ink_pageHand .ink_page {
+  position: absolute;
+}
+
 .ink_pageSpaces {
   position: absolute;
   height: 100%;

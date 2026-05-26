@@ -2,3 +2,12 @@
   --pageHeight: 361px;
   --pageWidth: 246px;
 }
+
+.ink_pageHand {
+  height: var(--pageHeight);
+  width: var(--pageWidth);
+
+  .ink_page {
+    position: absolute;
+  }
+}
