@@ -34,3 +34,5 @@ ALTER TABLE `player`
 ADD `workspaceId` TINYINT;
 ALTER TABLE `player`
 ADD `workspaceSide` VARCHAR(1) NOT NULL DEFAULT "A";
+ALTER TABLE `player`
+ADD `level` TINYINT NOT NULL DEFAULT 1;

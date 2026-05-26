@@ -151,7 +151,7 @@ class Game extends \Bga\GameFramework\Table
     public function getPlayersData(): array
     {
         return $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
-        `player_name` `name`, `workspaceId`, `workspaceSide` FROM `player`");
+        `player_name` `name`, `workspaceId`, `workspaceSide`, `level` FROM `player`");
     }
 
     public function checkPossibleAction(string $actionName): void
@@ -161,6 +161,17 @@ class Game extends \Bga\GameFramework\Table
         if ($this->isSpectator() || $this->isCurrentPlayerZombie()) {
             throw new VisibleSystemException(cErrorMessage . "(code 0)");
         }
+    }
+
+    public function getPlayerLevel(int $playerId): int
+    {
+        return (int) $this->getUniqueValueFromDB("SELECT `level` FROM `player` WHERE `player_id`={$playerId}");
+    }
+
+    public function incPlayerLevel(int $playerId): int
+    {
+        $this->DbQuery("UPDATE `player` SET `level`=`level`+1 WHERE `player_id`={$playerId}");
+        return $this->getPlayerLevel($playerId);
     }
 
     public function debug_goToState(int $state = 3)

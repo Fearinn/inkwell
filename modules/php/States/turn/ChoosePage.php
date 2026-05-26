@@ -34,12 +34,11 @@ class ChoosePage extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $PAGE = $this->Pages->getPlayerPage($activePlayerId);
-        $playerLevel = $PAGE["level"];
+        $playerLevel = $this->game->getPlayerLevel($activePlayerId);
 
         return [
             "playerLevel" => $playerLevel,
-            "_no_notify" => $playerLevel === 3,
+            "_no_notify" => $playerLevel === 4,
         ];
     }
 

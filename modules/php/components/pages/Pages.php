@@ -96,7 +96,7 @@ class Pages extends Cards
 
         $this->bga->notify->all(
             "message",
-            clienttranslate('${player_name} scores ${points} point(s) from a illustration'),
+            clienttranslate('${player_name} scores ${points} point(s) from illustrations'),
             [
                 "playerId" => $playerId,
                 "points" => $points,
@@ -163,7 +163,7 @@ class Pages extends Cards
             ]
         );
 
-        $level = $PAGE["level"] + 1;
+        $level = $this->game->incPlayerLevel($playerId);
         $cards = $this->moveAllCardsInLocation("deck-{$level}", "board");
 
         $this->bga->notify->all(

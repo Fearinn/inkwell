@@ -345,4 +345,5 @@ export interface InkGamedatas
 export interface InkPlayer extends Player {
   workspaceId: WORKSPACE["id"];
   workspaceSide: "A" | "B";
+  level: 1 | 2 | 3 | 4;
 }

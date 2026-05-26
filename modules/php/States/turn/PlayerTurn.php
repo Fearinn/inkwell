@@ -78,18 +78,17 @@ class PlayerTurn extends GameState
         $selectableInkwellsIds = $this->Inkwells->getSelectableInkwellsIds($activePlayerId);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
-        $PAGE = $this->Pages->getPlayerPage($activePlayerId);
         $round = $this->globals->get(gRound);
         $currentLevel = ($round - 1) / 3;
 
-        $playerLevel = $PAGE["level"];
+        $playerLevel = $this->game->getPlayerLevel($activePlayerId);
         $forcedToTurn = $currentLevel >= $playerLevel;
 
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,
             "mayDiscardTechnique" => $mayDiscardTechnique,
             "mustTurn" => !$selectableInkwellsIds || $forcedToTurn,
-            "hasFinished" => $playerLevel === 3,
+            "hasFinished" => $playerLevel === 4,
         ];
     }
 
