@@ -3,6 +3,7 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
+use Bga\GameFramework\GameState;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
@@ -18,6 +19,8 @@ class Technique
     protected readonly int $cardId;
     protected readonly int $id;
 
+    protected readonly GameState $currentState;
+
     public function __construct(Game $game, int $cardId)
     {
         $this->game = $game;
@@ -29,6 +32,8 @@ class Technique
         $this->cardId = $cardId;
         $card = $this->getCard();
         $this->id = (int) $card["type_arg"];
+
+        $this->currentState = $this->game->gamestate->getCurrentMainState();
     }
 
     protected function getCard(): array
@@ -76,6 +81,10 @@ class Technique
 
     private function canTakeCommonBonus(int $playerId): bool
     {
+        if ($this->currentState::class !== PlaceCubes::class) {
+            return false;
+        }
+
         $colorId = $this->id;
         $lastTakenColors = $this->bga->globals->get(tLastTakenColors);
 
