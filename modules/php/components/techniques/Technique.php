@@ -22,12 +22,12 @@ class Technique
         $this->game = $game;
         $this->bga = $this->game->bga;
 
-        $card = $this->getCard();
-        $this->cardId = $cardId;
-        $this->id = (int) $card["type_arg"];
-
         $this->Techniques = new Techniques($this->game);
         $this->Cubes = new Cubes($this->game);
+
+        $this->cardId = $cardId;
+        $card = $this->getCard();
+        $this->id = (int) $card["type_arg"];
     }
 
     protected function getCard(): array

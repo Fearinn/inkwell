@@ -189,10 +189,11 @@ class Cubes extends Cards
         return true;
     }
 
-    public function canPlaceColor(int $playerId, int $colorId): bool {
+    public function canPlaceColor(int $playerId, int $colorId): bool
+    {
         return array_any(range(1, 24), function ($spaceId) use ($colorId, $playerId) {
             return $this->isValidSpaceByColor($playerId, $colorId, $spaceId);
-        }); 
+        });
     }
 
     public function countByIllustrations(int $playerId): array
@@ -283,6 +284,14 @@ class Cubes extends Cards
                 "cards" => $cards,
                 "fromSupply" => true,
             ]
+        );
+
+        $gLastTakenColorsIds = $this->bga->globals->get(gLastTakenColorsIds);
+        $gLastTakenColorsIds[] = $colorId;
+
+        $this->bga->globals->set(
+            gLastTakenColorsIds,
+            array_unique($gLastTakenColorsIds)
         );
     }
 

@@ -9,7 +9,7 @@ class Techniques extends Cards
 {
     protected readonly array $INKWELLS;
     protected readonly array $TECHNIQUES;
-
+    
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->technique_cards, "technique");

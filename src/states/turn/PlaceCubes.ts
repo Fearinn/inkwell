@@ -1,5 +1,6 @@
 import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE, Spaces } from "../../components/spaces/Spaces";
+import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "./Undo";
 
@@ -18,8 +19,9 @@ export class PlaceCubes extends Undo<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const { selectableSpacesIds, mayDiscardTechnique } = args;
-    const { _cubes, _workspaces } = this.game;
+    const { selectableSpacesIds, mayDiscardTechnique, usableTechniqueCards } =
+      args;
+    const { _cubes, _workspaces, _techniques } = this.game;
 
     const _Spaces = new Spaces(this.game);
     const cubeHand = _cubes.stocks.hands[playerId];
@@ -84,11 +86,28 @@ export class PlaceCubes extends Undo<Args> {
         selectableSpacesIds[cardId],
       );
     };
+
+    const techniqueHand = _techniques.stocks.hands[playerId];
+    techniqueHand.setSelectionMode("single");
+    techniqueHand.onSelectionChange = (selection, { id: cardId }) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        return;
+      }
+
+      this.game.addButton(
+        () => {
+          this.game.performAction("actUseTechnique", { cardId });
+        },
+        { text: _("use Technique") },
+      );
+    };
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-    
+
     const playerId = this.bga.players.getCurrentPlayerId();
     const { _cubes, _workspaces } = this.game;
 
@@ -110,4 +129,5 @@ export class PlaceCubes extends Undo<Args> {
 interface Args {
   selectableSpacesIds: Record<CubeCard["id"], SPACE["id"][]>;
   mayDiscardTechnique: boolean;
+  usableTechniqueCards: TechniqueCard[];
 }

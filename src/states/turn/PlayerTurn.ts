@@ -69,7 +69,7 @@ export class PlayerTurn extends State<Args> {
       });
     };
 
-    if (mustTurn) {
+    if (!mustTurn) {
       cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
       cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
         this.bga.statusBar.removeActionButtons();

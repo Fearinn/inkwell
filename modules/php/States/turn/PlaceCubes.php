@@ -11,6 +11,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
+use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 
@@ -19,6 +20,7 @@ class PlaceCubes extends GameState
     protected readonly Cubes $Cubes;
     protected readonly Workspaces $Workspaces;
     protected readonly Pages $Pages;
+    protected readonly Techniques $Techniques;
 
     function __construct(
         protected Game $game,
@@ -34,6 +36,7 @@ class PlaceCubes extends GameState
         $this->Cubes = new Cubes($this->game);
         $this->Workspaces = new Workspaces($this->game);
         $this->Pages = new Pages($this->game);
+        $this->Techniques = new Techniques($this->game);
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -48,11 +51,13 @@ class PlaceCubes extends GameState
         $nbr = $this->Cubes->countCardsInHand($activePlayerId);
         $selectableSpacesIds = $this->Cubes->getValidSpacesIds($activePlayerId, null);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
+        $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
 
         return [
             "nbr" => $nbr,
             "selectableSpacesIds" => $selectableSpacesIds,
             "mayDiscardTechnique" => $mayDiscardTechnique,
+            "usableTechniqueCards" => $usableTechniqueCards,
             "_no_notify" => $nbr === 0,
         ];
     }

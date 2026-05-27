@@ -130,6 +130,18 @@ class Inkwells
             ]
         );
 
+        $gLastTakenColorsIds = $this->bga->globals->get(gLastTakenColorsIds);
+
+        foreach ($cards as $card) {
+            $colorId = (int) $card["type_arg"];
+            $gLastTakenColorsIds[] = $colorId;
+        }
+
+        $this->bga->globals->set(
+            gLastTakenColorsIds,
+            array_unique($gLastTakenColorsIds)
+        );
+
         $inkwellShape = $INKWELL["shape"];
         $this->bga->globals->set(gLastTakenShape, $inkwellShape);
 
