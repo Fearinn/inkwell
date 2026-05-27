@@ -4,7 +4,6 @@ namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
-use Override;
 
 class Techniques extends Cards
 {
