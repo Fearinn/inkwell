@@ -28,7 +28,8 @@ define("gRound", "gRound");
 define("gLastTakenShape", "gLastTakenShape");
 define("gUniqueValues", "gUniqueValues");
 define("gVoluntaryTurn", "gVoluntaryTurn");
-define("gLastTakenColorsIds", "gLastTakenColorsIds");
+define("tLastTakenColors", "tLastTakenColors");
+define("tLastUsedTechniques", "tLastUsedTechniques");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -134,7 +135,8 @@ class Game extends \Bga\GameFramework\Table
         $this->activeNextPlayer();
 
         $this->bga->globals->set(gRound, 1);
-        $this->bga->globals->set(gLastTakenColorsIds, []);
+        $this->bga->globals->set(tLastTakenColors, []);
+        $this->bga->globals->set(tLastUsedTechniques, []);
 
         $Pages = new Pages($this);
         $Pages->setup();

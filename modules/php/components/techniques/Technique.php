@@ -5,6 +5,7 @@ namespace Bga\Games\Inkwell\components\techniques;
 use Bga\GameFramework\Bga;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class Technique
 {
@@ -44,7 +45,13 @@ class Technique
 
     public function isUsable(int $playerId): bool
     {
-        if (!$this->isInHand($playerId)) {
+        if (
+            !$this->isInHand($playerId)  ||
+            in_array(
+                $this->cardId,
+                $this->bga->globals->get(tLastUsedTechniques)
+            )
+        ) {
             return false;
         }
 
@@ -70,9 +77,9 @@ class Technique
     private function canTakeCommonBonus(int $playerId): bool
     {
         $colorId = $this->id;
-        $lastTakenColorsIds = $this->bga->globals->get(gLastTakenColorsIds);
+        $lastTakenColors = $this->bga->globals->get(tLastTakenColors);
 
-        if (!in_array($colorId, $lastTakenColorsIds)) {
+        if (!in_array($colorId, $lastTakenColors)) {
             return false;
         }
 
@@ -81,9 +88,9 @@ class Technique
 
     private function canTakeGoldBonus(int $playerId): bool
     {
-        $lastTakenColorsIds = $this->bga->globals->get(gLastTakenColorsIds);
+        $lastTakenColors = $this->bga->globals->get(tLastTakenColors);
 
-        if (!in_array(6, $lastTakenColorsIds)) {
+        if (!in_array(6, $lastTakenColors)) {
             return false;
         }
 
@@ -111,5 +118,27 @@ class Technique
         return array_any(range(1, 5), function ($colorId) use ($playerId) {
             return $this->Cubes->canPlaceColor($playerId, $colorId);
         });
+    }
+
+    public function use(int $playerId): string
+    {
+        $lastUsedTechniques = $this->bga->globals->get(tLastUsedTechniques);
+        $lastUsedTechniques[] = $this->cardId;
+        $this->bga->globals->set(tLastUsedTechniques, $lastUsedTechniques);
+
+        return match ($this->id) {
+            1 => $this->takeCommonBonus($playerId),
+            2 => $this->takeCommonBonus($playerId),
+            3 => $this->takeCommonBonus($playerId),
+            4 => $this->takeCommonBonus($playerId),
+            5 => $this->takeCommonBonus($playerId),
+            default => $this->takeCommonBonus($playerId),
+        };
+    }
+
+    private function takeCommonBonus(int $playerId): string
+    {
+        $this->Cubes->takeByColorId($playerId, $this->id);
+        return PlaceCubes::class;
     }
 }

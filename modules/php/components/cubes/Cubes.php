@@ -286,12 +286,12 @@ class Cubes extends Cards
             ]
         );
 
-        $gLastTakenColorsIds = $this->bga->globals->get(gLastTakenColorsIds);
-        $gLastTakenColorsIds[] = $colorId;
+        $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
+        $tLastTakenColors[] = $colorId;
 
         $this->bga->globals->set(
-            gLastTakenColorsIds,
-            array_unique($gLastTakenColorsIds)
+            tLastTakenColors,
+            array_unique($tLastTakenColors)
         );
     }
 

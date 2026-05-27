@@ -9,8 +9,10 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
+use Bga\Games\Inkwell\components\techniques\Technique;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
@@ -80,6 +82,20 @@ class PlaceCubes extends GameState
     ): string {
         $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
         return PlaceCubes::class;
+    }
+
+    #[PossibleAction]
+    public function actUseTechnique(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 32)] int $cardId
+    ): string {
+        $Technique = new Technique($this->game, $cardId);
+
+        if (!$Technique->isUsable($activePlayerId)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 6)");
+        }
+
+        return $Technique->use($activePlayerId);
     }
 
     #[PossibleAction]
