@@ -44,7 +44,7 @@ export class PlayerTurn extends State<Args> {
       }
 
       cubeBoard.unselectAllSlots();
-      workspaceHand.unselectAll(true);
+      this.game.unselectAllOtherStocks([pageHand]);
       pageHand.selectCard(card, true);
 
       this.game.addButton(
@@ -86,8 +86,7 @@ export class PlayerTurn extends State<Args> {
           { text: _("take inkwell") },
         );
 
-        pageHand.unselectAll(true);
-        workspaceHand.unselectAll(true);
+        this.game.unselectAllOtherStocks([cubeBoard]);
       };
     }
   }

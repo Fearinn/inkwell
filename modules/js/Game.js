@@ -445,9 +445,11 @@ class Techniques extends Cards {
     }
     onSelectionChange(card) {
         const playerId = this.bga.players.getCurrentPlayerId();
-        const { _cubes, _workspaces } = this.game;
-        _cubes.stocks.hands[playerId].unselectAll(true);
-        _workspaces.stocks.hands[playerId].unselectAll(true);
+        const { _techniques } = this.game;
+        const hand = _techniques.stocks.hands[playerId];
+        const storage = _techniques.stocks.storages[playerId];
+        const techniqueStock = card.location === "storage" ? storage : hand;
+        this.game.unselectAllOtherStocks([techniqueStock]);
         const _Spaces = new Spaces(this.game);
         _Spaces.setSelectionMode("none");
         this.game.addButton(() => {
@@ -994,7 +996,7 @@ class PlayerTurn extends State {
                 return;
             }
             cubeBoard.unselectAllSlots();
-            workspaceHand.unselectAll(true);
+            this.game.unselectAllOtherStocks([pageHand]);
             pageHand.selectCard(card, true);
             this.game.addButton(() => {
                 this.game.performAction("actTurnPage");
@@ -1022,8 +1024,7 @@ class PlayerTurn extends State {
                 this.game.addButton(() => {
                     this.game.performAction("actTakeInkwell", { inkwellId });
                 }, { text: _("take inkwell") });
-                pageHand.unselectAll(true);
-                workspaceHand.unselectAll(true);
+                this.game.unselectAllOtherStocks([cubeBoard]);
             };
         }
     }
@@ -1179,6 +1180,44 @@ class Game {
     }
     async performAction(actionName, args, params) {
         await this.bga.actions.performAction(actionName, args, params);
+    }
+    getAllStocks() {
+        const stockComponents = [
+            this._cubes?.stocks,
+            this._pages?.stocks,
+            this._workspaces?.stocks,
+            this._techniques?.stocks,
+        ];
+        const stocks = [];
+        const extractStocks = (value) => {
+            if (value && typeof value === "object") {
+                if ("unselectAll" in value &&
+                    typeof value.unselectAll === "function") {
+                    stocks.push(value);
+                    return;
+                }
+                Object.values(value).forEach((nestedValue) => {
+                    extractStocks(nestedValue);
+                });
+            }
+        };
+        stockComponents.forEach((stockComponent) => {
+            extractStocks(stockComponent);
+        });
+        return stocks;
+    }
+    unselectAllOtherStocks(exceptionStocks = []) {
+        const exceptionSet = new Set(exceptionStocks);
+        const stocks = this.getAllStocks();
+        stocks.forEach((stock) => {
+            if (exceptionSet.has(stock)) {
+                return;
+            }
+            if ("unselectAllSlots" in stock) {
+                stock.unselectAllSlots();
+            }
+            stock.unselectAll(true);
+        });
     }
     addButton(callback, params = { text: _("confirm") }) {
         let { type = "general" } = params;

@@ -111,10 +111,13 @@ export class Techniques extends Cards {
 
   private onSelectionChange(card: TechniqueCard): void {
     const playerId = this.bga.players.getCurrentPlayerId();
+    const { _techniques } = this.game;
 
-    const { _cubes, _workspaces } = this.game;
-    _cubes.stocks.hands[playerId].unselectAll(true);
-    _workspaces.stocks.hands[playerId].unselectAll(true);
+    const hand = _techniques.stocks.hands[playerId];
+    const storage = _techniques.stocks.storages[playerId];
+
+    const techniqueStock = card.location === "storage" ? storage : hand;
+    this.game.unselectAllOtherStocks([techniqueStock]);
 
     const _Spaces = new Spaces(this.game);
     _Spaces.setSelectionMode("none");

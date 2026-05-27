@@ -1,4 +1,5 @@
 /// <reference path="../bga-framework.d.ts" />
+import type { CardStock, SlotStock } from "../bga-cards.d";
 import type { Manager as AnimationManager } from "../bga-animations.d";
 import { _abbot, Abbot, AbbotDatas } from "./components/abbot/Abbot";
 import { _cubes, Cubes, CubeDatas } from "./components/cubes/Cubes";
@@ -195,6 +196,58 @@ export class Game {
     },
   ): Promise<void> {
     await this.bga.actions.performAction(actionName, args, params);
+  }
+
+  private getAllStocks(): Array<CardStock<any> | SlotStock<any>> {
+    const stockComponents = [
+      this._cubes?.stocks,
+      this._pages?.stocks,
+      this._workspaces?.stocks,
+      this._techniques?.stocks,
+    ];
+
+    const stocks: Array<CardStock<any> | SlotStock<any>> = [];
+
+    const extractStocks = (value: unknown): void => {
+      if (value && typeof value === "object") {
+        if (
+          "unselectAll" in value &&
+          typeof (value as any).unselectAll === "function"
+        ) {
+          stocks.push(value as CardStock<any> | SlotStock<any>);
+          return;
+        }
+
+        Object.values(value as Record<string, unknown>).forEach((nestedValue) => {
+          extractStocks(nestedValue);
+        });
+      }
+    };
+
+    stockComponents.forEach((stockComponent) => {
+      extractStocks(stockComponent);
+    });
+
+    return stocks;
+  }
+
+  public unselectAllOtherStocks(
+    exceptionStocks: Array<CardStock<any> | SlotStock<any>> = [],
+  ): void {
+    const exceptionSet = new Set(exceptionStocks);
+    const stocks = this.getAllStocks();
+
+    stocks.forEach((stock) => {
+      if (exceptionSet.has(stock)) {
+        return;
+      }
+
+      if ("unselectAllSlots" in stock) {
+        stock.unselectAllSlots();
+      }
+
+      stock.unselectAll(true);
+    });
   }
 
   public addButton(
