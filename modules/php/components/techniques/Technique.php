@@ -97,6 +97,10 @@ class Technique
 
     private function canTakeGoldBonus(int $playerId): bool
     {
+        if ($this->currentState::class !== PlaceCubes::class) {
+            return false;
+        }
+
         $lastTakenColors = $this->bga->globals->get(tLastTakenColors);
 
         if (!in_array(6, $lastTakenColors)) {
@@ -141,13 +145,24 @@ class Technique
             3 => $this->takeCommonBonus($playerId),
             4 => $this->takeCommonBonus($playerId),
             5 => $this->takeCommonBonus($playerId),
-            default => $this->takeCommonBonus($playerId),
+            6 => $this->takeGoldBonus($playerId),
+            7 => $this->takeGoldBonus($playerId),
+            8 => $this->takeGoldBonus($playerId),
+            9 => $this->takeGoldBonus($playerId),
+            10 => $this->takeGoldBonus($playerId),
+            default => $this->currentState::class,
         };
     }
 
     private function takeCommonBonus(int $playerId): string
     {
         $this->Cubes->takeByColorId($playerId, $this->id);
+        return PlaceCubes::class;
+    }
+
+    private function takeGoldBonus(int $playerId): string
+    {
+        $this->Cubes->takeByColorId($playerId, $this->id - 5);
         return PlaceCubes::class;
     }
 }
