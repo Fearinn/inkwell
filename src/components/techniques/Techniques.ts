@@ -7,6 +7,7 @@ import {
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
+import { Spaces } from "../spaces/Spaces";
 
 export class Techniques extends Cards {
   protected readonly TECHNIQUES: TechniqueDatas["TECHNIQUES"];
@@ -60,7 +61,7 @@ export class Techniques extends Cards {
         },
       ),
       hands: {},
-      permanents: {},
+      storages: {},
     };
 
     const { players } = this.gamedatas;
@@ -82,12 +83,12 @@ export class Techniques extends Cards {
         },
       );
 
-      stocks.permanents[playerId] = new BgaCards.LineStock(
+      stocks.storages[playerId] = new BgaCards.LineStock(
         manager,
-        document.getElementById(`ink_techniquePermanent-${playerId}`),
+        document.getElementById(`ink_techniqueStorage-${playerId}`),
         {
           autoPlace: ({ location, location_arg }) => {
-            return location === "permanent" && location_arg === playerId;
+            return location === "storage" && location_arg === playerId;
           },
         },
       );
@@ -107,6 +108,60 @@ export class Techniques extends Cards {
     const { manager } = _techniques;
     manager.placeCards(publicTechniqueCards);
   }
+
+  private onSelectionChange(card: TechniqueCard): void {
+    const playerId = this.bga.players.getCurrentPlayerId();
+
+    const { _cubes, _workspaces } = this.game;
+    _cubes.stocks.hands[playerId].unselectAll(true);
+    _workspaces.stocks.hands[playerId].unselectAll(true);
+
+    const _Spaces = new Spaces(this.game);
+    _Spaces.setSelectionMode("none");
+
+    this.game.addButton(
+      () => {
+        this.game.performAction("actUseTechnique", { cardId: card.id });
+      },
+      { text: _("use Technique") },
+    );
+  }
+
+  public setSelectionMode(
+    selectionMode: "none" | "single",
+    selectableCards?: TechniqueCard[],
+  ) {
+    const playerId = this.bga.players.getCurrentPlayerId();
+    const { _techniques } = this.game;
+
+    const hand = _techniques.stocks.hands[playerId];
+    hand.setSelectionMode(selectionMode, selectableCards);
+
+    const storage = _techniques.stocks.storages[playerId];
+    storage.setSelectionMode(selectionMode, selectableCards);
+
+    hand.onSelectionChange = (selection, card) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        return;
+      }
+
+      storage.unselectAll(true);
+      this.onSelectionChange(card);
+    };
+
+    storage.onSelectionChange = (selection, card) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        return;
+      }
+
+      hand.unselectAll(true);
+      this.onSelectionChange(card);
+    };
+  }
 }
 
 export interface _techniques<T = TechniqueCard> {
@@ -114,12 +169,12 @@ export interface _techniques<T = TechniqueCard> {
   stocks: {
     board: SlotStock<T>;
     hands: Record<number, CardStock<T>>;
-    permanents: Record<number, LineStock<T>>;
+    storages: Record<number, LineStock<T>>;
   };
 }
 
 export interface TechniqueCard extends Card {
-  location: "board" | "hand" | "permanent";
+  location: "board" | "hand" | "storage";
 }
 
 interface TECHNIQUE {

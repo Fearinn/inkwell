@@ -139,7 +139,7 @@ export class Game {
               <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
             </div>
           </div>
-          <div id="ink_techniquePermanent-${playerId}" class="ink_techniquePermanent"></div>
+          <div id="ink_techniqueStorage-${playerId}" class="ink_techniqueStorage"></div>
         </div>
         `,
       );

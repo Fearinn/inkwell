@@ -38,7 +38,7 @@ class Technique
     private function isInHand(int $playerId): bool
     {
         $card = $this->getCard();
-        return ($card["location"] === "hand" || $card["location"] === "permanent")
+        return ($card["location"] === "hand" || $card["location"] === "storage")
             && $card["location_arg"] === $playerId;
     }
 

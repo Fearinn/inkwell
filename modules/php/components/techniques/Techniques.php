@@ -59,7 +59,7 @@ class Techniques extends Cards
 
     public function clearWorkspace(int $playerId): array
     {
-        $cards = $this->moveAllCardsInLocation("hand", "permanent", $playerId, $playerId);
+        $cards = $this->moveAllCardsInLocation("hand", "storage", $playerId, $playerId);
 
         $this->bga->notify->all(
             "clearWorkspace",
@@ -86,12 +86,12 @@ class Techniques extends Cards
             ARRAY_FILTER_USE_KEY
         );
 
-        return $cards;
+        return array_values($cards);
     }
 
     public function getPublicCards(
         bool $includeKeys = false,
-        array $locations = ["board", "hand", "permanent"]
+        array $locations = ["board", "hand", "storage"]
     ): array {
         return parent::getPublicCards($includeKeys, $locations);
     }

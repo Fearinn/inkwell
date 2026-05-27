@@ -1,6 +1,9 @@
 import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE, Spaces } from "../../components/spaces/Spaces";
-import { TechniqueCard } from "../../components/techniques/Techniques";
+import {
+  TechniqueCard,
+  Techniques,
+} from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "./Undo";
 
@@ -24,6 +27,8 @@ export class PlaceCubes extends Undo<Args> {
     const { _cubes, _workspaces, _techniques } = this.game;
 
     const _Spaces = new Spaces(this.game);
+    const techniqueHand = _techniques.stocks.hands[playerId];
+
     const cubeHand = _cubes.stocks.hands[playerId];
     cubeHand.setSelectionMode("single");
 
@@ -56,6 +61,8 @@ export class PlaceCubes extends Undo<Args> {
       }
 
       workspaceHand.unselectAll(true);
+      techniqueHand.unselectAll(true);
+
       actionArgs.cardId = cardId;
 
       if (actionArgs.spaceId) {
@@ -87,22 +94,8 @@ export class PlaceCubes extends Undo<Args> {
       );
     };
 
-    const techniqueHand = _techniques.stocks.hands[playerId];
-    techniqueHand.setSelectionMode("single");
-    techniqueHand.onSelectionChange = (selection, { id: cardId }) => {
-      this.bga.statusBar.removeActionButtons();
-
-      if (selection.length === 0) {
-        return;
-      }
-
-      this.game.addButton(
-        () => {
-          this.game.performAction("actUseTechnique", { cardId });
-        },
-        { text: _("use Technique") },
-      );
-    };
+    const _Techniques = new Techniques(this.game);
+    _Techniques.setSelectionMode("single", usableTechniqueCards);
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
@@ -119,6 +112,9 @@ export class PlaceCubes extends Undo<Args> {
 
     const _Spaces = new Spaces(this.game);
     _Spaces.setSelectionMode("none");
+
+    const _Techniques = new Techniques(this.game);
+    _Techniques.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {
