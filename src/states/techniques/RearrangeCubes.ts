@@ -44,14 +44,10 @@ export class RearrangeCubes extends Undo<Args> {
         return;
       }
 
+      this.restoreButtons(args);
+
       techniqueHand.unselectAll(true);
       actionArgs.cardId = cardId;
-
-      if (actionArgs.spaceId) {
-        this.game.addButton(() => {
-          this.game.performAction("actPlaceCube", actionArgs);
-        });
-      }
 
       _Spaces.setSelectionMode(
         "single",
@@ -59,7 +55,10 @@ export class RearrangeCubes extends Undo<Args> {
           this.bga.statusBar.removeActionButtons();
 
           if (!selected) {
-            this.restoreButtons(args);
+            if (!actionArgs.cardId) {
+              this.restoreButtons(args);
+            }
+
             actionArgs.spaceId = null;
             return;
           }
@@ -67,9 +66,7 @@ export class RearrangeCubes extends Undo<Args> {
           actionArgs.spaceId = spaceId;
 
           if (actionArgs.cardId) {
-            this.game.addButton(() => {
-              this.game.performAction("actPlaceCube", actionArgs);
-            });
+            this.game.performAction("actPlaceCube", actionArgs);
           }
         },
         selectableSpaces[cardId],
@@ -92,6 +89,19 @@ export class RearrangeCubes extends Undo<Args> {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+
+    this.game.addButton(
+      () => {
+        this.game.performAction("actFinishRearrangement");
+      },
+      {
+        text: _("finish"),
+        confirm: () => {
+          return _("All unplaced cubes will be discarded");
+        },
+        color: "secondary",
+      },
+    );
   }
 
   public async notif_rearrangeCubes(notif: {
@@ -101,6 +111,17 @@ export class RearrangeCubes extends Undo<Args> {
     const { playerId, cards } = notif;
     const hand = this.game._cubes.stocks.hands[playerId];
     await hand.addCards(cards);
+  }
+
+  public async notif_finishRearrangement(notif: {
+    playerId: number;
+    cards: CubeCard[];
+  }): Promise<void> {
+    const { playerId, cards } = notif;
+    const hand = this.game._cubes.stocks.hands[playerId];
+    await hand.removeCards(cards, {
+      slideTo: document.getElementById("player_boards"),
+    });
   }
 }
 

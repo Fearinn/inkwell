@@ -925,11 +925,6 @@ class PlaceCubes extends Undo {
             workspaceHand.unselectAll(true);
             techniqueHand.unselectAll(true);
             actionArgs.cardId = cardId;
-            if (actionArgs.spaceId) {
-                this.game.addButton(() => {
-                    this.game.performAction("actPlaceCube", actionArgs);
-                });
-            }
             _Spaces.setSelectionMode("single", (spaceId, selected) => {
                 this.bga.statusBar.removeActionButtons();
                 if (!selected) {
@@ -939,9 +934,7 @@ class PlaceCubes extends Undo {
                 }
                 actionArgs.spaceId = spaceId;
                 if (actionArgs.cardId) {
-                    this.game.addButton(() => {
-                        this.game.performAction("actPlaceCube", actionArgs);
-                    });
+                    this.game.performAction("actPlaceCube", actionArgs);
                 }
             }, selectableSpaces[cardId]);
         };
@@ -1093,25 +1086,21 @@ class RearrangeCubes extends Undo {
                 actionArgs.spaceId = null;
                 return;
             }
+            this.restoreButtons(args);
             techniqueHand.unselectAll(true);
             actionArgs.cardId = cardId;
-            if (actionArgs.spaceId) {
-                this.game.addButton(() => {
-                    this.game.performAction("actPlaceCube", actionArgs);
-                });
-            }
             _Spaces.setSelectionMode("single", (spaceId, selected) => {
                 this.bga.statusBar.removeActionButtons();
                 if (!selected) {
-                    this.restoreButtons(args);
+                    if (!actionArgs.cardId) {
+                        this.restoreButtons(args);
+                    }
                     actionArgs.spaceId = null;
                     return;
                 }
                 actionArgs.spaceId = spaceId;
                 if (actionArgs.cardId) {
-                    this.game.addButton(() => {
-                        this.game.performAction("actPlaceCube", actionArgs);
-                    });
+                    this.game.performAction("actPlaceCube", actionArgs);
                 }
             }, selectableSpaces[cardId]);
         };
@@ -1127,11 +1116,27 @@ class RearrangeCubes extends Undo {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+        this.game.addButton(() => {
+            this.game.performAction("actFinishRearrangement");
+        }, {
+            text: _("finish"),
+            confirm: () => {
+                return _("All unplaced cubes will be discarded");
+            },
+            color: "secondary",
+        });
     }
     async notif_rearrangeCubes(notif) {
         const { playerId, cards } = notif;
         const hand = this.game._cubes.stocks.hands[playerId];
         await hand.addCards(cards);
+    }
+    async notif_finishRearrangement(notif) {
+        const { playerId, cards } = notif;
+        const hand = this.game._cubes.stocks.hands[playerId];
+        await hand.removeCards(cards, {
+            slideTo: document.getElementById("player_boards"),
+        });
     }
 }
 

@@ -27,7 +27,7 @@ class RearrangeCubes extends GameState
             id: 8,
             type: StateType::ACTIVE_PLAYER,
             description: clienttranslate('${actplayer} may rearrange his cubes'),
-            descriptionMyTurn: clienttranslate('${you} may rearrange his cubes'),
+            descriptionMyTurn: clienttranslate('${you} may rearrange your cubes'),
         );
 
         $this->Cubes = new Cubes($this->game);
@@ -62,6 +62,38 @@ class RearrangeCubes extends GameState
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
         return self::class;
+    }
+
+    #[PossibleAction]
+    public function actFinishRearrangement(int $activePlayerId): string
+    {
+        $cards = $this->Cubes->getCardsInLocation("hand", $activePlayerId);
+
+        $cards = array_map(
+            function ($card) {
+                $cardId = (int) $card["id"];
+                $type = (string) $card["type"];
+
+                return $this->Cubes->moveCard(
+                    $cardId,
+                    $type === "gold" ? "goldSupply" : "deck"
+                );
+            },
+            $cards
+        );
+
+
+        $this->notify->all(
+            "finishRearrangement",
+            clienttranslate('${player_name} finishes rearranging his cubes. ${nbr} cube(s) discarded'),
+            [
+                "playerId" => $activePlayerId,
+                "nbr" => count($cards),
+                "cards" => $cards,
+            ]
+        );
+
+        return PlayerTurn::class;
     }
 
     #[PossibleAction]

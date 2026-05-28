@@ -328,6 +328,13 @@ class Cubes extends Cards
         );
     }
 
+    public function getPublicCards(
+        ?bool $includeKeys = false,
+        array $locations = ["board", "discard", "hand", "page", "storage"]
+    ): array {
+        return parent::getPublicCards($includeKeys, $locations);
+    }
+
     public function getGamedatatas(): array
     {
         return [

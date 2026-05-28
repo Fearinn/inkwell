@@ -65,12 +65,6 @@ export class PlaceCubes extends Undo<Args> {
 
       actionArgs.cardId = cardId;
 
-      if (actionArgs.spaceId) {
-        this.game.addButton(() => {
-          this.game.performAction("actPlaceCube", actionArgs);
-        });
-      }
-
       _Spaces.setSelectionMode(
         "single",
         (spaceId, selected) => {
@@ -85,9 +79,7 @@ export class PlaceCubes extends Undo<Args> {
           actionArgs.spaceId = spaceId;
 
           if (actionArgs.cardId) {
-            this.game.addButton(() => {
-              this.game.performAction("actPlaceCube", actionArgs);
-            });
+            this.game.performAction("actPlaceCube", actionArgs);
           }
         },
         selectableSpaces[cardId],
