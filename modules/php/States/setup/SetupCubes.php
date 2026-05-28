@@ -40,11 +40,11 @@ class SetupCubes extends GameState
     public function getArgs(int $currentPlayerId): array
     {
         $nbr = $this->Cubes->countCardsInHand($currentPlayerId);
-        $selectableSpacesIds = $this->Cubes->getValidSpacesIds($currentPlayerId, null);
+        $selectableSpaces = $this->Cubes->getValidSpaces($currentPlayerId, null);
 
         return [
             "nbr" => $nbr,
-            "selectableSpacesIds" => $selectableSpacesIds,
+            "selectableSpaces" => $selectableSpaces,
         ];
     }
 
@@ -78,7 +78,7 @@ class SetupCubes extends GameState
         $cardsIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardsIds);
 
-        $spacesIds = $this->Cubes->getValidSpacesIds($playerId, $cardId);
+        $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
         $spaceId = $this->getRandomZombieChoice($spacesIds);
         $this->actSetupCube($playerId, $cardId, $spaceId);
     }

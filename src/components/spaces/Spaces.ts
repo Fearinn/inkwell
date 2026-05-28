@@ -28,7 +28,7 @@ export class Spaces extends Cards {
   public setSelectionMode(
     selectionMode: "none" | "single",
     onSelectionChange = (spaceId: SPACE["id"], selected?: boolean) => {},
-    selectableSpacesIds?: SPACE["id"][],
+    selectableSpaces?: SPACE["id"][],
   ): void {
     const spaceElements = this.getSpaceElements();
 
@@ -48,7 +48,7 @@ export class Spaces extends Cards {
         const spaceId = Number(spaceElement.dataset.spaceId);
         spaceElement.classList.remove(this.unselectableClass);
 
-        if (selectableSpacesIds && !selectableSpacesIds.includes(spaceId)) {
+        if (selectableSpaces && !selectableSpaces.includes(spaceId)) {
           spaceElement.classList.add(this.unselectableClass);
           spaceElement.onclick = undefined;
           return;

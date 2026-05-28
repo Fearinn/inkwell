@@ -6,7 +6,9 @@ use Bga\GameFramework\Bga;
 use Bga\GameFramework\GameState;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\techniques\RearrangeCubes;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class Technique
 {
@@ -50,8 +52,12 @@ class Technique
 
     public function isUsable(int $playerId): bool
     {
+        if (!$this->isInHand($playerId)) {
+            return false;
+        }
+
         if (
-            !$this->isInHand($playerId)  ||
+            in_array($this->cardId, range(1, 10)) &&
             in_array(
                 $this->cardId,
                 $this->bga->globals->get(tLastUsedTechniques)
@@ -71,11 +77,11 @@ class Technique
             8 => $this->canTakeGoldBonus($playerId),
             9 => $this->canTakeGoldBonus($playerId),
             10 => $this->canTakeGoldBonus($playerId),
-            16 => $this->canRearrange($playerId),
-            17 => $this->canDiscardTaken($playerId),
-            18 => $this->canStore($playerId),
+            16 => $this->canRearrangeCubes($playerId),
+            17 => $this->canDiscardCubes($playerId),
+            18 => $this->canStoreCubes($playerId),
             20 => $this->canTakeAbbotBonus($playerId),
-            default => true,
+            default => false,
         };
     }
 
@@ -111,17 +117,21 @@ class Technique
         return $this->Cubes->canPlaceColor($playerId, $colorId);
     }
 
-    private function canRearrange(int $playerId): bool
+    private function canRearrangeCubes(int $playerId): bool
     {
+        if ($this->currentState::class !== PlayerTurn::class) {
+            return false;
+        }
+
         return $this->Cubes->countCardsInLocation("page", $playerId) > 0;
     }
 
-    private function canDiscardTaken(int $playerId): bool
+    private function canDiscardCubes(int $playerId): bool
     {
         return $this->Cubes->countCardsInHand($playerId) >= 2;
     }
 
-    private function canStore(int $playerId): bool
+    private function canStoreCubes(int $playerId): bool
     {
         return $this->Cubes->countCardsInHand($playerId) > 0;
     }
@@ -150,6 +160,7 @@ class Technique
             8 => $this->takeGoldBonus($playerId),
             9 => $this->takeGoldBonus($playerId),
             10 => $this->takeGoldBonus($playerId),
+            16 => $this->rearrangeCubes($playerId),
             default => $this->currentState::class,
         };
     }
@@ -164,5 +175,21 @@ class Technique
     {
         $this->Cubes->takeByColorId($playerId, $this->id - 5);
         return PlaceCubes::class;
+    }
+
+    private function rearrangeCubes(int $playerId): string
+    {
+        $cards = $this->Cubes->moveAllCardsInLocation("page", "hand", $playerId, $playerId);
+
+        $this->bga->notify->all(
+            "rearrangeCubes",
+            clienttranslate('${player_name} starts rearranging his cubes'),
+            [
+                "playerId" => $playerId,
+                "cards" => $cards,
+            ]
+        );
+
+        return RearrangeCubes::class;
     }
 }

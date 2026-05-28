@@ -172,7 +172,7 @@ class Inkwells
         $cards = $this->Cubes->getCardsInLocation("board", $inkwellId, true);
 
         return array_all($cards, function ($card, $cardId) use ($playerId) {
-            return !!$this->Cubes->getValidSpacesIds($playerId, $cardId);
+            return !!$this->Cubes->getValidSpaces($playerId, $cardId);
         });
     }
 

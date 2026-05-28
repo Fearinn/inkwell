@@ -24,6 +24,7 @@ import { ChoosePage } from "./states/turn/ChoosePage";
 import { DiscardTechnique } from "./states/turn/DiscardTechnique";
 import { PlaceCubes } from "./states/turn/PlaceCubes";
 import { PlayerTurn } from "./states/turn/PlayerTurn";
+import { RearrangeCubes } from "./states/techniques/RearrangeCubes";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -173,6 +174,7 @@ export class Game {
       PlaceCubes: new PlaceCubes(this),
       DiscardTechnique: new DiscardTechnique(this),
       ChoosePage: new ChoosePage(this),
+      RearrangeCubes: new RearrangeCubes(this),
     };
 
     for (const stateName in states) {
@@ -218,9 +220,11 @@ export class Game {
           return;
         }
 
-        Object.values(value as Record<string, unknown>).forEach((nestedValue) => {
-          extractStocks(nestedValue);
-        });
+        Object.values(value as Record<string, unknown>).forEach(
+          (nestedValue) => {
+            extractStocks(nestedValue);
+          },
+        );
       }
     };
 

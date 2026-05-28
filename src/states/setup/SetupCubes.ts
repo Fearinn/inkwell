@@ -18,7 +18,7 @@ export class SetupCubes extends State<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const { selectableSpacesIds } = args;
+    const { selectableSpaces } = args;
     const _Spaces = new Spaces(this.game);
 
     const hand = this.game._cubes.stocks.hands[playerId];
@@ -68,7 +68,7 @@ export class SetupCubes extends State<Args> {
             });
           }
         },
-        selectableSpacesIds[cardId],
+        selectableSpaces[cardId],
       );
     };
   }
@@ -91,5 +91,5 @@ export class SetupCubes extends State<Args> {
 }
 
 interface Args {
-  selectableSpacesIds: Record<CubeCard["id"], SPACE["id"][]>;
+  selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
 }

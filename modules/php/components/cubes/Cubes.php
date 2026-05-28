@@ -97,8 +97,11 @@ class Cubes extends Cards
        WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`={$spaceId}") > 0;
     }
 
-    private function isValidSpace(int $playerId, int $cardId, int $spaceId): bool
-    {
+    private function isValidSpace(
+        int $playerId,
+        int $cardId,
+        int $spaceId,
+    ): bool {
         if ($this->isSpaceOccupied($playerId, $spaceId)) {
             return false;
         }
@@ -127,7 +130,7 @@ class Cubes extends Cards
         return true;
     }
 
-    public function getValidSpacesIds(int $playerId, ?int $cardId): array
+    public function getValidSpaces(int $playerId, ?int $cardId): array
     {
         $spacesIds = [];
 
@@ -244,7 +247,6 @@ class Cubes extends Cards
         return (int) $this->game->getUniqueValueFromDB($sql);
     }
 
-
     public function clearPage(int $playerId): void
     {
         $cards = $this->getCardsInLocation("page", $playerId, true);
@@ -257,15 +259,11 @@ class Cubes extends Cards
         $this->bga->notify->all(
             "clearPage",
             "",
-            [
-                "playerId" => $playerId,
-            ]
+            ["playerId" => $playerId],
         );
 
         $this->deck->shuffle("deck");
     }
-
-    public function canTakeColor(int $playerId): void {}
 
     public function takeByColorId(int $playerId, int $colorId, int $nbr = 1): void
     {

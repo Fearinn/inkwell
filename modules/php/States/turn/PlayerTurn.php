@@ -13,6 +13,8 @@ use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\pages\Pages;
+use Bga\Games\Inkwell\components\techniques\Technique;
+use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
@@ -23,6 +25,7 @@ class PlayerTurn extends GameState
     protected readonly Pages $Pages;
     protected readonly Workspaces $Workspaces;
     protected readonly Cubes $Cubes;
+    protected readonly Techniques $Techniques;
 
     function __construct(
         protected Game $game,
@@ -40,6 +43,7 @@ class PlayerTurn extends GameState
         $this->Pages = new Pages($this->game);
         $this->Workspaces = new Workspaces($this->game);
         $this->Cubes = new Cubes($this->game);
+        $this->Techniques = new Techniques($this->game);
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -84,11 +88,14 @@ class PlayerTurn extends GameState
         $playerLevel = $this->game->getPlayerLevel($activePlayerId);
         $forcedToTurn = $currentLevel >= $playerLevel;
 
+        $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
+
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,
             "mayDiscardTechnique" => $mayDiscardTechnique,
             "mustTurn" => !$selectableInkwellsIds || $forcedToTurn,
             "hasFinished" => $playerLevel === 4,
+            "usableTechniqueCards" => $usableTechniqueCards,
         ];
     }
 
@@ -126,6 +133,20 @@ class PlayerTurn extends GameState
     ): string {
         $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
         return PlayerTurn::class;
+    }
+
+    #[PossibleAction]
+    public function actUseTechnique(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 32)] int $cardId
+    ): string {
+        $Technique = new Technique($this->game, $cardId);
+
+        if (!$Technique->isUsable($activePlayerId)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 6)");
+        }
+
+        return $Technique->use($activePlayerId);
     }
 
     public function zombie(int $playerId, array $args): string

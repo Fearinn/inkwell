@@ -41,7 +41,7 @@ class PlaceCubes extends GameState
         $this->Techniques = new Techniques($this->game);
     }
 
-    public function onEnteringState(int $activePlayerId, array $args)
+    public function onEnteringState(array $args)
     {
         if ($args["_no_notify"]) {
             return BetweenTurns::class;
@@ -51,13 +51,13 @@ class PlaceCubes extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $nbr = $this->Cubes->countCardsInHand($activePlayerId);
-        $selectableSpacesIds = $this->Cubes->getValidSpacesIds($activePlayerId, null);
+        $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
         $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
 
         return [
             "nbr" => $nbr,
-            "selectableSpacesIds" => $selectableSpacesIds,
+            "selectableSpaces" => $selectableSpaces,
             "mayDiscardTechnique" => $mayDiscardTechnique,
             "usableTechniqueCards" => $usableTechniqueCards,
             "_no_notify" => $nbr === 0,
@@ -113,7 +113,7 @@ class PlaceCubes extends GameState
         $cardsIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardsIds);
 
-        $spacesIds = $this->Cubes->getValidSpacesIds($playerId, $cardId);
+        $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
         $spaceId = $this->getRandomZombieChoice($spacesIds);
         return $this->actPlaceCube($playerId, $cardId, $spaceId);
     }

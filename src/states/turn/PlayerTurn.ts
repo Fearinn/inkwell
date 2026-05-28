@@ -1,5 +1,8 @@
 import { CubeCard } from "../../components/cubes/Cubes";
-import { TechniqueCard } from "../../components/techniques/Techniques";
+import {
+  TechniqueCard,
+  Techniques,
+} from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { State } from "../State";
 
@@ -13,7 +16,12 @@ export class PlayerTurn extends State<Args> {
     const playerId = this.bga.players.getCurrentPlayerId();
     isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
 
-    const { selectableInkwellsIds, mayDiscardTechnique, mustTurn } = args;
+    const {
+      selectableInkwellsIds,
+      mayDiscardTechnique,
+      mustTurn,
+      usableTechniqueCards,
+    } = args;
 
     if (mustTurn) {
       const title = isCurrentPlayerActive
@@ -89,6 +97,9 @@ export class PlayerTurn extends State<Args> {
         this.game.unselectAllOtherStocks([cubeBoard]);
       };
     }
+
+    const _Techniques = new Techniques(this.game);
+    _Techniques.setSelectionMode("single", usableTechniqueCards);
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
@@ -104,6 +115,9 @@ export class PlayerTurn extends State<Args> {
     cubeBoard.setSlotSelectionMode("none");
     pageHand.setSelectionMode("none");
     workspaceHand.setSelectionMode("none");
+
+    const _Techniques = new Techniques(this.game);
+    _Techniques.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {
@@ -139,4 +153,5 @@ interface Args {
   selectableInkwellsIds: number[];
   mayDiscardTechnique: boolean;
   mustTurn: boolean;
+  usableTechniqueCards: TechniqueCard[];
 }
