@@ -28,6 +28,7 @@ define("gRound", "gRound");
 define("gLastTakenShape", "gLastTakenShape");
 define("gUniqueValues", "gUniqueValues");
 define("gVoluntaryTurn", "gVoluntaryTurn");
+define("tLastTakenTechnique", "tLastTakenTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
 
