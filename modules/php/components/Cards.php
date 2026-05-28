@@ -168,9 +168,14 @@ class Cards
         ?int $fromLocationArg = null,
         ?int $toLocationArg = 0
     ): array {
-        $this->deck->moveAllCardsInLocation($fromLocation, $toLocation, $fromLocationArg, $toLocationArg);
-        $cards = $this->getCardsInLocation($toLocation, $toLocationArg);
-        return $cards;
+        $cards = $this->getCardsInLocation($fromLocation, $fromLocationArg, true);
+
+        if (empty($cards)) {
+            return [];
+        }
+
+        $cardsIds = array_keys($cards);
+        return $this->moveCards($cardsIds, $toLocation, $toLocationArg);
     }
 
     public function getPublicCards(bool $includeKeys = false, array $locations = ["board", "discard", "hand"]): array

@@ -156,6 +156,38 @@ class Cubes extends Cards
         return $spacesIds;
     }
 
+    public function getCardsInLocation(
+        string $location,
+        ?int $locationArg = 0,
+        ?bool $includeKeys = false
+    ): array {
+        if ($location === "page") {
+            $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location IN ('page', 'storage')";
+            if ($locationArg) {
+                $sql .= " AND card_location_arg={$locationArg}";
+            }
+
+            $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
+            $this->castCards($cards);
+            return $cards;
+        }
+
+        return parent::getCardsInLocation($location, $locationArg, $includeKeys);
+    }
+
+    public function countCardsInLocation(string $location, ?int $locationArg = null): int
+    {
+        if ($location === "page") {
+            $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE card_location IN ('page', 'storage')";
+            if ($locationArg) {
+                $sql .= " AND card_location_arg={$locationArg}";
+            }
+            return (int) $this->game->getUniqueValueFromDB($sql);
+        }
+
+        return parent::countCardsInLocation($location, $locationArg);
+    }
+
     public function validatePlacement(int $playerId, int $cardId, int $spaceId): void
     {
         $this->validateHand($playerId, $cardId);
@@ -239,11 +271,14 @@ class Cubes extends Cards
         string $fromLocation,
         ?int $fromLocationArg,
     ): int {
-        $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE `card_location`='{$fromLocation}' 
-        AND `card_location_arg`={$fromLocationArg} AND ";
+        $locations = $fromLocation === "page" ? "('page', 'storage')" : "('{$fromLocation}')";
+        $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE `card_location` IN {$locations} AND ";
+
+        if ($fromLocationArg !== null) {
+            $sql .= "`card_location_arg`={$fromLocationArg} ";
+        }
 
         $sql .= $includeGold ? "(`card_type_arg`={$colorId} OR `card_type_arg`=6)" : "`card_type_arg`={$colorId}";
-
         return (int) $this->game->getUniqueValueFromDB($sql);
     }
 
@@ -291,13 +326,6 @@ class Cubes extends Cards
             tLastTakenColors,
             array_unique($tLastTakenColors)
         );
-    }
-
-    public function getPublicCards(
-        ?bool $includeKeys = false,
-        array $locations = ["board", "discard", "hand", "page"]
-    ): array {
-        return parent::getPublicCards($includeKeys, $locations);
     }
 
     public function getGamedatatas(): array
