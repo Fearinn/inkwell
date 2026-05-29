@@ -2,7 +2,7 @@ import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "./Undo";
 
-export class DiscardTechnique extends Undo<Args> {
+export class Client_DiscardTechnique extends Undo<Args> {
   constructor(game: Game) {
     super(game);
   }

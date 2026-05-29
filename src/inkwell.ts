@@ -1,8 +1,9 @@
 /// <reference path="../bga-framework.d.ts" />
-import type { CardStock, SlotStock } from "../bga-cards.d";
 import type { Manager as AnimationManager } from "../bga-animations.d";
+import type { CardStock, SlotStock } from "../bga-cards.d";
 import { _abbot, Abbot, AbbotDatas } from "./components/abbot/Abbot";
-import { _cubes, Cubes, CubeDatas } from "./components/cubes/Cubes";
+import { _cubes, CubeDatas, Cubes } from "./components/cubes/Cubes";
+import { _pages, PageDatas, Pages } from "./components/pages/Pages";
 import {
   _techniques,
   TechniqueDatas,
@@ -14,18 +15,17 @@ import {
   WorkspaceDatas,
   Workspaces,
 } from "./components/workspaces/Workspaces";
-import { _pages, PageDatas, Pages } from "./components/pages/Pages";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
-import { ChoosePage } from "./states/turn/ChoosePage";
-import { DiscardTechnique } from "./states/turn/DiscardTechnique";
-import { PlaceCubes } from "./states/turn/PlaceCubes";
-import { PlayerTurn } from "./states/turn/PlayerTurn";
 import { RearrangeCubes } from "./states/techniques/RearrangeCubes";
 import { StoreCubes } from "./states/techniques/StoreCubes";
+import { ChoosePage } from "./states/turn/ChoosePage";
+import { Client_DiscardTechnique } from "./states/turn/DiscardTechnique";
+import { PlaceCubes } from "./states/turn/PlaceCubes";
+import { PlayerTurn } from "./states/turn/PlayerTurn";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -174,7 +174,7 @@ export class Game {
       SetupCubes: new SetupCubes(this),
       PlayerTurn: new PlayerTurn(this),
       PlaceCubes: new PlaceCubes(this),
-      DiscardTechnique: new DiscardTechnique(this),
+      Client_DiscardTechnique: new Client_DiscardTechnique(this),
       ChoosePage: new ChoosePage(this),
       RearrangeCubes: new RearrangeCubes(this),
       StoreCubes: new StoreCubes(this),

@@ -70,7 +70,7 @@ export class PlayerTurn extends State<Args> {
 
     workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
     workspaceHand.onCardClick = (card) => {
-      this.bga.states.setClientState("DiscardTechnique", {
+      this.bga.states.setClientState("Client_DiscardTechnique", {
         descriptionmyturn: _(
           "${you} may discard a Technique to score 3 point(s)",
         ),
