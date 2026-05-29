@@ -74,8 +74,8 @@ class Cubes extends Cards
     ): void {
         $this->game->DbQuery("UPDATE `cube` SET card_location='page', card_location_arg={$playerId}, 
         spaceId={$spaceId} WHERE card_id={$cardId}");
-
         $card = $this->getCard($cardId);
+
         $colorId = (int) $card["type_arg"];
         $colorLabel = $this->COLORS[$colorId]["label"];
 
@@ -325,6 +325,28 @@ class Cubes extends Cards
         $this->bga->globals->set(
             tLastTakenColors,
             array_unique($tLastTakenColors)
+        );
+    }
+
+    public function store(int $playerId, int $cardId, int $techniqueCardId): void
+    {
+        $this->game->DbQuery("UPDATE `cube` SET card_location='storage', card_location_arg={$playerId}, 
+        spaceId={$techniqueCardId} WHERE card_id={$cardId}");
+        $card = $this->getCard($cardId);
+
+        $colorId = (int) $card["type_arg"];
+        $colorLabel = $this->COLORS[$colorId]["label"];
+
+        $this->bga->notify->all(
+            "storeCube",
+            clienttranslate('${player_name} stores a ${colorLabel} cube'),
+            [
+                "i18n" => ["colorLabel"],
+                "playerId" => $playerId,
+                "colorLabel" => $colorLabel,
+                "card" => $card,
+                "techniqueCardId" => $techniqueCardId,
+            ]
         );
     }
 

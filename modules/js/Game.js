@@ -258,6 +258,7 @@ class Cubes extends Cards {
             extraScore100: new BgaCards.LineStock(manager, document.getElementById("ink_extraScore-100")),
             hands: {},
             pages: {},
+            storages: {},
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_cubeHand-${playerId}`), {
@@ -267,6 +268,11 @@ class Cubes extends Cards {
                 },
             });
             stocks.pages[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_cubePage-${playerId}`), {
+                autoPlace: ({ location, location_arg }) => {
+                    return location === "page" && location_arg === playerId;
+                },
+            });
+            stocks.storages[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_cubeStorage-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
                     return location === "page" && location_arg === playerId;
                 },
@@ -1140,6 +1146,50 @@ class RearrangeCubes extends Undo {
     }
 }
 
+class StoreCubes extends Undo {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const { _cubes } = this.game;
+        const cubeHand = _cubes.stocks.hands[playerId];
+        cubeHand.setSelectionMode("single");
+        cubeHand.onSelectionChange = (selection, { id: cardId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton(() => {
+                this.game.performAction("actStoreCube", { cardId });
+            }, { text: _("store") });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const { _cubes } = this.game;
+        const cubeHand = _cubes.stocks.hands[playerId];
+        cubeHand.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+    async notif_storeCube(notif) {
+        const { playerId, card, techniqueCardId } = notif;
+        const storage = this.game._cubes.stocks.storages[playerId];
+        await storage.addCard(card, {
+            forceToElement: document.getElementById(`ink_technique-${techniqueCardId}`),
+        });
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -1223,6 +1273,7 @@ class Game {
               <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
             </div>
           </div>
+          <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage-${playerId}"></div>
           <div id="ink_techniqueStorage-${playerId}" class="ink_techniqueStorage"></div>
         </div>
         `);
@@ -1250,6 +1301,7 @@ class Game {
             DiscardTechnique: new DiscardTechnique(this),
             ChoosePage: new ChoosePage(this),
             RearrangeCubes: new RearrangeCubes(this),
+            StoreCubes: new StoreCubes(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

@@ -127,6 +127,7 @@ export class Cubes extends Cards {
       ),
       hands: {},
       pages: {},
+      storages: {},
     };
 
     this.game.keysToNumbers(players).forEach((playerId) => {
@@ -144,6 +145,16 @@ export class Cubes extends Cards {
       stocks.pages[playerId] = new BgaCards.CardStock(
         manager,
         document.getElementById(`ink_cubePage-${playerId}`),
+        {
+          autoPlace: ({ location, location_arg }) => {
+            return location === "page" && location_arg === playerId;
+          },
+        },
+      );
+
+      stocks.storages[playerId] = new BgaCards.CardStock(
+        manager,
+        document.getElementById(`ink_cubeStorage-${playerId}`),
         {
           autoPlace: ({ location, location_arg }) => {
             return location === "page" && location_arg === playerId;
@@ -201,6 +212,7 @@ export interface _cubes<T = CubeCard> {
     extraScore100: LineStock<T>;
     hands: Record<number, LineStock<T>>;
     pages: Record<number, CardStock<T>>;
+    storages: Record<number, CardStock<T>>;
   };
 }
 

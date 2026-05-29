@@ -31,7 +31,7 @@ class PlaceCubes extends GameState
             $game,
             id: 6,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} must place ${nbr} cube(s) on your Page'),
+            description: clienttranslate('${actplayer} must place ${nbr} cube(s) on his Page'),
             descriptionMyTurn: clienttranslate('${you} must place ${nbr} cube(s) on your Page'),
         );
 

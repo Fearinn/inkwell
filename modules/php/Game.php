@@ -31,6 +31,7 @@ define("gVoluntaryTurn", "gVoluntaryTurn");
 define("tLastTakenTechnique", "tLastTakenTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
+define("tStorageId", "tStorageId");
 
 class Game extends \Bga\GameFramework\Table
 {

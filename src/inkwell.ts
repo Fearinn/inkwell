@@ -25,6 +25,7 @@ import { DiscardTechnique } from "./states/turn/DiscardTechnique";
 import { PlaceCubes } from "./states/turn/PlaceCubes";
 import { PlayerTurn } from "./states/turn/PlayerTurn";
 import { RearrangeCubes } from "./states/techniques/RearrangeCubes";
+import { StoreCubes } from "./states/techniques/StoreCubes";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -141,6 +142,7 @@ export class Game {
               <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
             </div>
           </div>
+          <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage-${playerId}"></div>
           <div id="ink_techniqueStorage-${playerId}" class="ink_techniqueStorage"></div>
         </div>
         `,
@@ -175,6 +177,7 @@ export class Game {
       DiscardTechnique: new DiscardTechnique(this),
       ChoosePage: new ChoosePage(this),
       RearrangeCubes: new RearrangeCubes(this),
+      StoreCubes: new StoreCubes(this),
     };
 
     for (const stateName in states) {
