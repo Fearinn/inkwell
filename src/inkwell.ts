@@ -142,7 +142,7 @@ export class Game {
               <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
             </div>
           </div>
-          <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage-${playerId}"></div>
+          <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage"></div>
           <div id="ink_techniqueStorage-${playerId}" class="ink_techniqueStorage"></div>
         </div>
         `,
@@ -160,11 +160,11 @@ export class Game {
     const _Abbot = new Abbot(this);
     _Abbot.setup();
 
-    const _Cubes = new Cubes(this);
-    _Cubes.setup();
-
     const _Techniques = new Techniques(this);
     _Techniques.setup();
+
+    const _Cubes = new Cubes(this);
+    _Cubes.setup();
   }
 
   private registerStates(): void {

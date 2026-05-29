@@ -204,6 +204,11 @@ class Cubes extends Cards {
                                 .querySelector(`[data-space-id="${spaceId}"]`),
                         };
                     }
+                    if (location === "storage") {
+                        return {
+                            forceToElement: document.getElementById(`ink_innerStorage-${spaceId}`),
+                        };
+                    }
                     if (location === "board") {
                         return { fromElement: document.getElementById("player_boards") };
                     }
@@ -274,7 +279,7 @@ class Cubes extends Cards {
             });
             stocks.storages[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_cubeStorage-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
-                    return location === "page" && location_arg === playerId;
+                    return location === "storage" && location_arg === playerId;
                 },
             });
         });
@@ -388,8 +393,11 @@ class Techniques extends Cards {
             isCardVisible: () => {
                 return true;
             },
-            setupDiv: (card, element) => {
+            setupDiv: ({ id: cardId, type_arg: techniqueId }, element) => {
                 element.classList.add("ink_card");
+                if (techniqueId === 18) {
+                    element.insertAdjacentHTML("beforeend", `<div id="ink_innerStorage-${cardId}" class="ink_innerStorage"></div>`);
+                }
             },
             setupFrontDiv: ({ type_arg: techniqueId }, element) => {
                 const { description } = this.TECHNIQUES[techniqueId];
@@ -1182,11 +1190,8 @@ class StoreCubes extends Undo {
         super.restoreButtons(args);
     }
     async notif_storeCube(notif) {
-        const { playerId, card, techniqueCardId } = notif;
-        const storage = this.game._cubes.stocks.storages[playerId];
-        await storage.addCard(card, {
-            forceToElement: document.getElementById(`ink_technique-${techniqueCardId}`),
-        });
+        const { card } = notif;
+        await this.game._cubes.manager.placeCard(card);
     }
 }
 
@@ -1273,7 +1278,7 @@ class Game {
               <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
             </div>
           </div>
-          <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage-${playerId}"></div>
+          <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage"></div>
           <div id="ink_techniqueStorage-${playerId}" class="ink_techniqueStorage"></div>
         </div>
         `);
@@ -1286,10 +1291,10 @@ class Game {
         _Workspaces.setup();
         const _Abbot = new Abbot(this);
         _Abbot.setup();
-        const _Cubes = new Cubes(this);
-        _Cubes.setup();
         const _Techniques = new Techniques(this);
         _Techniques.setup();
+        const _Cubes = new Cubes(this);
+        _Cubes.setup();
     }
     registerStates() {
         const states = {

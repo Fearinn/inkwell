@@ -56,6 +56,14 @@ export class Cubes extends Cards {
             };
           }
 
+          if (location === "storage") {
+            return {
+              forceToElement: document.getElementById(
+                `ink_innerStorage-${spaceId}`,
+              ),
+            };
+          }
+
           if (location === "board") {
             return { fromElement: document.getElementById("player_boards") };
           }
@@ -157,7 +165,7 @@ export class Cubes extends Cards {
         document.getElementById(`ink_cubeStorage-${playerId}`),
         {
           autoPlace: ({ location, location_arg }) => {
-            return location === "page" && location_arg === playerId;
+            return location === "storage" && location_arg === playerId;
           },
         },
       );
@@ -219,7 +227,7 @@ export interface _cubes<T = CubeCard> {
 export interface CubeCard extends Omit<Card, "id"> {
   id: number | string;
   type: "common" | "gold";
-  location?: "deck" | "goldSupply" | "board" | "hand" | "page";
+  location?: "deck" | "goldSupply" | "board" | "hand" | "page" | "storage";
   spaceId?: number;
 }
 

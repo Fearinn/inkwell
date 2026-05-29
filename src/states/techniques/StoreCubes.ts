@@ -54,19 +54,9 @@ export class StoreCubes extends Undo<Args> {
     super.restoreButtons(args);
   }
 
-  public async notif_storeCube(notif: {
-    playerId: number;
-    card: CubeCard;
-    techniqueCardId: TechniqueCard["id"];
-  }): Promise<void> {
-    const { playerId, card, techniqueCardId } = notif;
-    const storage = this.game._cubes.stocks.storages[playerId];
-
-    await storage.addCard(card, {
-      forceToElement: document.getElementById(
-        `ink_technique-${techniqueCardId}`,
-      ),
-    });
+  public async notif_storeCube(notif: { card: CubeCard }): Promise<void> {
+    const { card } = notif;
+    await this.game._cubes.manager.placeCard(card);
   }
 }
 

@@ -26,8 +26,15 @@ export class Techniques extends Cards {
       isCardVisible: () => {
         return true;
       },
-      setupDiv: (card, element) => {
+      setupDiv: ({ id: cardId, type_arg: techniqueId }, element) => {
         element.classList.add("ink_card");
+
+        if (techniqueId === 18) {
+          element.insertAdjacentHTML(
+            "beforeend",
+            `<div id="ink_innerStorage-${cardId}" class="ink_innerStorage"></div>`,
+          );
+        }
       },
       setupFrontDiv: ({ type_arg: techniqueId }, element) => {
         const { description } = this.TECHNIQUES[techniqueId];

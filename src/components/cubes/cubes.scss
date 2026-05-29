@@ -54,8 +54,19 @@
   }
 }
 
-.ink_cubePage {
+.ink_cubePage,
+.ink_cubeStorage {
   position: absolute !important;
+}
+
+.ink_innerStorage {
+  position: absolute;
+  top: 28%;
+  left: 12%;
+  display: flex;
+  gap: 13.6px;
+  transform: scale(calc(1 / 1.5)) translateY(-50%);
+  width: 100px;
 }
 
 .ink_inkwell {
