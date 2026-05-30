@@ -207,8 +207,8 @@ export interface _cubes<T = CubeCard> {
   };
 }
 
-export interface CubeCard extends Omit<Card, "id"> {
-  id: number | string;
+export interface CubeCard extends Card {
+  id: number;
   type: "common" | "gold";
   location?: "deck" | "goldSupply" | "board" | "hand" | "page" | "storage";
   spaceId?: number;

@@ -371,7 +371,6 @@ class Cubes extends Cards
         if (
             $card["location"] !== "storage"
             || $card["location_arg"] !== $playerId
-            || $card["storageId"] !== $this->bga->globals->get(tStorageId)
         ) {
             throw new VisibleSystemException(cErrorMessage . "(code 7)");
         }
@@ -379,7 +378,7 @@ class Cubes extends Cards
 
     public function getByStorage(int $playerId, int $storageId): array
     {
-        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE `card_location`='storage'
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE `card_location`='storage'
         AND `card_location_arg`={$playerId} AND `storageId`={$storageId}";
 
         $cards = $this->game->getCollectionFromDB($sql);

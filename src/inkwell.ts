@@ -20,7 +20,6 @@ import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
-import { ManageStorage } from "./states/techniques/ManageStorage";
 import { RearrangeCubes } from "./states/techniques/RearrangeCubes";
 import { ChoosePage } from "./states/turn/ChoosePage";
 import { Client_DiscardTechnique } from "./states/turn/DiscardTechnique";
@@ -176,7 +175,6 @@ export class Game {
       Client_DiscardTechnique: new Client_DiscardTechnique(this),
       ChoosePage: new ChoosePage(this),
       RearrangeCubes: new RearrangeCubes(this),
-      ManageStorage: new ManageStorage(this),
     };
 
     for (const stateName in states) {
@@ -361,7 +359,7 @@ export class Game {
 
     if (score > 100) {
       extraScore100.addCard({
-        id: `${playerId}100`,
+        id: Number(`${playerId}100`),
         type: "common",
         type_arg: colorId,
       });
@@ -371,7 +369,7 @@ export class Game {
 
     if (score > 50) {
       extraScore50.addCard({
-        id: `${playerId}50`,
+        id: Number(`${playerId}50`),
         type: "common",
         type_arg: colorId,
       });

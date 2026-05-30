@@ -2,6 +2,7 @@
 
 namespace Bga\Games\Inkwell\components\techniques;
 
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 
@@ -76,7 +77,7 @@ class Techniques extends Cards
 
     public function getUsableCards(int $playerId): array
     {
-        $cards = $this->getHand($playerId, true);
+        $cards = $this->getHand($playerId, true) + $this->getCardsInLocation("storage", $playerId, true);
 
         $cards = array_filter(
             $cards,
@@ -86,6 +87,7 @@ class Techniques extends Cards
             },
             ARRAY_FILTER_USE_KEY
         );
+
 
         return array_values($cards);
     }

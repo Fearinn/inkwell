@@ -4,10 +4,10 @@ namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\GameState;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\RearrangeCubes;
-use Bga\Games\Inkwell\States\techniques\ManageStorage;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
@@ -22,7 +22,7 @@ class Technique
     protected readonly int $cardId;
     protected readonly int $id;
 
-    protected readonly GameState $currentState;
+    protected readonly int $currentStateId;
 
     public function __construct(Game $game, int $cardId)
     {
@@ -36,7 +36,7 @@ class Technique
         $card = $this->getCard();
         $this->id = (int) $card["type_arg"];
 
-        $this->currentState = $this->game->gamestate->getCurrentMainState();
+        $this->currentStateId = $this->game->gamestate->getCurrentMainStateId();
     }
 
     protected function getCard(): array
@@ -44,25 +44,23 @@ class Technique
         return $this->Techniques->getCard($this->cardId);
     }
 
-    private function isInHand(int $playerId): bool
+    private function isWithPlayer(int $playerId): bool
     {
         $card = $this->getCard();
+
         return ($card["location"] === "hand" || $card["location"] === "storage")
             && $card["location_arg"] === $playerId;
     }
 
     public function isUsable(int $playerId): bool
     {
-        if (!$this->isInHand($playerId)) {
+        if (!$this->isWithPlayer($playerId)) {
             return false;
         }
 
         if (
             in_array($this->cardId, range(1, 10)) &&
-            in_array(
-                $this->cardId,
-                $this->bga->globals->get(tLastUsedTechniques)
-            )
+            in_array($this->cardId, $this->bga->globals->get(tLastUsedTechniques))
         ) {
             return false;
         }
@@ -80,7 +78,7 @@ class Technique
             10 => $this->canTakeGoldBonus($playerId),
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canDiscardCubes($playerId),
-            18 => $this->canManageStorage($playerId),
+            18 => $this->canStoreCube($playerId),
             20 => $this->canTakeAbbotBonus($playerId),
             default => false,
         };
@@ -88,7 +86,7 @@ class Technique
 
     private function canTakeCommonBonus(int $playerId): bool
     {
-        $canTake = $this->currentState::class === PlaceCubes::class
+        $canTake = $this->currentStateId === 6
             && in_array($this->cardId, $this->bga->globals->get(tLastTakenTechnique))
             && in_array($this->id, $this->bga->globals->get(tLastTakenColors));
 
@@ -101,7 +99,7 @@ class Technique
 
     private function canTakeGoldBonus(int $playerId): bool
     {
-        $canTake = $this->currentState::class === PlaceCubes::class &&
+        $canTake = $this->currentStateId === 6 &&
             in_array(6, $this->bga->globals->get(tLastTakenColors));
 
         if (!$canTake) {
@@ -114,7 +112,7 @@ class Technique
 
     private function canRearrangeCubes(int $playerId): bool
     {
-        if ($this->currentState::class !== PlayerTurn::class) {
+        if ($this->currentStateId !== 5) {
             return false;
         }
 
@@ -126,9 +124,14 @@ class Technique
         return $this->Cubes->countCardsInHand($playerId) >= 2;
     }
 
-    private function canManageStorage(int $playerId): bool
+    private function canStoreCube(int $playerId): bool
     {
-        return $this->currentState::class === PlaceCubes::class;
+        if ($this->currentStateId !== 6) {
+            return false;
+        }
+
+        $cards = $this->Cubes->getByStorage($playerId, $this->cardId);
+        return count($cards) < 3;
     }
 
     private function canTakeAbbotBonus(int $playerId): bool
@@ -156,21 +159,20 @@ class Technique
             9 => $this->takeGoldBonus($playerId),
             10 => $this->takeGoldBonus($playerId),
             16 => $this->rearrangeCubes($playerId),
-            18 => $this->storeCubes($playerId),
-            default => $this->currentState::class,
+            default => $this->currentStateId,
         };
     }
 
     private function takeCommonBonus(int $playerId): string
     {
         $this->Cubes->takeByColorId($playerId, $this->id);
-        return PlaceCubes::class;
+        return 6;
     }
 
     private function takeGoldBonus(int $playerId): string
     {
         $this->Cubes->takeByColorId($playerId, $this->id - 5);
-        return PlaceCubes::class;
+        return 6;
     }
 
     private function rearrangeCubes(int $playerId): string
@@ -187,11 +189,5 @@ class Technique
         );
 
         return RearrangeCubes::class;
-    }
-
-    private function storeCubes(int $playerId): string
-    {
-        $this->bga->globals->set(tStorageId, $this->cardId);
-        return ManageStorage::class;
     }
 }

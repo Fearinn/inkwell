@@ -156,24 +156,45 @@ export class Techniques extends Cards {
     );
   }
 
-  private onSelectionChange(card: TechniqueCard): void {
+  private onSelectionChange({
+    id: cardId,
+    location,
+    type_arg: techniqueId,
+  }: TechniqueCard): void {
     const playerId = this.bga.players.getCurrentPlayerId();
-    const { _techniques } = this.game;
+    const { _techniques, _cubes } = this.game;
 
     const hand = _techniques.stocks.hands[playerId];
     const storage = _techniques.stocks.storages[playerId];
 
-    const techniqueStock = card.location === "storage" ? storage : hand;
-    this.game.unselectAllOtherStocks([techniqueStock]);
+    const techniqueStock = location === "storage" ? storage : hand;
 
     const _Spaces = new Spaces(this.game);
     _Spaces.setSelectionMode("none");
 
+    const selectedCubeCard = _cubes.stocks.hands[playerId].getSelection()[0];
+
+    if (techniqueId === 18 && selectedCubeCard) {
+      this.game.addButton(
+        () => {
+          this.game.performAction("actStoreCube", {
+            cardId: selectedCubeCard.id,
+            storageId: cardId,
+          });
+        },
+        { text: _("place") },
+      );
+
+      return;
+    }
+
+    this.game.unselectAllOtherStocks([techniqueStock]);
+
     this.game.addButton(
       () => {
-        this.game.performAction("actUseTechnique", { cardId: card.id });
+        this.game.performAction("actUseTechnique", { cardId });
       },
-      { text: card.type_arg === 18 ? _("manage storage") : _("use Technique") },
+      { text: _("use Technique") },
     );
   }
 

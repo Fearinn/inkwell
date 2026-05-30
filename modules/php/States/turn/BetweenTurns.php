@@ -41,7 +41,6 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
         $this->globals->set(tLastTakenTechnique, null);
         $this->globals->set(tLastTakenColors, []);
         $this->globals->set(tLastUsedTechniques, []);
-        $this->globals->set(tStorageId, null);
 
         $this->game->activeNextPlayer();
         return PlayerTurn::class;

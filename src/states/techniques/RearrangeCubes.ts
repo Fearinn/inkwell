@@ -66,7 +66,15 @@ export class RearrangeCubes extends Undo<Args> {
           actionArgs.spaceId = spaceId;
 
           if (actionArgs.cardId) {
-            this.game.performAction("actPlaceCube", actionArgs);
+            this.game.addButton(
+              () => {
+                this.game.performAction("actPlaceCube", {
+                  cardId: actionArgs.cardId,
+                  spaceId: actionArgs.spaceId,
+                });
+              },
+              { text: _("place") },
+            );
           }
         },
         selectableSpaces[cardId],

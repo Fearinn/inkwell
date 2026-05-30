@@ -24,9 +24,7 @@ export class PlaceCubes extends Undo<Args> {
 
     const { selectableSpaces, mayDiscardTechnique, usableTechniqueCards } =
       args;
-    const { _cubes, _workspaces, _techniques } = this.game;
-
-    const _Spaces = new Spaces(this.game);
+    const { _cubes, _workspaces } = this.game;
 
     const cubeHand = _cubes.stocks.hands[playerId];
     cubeHand.setSelectionMode("single");
@@ -42,10 +40,13 @@ export class PlaceCubes extends Undo<Args> {
       });
     };
 
-    const actionArgs = {
+    const actionArgs: { cardId: number | null; spaceId: number | null } = {
       cardId: null,
       spaceId: null,
     };
+
+    const _Spaces = new Spaces(this.game);
+    const _Techniques = new Techniques(this.game);
 
     cubeHand.onSelectionChange = (selection, { id: cardId }) => {
       this.bga.statusBar.removeActionButtons();
@@ -61,6 +62,16 @@ export class PlaceCubes extends Undo<Args> {
 
       this.game.unselectAllOtherStocks([cubeHand]);
       actionArgs.cardId = cardId;
+      actionArgs.spaceId = null;
+
+      _Techniques.setSelectionMode(
+        "single",
+        usableTechniqueCards.filter(({ type_arg: techniqueId }) => {
+          return techniqueId === 18;
+        }),
+      );
+
+      console.log(usableTechniqueCards);
 
       _Spaces.setSelectionMode(
         "single",
@@ -75,16 +86,70 @@ export class PlaceCubes extends Undo<Args> {
 
           actionArgs.spaceId = spaceId;
 
-          if (actionArgs.cardId) {
-            this.game.performAction("actPlaceCube", actionArgs);
+          if (actionArgs.cardId !== null) {
+            this.game.addButton(
+              () => {
+                this.game.performAction("actPlaceCube", {
+                  cardId: actionArgs.cardId,
+                  spaceId: actionArgs.spaceId!,
+                });
+              },
+              { text: _("place") },
+            );
           }
         },
         selectableSpaces[cardId],
       );
     };
 
-    const _Techniques = new Techniques(this.game);
-    _Techniques.setSelectionMode("single", usableTechniqueCards);
+    Object.values(_cubes.stocks.storages).forEach((storage) => {
+      storage.setSelectionMode("single");
+      storage.onSelectionChange = (selection, { id: cardId }) => {
+        this.bga.statusBar.removeActionButtons();
+
+        if (selection.length === 0) {
+          this.restoreButtons(args);
+          _Spaces.setSelectionMode("none");
+          actionArgs.cardId = null;
+          actionArgs.spaceId = null;
+          return;
+        }
+
+        this.game.unselectAllOtherStocks([storage]);
+        _Techniques.setSelectionMode("none");
+        
+        actionArgs.cardId = cardId;
+        actionArgs.spaceId = null;
+
+        _Spaces.setSelectionMode(
+          "single",
+          (spaceId, selected) => {
+            this.bga.statusBar.removeActionButtons();
+
+            if (!selected) {
+              this.restoreButtons(args);
+              actionArgs.spaceId = null;
+              return;
+            }
+
+            actionArgs.spaceId = spaceId;
+
+            if (actionArgs.cardId !== null) {
+              this.game.addButton(
+                () => {
+                  this.game.performAction("actMoveCube", {
+                    cardId: actionArgs.cardId!,
+                    spaceId: actionArgs.spaceId!,
+                  });
+                },
+                { text: _("move") },
+              );
+            }
+          },
+          selectableSpaces[cardId],
+        );
+      };
+    });
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
@@ -104,10 +169,28 @@ export class PlaceCubes extends Undo<Args> {
 
     const _Techniques = new Techniques(this.game);
     _Techniques.setSelectionMode("none");
+
+    Object.values(_cubes.stocks.storages).forEach((storage) => {
+      storage.setSelectionMode("none");
+    });
   }
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+    const { usableTechniqueCards } = args;
+
+    const _Techniques = new Techniques(this.game);
+    _Techniques.setSelectionMode(
+      "single",
+      usableTechniqueCards.filter(({ type_arg: techniqueId }) => {
+        return techniqueId !== 18;
+      }),
+    );
+  }
+
+  public async notif_storeCube(notif: { card: CubeCard }): Promise<void> {
+    const { card } = notif;
+    await this.game._cubes.manager.placeCard(card);
   }
 }
 

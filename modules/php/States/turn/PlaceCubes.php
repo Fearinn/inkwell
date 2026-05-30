@@ -77,6 +77,29 @@ class PlaceCubes extends GameState
     }
 
     #[PossibleAction]
+    public function actStoreCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+        #[IntParam(min: 1, max: 32)] int $storageId,
+    ): string {
+        $this->Cubes->validateHand($activePlayerId, $cardId);
+        $this->Cubes->store($activePlayerId, $cardId, $storageId);
+        return PlaceCubes::class;
+    }
+
+    #[PossibleAction]
+    public function actMoveCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+        #[IntParam(min: 1, max: 24)] int $spaceId,
+    ): string {
+        $this->Cubes->validateStorage($activePlayerId, $cardId);
+        $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
+        $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+        return PlaceCubes::class;
+    }
+
+    #[PossibleAction]
     public function actDiscardTechnique(
         int $activePlayerId,
         #[IntParam(min: 1, max: 32)] int $cardId
