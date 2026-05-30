@@ -100,7 +100,7 @@ class Game extends \Bga\GameFramework\Table
         $gamedatas = array_merge(
             $gamedatas,
             $Pages->getGamedatatas(),
-            $Cubes->getGamedatatas(),
+            $Cubes->getGamedatatas($currentPlayerId),
             $Techniques->getGamedatatas(),
         );
 

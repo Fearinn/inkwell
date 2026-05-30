@@ -27,7 +27,6 @@ export class PlaceCubes extends Undo<Args> {
     const { _cubes, _workspaces, _techniques } = this.game;
 
     const _Spaces = new Spaces(this.game);
-    const techniqueHand = _techniques.stocks.hands[playerId];
 
     const cubeHand = _cubes.stocks.hands[playerId];
     cubeHand.setSelectionMode("single");
@@ -60,9 +59,7 @@ export class PlaceCubes extends Undo<Args> {
         return;
       }
 
-      workspaceHand.unselectAll(true);
-      techniqueHand.unselectAll(true);
-
+      this.game.unselectAllOtherStocks([cubeHand]);
       actionArgs.cardId = cardId;
 
       _Spaces.setSelectionMode(

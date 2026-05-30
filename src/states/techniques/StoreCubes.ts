@@ -1,4 +1,5 @@
 import { CubeCard } from "../../components/cubes/Cubes";
+import { Spaces } from "../../components/spaces/Spaces";
 import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "../turn/Undo";
@@ -19,8 +20,9 @@ export class StoreCubes extends Undo<Args> {
 
     const playerId = this.bga.players.getCurrentPlayerId();
     const { _cubes } = this.game;
+    const { hands, storages } = _cubes.stocks;
 
-    const cubeHand = _cubes.stocks.hands[playerId];
+    const cubeHand = hands[playerId];
     cubeHand.setSelectionMode("single");
 
     cubeHand.onSelectionChange = (selection, { id: cardId }) => {
@@ -31,6 +33,8 @@ export class StoreCubes extends Undo<Args> {
         return;
       }
 
+      this.game.unselectAllOtherStocks([cubeHand]);
+
       this.game.addButton(
         () => {
           this.game.performAction("actStoreCube", { cardId });
@@ -38,6 +42,55 @@ export class StoreCubes extends Undo<Args> {
         { text: _("store") },
       );
     };
+
+    this.game.keysToNumbers(storages).forEach((storageId) => {
+      const cubeStorage = storages[storageId];
+
+      cubeStorage.setSelectionMode("single");
+      const _Spaces = new Spaces(this.game);
+
+      const actionArgs = {
+        cardId: null,
+        spaceId: null,
+      };
+
+      cubeStorage.onSelectionChange = (selection, { id: cardId }) => {
+        this.bga.statusBar.removeActionButtons();
+
+        if (selection.length === 0) {
+          this.restoreButtons(args);
+          _Spaces.setSelectionMode("none");
+
+          actionArgs.cardId = null;
+          actionArgs.spaceId = null;
+          return;
+        }
+
+        this.game.unselectAllOtherStocks([cubeStorage]);
+        actionArgs.cardId = cardId;
+
+        _Spaces.setSelectionMode("single", (spaceId, selected) => {
+          this.bga.statusBar.removeActionButtons();
+
+          if (!selected) {
+            this.restoreButtons(args);
+            actionArgs.spaceId = null;
+            return;
+          }
+
+          actionArgs.spaceId = spaceId;
+
+          if (actionArgs.cardId) {
+            this.game.addButton(
+              () => {
+                this.game.performAction("actMoveCube", actionArgs);
+              },
+              { text: _("move") },
+            );
+          }
+        });
+      };
+    });
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
@@ -52,6 +105,13 @@ export class StoreCubes extends Undo<Args> {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+
+    this.game.addButton(
+      () => {
+        this.game.performAction("actFinishStoring");
+      },
+      { text: _("finish"), color: "secondary" },
+    );
   }
 
   public async notif_storeCube(notif: { card: CubeCard }): Promise<void> {

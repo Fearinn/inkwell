@@ -8,6 +8,7 @@ import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
 import { Pages } from "../pages/Pages";
+import { TechniqueCard } from "../techniques/Techniques";
 
 export class Cubes extends Cards {
   protected readonly COLORS: CubeDatas["COLORS"];
@@ -53,14 +54,6 @@ export class Cubes extends Cards {
               forceToElement: document
                 .getElementById(`ink_page-${pageCardId}`)
                 .querySelector(`[data-space-id="${spaceId}"]`),
-            };
-          }
-
-          if (location === "storage") {
-            return {
-              forceToElement: document.getElementById(
-                `ink_innerStorage-${spaceId}`,
-              ),
             };
           }
 
@@ -159,16 +152,6 @@ export class Cubes extends Cards {
           },
         },
       );
-
-      stocks.storages[playerId] = new BgaCards.CardStock(
-        manager,
-        document.getElementById(`ink_cubeStorage-${playerId}`),
-        {
-          autoPlace: ({ location, location_arg }) => {
-            return location === "storage" && location_arg === playerId;
-          },
-        },
-      );
     });
 
     this.game._cubes = {
@@ -220,7 +203,7 @@ export interface _cubes<T = CubeCard> {
     extraScore100: LineStock<T>;
     hands: Record<number, LineStock<T>>;
     pages: Record<number, CardStock<T>>;
-    storages: Record<number, CardStock<T>>;
+    storages: Record<TechniqueCard["id"], CardStock<T>>;
   };
 }
 
@@ -234,6 +217,7 @@ export interface CubeCard extends Omit<Card, "id"> {
 export interface CubeDatas {
   COLORS: Record<COLOR["id"], COLOR>;
   publicCubeCards: CubeCard[];
+  storageCubeCards: CubeCard[];
 }
 
 export interface COLOR {

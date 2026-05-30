@@ -7,6 +7,7 @@ import {
 import { Game } from "../../inkwell";
 import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
+import { CubeCard } from "../cubes/Cubes";
 import { Spaces } from "../spaces/Spaces";
 
 export class Techniques extends Cards {
@@ -26,13 +27,27 @@ export class Techniques extends Cards {
       isCardVisible: () => {
         return true;
       },
-      setupDiv: ({ id: cardId, type_arg: techniqueId }, element) => {
+      setupDiv: (
+        { id: cardId, type_arg: techniqueId, location_arg: playerId },
+        element,
+      ) => {
         element.classList.add("ink_card");
 
         if (techniqueId === 18) {
-          element.insertAdjacentHTML(
-            "beforeend",
-            `<div id="ink_innerStorage-${cardId}" class="ink_innerStorage"></div>`,
+          const { manager, stocks } = this.game._cubes;
+
+          stocks.storages[cardId] = new BgaCards.CardStock<CubeCard>(
+            manager,
+            document.getElementById(`ink_cubeStorage-${playerId}`),
+            {
+              autoPlace: ({ location, location_arg, spaceId }) => {
+                return (
+                  location === "storage" &&
+                  location_arg === playerId &&
+                  spaceId === cardId
+                );
+              },
+            },
           );
         }
       },

@@ -66,14 +66,27 @@ class Cubes extends Cards
         }
     }
 
+    protected function castCard(?array &$card): void
+    {
+        parent::castCard($card);
+
+        if (!$card) {
+            return;
+        }
+
+        $card["spaceId"] = isset($card["spaceId"]) ? (int) $card["spaceId"] : null;
+        $card["storageId"] = isset($card["storageId"]) ? (int) $card["storageId"] : null;
+    }
+
     public function place(
         int $playerId,
         int $cardId,
         int $spaceId,
         ?bool $silent = false
     ): void {
-        $this->game->DbQuery("UPDATE `cube` SET card_location='page', card_location_arg={$playerId}, 
-        spaceId={$spaceId} WHERE card_id={$cardId}");
+        $this->game->DbQuery("UPDATE `cube` SET `card_location`='page', `card_location_arg`={$playerId}, 
+        `spaceId`={$spaceId} WHERE `card_id`={$cardId}");
+
         $card = $this->getCard($cardId);
 
         $colorId = (int) $card["type_arg"];
@@ -330,8 +343,9 @@ class Cubes extends Cards
 
     public function store(int $playerId, int $cardId, int $techniqueCardId): void
     {
-        $this->game->DbQuery("UPDATE `cube` SET card_location='storage', card_location_arg={$playerId}, 
-        spaceId={$techniqueCardId} WHERE card_id={$cardId}");
+        $this->game->DbQuery("UPDATE `cube` SET `card_location`='storage', `card_location_arg`={$playerId}, 
+        `storageId`={$techniqueCardId} WHERE `card_id`={$cardId}");
+
         $card = $this->getCard($cardId);
 
         $colorId = (int) $card["type_arg"];
@@ -352,16 +366,18 @@ class Cubes extends Cards
 
     public function getPublicCards(
         ?bool $includeKeys = false,
-        array $locations = ["board", "discard", "hand", "page", "storage"]
+        array $locations = ["board", "discard", "hand", "page"]
     ): array {
         return parent::getPublicCards($includeKeys, $locations);
     }
 
-    public function getGamedatatas(): array
-    {
+    public function getGamedatatas(
+        int $playerId
+    ): array {
         return [
             "COLORS" => $this->COLORS,
             "publicCubeCards" => $this->getPublicCards(),
+            "storageCubeCards" => $this->getCardsInLocation("storage", $playerId),
         ];
     }
 }

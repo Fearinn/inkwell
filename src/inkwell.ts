@@ -136,13 +136,14 @@ export class Game {
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
             <div id="ink_workspaceHand-${playerId}">
-              <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
+              <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand">
+                <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage"></div>
+              </div>
             </div>
             <div id="ink_pageHand-${playerId}" class="ink_pageHand">
               <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
             </div>
           </div>
-          <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage"></div>
           <div id="ink_techniqueStorage-${playerId}" class="ink_techniqueStorage"></div>
         </div>
         `,
@@ -160,11 +161,14 @@ export class Game {
     const _Abbot = new Abbot(this);
     _Abbot.setup();
 
+    const _Cubes = new Cubes(this);
+    _Cubes.setup();
+
     const _Techniques = new Techniques(this);
     _Techniques.setup();
 
-    const _Cubes = new Cubes(this);
-    _Cubes.setup();
+    const { storageCubeCards } = this.gamedatas;
+    this._cubes.manager.placeCards(storageCubeCards);
   }
 
   private registerStates(): void {

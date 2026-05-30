@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS `cube` (
     `card_location` VARCHAR(16) NOT NULL,
     `card_location_arg` INT NOT NULL,
     `spaceId` TINYINT NOT NULL DEFAULT 0,
+    `storageId` TINYINT NOT NULL DEFAULT 0,
     PRIMARY KEY (`card_id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 AUTO_INCREMENT = 1;
 CREATE TABLE IF NOT EXISTS `technique` (

@@ -1881,6 +1881,7 @@
   gap: 13.6px;
   transform: scale(0.6666666667) translateY(-50%);
   width: 100px;
+  z-index: 1;
 }
 
 .ink_inkwell {
