@@ -203,18 +203,6 @@ class Cubes extends Cards
         return parent::countCardsInLocation($location, $locationArg);
     }
 
-    public function validateStorage(int $playerId, int $cardId): void
-    {
-        $card = $this->getCard($cardId);
-
-        if (
-            $card["location"] !== "storage"
-            && $card["storageId"] !== $this->bga->globals->get(tStorageId)
-        ) {
-            throw new VisibleSystemException(cErrorMessage . "(code 7)");
-        }
-    }
-
     public function validatePlacement(int $playerId, int $cardId, int $spaceId): void
     {
         if (!$this->isValidSpace($playerId, $cardId, $spaceId)) {
@@ -374,6 +362,30 @@ class Cubes extends Cards
                 "techniqueCardId" => $techniqueCardId,
             ]
         );
+    }
+
+    public function validateStorage(int $playerId, int $cardId): void
+    {
+        $card = $this->getCard($cardId);
+
+        if (
+            $card["location"] !== "storage"
+            || $card["location_arg"] !== $playerId
+            || $card["storageId"] !== $this->bga->globals->get(tStorageId)
+        ) {
+            throw new VisibleSystemException(cErrorMessage . "(code 7)");
+        }
+    }
+
+    public function getByStorage(int $playerId, int $storageId): array
+    {
+        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE `card_location`='storage'
+        AND `card_location_arg`={$playerId} AND `storageId`={$storageId}";
+
+        $cards = $this->game->getCollectionFromDB($sql);
+        $this->castCards($cards);
+
+        return $cards;
     }
 
     public function getPublicCards(

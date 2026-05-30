@@ -7,7 +7,7 @@ use Bga\GameFramework\GameState;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\RearrangeCubes;
-use Bga\Games\Inkwell\States\techniques\StoreCubes;
+use Bga\Games\Inkwell\States\techniques\ManageStorage;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
@@ -80,7 +80,7 @@ class Technique
             10 => $this->canTakeGoldBonus($playerId),
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canDiscardCubes($playerId),
-            18 => $this->canStoreCubes($playerId),
+            18 => $this->canManageStorage($playerId),
             20 => $this->canTakeAbbotBonus($playerId),
             default => false,
         };
@@ -126,9 +126,9 @@ class Technique
         return $this->Cubes->countCardsInHand($playerId) >= 2;
     }
 
-    private function canStoreCubes(int $playerId): bool
+    private function canManageStorage(int $playerId): bool
     {
-        return $this->Cubes->countCardsInHand($playerId) > 0;
+        return $this->currentState::class === PlaceCubes::class;
     }
 
     private function canTakeAbbotBonus(int $playerId): bool
@@ -192,6 +192,6 @@ class Technique
     private function storeCubes(int $playerId): string
     {
         $this->bga->globals->set(tStorageId, $this->cardId);
-        return StoreCubes::class;
+        return ManageStorage::class;
     }
 }

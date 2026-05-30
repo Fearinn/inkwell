@@ -2,6 +2,14 @@
   --techniqueWidth: 124.2px;
 }
 
+.ink_technique {
+  pointer-events: auto;
+
+  &-highlight {
+    outline: 3px solid orchid;
+  }
+}
+
 .ink_techniqueInkwells {
   position: absolute !important;
   height: 100%;
@@ -55,8 +63,4 @@
 
 .ink_techniqueStorage {
   zoom: 1.5;
-}
-
-.ink_technique {
-  pointer-events: auto;
 }

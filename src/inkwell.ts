@@ -20,8 +20,8 @@ import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";
 import { SetupCubes } from "./states/setup/SetupCubes";
 import { State } from "./states/State";
+import { ManageStorage } from "./states/techniques/ManageStorage";
 import { RearrangeCubes } from "./states/techniques/RearrangeCubes";
-import { StoreCubes } from "./states/techniques/StoreCubes";
 import { ChoosePage } from "./states/turn/ChoosePage";
 import { Client_DiscardTechnique } from "./states/turn/DiscardTechnique";
 import { PlaceCubes } from "./states/turn/PlaceCubes";
@@ -176,7 +176,7 @@ export class Game {
       Client_DiscardTechnique: new Client_DiscardTechnique(this),
       ChoosePage: new ChoosePage(this),
       RearrangeCubes: new RearrangeCubes(this),
-      StoreCubes: new StoreCubes(this),
+      ManageStorage: new ManageStorage(this),
     };
 
     for (const stateName in states) {

@@ -14,7 +14,7 @@ use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
-class StoreCubes extends GameState
+class ManageStorage extends GameState
 {
     protected readonly Cubes $Cubes;
     protected readonly Pages $Pages;
@@ -26,8 +26,8 @@ class StoreCubes extends GameState
             $game,
             id: 9,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} may store or move cubes'),
-            descriptionMyTurn: clienttranslate('${you} may store or move cubes'),
+            description: clienttranslate('${actplayer} may manage his storage'),
+            descriptionMyTurn: clienttranslate('${you} may manage your storage'),
         );
 
         $this->Cubes = new Cubes($this->game);
@@ -73,6 +73,13 @@ class StoreCubes extends GameState
         $this->Cubes->validateStorage($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+        return PlaceCubes::class;
+    }
+
+    #[PossibleAction]
+    public function actFinishStorage(): string
+    {
+        $this->bga->globals->set(tStorageId, null);
         return PlaceCubes::class;
     }
 

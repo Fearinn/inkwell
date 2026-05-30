@@ -24,8 +24,16 @@ export class Techniques extends Cards {
       type: "ink_technique",
       cardHeight: 90,
       cardWidth: 124.2,
-      isCardVisible: () => {
-        return true;
+      isCardVisible: () => true,
+      selectableCardStyle: {
+        outlineColor: "orange",
+        outlineSize: 2,
+      },
+      selectedCardStyle: {
+        outlineSize: 2,
+      },
+      unselectableCardStyle: {
+        class: "ink_technique-unselectable",
       },
       setupDiv: (card, element) => {
         element.classList.add("ink_card");
@@ -79,12 +87,6 @@ export class Techniques extends Cards {
         {
           autoPlace: ({ location, location_arg }) => {
             return location === "hand" && location_arg === playerId;
-          },
-          selectableCardStyle: {
-            outlineSize: 3,
-          },
-          selectedCardStyle: {
-            outlineSize: 3,
           },
         },
       );
@@ -171,7 +173,7 @@ export class Techniques extends Cards {
       () => {
         this.game.performAction("actUseTechnique", { cardId: card.id });
       },
-      { text: _("use Technique") },
+      { text: card.type_arg === 18 ? _("manage storage") : _("use Technique") },
     );
   }
 

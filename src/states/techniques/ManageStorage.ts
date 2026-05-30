@@ -4,7 +4,7 @@ import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "../turn/Undo";
 
-export class StoreCubes extends Undo<Args> {
+export class ManageStorage extends Undo<Args> {
   constructor(game: Game) {
     super(game);
   }
@@ -20,12 +20,17 @@ export class StoreCubes extends Undo<Args> {
     const { storageId, selectableSpaces } = args;
 
     const playerId = this.bga.players.getCurrentPlayerId();
-    const { _cubes } = this.game;
+    const { _cubes, _techniques } = this.game;
+
+    _techniques.manager
+      .getCardElement({ id: storageId } as TechniqueCard)
+      .classList.add("ink_technique-highlight");
+
     const { hands, storages } = _cubes.stocks;
 
     const cubeHand = hands[playerId];
     cubeHand.setSelectionMode("single");
-        const _Spaces = new Spaces(this.game);
+    const _Spaces = new Spaces(this.game);
 
     cubeHand.onSelectionChange = (selection, { id: cardId }) => {
       this.bga.statusBar.removeActionButtons();
@@ -45,7 +50,6 @@ export class StoreCubes extends Undo<Args> {
         { text: _("store") },
       );
     };
-
 
     const actionArgs = {
       cardId: null,
@@ -99,12 +103,18 @@ export class StoreCubes extends Undo<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-
     const playerId = this.bga.players.getCurrentPlayerId();
-    const { _cubes } = this.game;
 
-    const cubeHand = _cubes.stocks.hands[playerId];
-    cubeHand.setSelectionMode("none");
+    const { storageId } = args;
+    const { _cubes, _techniques } = this.game;
+    const { hands, storages } = _cubes.stocks;
+
+    hands[playerId].setSelectionMode("none");
+    storages[storageId].setSelectionMode("none");
+
+    _techniques.manager
+      .getCardElement({ id: storageId } as TechniqueCard)
+      .classList.remove("ink_technique-highlight");
   }
 
   protected restoreButtons(args: Args): void {
@@ -112,7 +122,7 @@ export class StoreCubes extends Undo<Args> {
 
     this.game.addButton(
       () => {
-        this.game.performAction("actFinishStoring");
+        this.game.performAction("actFinishStorage");
       },
       { text: _("finish"), color: "secondary" },
     );
