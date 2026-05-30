@@ -48,6 +48,7 @@ class StoreCubes extends GameState
 
         return [
             "selectableSpaces" => $selectableSpaces,
+            "storageId" => $this->bga->globals->get(tStorageId),
             "_no_notify" => $nbr === 0,
         ];
     }
@@ -58,11 +59,21 @@ class StoreCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
     ): string {
         $this->Cubes->validateHand($activePlayerId, $cardId);
-
         $techniqueCardId = $this->globals->get(tStorageId);
         $this->Cubes->store($activePlayerId, $cardId, $techniqueCardId);
-
         return self::class;
+    }
+
+    #[PossibleAction]
+    public function actMoveCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+        #[IntParam(min: 1, max: 24)] int $spaceId,
+    ): string {
+        $this->Cubes->validateStorage($activePlayerId, $cardId);
+        $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
+        $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+        return PlaceCubes::class;
     }
 
     #[PossibleAction]

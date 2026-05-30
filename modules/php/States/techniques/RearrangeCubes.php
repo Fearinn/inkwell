@@ -59,6 +59,7 @@ class RearrangeCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
+        $this->Cubes->validateHand($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
         return self::class;

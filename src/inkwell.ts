@@ -136,9 +136,7 @@ export class Game {
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
             <div id="ink_workspaceHand-${playerId}">
-              <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand">
-                <div id="ink_cubeStorage-${playerId}" class="ink_cubeStorage"></div>
-              </div>
+              <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
             <div id="ink_pageHand-${playerId}" class="ink_pageHand">
               <div id="ink_cubePage-${playerId}" class="ink_cubePage"></div>
@@ -151,7 +149,7 @@ export class Game {
     });
   }
 
-  private setupStocks() {
+  private setupStocks(): void {
     const _Pages = new Pages(this);
     _Pages.setup();
 
@@ -166,9 +164,6 @@ export class Game {
 
     const _Techniques = new Techniques(this);
     _Techniques.setup();
-
-    const { storageCubeCards } = this.gamedatas;
-    this._cubes.manager.placeCards(storageCubeCards);
   }
 
   private registerStates(): void {

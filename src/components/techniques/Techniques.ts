@@ -27,29 +27,13 @@ export class Techniques extends Cards {
       isCardVisible: () => {
         return true;
       },
-      setupDiv: (
-        { id: cardId, type_arg: techniqueId, location_arg: playerId },
-        element,
-      ) => {
+      setupDiv: (card, element) => {
         element.classList.add("ink_card");
-
-        if (techniqueId === 18) {
-          const { manager, stocks } = this.game._cubes;
-
-          stocks.storages[cardId] = new BgaCards.CardStock<CubeCard>(
-            manager,
-            document.getElementById(`ink_cubeStorage-${playerId}`),
-            {
-              autoPlace: ({ location, location_arg, spaceId }) => {
-                return (
-                  location === "storage" &&
-                  location_arg === playerId &&
-                  spaceId === cardId
-                );
-              },
-            },
-          );
-        }
+        element.insertAdjacentHTML(
+          "beforeend",
+          `<div id="ink_cubeStorage-${card.id}" class="ink_cubeStorage"></div>`,
+        );
+        this.createCubeStorage(card);
       },
       setupFrontDiv: ({ type_arg: techniqueId }, element) => {
         const { description } = this.TECHNIQUES[techniqueId];
@@ -105,6 +89,10 @@ export class Techniques extends Cards {
         },
       );
 
+      stocks.hands[playerId].onCardAdded = (card) => {
+        this.createCubeStorage(card);
+      };
+
       stocks.storages[playerId] = new BgaCards.LineStock(
         manager,
         document.getElementById(`ink_techniqueStorage-${playerId}`),
@@ -124,11 +112,46 @@ export class Techniques extends Cards {
 
   public async setup(): Promise<void> {
     this.build();
-    const { _techniques, gamedatas } = this.game;
+    const { _techniques, _cubes, gamedatas } = this.game;
     const { publicTechniqueCards } = gamedatas;
 
     const { manager } = _techniques;
-    manager.placeCards(publicTechniqueCards);
+    await manager.placeCards(publicTechniqueCards);
+
+    const { storageCubeCards } = this.gamedatas;
+    _cubes.manager.placeCards(storageCubeCards);
+  }
+
+  private createCubeStorage({
+    id: cardId,
+    location,
+    location_arg,
+    type_arg: techniqueId,
+  }: TechniqueCard): void {
+    const playerId = location_arg;
+    const { manager, stocks } = this.game._cubes;
+
+    if (
+      stocks.storages[cardId] ||
+      techniqueId !== 18 ||
+      (location !== "storage" && location !== "hand")
+    ) {
+      return;
+    }
+
+    stocks.storages[cardId] = new BgaCards.CardStock<CubeCard>(
+      manager,
+      document.getElementById(`ink_cubeStorage-${cardId}`),
+      {
+        autoPlace: ({ location, location_arg, storageId }) => {
+          return (
+            location === "storage" &&
+            location_arg === playerId &&
+            storageId === cardId
+          );
+        },
+      },
+    );
   }
 
   private onSelectionChange(card: TechniqueCard): void {

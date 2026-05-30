@@ -212,6 +212,7 @@ export interface CubeCard extends Omit<Card, "id"> {
   type: "common" | "gold";
   location?: "deck" | "goldSupply" | "board" | "hand" | "page" | "storage";
   spaceId?: number;
+  storageId?: number;
 }
 
 export interface CubeDatas {

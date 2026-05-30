@@ -337,15 +337,15 @@
   left: 19.2%;
 }
 .ink_space[data-page-id="4"][data-space-id="8"] {
-  top: 42.2%;
-  left: 18.8%;
+  top: 27.6%;
+  left: 39.5%;
 }
 .ink_space[data-page-id="4"][data-space-id="9"] {
   top: 46%;
   left: 37%;
 }
 .ink_space[data-page-id="4"][data-space-id="10"] {
-  top: 42.5%;
+  top: 42.2%;
   left: 19%;
 }
 .ink_space[data-page-id="4"][data-space-id="11"] {
@@ -1868,19 +1868,18 @@
   top: 72.3%;
 }
 
-.ink_cubePage,
-.ink_cubeStorage {
+.ink_cubePage {
   position: absolute !important;
 }
 
-.ink_innerStorage {
-  position: absolute;
+.ink_cubeStorage {
+  position: absolute !important;
   top: 28%;
-  left: 12%;
+  left: 14%;
   display: flex;
-  gap: 13.6px;
+  gap: 13px;
+  width: 72%;
   transform: scale(0.6666666667) translateY(-50%);
-  width: 100px;
   z-index: 1;
 }
 

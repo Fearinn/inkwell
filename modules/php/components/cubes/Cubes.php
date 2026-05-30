@@ -15,7 +15,7 @@ class Cubes extends Cards
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->cube_cards, "cube");
-        $this->cardFields .= ", spaceId";
+        $this->cardFields .= ", spaceId, storageId";
         $this->INKWELLS = $this->game->INKWELLS;
         $this->COLORS = $this->game->COLORS;
     }
@@ -156,9 +156,11 @@ class Cubes extends Cards
             return $spacesIds;
         }
 
-        $hand = $this->getHand($playerId, true);
+        $cards =
+            $this->getHand($playerId, true) +
+            $this->getCardsInLocation("storage", $playerId, true);
 
-        foreach ($hand as $cubeCardId => $card) {
+        foreach ($cards as $cubeCardId => $card) {
             for ($spaceId = 1; $spaceId <= 24; $spaceId++) {
                 if ($this->isValidSpace($playerId, $cubeCardId, $spaceId)) {
                     $spacesIds[$cubeCardId][] = $spaceId;
@@ -201,10 +203,20 @@ class Cubes extends Cards
         return parent::countCardsInLocation($location, $locationArg);
     }
 
+    public function validateStorage(int $playerId, int $cardId): void
+    {
+        $card = $this->getCard($cardId);
+
+        if (
+            $card["location"] !== "storage"
+            && $card["storageId"] !== $this->bga->globals->get(tStorageId)
+        ) {
+            throw new VisibleSystemException(cErrorMessage . "(code 7)");
+        }
+    }
+
     public function validatePlacement(int $playerId, int $cardId, int $spaceId): void
     {
-        $this->validateHand($playerId, $cardId);
-
         if (!$this->isValidSpace($playerId, $cardId, $spaceId)) {
             throw new VisibleSystemException(cErrorMessage . "(code 3)");
         }
