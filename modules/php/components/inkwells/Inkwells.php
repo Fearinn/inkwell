@@ -190,7 +190,7 @@ class Inkwells
         return true;
     }
 
-    public function getSelectableInkwellsIds(int $playerId): array
+    public function getSelectableInkwells(int $playerId): array
     {
         $inkwellsIds = $this->getNonEmptyIds();
 
@@ -200,5 +200,14 @@ class Inkwells
         });
 
         return $inkwellsIds;
+    }
+
+    public function canTakeShape(int $playerId, string $shape): bool
+    {
+        $selectableInkwells = $this->getSelectableInkwells($playerId);
+
+        return array_any($selectableInkwells, function ($inkwellId) use ($shape) {
+            return $this->INKWELLS[$inkwellId]["shape"] === $shape;
+        });
     }
 }

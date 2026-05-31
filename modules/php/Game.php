@@ -27,7 +27,8 @@ define("cErrorMessage", "Unexpected error. Please open a bug report ");
 define("gRound", "gRound");
 define("gLastTakenShape", "gLastTakenShape");
 define("gUniqueValues", "gUniqueValues");
-define("gVoluntaryTurn", "gVoluntaryTurn");
+define("gTurnBonus", "gTurnBonus");
+define("gPerformedAction", "gPerformedAction");
 define("tLastTakenTechnique", "tLastTakenTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
@@ -135,6 +136,8 @@ class Game extends \Bga\GameFramework\Table
         $this->reloadPlayersBasicInfos();
         $this->activeNextPlayer();
 
+        $this->bga->globals->set(gPerformedAction, false);
+        $this->bga->globals->set(gTurnBonus, false);
         $this->bga->globals->set(gRound, 1);
         $this->bga->globals->set(tLastTakenColors, []);
         $this->bga->globals->set(tLastUsedTechniques, []);

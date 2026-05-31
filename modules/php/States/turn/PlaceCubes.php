@@ -73,7 +73,7 @@ class PlaceCubes extends GameState
         $this->Cubes->validateHand($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
-        return PlaceCubes::class;
+        return $this::class;
     }
 
     #[PossibleAction]
@@ -84,7 +84,7 @@ class PlaceCubes extends GameState
     ): string {
         $this->Cubes->validateHand($activePlayerId, $cardId);
         $this->Cubes->store($activePlayerId, $cardId, $storageId);
-        return PlaceCubes::class;
+        return $this::class;
     }
 
     #[PossibleAction]
@@ -96,7 +96,7 @@ class PlaceCubes extends GameState
         $this->Cubes->validateStorage($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
-        return PlaceCubes::class;
+        return $this::class;
     }
 
     #[PossibleAction]
@@ -105,7 +105,7 @@ class PlaceCubes extends GameState
         #[IntParam(min: 1, max: 32)] int $cardId
     ): string {
         $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
-        return PlaceCubes::class;
+        return $this::class;
     }
 
     #[PossibleAction]
@@ -119,7 +119,12 @@ class PlaceCubes extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 6)");
         }
 
-        return $Technique->use($activePlayerId);
+        $nextState = $Technique->use($activePlayerId);
+        if ($nextState) {
+            return $nextState;
+        }
+
+        return $this::class;
     }
 
     #[PossibleAction]

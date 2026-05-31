@@ -79,7 +79,7 @@ class PlayerTurn extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $selectableInkwellsIds = $this->Inkwells->getSelectableInkwellsIds($activePlayerId);
+        $selectableInkwells = $this->Inkwells->getSelectableInkwells($activePlayerId);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
         $round = $this->globals->get(gRound);
@@ -92,9 +92,9 @@ class PlayerTurn extends GameState
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
 
         return [
-            "selectableInkwellsIds" => $selectableInkwellsIds,
+            "selectableInkwells" => $selectableInkwells,
             "mayDiscardTechnique" => $mayDiscardTechnique,
-            "mustTurn" => !$selectableInkwellsIds || $forcedToTurn,
+            "mustTurn" => !$selectableInkwells || $forcedToTurn,
             "hasFinished" => $playerLevel === 4,
             "usableTechniqueCards" => $usableTechniqueCards,
             "selectableSpaces" => $selectableSpaces,
@@ -108,13 +108,14 @@ class PlayerTurn extends GameState
         array $args
     ): string {
         $mustTurn = $args["mustTurn"];
-        $selectableInkwellsIds = $args["selectableInkwellsIds"];
+        $selectableInkwells = $args["selectableInkwells"];
 
-        if ($mustTurn || !in_array($inkwellId, $selectableInkwellsIds)) {
+        if ($mustTurn || !in_array($inkwellId, $selectableInkwells)) {
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
         $this->Inkwells->take($activePlayerId, $inkwellId);
+        $this->globals->set(gPerformedAction, true);
         return PlaceCubes::class;
     }
 
@@ -122,7 +123,8 @@ class PlayerTurn extends GameState
     public function actTurnPage(int $activePlayerId): string
     {
         $this->globals->set(gLastTakenShape, null);
-        $this->globals->set(gVoluntaryTurn, true);
+        $this->globals->set(gTurnBonus, true);
+        $this->globals->set(gPerformedAction, true);
 
         $this->Pages->turn($activePlayerId);
         return ChoosePage::class;
@@ -134,6 +136,7 @@ class PlayerTurn extends GameState
         #[IntParam(min: 1, max: 32)] int $cardId
     ): string {
         $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
+        $this->globals->set(gPerformedAction, true);
         return PlayerTurn::class;
     }
 
@@ -148,7 +151,12 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 6)");
         }
 
-        return $Technique->use($activePlayerId);
+        $nextState = $Technique->use($activePlayerId);
+        if ($nextState) {
+            return $nextState;
+        }
+
+        return $this::class;
     }
 
     #[PossibleAction]
@@ -160,6 +168,8 @@ class PlayerTurn extends GameState
         $this->Cubes->validateStorage($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+
+        $this->globals->set(gPerformedAction, true);
         return PlayerTurn::class;
     }
 
@@ -169,8 +179,8 @@ class PlayerTurn extends GameState
             return $this->actTurnPage($playerId);
         }
 
-        $selectableInkwellsIds = $args["selectableInkwellsIds"];
-        $inkwellId = $this->getRandomZombieChoice($selectableInkwellsIds);
+        $selectableInkwells = $args["selectableInkwells"];
+        $inkwellId = $this->getRandomZombieChoice($selectableInkwells);
         return $this->actTakeInkwell($playerId, $inkwellId, $args);
     }
 }

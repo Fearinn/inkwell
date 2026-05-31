@@ -19,7 +19,7 @@ export class PlayerTurn extends State<Args> {
     isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
 
     const {
-      selectableInkwellsIds,
+      selectableInkwells,
       mayDiscardTechnique,
       mustTurn,
       usableTechniqueCards,
@@ -53,7 +53,7 @@ export class PlayerTurn extends State<Args> {
     };
 
     if (!mustTurn) {
-      cubeBoard.setSlotSelectionMode("single", selectableInkwellsIds);
+      cubeBoard.setSlotSelectionMode("single", selectableInkwells);
       cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
         this.bga.statusBar.removeActionButtons();
 
@@ -201,7 +201,7 @@ export class PlayerTurn extends State<Args> {
 }
 
 interface Args {
-  selectableInkwellsIds: number[];
+  selectableInkwells: number[];
   mayDiscardTechnique: boolean;
   mustTurn: boolean;
   usableTechniqueCards: TechniqueCard[];

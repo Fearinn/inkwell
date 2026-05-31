@@ -25,6 +25,8 @@ import { ChoosePage } from "./states/turn/ChoosePage";
 import { Client_DiscardTechnique } from "./states/turn/DiscardTechnique";
 import { PlaceCubes } from "./states/turn/PlaceCubes";
 import { PlayerTurn } from "./states/turn/PlayerTurn";
+import { PlaceExtraCubes } from "./states/techniques/PlaceExtraCubes";
+import { TakeExtraCircle } from "./states/techniques/TakeExtraCircle";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -171,6 +173,8 @@ export class Game {
       ChooseSide: new ChooseSide(this),
       SetupCubes: new SetupCubes(this),
       PlayerTurn: new PlayerTurn(this),
+      TakeExtraCircle: new TakeExtraCircle(this),
+      PlaceExtraCubes: new PlaceExtraCubes(this),
       PlaceCubes: new PlaceCubes(this),
       Client_DiscardTechnique: new Client_DiscardTechnique(this),
       ChoosePage: new ChoosePage(this),

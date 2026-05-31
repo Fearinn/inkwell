@@ -42,7 +42,7 @@ $this->TECHNIQUES = [
         "nbr" => 1,
     ],
     11 => [
-        "description" => clienttranslate("at the start of a future turn, take from an additional circle inkwell"),
+        "description" => clienttranslate("at the start of one future turn, take from an additional circle inkwell"),
         "nbr" => 2,
     ],
     12 => [
