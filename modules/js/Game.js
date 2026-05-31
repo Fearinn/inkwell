@@ -1053,7 +1053,6 @@ class PlaceCubes extends Undo {
             _Techniques.setSelectionMode("single", usableTechniqueCards.filter(({ type_arg: techniqueId }) => {
                 return techniqueId === 18;
             }));
-            console.log(usableTechniqueCards);
             _Spaces.setSelectionMode("single", (spaceId, selected) => {
                 this.bga.statusBar.removeActionButtons();
                 if (!selected) {
@@ -1145,7 +1144,7 @@ class PlayerTurn extends State {
         super.onEnteringState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
         isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
-        const { selectableInkwellsIds, mayDiscardTechnique, mustTurn, usableTechniqueCards, } = args;
+        const { selectableInkwellsIds, mayDiscardTechnique, mustTurn, usableTechniqueCards, selectableSpaces, } = args;
         if (mustTurn) {
             const title = isCurrentPlayerActive
                 ? _("${you} must turn your Page")
@@ -1156,29 +1155,9 @@ class PlayerTurn extends State {
             return;
         }
         this.restoreButtons(args);
-        const { _cubes, _pages, _workspaces } = this.game;
+        const { _cubes, _workspaces, _pages } = this.game;
         const { board: cubeBoard } = _cubes.stocks;
-        const pageHand = _pages.stocks.hands[playerId];
         const workspaceHand = _workspaces.stocks.hands[playerId];
-        pageHand.setSelectionMode("single");
-        pageHand.onSelectionChange = (selection, card) => {
-            this.bga.statusBar.removeActionButtons();
-            if (selection.length === 0) {
-                this.restoreButtons(args);
-                return;
-            }
-            cubeBoard.unselectAllSlots();
-            this.game.unselectAllOtherStocks([pageHand]);
-            pageHand.selectCard(card, true);
-            this.game.addButton(() => {
-                this.game.performAction("actTurnPage");
-            }, {
-                text: _("turn Page"),
-                confirm: () => {
-                    return _("You'll score your Page as it is");
-                },
-            });
-        };
         workspaceHand.setSelectionMode(mayDiscardTechnique ? "single" : "none");
         workspaceHand.onCardClick = (card) => {
             this.bga.states.setClientState("Client_DiscardTechnique", {
@@ -1201,6 +1180,53 @@ class PlayerTurn extends State {
         }
         const _Techniques = new Techniques(this.game);
         _Techniques.setSelectionMode("single", usableTechniqueCards);
+        const _Spaces = new Spaces(this.game);
+        const pageHand = _pages.stocks.hands[playerId];
+        pageHand.setSelectionMode("single");
+        pageHand.onSelectionChange = (selection, card) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.unselectAllOtherStocks([pageHand]);
+            pageHand.selectCard(card, true);
+            this.game.addButton(() => {
+                this.game.performAction("actTurnPage");
+            }, {
+                text: _("turn Page"),
+                confirm: () => {
+                    return _("You'll score your Page as it is");
+                },
+            });
+        };
+        Object.values(_cubes.stocks.storages).forEach((storage) => {
+            storage.setSelectionMode("single");
+            storage.onSelectionChange = (selection, { id: cardId }) => {
+                this.bga.statusBar.removeActionButtons();
+                if (selection.length === 0) {
+                    this.restoreButtons(args);
+                    _Spaces.setSelectionMode("none");
+                    pageHand.setSelectionMode("single");
+                    return;
+                }
+                this.game.unselectAllOtherStocks([storage]);
+                pageHand.setSelectionMode("none");
+                _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                    this.bga.statusBar.removeActionButtons();
+                    if (!selected) {
+                        this.restoreButtons(args);
+                        return;
+                    }
+                    this.game.addButton(() => {
+                        this.game.performAction("actMoveCube", {
+                            cardId: cardId,
+                            spaceId,
+                        });
+                    }, { text: _("move") });
+                }, selectableSpaces[cardId]);
+            };
+        });
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
@@ -1214,6 +1240,11 @@ class PlayerTurn extends State {
         workspaceHand.setSelectionMode("none");
         const _Techniques = new Techniques(this.game);
         _Techniques.setSelectionMode("none");
+        const _Spaces = new Spaces(this.game);
+        _Spaces.setSelectionMode("none");
+        Object.values(_cubes.stocks.storages).forEach((storage) => {
+            storage.setSelectionMode("none");
+        });
     }
     restoreButtons(args) {
         super.restoreButtons(args);

@@ -89,6 +89,7 @@ class PlayerTurn extends GameState
         $forcedToTurn = $currentLevel >= $playerLevel;
 
         $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
+        $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
 
         return [
             "selectableInkwellsIds" => $selectableInkwellsIds,
@@ -96,6 +97,7 @@ class PlayerTurn extends GameState
             "mustTurn" => !$selectableInkwellsIds || $forcedToTurn,
             "hasFinished" => $playerLevel === 4,
             "usableTechniqueCards" => $usableTechniqueCards,
+            "selectableSpaces" => $selectableSpaces,
         ];
     }
 
@@ -147,6 +149,18 @@ class PlayerTurn extends GameState
         }
 
         return $Technique->use($activePlayerId);
+    }
+
+    #[PossibleAction]
+    public function actMoveCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+        #[IntParam(min: 1, max: 24)] int $spaceId,
+    ): string {
+        $this->Cubes->validateStorage($activePlayerId, $cardId);
+        $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
+        $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+        return PlayerTurn::class;
     }
 
     public function zombie(int $playerId, array $args): string

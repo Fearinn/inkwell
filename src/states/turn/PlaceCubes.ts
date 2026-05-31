@@ -71,8 +71,6 @@ export class PlaceCubes extends Undo<Args> {
         }),
       );
 
-      console.log(usableTechniqueCards);
-
       _Spaces.setSelectionMode(
         "single",
         (spaceId, selected) => {
@@ -117,7 +115,7 @@ export class PlaceCubes extends Undo<Args> {
 
         this.game.unselectAllOtherStocks([storage]);
         _Techniques.setSelectionMode("none");
-        
+
         actionArgs.cardId = cardId;
         actionArgs.spaceId = null;
 
