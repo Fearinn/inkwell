@@ -24,7 +24,9 @@ export class Techniques extends Cards {
       type: "ink_technique",
       cardHeight: 90,
       cardWidth: 124.2,
-      isCardVisible: () => true,
+      isCardVisible: ({ flipped }) => {
+        return !flipped;
+      },
       selectableCardStyle: {
         outlineColor: "orange",
         outlineSize: 2,
@@ -48,6 +50,9 @@ export class Techniques extends Cards {
         this.bga.gameui.addTooltip(element.id, _(description), "");
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
+      },
+      setupBackDiv: (card, element) => {
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_0.jpg`)})`;
       },
       autoPlace: {
         addSettings: ({ location }) => {
@@ -246,11 +251,14 @@ export interface _techniques<T = TechniqueCard> {
 
 export interface TechniqueCard extends Card {
   location: "board" | "hand" | "storage";
+  uses: number;
+  flipped: number;
 }
 
 interface TECHNIQUE {
   id: number;
   description: string;
+  useLimit: number;
 }
 
 export interface TechniqueDatas {

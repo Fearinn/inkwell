@@ -15,7 +15,7 @@ class Cubes extends Cards
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->cube_cards, "cube");
-        $this->cardFields .= ", spaceId, storageId";
+        $this->cardFields .= ", `spaceId`, `storageId`";
         $this->INKWELLS = $this->game->INKWELLS;
         $this->COLORS = $this->game->COLORS;
     }

@@ -29,7 +29,8 @@ CREATE TABLE IF NOT EXISTS `technique` (
     `card_type_arg` INT NOT NULL,
     `card_location` VARCHAR(16) NOT NULL,
     `card_location_arg` INT NOT NULL,
-    `used` TINYINT NOT NULL DEFAULT 0,
+    `uses` TINYINT NOT NULL DEFAULT 0,
+    `flipped` TINYINT NOT NULL DEFAULT 0,
     PRIMARY KEY (`card_id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 AUTO_INCREMENT = 1;
 ALTER TABLE `player`

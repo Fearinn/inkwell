@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Inkwell\components\techniques;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 
@@ -14,8 +13,16 @@ class Techniques extends Cards
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->technique_cards, "technique");
+        $this->cardFields .= ", `uses`, `flipped`";
         $this->INKWELLS = $this->game->INKWELLS;
         $this->TECHNIQUES = $this->game->TECHNIQUES;
+    }
+
+    public function castCard(?array &$card): void
+    {
+        parent::castCard($card);
+        $card["uses"] = isset($card["uses"]) ? (int) $card["uses"] : null;
+        $card["flipped"] = isset($card["flipped"]) ? (int) $card["flipped"] : null;
     }
 
     public function setup(): void

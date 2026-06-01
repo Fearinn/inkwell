@@ -15,6 +15,7 @@ class Technique
 {
     protected readonly Game $game;
     protected readonly Bga $bga;
+    protected readonly string $dbTable;
 
     protected readonly Techniques $Techniques;
     protected readonly Cubes $Cubes;
@@ -22,6 +23,7 @@ class Technique
 
     protected readonly int $cardId;
     protected readonly int $id;
+    protected readonly int $useLimit;
 
     protected readonly int $currentStateId;
 
@@ -29,6 +31,7 @@ class Technique
     {
         $this->game = $game;
         $this->bga = $this->game->bga;
+        $this->dbTable = "technique";
 
         $this->Techniques = new Techniques($this->game);
         $this->Cubes = new Cubes($this->game);
@@ -37,6 +40,9 @@ class Technique
         $this->cardId = $cardId;
         $card = $this->getCard();
         $this->id = (int) $card["type_arg"];
+
+        $TECHNIQUE = $this->game->TECHNIQUES[$this->id];
+        $this->useLimit = $TECHNIQUE["useLimit"];
 
         $this->currentStateId = $this->game->gamestate->getCurrentMainStateId();
     }
@@ -155,9 +161,7 @@ class Technique
 
     public function use(int $playerId): ?string
     {
-        $lastUsedTechniques = $this->bga->globals->get(tLastUsedTechniques);
-        $lastUsedTechniques[] = $this->cardId;
-        $this->bga->globals->set(tLastUsedTechniques, $lastUsedTechniques);
+        $this->registerUse($playerId);
 
         $nextState = match ($this->id) {
             1 => $this->takeCommonBonus($playerId),
@@ -177,6 +181,31 @@ class Technique
 
         $this->bga->globals->set(gPerformedAction, true);
         return $nextState;
+    }
+
+    private function registerUse(int $playerId): void
+    {
+        $lastUsedTechniques = $this->bga->globals->get(tLastUsedTechniques);
+        $lastUsedTechniques[] = $this->cardId;
+        $this->bga->globals->set(tLastUsedTechniques, $lastUsedTechniques);
+
+        $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `used`=`used`+1 WHERE `card_id`={$this->cardId}");
+        $used = $this->game->getUniqueValueFromDB("SELECT `used` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
+
+        if ($this->useLimit === 0 && $used < $this->useLimit) {
+            return;
+        }
+        
+        $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `flipped`=1 WHERE `card_id`={$this->cardId}");
+
+        $this->bga->notify->all(
+            "flipTechnique",
+            "",
+            [
+                "playerId" => $playerId,
+                "card" => $this->getCard(),
+            ]
+        );
     }
 
     private function takeCommonBonus(int $playerId): string

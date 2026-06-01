@@ -380,7 +380,9 @@ class Techniques extends Cards {
             type: "ink_technique",
             cardHeight: 90,
             cardWidth: 124.2,
-            isCardVisible: () => true,
+            isCardVisible: ({ flipped }) => {
+                return !flipped;
+            },
             selectableCardStyle: {
                 outlineColor: "orange",
                 outlineSize: 2,
@@ -400,6 +402,9 @@ class Techniques extends Cards {
                 const { description } = this.TECHNIQUES[techniqueId];
                 this.bga.gameui.addTooltip(element.id, _(description), "");
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
+            },
+            setupBackDiv: (card, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_0.jpg`)})`;
             },
             autoPlace: {
                 addSettings: ({ location }) => {
@@ -654,6 +659,13 @@ class State {
         if (name === "player_score") {
             this.game.updateScore(playerId, value);
         }
+    }
+    async notif_flipTechnique(notif) {
+        const { card } = notif;
+        const { manager } = this.game._techniques;
+        manager.updateCardInformations(card);
+        manager.flipCard(card);
+        await this.bga.gameui.wait(500);
     }
 }
 

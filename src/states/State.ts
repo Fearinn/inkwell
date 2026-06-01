@@ -120,7 +120,7 @@ export class State<T = any> {
 
     manager.updateCardInformations(card);
     manager.flipCard(card);
-    
+
     await this.bga.gameui.wait(500);
   }
 
@@ -134,5 +134,15 @@ export class State<T = any> {
     if (name === "player_score") {
       this.game.updateScore(playerId, value);
     }
+  }
+
+  public async notif_flipTechnique(notif: {
+    card: TechniqueCard;
+  }): Promise<void> {
+    const { card } = notif;
+    const { manager } = this.game._techniques;
+    manager.updateCardInformations(card);
+    manager.flipCard(card);
+    await this.bga.gameui.wait(500);
   }
 }
