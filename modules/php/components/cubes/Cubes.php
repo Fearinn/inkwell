@@ -288,7 +288,7 @@ class Cubes extends Cards
         $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE `card_location` IN {$locations} AND ";
 
         if ($fromLocationArg !== null) {
-            $sql .= "`card_location_arg`={$fromLocationArg} ";
+            $sql .= "`card_location_arg`={$fromLocationArg} AND ";
         }
 
         $sql .= $includeGold ? "(`card_type_arg`={$colorId} OR `card_type_arg`=6)" : "`card_type_arg`={$colorId}";

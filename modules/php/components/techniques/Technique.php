@@ -67,9 +67,13 @@ class Technique
         }
 
         if (
-            in_array($this->cardId, range(1, 10)) &&
+            in_array($this->id, range(1, 10)) &&
             in_array($this->cardId, $this->bga->globals->get(tLastUsedTechniques))
         ) {
+            return false;
+        }
+
+        if ($type === "immediate" && !in_array($this->id, [12])) {
             return false;
         }
 
@@ -204,8 +208,8 @@ class Technique
         $lastUsedTechniques[] = $this->cardId;
         $this->bga->globals->set(tLastUsedTechniques, $lastUsedTechniques);
 
-        $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `used`=`used`+1 WHERE `card_id`={$this->cardId}");
-        $used = $this->game->getUniqueValueFromDB("SELECT `used` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
+        $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `uses`=`uses`+1 WHERE `card_id`={$this->cardId}");
+        $used = $this->game->getUniqueValueFromDB("SELECT `uses` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
 
         if ($this->useLimit === 0 && $used < $this->useLimit) {
             return;

@@ -664,7 +664,6 @@ class State {
         const { card } = notif;
         const { manager } = this.game._techniques;
         manager.updateCardInformations(card);
-        manager.flipCard(card);
         await this.bga.gameui.wait(500);
     }
 }
