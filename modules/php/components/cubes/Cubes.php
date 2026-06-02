@@ -313,6 +313,15 @@ class Cubes extends Cards
         $this->deck->shuffle("deck");
     }
 
+    public function getByColor(int $colorId, int $location, int $locationArg): array
+    {
+        $cards = $this->game->getObjectListFromDB("SELECT {$this->cardFields} FROM {$this->dbTable} WHERE 
+        `card_location`='{$location}', `card_location_arg`={$locationArg}, `card_type_arg`={$colorId}");
+
+        $this->castCards($cards);
+        return $cards;
+    }
+
     public function takeByColorId(int $playerId, int $colorId, int $nbr = 1): void
     {
         $sql = "UPDATE `{$this->dbTable}` SET `card_location`='hand', `card_location_arg`={$playerId} 

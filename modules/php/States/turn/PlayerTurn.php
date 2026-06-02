@@ -114,7 +114,11 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
-        $this->Inkwells->take($activePlayerId, $inkwellId);
+        $techniqueState = $this->Inkwells->take($activePlayerId, $inkwellId);
+        if ($techniqueState) {
+            return $techniqueState;
+        }
+        
         $this->globals->set(gPerformedAction, true);
         return PlaceCubes::class;
     }

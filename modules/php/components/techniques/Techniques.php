@@ -48,7 +48,7 @@ class Techniques extends Cards
         }
     }
 
-    public function take(int $playerId, int $inkwellId): array
+    public function take(int $playerId, int $inkwellId): ?string
     {
         $card = $this->moveStrayCard("board", "hand",  $inkwellId, $playerId);
 
@@ -62,8 +62,11 @@ class Techniques extends Cards
             ]
         );
 
-        $this->bga->globals->set(tLastTakenTechnique, $card["id"]);
-        return $card;
+        $cardId = (int) $card["id"];
+        $this->bga->globals->set(tLastTakenTechnique, $cardId);
+
+        $Technique = new Technique($this->game, $cardId);
+        return $Technique->immediateUse($playerId);
     }
 
     public function clearWorkspace(int $playerId): array

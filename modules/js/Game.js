@@ -1423,6 +1423,38 @@ class TakeExtraCircle extends Undo {
     }
 }
 
+class TakeExtraGold extends Undo {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { selectableInkwells } = args;
+        const { board: cubeBoard } = this.game._cubes.stocks;
+        cubeBoard.setSlotSelectionMode("single", selectableInkwells);
+        cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton(() => {
+                this.game.performAction("actTakeInkwell", { inkwellId });
+            }, { text: _("take inkwell") });
+            this.game.unselectAllOtherStocks([cubeBoard]);
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+        const { board: cubeBoard } = this.game._cubes.stocks;
+        cubeBoard.setSlotSelectionMode("none");
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -1530,6 +1562,7 @@ class Game {
             SetupCubes: new SetupCubes(this),
             PlayerTurn: new PlayerTurn(this),
             TakeExtraCircle: new TakeExtraCircle(this),
+            TakeExtraGold: new TakeExtraGold(this),
             PlaceExtraCubes: new PlaceExtraCubes(this),
             PlaceCubes: new PlaceCubes(this),
             Client_DiscardTechnique: new Client_DiscardTechnique(this),

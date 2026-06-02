@@ -27,6 +27,7 @@ import { PlaceCubes } from "./states/turn/PlaceCubes";
 import { PlayerTurn } from "./states/turn/PlayerTurn";
 import { PlaceExtraCubes } from "./states/techniques/PlaceExtraCubes";
 import { TakeExtraCircle } from "./states/techniques/TakeExtraCircle";
+import { TakeExtraGold } from "./states/techniques/TakeExtraGold";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -174,6 +175,7 @@ export class Game {
       SetupCubes: new SetupCubes(this),
       PlayerTurn: new PlayerTurn(this),
       TakeExtraCircle: new TakeExtraCircle(this),
+      TakeExtraGold: new TakeExtraGold(this),
       PlaceExtraCubes: new PlaceExtraCubes(this),
       PlaceCubes: new PlaceCubes(this),
       Client_DiscardTechnique: new Client_DiscardTechnique(this),

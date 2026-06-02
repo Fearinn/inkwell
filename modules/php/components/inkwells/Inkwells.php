@@ -28,7 +28,7 @@ class Inkwells
 
     public function mustRefill(): bool
     {
-        $inkwellIds = $this->getNonEmptyIds();
+        $inkwellIds = $this->getNonEmpty();
 
         return !array_all(
             ["diamond", "circle", "star"],
@@ -113,7 +113,7 @@ class Inkwells
         );
     }
 
-    public function take(int $playerId, int $inkwellId): void
+    public function take(int $playerId, int $inkwellId): ?string
     {
         $cards = $this->Cubes->moveAllCardsInLocation("board", "hand", $inkwellId, $playerId);
         $INKWELL = $this->INKWELLS[$inkwellId];
@@ -150,11 +150,13 @@ class Inkwells
         $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
 
         if ($inkwellShape === "diamond") {
-            $this->Techniques->take($playerId, $inkwellId);
+           return $this->Techniques->take($playerId, $inkwellId);
         }
+
+        return null;
     }
 
-    public function getNonEmptyIds(): array
+    public function getNonEmpty(): array
     {
         $inkwellIds = [];
 
@@ -192,7 +194,7 @@ class Inkwells
 
     public function getSelectableInkwells(int $playerId): array
     {
-        $inkwellsIds = $this->getNonEmptyIds();
+        $inkwellsIds = $this->getNonEmpty();
 
         array_filter($inkwellsIds, function ($inkwellId) use ($playerId) {
             return $this->canPlaceTechnique($playerId, $inkwellId)
@@ -208,6 +210,15 @@ class Inkwells
 
         return array_any($selectableInkwells, function ($inkwellId) use ($shape) {
             return $this->INKWELLS[$inkwellId]["shape"] === $shape;
+        });
+    }
+
+    public function canTakeColor(int $playerId, int $colorId): bool
+    {
+        $inkwellsIds = $this->getNonEmpty();
+
+        return array_any($inkwellsIds, function ($inkwellId) use ($colorId) {
+            return !!$this->Cubes->getByColor($colorId, "board", $inkwellId);
         });
     }
 }

@@ -3,13 +3,13 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\RearrangeCubes;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCircle;
+use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 
 class Technique
 {
@@ -60,7 +60,7 @@ class Technique
             && $card["location_arg"] === $playerId;
     }
 
-    public function isUsable(int $playerId): bool
+    public function isUsable(int $playerId, string $type = "active"): bool
     {
         if (!$this->isWithPlayer($playerId)) {
             return false;
@@ -85,6 +85,7 @@ class Technique
             9 => $this->canTakeGoldBonus($playerId),
             10 => $this->canTakeGoldBonus($playerId),
             11 => $this->canTakeExtraCircle($playerId),
+            12 => $this->canTakeExtraGold($playerId, $type),
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canDiscardCubes($playerId),
             18 => $this->canStoreCube($playerId),
@@ -96,7 +97,7 @@ class Technique
     private function canTakeCommonBonus(int $playerId): bool
     {
         $canTake = in_array($this->currentStateId, [6, 11])
-            && in_array($this->cardId, $this->bga->globals->get(tLastTakenTechnique))
+            && $this->cardId === $this->bga->globals->get(tLastTakenTechnique)
             && in_array($this->id, $this->bga->globals->get(tLastTakenColors));
 
         if (!$canTake) {
@@ -126,6 +127,19 @@ class Technique
         }
 
         return $this->Inkwells->canTakeShape($playerId, "circle");
+    }
+
+    private function canTakeExtraGold(int $playerId, string $type): bool
+    {
+        if ($type === "immediate" && $this->currentStateId !== 6) {
+            return false;
+        }
+
+        if ($type === "active" && $this->currentStateId !== 5) {
+            return false;
+        }
+
+        return $this->Cubes->canPlaceColor($playerId, 6);
     }
 
     private function canRearrangeCubes(int $playerId): bool
@@ -175,6 +189,7 @@ class Technique
             9 => $this->takeGoldBonus($playerId),
             10 => $this->takeGoldBonus($playerId),
             11 => $this->takeExtraCircle($playerId),
+            12 => $this->takeExtraGold($playerId),
             16 => $this->rearrangeCubes($playerId),
             default => null,
         };
@@ -195,7 +210,7 @@ class Technique
         if ($this->useLimit === 0 && $used < $this->useLimit) {
             return;
         }
-        
+
         $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `flipped`=1 WHERE `card_id`={$this->cardId}");
 
         $this->bga->notify->all(
@@ -206,6 +221,15 @@ class Technique
                 "card" => $this->getCard(),
             ]
         );
+    }
+
+    public function immediateUse(int $playerId): ?string
+    {
+        if ($this->isUsable($playerId, "immediate")) {
+            $this->use($playerId);
+        }
+
+        return null;
     }
 
     private function takeCommonBonus(int $playerId): string
@@ -223,6 +247,11 @@ class Technique
     private function takeExtraCircle(int $playerId): string
     {
         return TakeExtraCircle::class;
+    }
+
+    private function takeExtraGold(int $playerId): string
+    {
+        return TakeExtraGold::class;
     }
 
     private function rearrangeCubes(int $playerId): string
