@@ -15,6 +15,7 @@ import {
   WorkspaceDatas,
   Workspaces,
 } from "./components/workspaces/Workspaces";
+import { Spaces } from "./components/spaces/Spaces";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { ChooseSide } from "./states/setup/ChooseSide";
 import { Setup } from "./states/setup/Setup";
@@ -28,6 +29,7 @@ import { PlayerTurn } from "./states/turn/PlayerTurn";
 import { PlaceExtraCubes } from "./states/techniques/PlaceExtraCubes";
 import { TakeExtraCircle } from "./states/techniques/TakeExtraCircle";
 import { TakeExtraGold } from "./states/techniques/TakeExtraGold";
+import { Card } from "./components/Cards";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -214,24 +216,21 @@ export class Game {
       this._techniques?.stocks,
     ];
 
-    const stocks: Array<CardStock<any> | SlotStock<any>> = [];
+    const stocks: Array<CardStock<Card> | SlotStock<Card>> = [];
 
-    const extractStocks = (value: unknown): void => {
-      if (value && typeof value === "object") {
-        if (
-          "unselectAll" in value &&
-          typeof (value as any).unselectAll === "function"
-        ) {
-          stocks.push(value as CardStock<any> | SlotStock<any>);
-          return;
-        }
-
-        Object.values(value as Record<string, unknown>).forEach(
-          (nestedValue) => {
-            extractStocks(nestedValue);
-          },
-        );
+    const extractStocks = (
+      value: CardStock<Card> | Record<number, CardStock<Card>>,
+    ): void => {
+      if ("unselectAll" in value) {
+        stocks.push(value);
+        return;
       }
+
+      Object.values(value as Record<number, CardStock<Card>>).forEach(
+        (nestedValue) => {
+          extractStocks(nestedValue);
+        },
+      );
     };
 
     stockComponents.forEach((stockComponent) => {
@@ -242,13 +241,12 @@ export class Game {
   }
 
   public unselectAllOtherStocks(
-    exceptionStocks: Array<CardStock<any> | SlotStock<any>> = [],
+    exceptionStocks: Array<CardStock<Card> | SlotStock<Card>> = [],
   ): void {
-    const exceptionSet = new Set(exceptionStocks);
     const stocks = this.getAllStocks();
 
     stocks.forEach((stock) => {
-      if (exceptionSet.has(stock)) {
+      if (exceptionStocks.includes(stock)) {
         return;
       }
 
@@ -258,6 +256,26 @@ export class Game {
 
       stock.unselectAll(true);
     });
+  }
+
+  public disableAllSelections(
+    exceptionStocks: Array<CardStock<Card> | SlotStock<Card>> = [],
+  ): void {
+    const stocks = this.getAllStocks();
+
+    stocks.forEach((stock) => {
+      if (exceptionStocks.includes(stock)) {
+        return;
+      }
+
+      stock.setSelectionMode("none");
+
+      if ("setSlotSelectionMode" in stock) {
+        stock.setSlotSelectionMode("none");
+      }
+    });
+
+    new Spaces(this).setSelectionMode("none");
   }
 
   public addButton(

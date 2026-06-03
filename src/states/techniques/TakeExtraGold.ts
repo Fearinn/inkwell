@@ -40,9 +40,6 @@ export class TakeExtraGold extends Undo<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-
-    const { board: cubeBoard } = this.game._cubes.stocks;
-    cubeBoard.setSlotSelectionMode("none");
   }
 }
 

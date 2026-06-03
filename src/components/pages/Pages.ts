@@ -134,12 +134,12 @@ export class Pages extends Cards {
 
   public getPageCardId(playerId: number): number {
     const hand = this.game._pages.stocks.hands[playerId];
-
-    const { id } = hand.getCards().find((card) => {
+    
+    const card = hand.getCards().find((card) => {
       return card.location === "hand";
     });
 
-    return id;
+    return card.id;
   }
 }
 
@@ -159,8 +159,8 @@ export interface PAGE {
   spaces: Record<number, SPACE>;
 }
 
-export interface PageCard extends Omit<Card, "type"> {
-  type: PAGE["type"];
+export interface PageCard extends Card {
+  type: string;
   location: "board" | "hand" | "discard";
 }
 

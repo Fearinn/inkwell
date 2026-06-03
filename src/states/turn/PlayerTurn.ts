@@ -1,4 +1,3 @@
-import { CardStock } from "../../../bga-cards";
 import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE, Spaces } from "../../components/spaces/Spaces";
 import {
@@ -148,27 +147,6 @@ export class PlayerTurn extends State<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-
-    const playerId = this.bga.players.getCurrentPlayerId();
-    const { _cubes, _pages, _workspaces } = this.game;
-
-    const { board: cubeBoard } = _cubes.stocks;
-    const pageHand = _pages.stocks.hands[playerId];
-    const workspaceHand = _workspaces.stocks.hands[playerId];
-
-    cubeBoard.setSlotSelectionMode("none");
-    pageHand.setSelectionMode("none");
-    workspaceHand.setSelectionMode("none");
-
-    const _Techniques = new Techniques(this.game);
-    _Techniques.setSelectionMode("none");
-
-    const _Spaces = new Spaces(this.game);
-    _Spaces.setSelectionMode("none");
-
-    Object.values(_cubes.stocks.storages).forEach((storage) => {
-      storage.setSelectionMode("none");
-    });
   }
 
   protected restoreButtons(args: Args): void {

@@ -141,22 +141,6 @@ export class PlaceExtraCubes extends Undo<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-
-    const playerId = this.bga.players.getCurrentPlayerId();
-    const { _cubes } = this.game;
-
-    const cubeHand = _cubes.stocks.hands[playerId];
-    cubeHand.setSelectionMode("none");
-
-    const _Spaces = new Spaces(this.game);
-    _Spaces.setSelectionMode("none");
-
-    const _Techniques = new Techniques(this.game);
-    _Techniques.setSelectionMode("none");
-
-    Object.values(_cubes.stocks.storages).forEach((storage) => {
-      storage.setSelectionMode("none");
-    });
   }
 
   protected restoreButtons(args: Args): void {

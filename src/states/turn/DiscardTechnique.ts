@@ -36,10 +36,6 @@ export class Client_DiscardTechnique extends Undo<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-    const playerId = this.bga.players.getCurrentPlayerId();
-
-    const hand = this.game._techniques.stocks.hands[playerId];
-    hand.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {

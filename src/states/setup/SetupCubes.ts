@@ -75,13 +75,6 @@ export class SetupCubes extends State<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-    const playerId = this.bga.players.getCurrentPlayerId();
-
-    const board = this.game._cubes.stocks.hands[playerId];
-    board.setSelectionMode("none");
-
-    const _Spaces = new Spaces(this.game);
-    _Spaces.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {

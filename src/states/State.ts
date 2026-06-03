@@ -20,6 +20,7 @@ export class State<T = any> {
   ): void {}
 
   protected onLeavingState(args: T, isCurrentPlayerActive: boolean): void {
+    this.game.disableAllSelections();
     this.game.removeUndo();
   }
 

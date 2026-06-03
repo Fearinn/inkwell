@@ -36,9 +36,6 @@ export class ChoosePage extends Undo<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
-
-    const { board } = this.game._pages.stocks;
-    board.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {

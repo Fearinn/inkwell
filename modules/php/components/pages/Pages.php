@@ -48,16 +48,6 @@ class Pages extends Cards
         }
     }
 
-    protected function castCard(?array &$card): void
-    {
-        if (!$card) {
-            return;
-        }
-
-        parent::castCard($card);
-        $card["type"] = isset($card["type"]) ? (int) $card["type"] : null;
-    }
-
     public function getPlayerPage(int $playerId): array
     {
         $card = $this->getStrayCard("hand", $playerId);

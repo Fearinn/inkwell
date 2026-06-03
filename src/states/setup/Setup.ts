@@ -1,5 +1,4 @@
 import { CubeCard } from "../../components/cubes/Cubes";
-import { Spaces } from "../../components/spaces/Spaces";
 import { Game } from "../../inkwell";
 import { State } from "./../State";
 
@@ -28,13 +27,7 @@ export class Setup extends State<Args> {
       this.restoreButtons(args);
     }
 
-    const playerId = this.bga.players.getCurrentPlayerId();
-
-    const board = this.game._cubes.stocks.hands[playerId];
-    board.setSelectionMode("none");
-
-    const _Spaces = new Spaces(this.game);
-    _Spaces.setSelectionMode("none");
+    this.game.disableAllSelections();
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {

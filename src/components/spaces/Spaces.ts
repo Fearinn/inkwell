@@ -30,7 +30,7 @@ export class Spaces extends Cards {
     onSelectionChange = (spaceId: SPACE["id"], selected?: boolean) => {},
     selectableSpaces?: SPACE["id"][],
   ): void {
-    const spaceElements = this.getSpaceElements();
+    const spaceElements: NodeListOf<HTMLElement> = document.querySelectorAll("[data-space-id]");
 
     if (selectionMode === "none") {
       spaceElements.forEach((spaceElement) => {
