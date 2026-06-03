@@ -63,7 +63,7 @@ class Techniques extends Cards
         );
 
         $cardId = (int) $card["id"];
-        $this->bga->globals->set(tLastTakenTechnique, $cardId);
+        $this->bga->globals->set(tBlockedTechnique, $cardId);
 
         $Technique = new Technique($this->game, $cardId);
         return $Technique->immediateUse($playerId);

@@ -341,6 +341,8 @@ class Cubes extends Cards
             ]
         );
 
+        $this->bga->globals->set(tBlockedTechnique, null);
+
         $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
         $tLastTakenColors[] = $colorId;
 

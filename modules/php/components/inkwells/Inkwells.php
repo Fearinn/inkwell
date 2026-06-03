@@ -130,6 +130,8 @@ class Inkwells
             ]
         );
 
+        $this->bga->globals->set(tBlockedTechnique, null);
+
         $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
 
         foreach ($cards as $card) {

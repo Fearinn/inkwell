@@ -39,7 +39,7 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
 
         $this->globals->set(gTurnBonus, false);
         $this->globals->set(gPerformedAction, false);
-        $this->globals->set(tLastTakenTechnique, null);
+        $this->globals->set(tBlockedTechnique, null);
         $this->globals->set(tLastTakenColors, []);
         $this->globals->set(tLastUsedTechniques, []);
 

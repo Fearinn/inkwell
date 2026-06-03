@@ -106,8 +106,8 @@ class Technique
     {
         if (
             !in_array($this->currentStateId, [6, 11])
-            || $this->cardId === $this->bga->globals->get(tLastTakenTechnique)
-            || in_array($this->id, $this->bga->globals->get(tLastTakenColors))
+            || $this->cardId === $this->bga->globals->get(tBlockedTechnique)
+            || !in_array($this->id, $this->bga->globals->get(tLastTakenColors))
         ) {
             return false;
         }
