@@ -100,11 +100,11 @@ class Technique
 
     private function canTakeCommonBonus(int $playerId): bool
     {
-        $canTake = in_array($this->currentStateId, [6, 11])
-            && $this->cardId === $this->bga->globals->get(tLastTakenTechnique)
-            && in_array($this->id, $this->bga->globals->get(tLastTakenColors));
-
-        if (!$canTake) {
+        if (
+            !in_array($this->currentStateId, [6, 11])
+            || $this->cardId === $this->bga->globals->get(tLastTakenTechnique)
+            || in_array($this->id, $this->bga->globals->get(tLastTakenColors))
+        ) {
             return false;
         }
 
@@ -211,7 +211,7 @@ class Technique
         $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `uses`=`uses`+1 WHERE `card_id`={$this->cardId}");
         $used = $this->game->getUniqueValueFromDB("SELECT `uses` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
 
-        if ($this->useLimit === 0 && $used < $this->useLimit) {
+        if ($this->useLimit === 0 || $used < $this->useLimit) {
             return;
         }
 
