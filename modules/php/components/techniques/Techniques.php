@@ -85,15 +85,15 @@ class Techniques extends Cards
         return $cards;
     }
 
-    public function getUsableCards(int $playerId): array
+    public function getUsableCards(int $playerId, string $type = "active"): array
     {
         $cards = $this->getHand($playerId, true) + $this->getCardsInLocation("storage", $playerId, true);
 
         $cards = array_filter(
             $cards,
-            function ($cardId) use ($playerId) {
+            function ($cardId) use ($playerId, $type) {
                 $Technique = new Technique($this->game, $cardId);
-                return $Technique->isUsable($playerId);
+                return $Technique->isUsable($playerId, $type);
             },
             ARRAY_FILTER_USE_KEY
         );

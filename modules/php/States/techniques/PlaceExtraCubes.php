@@ -51,11 +51,13 @@ class PlaceExtraCubes extends GameState
         $nbr = $this->Cubes->countCardsInHand($activePlayerId);
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
         $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
+        $passiveTechniqueCards = $this->Techniques->getUsableCards($activePlayerId, "passive");
 
         return [
             "nbr" => $nbr,
             "selectableSpaces" => $selectableSpaces,
             "usableTechniqueCards" => $usableTechniqueCards,
+            "passiveTechniqueCards" => $passiveTechniqueCards,
             "_no_notify" => $nbr === 0,
         ];
     }

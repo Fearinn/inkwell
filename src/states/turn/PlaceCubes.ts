@@ -22,7 +22,7 @@ export class PlaceCubes extends Undo<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const { selectableSpaces, mayDiscardTechnique, usableTechniqueCards } =
+    const { selectableSpaces, mayDiscardTechnique, passiveTechniqueCards } =
       args;
     const { _cubes, _workspaces } = this.game;
 
@@ -66,9 +66,7 @@ export class PlaceCubes extends Undo<Args> {
 
       _Techniques.setSelectionMode(
         "single",
-        usableTechniqueCards.filter(({ type_arg: techniqueId }) => {
-          return techniqueId === 18;
-        }),
+        passiveTechniqueCards,
       );
 
       _Spaces.setSelectionMode(
@@ -161,9 +159,7 @@ export class PlaceCubes extends Undo<Args> {
     const _Techniques = new Techniques(this.game);
     _Techniques.setSelectionMode(
       "single",
-      usableTechniqueCards.filter(({ type_arg: techniqueId }) => {
-        return techniqueId !== 18;
-      }),
+      usableTechniqueCards,
     );
   }
 
@@ -177,4 +173,5 @@ interface Args {
   selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
   mayDiscardTechnique: boolean;
   usableTechniqueCards: TechniqueCard[];
+  passiveTechniqueCards: TechniqueCard[];
 }

@@ -77,6 +77,10 @@ class Technique
             return false;
         }
 
+        if ($type === "passive" && !in_array($this->id, [18])) {
+            return false;
+        }
+
         return match ($this->id) {
             1 => $this->canTakeCommonBonus($playerId),
             2 => $this->canTakeCommonBonus($playerId),

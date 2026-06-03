@@ -54,12 +54,14 @@ class PlaceCubes extends GameState
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
         $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
+        $passiveTechniqueCards = $this->Techniques->getUsableCards($activePlayerId, "passive");
 
         return [
             "nbr" => $nbr,
             "selectableSpaces" => $selectableSpaces,
             "mayDiscardTechnique" => $mayDiscardTechnique,
             "usableTechniqueCards" => $usableTechniqueCards,
+            "passiveTechniqueCards" => $passiveTechniqueCards,
             "_no_notify" => $nbr === 0,
         ];
     }
