@@ -28,7 +28,7 @@ export class Cubes extends Cards {
         outlineSize: 0,
       },
       selectedCardStyle: {
-        outlineSize: 2,
+        class: "ink_cube-selected",
       },
       isCardVisible: () => {
         return true;
@@ -140,6 +140,7 @@ export class Cubes extends Cards {
           autoPlace: ({ location, location_arg }) => {
             return location === "hand" && location_arg === playerId;
           },
+          sort: BgaCards.sort("type_arg"),
         },
       );
 

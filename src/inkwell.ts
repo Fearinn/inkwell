@@ -28,6 +28,7 @@ import { PlaceCubes } from "./states/turn/PlaceCubes";
 import { PlayerTurn } from "./states/turn/PlayerTurn";
 import { PlaceExtraCubes } from "./states/techniques/PlaceExtraCubes";
 import { TakeExtraCircle } from "./states/techniques/TakeExtraCircle";
+import { TakeExtraCommon } from "./states/techniques/TakeExtraCommon";
 import { TakeExtraGold } from "./states/techniques/TakeExtraGold";
 import { Card } from "./components/Cards";
 
@@ -177,6 +178,7 @@ export class Game {
       SetupCubes: new SetupCubes(this),
       PlayerTurn: new PlayerTurn(this),
       TakeExtraCircle: new TakeExtraCircle(this),
+      TakeExtraCommon: new TakeExtraCommon(this),
       TakeExtraGold: new TakeExtraGold(this),
       PlaceExtraCubes: new PlaceExtraCubes(this),
       PlaceCubes: new PlaceCubes(this),

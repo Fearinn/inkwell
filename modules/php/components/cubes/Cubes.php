@@ -244,6 +244,49 @@ class Cubes extends Cards
         });
     }
 
+    public function getSelectableCards(int $playerId, bool $includeGold = false): array
+    {
+        $cards = $this->getCardsInLocation("board", null, false);
+
+        $selectableCards = array_filter($cards, function ($card) use ($playerId, $includeGold) {
+            $colorId = (int) $card["type_arg"];
+            if (!$includeGold && $colorId === 6) {
+                return false;
+            }
+
+            return $this->canPlaceColor($playerId, $colorId);
+        });
+
+        return array_values($selectableCards);
+    }
+
+    public function takeById(int $playerId, int $cardId): array
+    {
+        $card = $this->moveCard($cardId, "hand", $playerId);
+
+        $this->bga->notify->all(
+            "takeCubes",
+            clienttranslate('${player_name} takes a common cube from the mat'),
+            [
+                "playerId" => $playerId,
+                "cards" => [$card],
+                "fromSupply" => false,
+            ]
+        );
+
+        $this->bga->globals->set(tBlockedTechnique, null);
+
+        $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
+        $tLastTakenColors[] = (int) $card["type_arg"];
+
+        $this->bga->globals->set(
+            tLastTakenColors,
+            array_unique($tLastTakenColors)
+        );
+
+        return $card;
+    }
+
     public function countByIllustrations(int $playerId): array
     {
         $Pages = new Pages($this->game);

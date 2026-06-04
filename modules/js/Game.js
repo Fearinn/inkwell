@@ -179,7 +179,7 @@ class Cubes extends Cards {
                 outlineSize: 0,
             },
             selectedCardStyle: {
-                outlineSize: 2,
+                class: "ink_cube-selected",
             },
             isCardVisible: () => {
                 return true;
@@ -266,6 +266,7 @@ class Cubes extends Cards {
                 autoPlace: ({ location, location_arg }) => {
                     return location === "hand" && location_arg === playerId;
                 },
+                sort: BgaCards.sort("type_arg"),
             });
             stocks.pages[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_cubePage-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
@@ -1351,6 +1352,45 @@ class TakeExtraCircle extends Undo {
     }
 }
 
+class TakeExtraCommon extends Undo {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { selectableCubeCards } = args;
+        const { board: cubeBoard } = this.game._cubes.stocks;
+        cubeBoard.setSelectionMode("multiple", selectableCubeCards);
+        cubeBoard.onSelectionChange = (selection, lastChange) => {
+            if (selection.length > 2) {
+                cubeBoard.unselectCard(lastChange, true);
+                this.bga.dialogs.showMessage(_("You cannot select more than two cubes"), "error");
+                return;
+            }
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            if (selection.length === 2) {
+                const cardIds = selection.map(({ id }) => id);
+                this.game.addButton(() => {
+                    this.game.performAction("actTakeCubes", {
+                        cardIds,
+                    });
+                }, { text: _("take cubes") });
+                this.game.unselectAllOtherStocks([cubeBoard]);
+                return;
+            }
+            this.restoreButtons(args);
+        };
+    }
+}
+
 class TakeExtraGold extends Undo {
     constructor(game) {
         super(game);
@@ -1488,6 +1528,7 @@ class Game {
             SetupCubes: new SetupCubes(this),
             PlayerTurn: new PlayerTurn(this),
             TakeExtraCircle: new TakeExtraCircle(this),
+            TakeExtraCommon: new TakeExtraCommon(this),
             TakeExtraGold: new TakeExtraGold(this),
             PlaceExtraCubes: new PlaceExtraCubes(this),
             PlaceCubes: new PlaceCubes(this),

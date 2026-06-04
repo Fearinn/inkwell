@@ -3,6 +3,7 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
@@ -10,6 +11,7 @@ use Bga\Games\Inkwell\States\techniques\RearrangeCubes;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCircle;
 use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
+use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
 
 class Technique
 {
@@ -73,7 +75,7 @@ class Technique
             return false;
         }
 
-        if ($type === "immediate" && !in_array($this->id, [12])) {
+        if ($type === "immediate" && !in_array($this->id, [12, 13])) {
             return false;
         }
 
@@ -94,6 +96,7 @@ class Technique
             10 => $this->canTakeGoldBonus($playerId),
             11 => $this->canTakeExtraCircle($playerId),
             12 => $this->canTakeExtraGold($playerId, $type),
+            13 => $this->canTakeExtraCommon($playerId, $type),
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canDiscardCubes($playerId),
             18 => $this->canStoreCube($playerId),
@@ -150,6 +153,26 @@ class Technique
         return $this->Cubes->canPlaceColor($playerId, 6);
     }
 
+    private function canTakeExtraCommon(int $playerId, string $type): bool
+    {
+        if ($type === "immediate" && $this->currentStateId !== 5) {
+            return false;
+        }
+
+        if ($type === "active" && $this->currentStateId !== 6) {
+            return false;
+        }
+
+        $cards = $this->Cubes->getCardsInLocation("board", null);
+
+        $selectableCards = array_filter($cards, function ($card) use ($playerId) {
+            $colorId = (int) $card["type_arg"];
+            return $colorId !== 6 && $this->Cubes->canPlaceColor($playerId, $colorId);
+        });
+
+        return count($selectableCards) >= 2;
+    }
+
     private function canRearrangeCubes(int $playerId): bool
     {
         if ($this->currentStateId !== 5) {
@@ -198,6 +221,7 @@ class Technique
             10 => $this->takeGoldBonus($playerId),
             11 => $this->takeExtraCircle($playerId),
             12 => $this->takeExtraGold($playerId),
+            13 => $this->takeExtraCommon($playerId),
             16 => $this->rearrangeCubes($playerId),
             default => null,
         };
@@ -234,7 +258,7 @@ class Technique
     public function immediateUse(int $playerId): ?string
     {
         if ($this->isUsable($playerId, "immediate")) {
-            $this->use($playerId);
+            return $this->use($playerId);
         }
 
         return null;
@@ -260,6 +284,11 @@ class Technique
     private function takeExtraGold(int $playerId): string
     {
         return TakeExtraGold::class;
+    }
+
+    private function takeExtraCommon(int $playerId): string
+    {
+        return TakeExtraCommon::class;
     }
 
     private function rearrangeCubes(int $playerId): string

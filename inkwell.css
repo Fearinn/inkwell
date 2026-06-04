@@ -1636,6 +1636,11 @@
 .ink_cube {
   pointer-events: auto;
 }
+.ink_cube-selected {
+  cursor: pointer;
+  transform: scale(1.25);
+  opacity: 0.9;
+}
 
 .ink_scoreTrack .ink_cube,
 .ink_extraScore .ink_cube {

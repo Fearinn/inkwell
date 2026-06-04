@@ -6,6 +6,12 @@
 
 .ink_cube {
   pointer-events: auto;
+
+  &-selected {
+    cursor: pointer;
+    transform: scale(1.25);
+    opacity: 0.9;
+  }
 }
 
 .ink_scoreTrack,
