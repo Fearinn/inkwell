@@ -14,6 +14,18 @@ export class TakeExtraGold extends Undo<Args> {
     }
 
     this.restoreButtons(args);
+    this.game.addButton(
+      () => {
+        this.game.performAction("actSkip", {});
+      },
+      {
+        text: _("skip"),
+        type: "alert",
+        confirm: () => {
+          return _("You'll waste the immediate use of this Technique");
+        },
+      },
+    );
 
     const { selectableInkwells } = args;
     const { board: cubeBoard } = this.game._cubes.stocks;

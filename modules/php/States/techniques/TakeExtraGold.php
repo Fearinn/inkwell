@@ -15,6 +15,7 @@ use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\PlaceExtraCubes;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class TakeExtraGold extends GameState
 {
@@ -72,6 +73,13 @@ class TakeExtraGold extends GameState
         $this->game->checkPossibleAction("actUndoTurn");
         $this->game->undoRestorePoint();
         return PlayerTurn::class;
+    }
+
+    #[PossibleAction]
+    public function actSkip(): string
+    {
+        $this->game->checkPossibleAction("actSkip");
+        return PlaceCubes::class;
     }
 
     public function zombie(int $playerId, array $args): string

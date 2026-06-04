@@ -69,7 +69,7 @@ class Technique
         }
 
         if (
-            in_array($this->id, range(1, 10)) &&
+            in_array($this->id, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13]) &&
             in_array($this->cardId, $this->bga->globals->get(tLastUsedTechniques))
         ) {
             return false;
@@ -163,13 +163,7 @@ class Technique
             return false;
         }
 
-        $cards = $this->Cubes->getCardsInLocation("board", null);
-
-        $selectableCards = array_filter($cards, function ($card) use ($playerId) {
-            $colorId = (int) $card["type_arg"];
-            return $colorId !== 6 && $this->Cubes->canPlaceColor($playerId, $colorId);
-        });
-
+        $selectableCards = $this->Cubes->getSelectableCards($playerId, false);
         return count($selectableCards) >= 2;
     }
 
