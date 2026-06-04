@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell\States\turn;
 
+use Bga\GameFramework\Actions\Types\IntArrayParam;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
@@ -91,6 +92,11 @@ class PlayerTurn extends GameState
         $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
 
+        $canIgnoreCubes = $this->Techniques->canIgnoreCubes($activePlayerId);
+        $selectableCubeCards = $canIgnoreCubes
+            ? $this->Cubes->getSelectableCards($activePlayerId, true)
+            : [];
+
         return [
             "selectableInkwells" => $selectableInkwells,
             "mayDiscardTechnique" => $mayDiscardTechnique,
@@ -98,6 +104,8 @@ class PlayerTurn extends GameState
             "hasFinished" => $playerLevel === 4,
             "usableTechniqueCards" => $usableTechniqueCards,
             "selectableSpaces" => $selectableSpaces,
+            "canIgnoreCubes" => $canIgnoreCubes,
+            "selectableCubeCards" => $selectableCubeCards,
         ];
     }
 
@@ -118,8 +126,42 @@ class PlayerTurn extends GameState
         if ($techniqueState) {
             return $techniqueState;
         }
-        
+
         $this->globals->set(gPerformedAction, true);
+        return PlaceCubes::class;
+    }
+
+    #[PossibleAction]
+    public function actTakeCubes(
+        int $activePlayerId,
+        #[IntArrayParam(min: 1)] array $cardsIds,
+        array $args
+    ): string {
+        if (!$this->Techniques->canIgnoreCubes($activePlayerId)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 10)");
+        }
+
+        $card = $this->Cubes->getCard($cardsIds[0]);
+        $inkwellId = (int) $card["location_arg"];
+
+        if (array_any($cardsIds, function ($cardId) use ($inkwellId) {
+            $card = $this->Cubes->getCard($cardId);
+            return (int) $card["location_arg"] !== $inkwellId;
+        })) {
+            throw new VisibleSystemException(cErrorMessage . "(code 11)");
+        }
+
+        $selectableCubeCards = $args["selectableCubeCards"];
+        $selectableCardsIds = array_column($selectableCubeCards, "id");
+
+        foreach ($cardsIds as $cardId) {
+            if (!in_array($cardId, $selectableCardsIds)) {
+                throw new VisibleSystemException(cErrorMessage . "(code 12)");
+            }
+
+            $this->Cubes->takeById($activePlayerId, $cardId);
+        }
+
         return PlaceCubes::class;
     }
 

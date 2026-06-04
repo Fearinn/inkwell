@@ -2,6 +2,7 @@
 
 namespace Bga\Games\Inkwell\components\techniques;
 
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 
@@ -100,6 +101,14 @@ class Techniques extends Cards
 
 
         return array_values($cards);
+    }
+
+    public function canIgnoreCubes(int $playerId): bool
+    {
+        $usableCards = $this->getUsableCards($playerId, "passive");
+        return array_any($usableCards, function ($card) {
+            return (int) $card["type_arg"] === 14;
+        });
     }
 
     public function getPublicCards(

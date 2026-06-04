@@ -79,7 +79,7 @@ class Technique
             return false;
         }
 
-        if ($type === "passive" && !in_array($this->id, [18])) {
+        if ($type === "passive" && !in_array($this->id, [14, 18])) {
             return false;
         }
 
@@ -97,6 +97,7 @@ class Technique
             11 => $this->canTakeExtraCircle($playerId),
             12 => $this->canTakeExtraGold($playerId, $type),
             13 => $this->canTakeExtraCommon($playerId, $type),
+            14 => $this->canIgnoreCubes($playerId, $type),
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canDiscardCubes($playerId),
             18 => $this->canStoreCube($playerId),
@@ -165,6 +166,11 @@ class Technique
 
         $selectableCards = $this->Cubes->getSelectableCards($playerId, false);
         return count($selectableCards) >= 2;
+    }
+
+    private function canIgnoreCubes(int $playerId, string $type): bool
+    {
+        return $type === "passive" && in_array($this->currentStateId, [5, 10]);
     }
 
     private function canRearrangeCubes(int $playerId): bool

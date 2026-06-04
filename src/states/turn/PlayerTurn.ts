@@ -19,6 +19,8 @@ export class PlayerTurn extends State<Args> {
 
     const {
       selectableInkwells,
+      selectableCubeCards,
+      canIgnoreCubes,
       mayDiscardTechnique,
       mustTurn,
       usableTechniqueCards,
@@ -52,24 +54,62 @@ export class PlayerTurn extends State<Args> {
     };
 
     if (!mustTurn) {
-      cubeBoard.setSlotSelectionMode("single", selectableInkwells);
-      cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
-        this.bga.statusBar.removeActionButtons();
+      if (canIgnoreCubes) {
+        cubeBoard.setSelectionMode("multiple", selectableCubeCards);
 
-        if (selection.length === 0) {
-          this.restoreButtons(args);
-          return;
-        }
+        cubeBoard.onSelectionChange = (selection, lastChange) => {
+          if (selection.length > 0 && lastChange) {
+            const inkwellId = lastChange.location_arg;
+            const invalidCards = selection.filter(
+              (card) => card.location_arg !== inkwellId,
+            );
 
-        this.game.addButton(
-          () => {
-            this.game.performAction("actTakeInkwell", { inkwellId });
-          },
-          { text: _("take inkwell") },
-        );
+            if (invalidCards.length > 0) {
+              invalidCards.forEach((card) =>
+                cubeBoard.unselectCard(card, true),
+              );
+              return;
+            }
+          }
 
-        this.game.unselectAllOtherStocks([cubeBoard]);
-      };
+          this.bga.statusBar.removeActionButtons();
+
+          if (selection.length === 0) {
+            this.restoreButtons(args);
+            return;
+          }
+
+          this.game.addButton(
+            () => {
+              this.game.performAction("actTakeCubes", {
+                cardsIds: selection.map(({ id }) => id),
+              });
+            },
+            { text: _("take cubes") },
+          );
+
+          this.game.unselectAllOtherStocks([cubeBoard]);
+        };
+      } else {
+        cubeBoard.setSlotSelectionMode("single", selectableInkwells);
+        cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
+          this.bga.statusBar.removeActionButtons();
+
+          if (selection.length === 0) {
+            this.restoreButtons(args);
+            return;
+          }
+
+          this.game.addButton(
+            () => {
+              this.game.performAction("actTakeInkwell", { inkwellId });
+            },
+            { text: _("take inkwell") },
+          );
+
+          this.game.unselectAllOtherStocks([cubeBoard]);
+        };
+      }
     }
 
     const _Techniques = new Techniques(this.game);
@@ -180,6 +220,8 @@ export class PlayerTurn extends State<Args> {
 
 interface Args {
   selectableInkwells: number[];
+  selectableCubeCards: CubeCard[];
+  canIgnoreCubes: boolean;
   mayDiscardTechnique: boolean;
   mustTurn: boolean;
   usableTechniqueCards: TechniqueCard[];

@@ -44,17 +44,17 @@ class TakeExtraCommon extends GameState
     #[PossibleAction]
     public function actTakeCubes(
         int $activePlayerId,
-        #[IntArrayParam(min: 1, max: 2)] array $cardIds,
+        #[IntArrayParam(min: 1, max: 2)] array $cardsIds,
     ): string {
-        if (count($cardIds) > 2) {
+        if (count($cardsIds) > 2) {
             throw new VisibleSystemException(cErrorMessage . "(code 8)");
         }
 
-        if ($cardIds[0] === $cardIds[1]) {
+        if ($cardsIds[0] === $cardsIds[1]) {
             throw new VisibleSystemException(cErrorMessage . "(code 9)");
         }
 
-        foreach ($cardIds as $cardId) {
+        foreach ($cardsIds as $cardId) {
             $this->Cubes->takeById($activePlayerId, $cardId);
         }
 
@@ -80,9 +80,9 @@ class TakeExtraCommon extends GameState
     public function zombie(int $playerId, array $args): string
     {
         $cards = $this->Cubes->getSelectableCards($playerId, false);
-        $cardIds = array_column($cards, "id");
-        shuffle($cardIds);
+        $cardsIds = array_column($cards, "id");
+        shuffle($cardsIds);
 
-        return $this->actTakeCubes($playerId, array_splice($cardIds, 0, 2));
+        return $this->actTakeCubes($playerId, array_splice($cardsIds, 0, 2));
     }
 }
