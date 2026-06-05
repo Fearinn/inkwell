@@ -10,11 +10,11 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class TakeExtraCircle extends GameState
@@ -72,63 +72,38 @@ class TakeExtraCircle extends GameState
         #[IntParam(min: 4, max: 10)] int $inkwellId,
         array $args
     ): string {
-        $selectableInkwells = $args["selectableInkwells"];
-
-        if (!in_array($inkwellId, $selectableInkwells)) {
-            throw new VisibleSystemException(cErrorMessage . "(code 4)");
-        }
-
-        $this->Inkwells->take($activePlayerId, $inkwellId);
+        $PlayerTurn = new PlayerTurn($this->game);
+        $PlayerTurn->actTakeInkwell($activePlayerId, $inkwellId, $args);
         return PlaceExtraCubes::class;
     }
 
     #[PossibleAction]
     public function actTakeCubes(
         int $activePlayerId,
-        #[IntArrayParam(min: 1)] array $cardsIds,
+        #[IntArrayParam] array $cardsIds,
+        #[IntParam(min: 1, max: 16)] int $inkwellId,
         array $args
     ): string {
-        if (!$this->Techniques->canIgnoreCubes($activePlayerId)) {
-            throw new VisibleSystemException(cErrorMessage . "(code 10)");
+        $PlayerTurn = new PlayerTurn($this->game);
+        $nextState = $PlayerTurn->actTakeCubes($activePlayerId, $cardsIds, $inkwellId, $args);
+        if ($nextState === PlaceCubes::class) {
+            return PlaceExtraCubes::class;
         }
 
-        $card = $this->Cubes->getCard($cardsIds[0]);
-        $inkwellId = (int) $card["location_arg"];
-
-        if (array_any($cardsIds, function ($cardId) use ($inkwellId) {
-            $card = $this->Cubes->getCard($cardId);
-            return (int) $card["location_arg"] !== $inkwellId;
-        })) {
-            throw new VisibleSystemException(cErrorMessage . "(code 11)");
-        }
-
-        $selectableCubeCards = $args["selectableCubeCards"];
-        $selectableCardsIds = array_column($selectableCubeCards, "id");
-
-        foreach ($cardsIds as $cardId) {
-            if (!in_array($cardId, $selectableCardsIds)) {
-                throw new VisibleSystemException(cErrorMessage . "(code 12)");
-            }
-
-            $this->Cubes->takeById($activePlayerId, $cardId);
-        }
-
-        return PlaceExtraCubes::class;
+        return $nextState;
     }
 
     #[PossibleAction]
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $this->game->checkPossibleAction("actUndoTurn");
-        $this->game->undoRestorePoint();
-        return PlayerTurn::class;
+        $PlaceCubes = new PlaceCubes($this->game);
+        return $PlaceCubes->actUndoTurn();
     }
 
     public function zombie(int $playerId, array $args): string
     {
-        $selectableInkwells = $args["selectableInkwells"];
-        $inkwellId = $this->getRandomZombieChoice($selectableInkwells);
-        return $this->actTakeInkwell($playerId, $inkwellId, $args);
+        $PlayerTurn = new PlayerTurn($this->game);
+        return $PlayerTurn->zombie($playerId, $args);
     }
 }

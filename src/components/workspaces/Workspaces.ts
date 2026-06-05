@@ -18,7 +18,7 @@ export class Workspaces extends Cards {
       cardHeight: 361,
       cardWidth: 246,
       selectableCardStyle: {
-        outlineColor: "darkorchid",
+        outlineColor: "darkgoldenrod",
       },
       isCardVisible: ({ side }) => {
         return side === "A";

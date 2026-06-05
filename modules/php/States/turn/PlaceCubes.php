@@ -95,9 +95,8 @@ class PlaceCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
-        $this->Cubes->validateStorage($activePlayerId, $cardId);
-        $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
-        $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+        $PlayerTurn = new PlayerTurn($this->game);
+        $PlayerTurn->actMoveCube($activePlayerId, $cardId, $spaceId);
         return $this::class;
     }
 
@@ -106,7 +105,8 @@ class PlaceCubes extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 32)] int $cardId
     ): string {
-        $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
+        $PlayerTurn = new PlayerTurn($this->game);
+        $PlayerTurn->actDiscardTechnique($activePlayerId, $cardId);
         return $this::class;
     }
 

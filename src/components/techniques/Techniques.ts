@@ -28,11 +28,11 @@ export class Techniques extends Cards {
         return !flipped;
       },
       selectableCardStyle: {
-        outlineColor: "orange",
-        outlineSize: 2,
+        outlineColor: "darkgoldenrod",
+        outlineSize: 3,
       },
       selectedCardStyle: {
-        outlineSize: 2,
+        outlineSize: 3,
       },
       unselectableCardStyle: {
         class: "ink_technique-unselectable",
@@ -77,6 +77,9 @@ export class Techniques extends Cards {
           autoPlace: ({ location }) => {
             return location === "board";
           },
+          selectableCardStyle: {
+            outlineSize: 0,
+          }
         },
       ),
       hands: {},

@@ -23,6 +23,7 @@ use Bga\Games\Inkwell\States\turn\PlaceCubes;
 class PlayerTurn extends GameState
 {
     protected readonly Inkwells $Inkwells;
+    protected readonly array $INKWELLS;
     protected readonly Pages $Pages;
     protected readonly Workspaces $Workspaces;
     protected readonly Cubes $Cubes;
@@ -41,6 +42,7 @@ class PlayerTurn extends GameState
         );
 
         $this->Inkwells = new Inkwells($this->game);
+        $this->INKWELLS = $this->game->INKWELLS;
         $this->Pages = new Pages($this->game);
         $this->Workspaces = new Workspaces($this->game);
         $this->Cubes = new Cubes($this->game);
@@ -134,21 +136,33 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actTakeCubes(
         int $activePlayerId,
-        #[IntArrayParam(min: 1)] array $cardsIds,
+        #[IntArrayParam] ?array $cardsIds,
+        #[IntParam(min: 1, max: 16)] int $inkwellId,
         array $args
     ): string {
         if (!$this->Techniques->canIgnoreCubes($activePlayerId)) {
             throw new VisibleSystemException(cErrorMessage . "(code 10)");
         }
 
-        $card = $this->Cubes->getCard($cardsIds[0]);
-        $inkwellId = (int) $card["location_arg"];
+        $nextState = PlaceCubes::class;
+
+        if ($inkwellId) {
+            if ($this->INKWELLS[$inkwellId]["shape"] === "diamond") {
+               $nextState = $this->Techniques->take($activePlayerId, $inkwellId);
+            }
+        } else if (!$cardsIds) {
+            throw new VisibleSystemException(cErrorMessage . "(code 11)");
+        }
+
+        if (!$cardsIds) {
+            return $nextState;
+        }
 
         if (array_any($cardsIds, function ($cardId) use ($inkwellId) {
             $card = $this->Cubes->getCard($cardId);
             return (int) $card["location_arg"] !== $inkwellId;
         })) {
-            throw new VisibleSystemException(cErrorMessage . "(code 11)");
+            throw new VisibleSystemException(cErrorMessage . "(code 12)");
         }
 
         $selectableCubeCards = $args["selectableCubeCards"];
@@ -156,13 +170,13 @@ class PlayerTurn extends GameState
 
         foreach ($cardsIds as $cardId) {
             if (!in_array($cardId, $selectableCardsIds)) {
-                throw new VisibleSystemException(cErrorMessage . "(code 12)");
+                throw new VisibleSystemException(cErrorMessage . "(code 13)");
             }
 
             $this->Cubes->takeById($activePlayerId, $cardId);
         }
 
-        return PlaceCubes::class;
+        return $nextState;
     }
 
     #[PossibleAction]
