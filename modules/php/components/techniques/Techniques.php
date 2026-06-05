@@ -107,7 +107,17 @@ class Techniques extends Cards
     {
         $usableCards = $this->getUsableCards($playerId, "passive");
         return array_any($usableCards, function ($card) {
-            return (int) $card["type_arg"] === 14;
+            $Technique = new Technique($this->game, $card["id"]);
+            return $Technique->id === 14;
+        });
+    }
+
+    public function canIgnoreTechnique(int $playerId): bool
+    {
+        $usableCards = $this->getUsableCards($playerId, "passive");
+        return array_any($usableCards, function ($card) {
+            $Technique = new Technique($this->game, $card["id"]);
+            return $Technique->id === 15;
         });
     }
 

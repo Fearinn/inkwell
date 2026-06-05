@@ -19,12 +19,13 @@ export class PlayerTurn extends State<Args> {
 
     const {
       selectableInkwells,
-      selectableCubeCards,
-      canIgnoreCubes,
       mayDiscardTechnique,
       mustTurn,
       usableTechniqueCards,
       selectableSpaces,
+      canIgnoreCubes,
+      selectableCubeCards,
+      canIgnoreTechnique,
     } = args;
 
     if (mustTurn) {
@@ -84,21 +85,46 @@ export class PlayerTurn extends State<Args> {
           }
 
           const techniqueCard = techniqueBoard.getSelection()[0];
+
           if (techniqueCard && techniqueCard.location_arg !== inkwellId) {
             techniqueBoard.unselectAll(true);
           }
 
+          const cardsIds = cubeCards.map(({ id }) => id);
+
           this.game.addButton(
             () => {
               this.game.performAction("actTakeCubes", {
-                cardsIds: cubeCards.map(({ id }) => id),
+                cardsIds,
                 inkwellId,
+                withTechnique: true,
               });
             },
-            { text: _("take") },
+            {
+              text:
+                inkwellId > 11
+                  ? _("take cube(s) and Technique")
+                  : _("take cube(s)"),
+            },
           );
 
-          this.game.unselectAllOtherStocks([cubeBoard, techniqueBoard]);
+          if (canIgnoreTechnique) {
+            this.game.addButton(
+              () => {
+                this.game.performAction("actTakeCubes", {
+                  cardsIds,
+                  inkwellId,
+                  withTechnique: false,
+                });
+              },
+              { text: _("take cube(s) only") },
+            );
+          }
+
+          const preservedStocks = canIgnoreTechnique
+            ? [cubeBoard, techniqueBoard]
+            : [cubeBoard];
+          this.game.unselectAllOtherStocks(preservedStocks);
         };
 
         techniqueBoard.onSelectionChange = (
@@ -111,7 +137,12 @@ export class PlayerTurn extends State<Args> {
             return;
           }
 
+          if (!canIgnoreTechnique) {
+            this.game.unselectAllOtherStocks([techniqueBoard]);
+          }
+
           if (
+            canIgnoreTechnique &&
             cubeCards.some((card) => {
               return card.location_arg !== inkwellId;
             })
@@ -123,11 +154,14 @@ export class PlayerTurn extends State<Args> {
           this.game.addButton(
             () => {
               this.game.performAction("actTakeCubes", {
-                cardsIds: cubeCards.map(({ id }) => id),
+                cardsIds: [],
                 inkwellId,
+                withTechnique: true,
               });
             },
-            { text: _("take") },
+            {
+              text: _("take Technique only"),
+            },
           );
         };
       } else {
@@ -142,10 +176,31 @@ export class PlayerTurn extends State<Args> {
 
           this.game.addButton(
             () => {
-              this.game.performAction("actTakeInkwell", { inkwellId });
+              this.game.performAction("actTakeInkwell", {
+                inkwellId,
+                withTechnique: true,
+              });
             },
-            { text: _("take inkwell") },
+            {
+              text: canIgnoreTechnique
+                ? _("take cube(s) and Technique")
+                : _("take inkwell"),
+            },
           );
+
+          if (canIgnoreTechnique) {
+            this.game.addButton(
+              () => {
+                this.game.performAction("actTakeInkwell", {
+                  inkwellId,
+                  withTechnique: false,
+                });
+              },
+              {
+                text: _("take cube(s) only"),
+              },
+            );
+          }
 
           this.game.unselectAllOtherStocks([cubeBoard]);
         };
@@ -260,10 +315,11 @@ export class PlayerTurn extends State<Args> {
 
 interface Args {
   selectableInkwells: number[];
-  selectableCubeCards: CubeCard[];
-  canIgnoreCubes: boolean;
   mayDiscardTechnique: boolean;
   mustTurn: boolean;
   usableTechniqueCards: TechniqueCard[];
   selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
+  canIgnoreCubes: boolean;
+  selectableCubeCards: CubeCard[];
+  canIgnoreTechnique: boolean;
 }

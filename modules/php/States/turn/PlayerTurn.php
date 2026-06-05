@@ -100,15 +100,18 @@ class PlayerTurn extends GameState
             ? $this->Cubes->getSelectableCards($activePlayerId, true)
             : [];
 
+        $canIgnoreTechnique = $this->Techniques->canIgnoreTechnique($activePlayerId);
+
         return [
             "selectableInkwells" => $selectableInkwells,
             "mayDiscardTechnique" => $mayDiscardTechnique,
-            "mustTurn" => !$selectableInkwells || $forcedToTurn,
+            "mustTurn" => (!$selectableInkwells && !$selectableCubeCards) || $forcedToTurn,
             "hasFinished" => $playerLevel === 4,
             "usableTechniqueCards" => $usableTechniqueCards,
             "selectableSpaces" => $selectableSpaces,
             "canIgnoreCubes" => $canIgnoreCubes,
             "selectableCubeCards" => $selectableCubeCards,
+            "canIgnoreTechnique" => $canIgnoreTechnique,
         ];
     }
 

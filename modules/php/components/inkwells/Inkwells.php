@@ -180,10 +180,12 @@ class Inkwells
 
     private function canTakeTechnique(int $playerId, int $inkwellId): bool
     {
-        $INKWELL = $this->INKWELLS[$inkwellId];
+        if ($this->Techniques->canIgnoreTechnique($playerId)) {
+            return true;
+        }
 
         if (
-            $INKWELL["shape"] === "diamond"
+            $this->INKWELLS[$inkwellId]["shape"] === "diamond"
             && $this->Techniques->countCardsInHand($playerId) >= 2
         ) {
             return false;

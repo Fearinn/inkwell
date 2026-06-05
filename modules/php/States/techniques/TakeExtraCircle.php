@@ -61,8 +61,8 @@ class TakeExtraCircle extends GameState
 
         return [
             "selectableInkwells" => array_values($selectableInkwells),
-            "selectableCubeCards" => array_values($selectableCubeCards),
             "canIgnoreCubes" => $canIgnoreCubes,
+            "selectableCubeCards" => array_values($selectableCubeCards),
         ];
     }
 
