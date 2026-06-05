@@ -164,6 +164,11 @@ class Pages extends Cards
                 "cards" => $cards,
             ],
         );
+
+        $Workspaces = new Workspaces($this->game);
+        if ($Workspaces->getId($playerId) === 5) {
+            $this->bga->globals->set(wDiscardCount, 0);
+        }
     }
 
     public function choose(int $playerId, int $cardId): void

@@ -175,7 +175,8 @@ class Workspaces
         }
 
         $Techniques = new Techniques($this->game);
-        return $Techniques->countCardsInHand($playerId) > 0;
+        return $Techniques->countCardsInHand($playerId) > 0
+            && $this->bga->globals->get(wDiscardCount) < 3;
     }
 
     public function discardTechnique(int $playerId, int $cardId): int
@@ -183,6 +184,8 @@ class Workspaces
         if (!$this->mayDiscardTechnique($playerId)) {
             throw new VisibleSystemException(cErrorMessage . "(code 5)");
         }
+
+        $this->bga->globals->inc(wDiscardCount, 1);
 
         $Techniques = new Techniques($this->game);
         $Techniques->validateHand($playerId, $cardId);

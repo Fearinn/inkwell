@@ -32,6 +32,7 @@ define("gPerformedAction", "gPerformedAction");
 define("tBlockedTechnique", "tBlockedTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
+define("wDiscardCount", "wDiscardCount");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -142,6 +143,7 @@ class Game extends \Bga\GameFramework\Table
         $this->bga->globals->set(tBlockedTechnique, null);
         $this->bga->globals->set(tLastTakenColors, []);
         $this->bga->globals->set(tLastUsedTechniques, []);
+        $this->bga->globals->set(wDiscardCount, 0);
 
         $Pages = new Pages($this);
         $Pages->setup();
