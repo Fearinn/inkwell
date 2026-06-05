@@ -10,6 +10,7 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
@@ -138,7 +139,6 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         #[IntArrayParam] ?array $cardsIds,
         #[IntParam(min: 1, max: 16)] int $inkwellId,
-        array $args
     ): string {
         if (!$this->Techniques->canIgnoreCubes($activePlayerId)) {
             throw new VisibleSystemException(cErrorMessage . "(code 10)");
@@ -146,10 +146,8 @@ class PlayerTurn extends GameState
 
         $nextState = PlaceCubes::class;
 
-        if ($inkwellId) {
-            if ($this->INKWELLS[$inkwellId]["shape"] === "diamond") {
-               $nextState = $this->Techniques->take($activePlayerId, $inkwellId);
-            }
+        if ($this->INKWELLS[$inkwellId]["shape"] === "diamond") {
+            $nextState = $this->Techniques->take($activePlayerId, $inkwellId);
         } else if (!$cardsIds) {
             throw new VisibleSystemException(cErrorMessage . "(code 11)");
         }
@@ -158,21 +156,21 @@ class PlayerTurn extends GameState
             return $nextState;
         }
 
-        if (array_any($cardsIds, function ($cardId) use ($inkwellId) {
-            $card = $this->Cubes->getCard($cardId);
-            return (int) $card["location_arg"] !== $inkwellId;
-        })) {
+        if (array_any(
+            $cardsIds,
+            function ($cardId) use ($inkwellId) {
+                $card = $this->Cubes->getCard($cardId);
+                return (int) $card["location_arg"] !== $inkwellId;
+            }
+        )) {
             throw new VisibleSystemException(cErrorMessage . "(code 12)");
         }
 
-        $selectableCubeCards = $args["selectableCubeCards"];
-        $selectableCardsIds = array_column($selectableCubeCards, "id");
+        if (!$this->Cubes->canTakeCards($activePlayerId, $cardsIds)) {
+            throw new UserException("You cannot take these cubes together");
+        };
 
         foreach ($cardsIds as $cardId) {
-            if (!in_array($cardId, $selectableCardsIds)) {
-                throw new VisibleSystemException(cErrorMessage . "(code 13)");
-            }
-
             $this->Cubes->takeById($activePlayerId, $cardId);
         }
 

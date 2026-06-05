@@ -9,6 +9,7 @@ use Bga\GameFramework\Actions\Types\IntArrayParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
@@ -53,6 +54,10 @@ class TakeExtraCommon extends GameState
         if ($cardsIds[0] === $cardsIds[1]) {
             throw new VisibleSystemException(cErrorMessage . "(code 9)");
         }
+
+        if (!$this->Cubes->canTakeCards($activePlayerId, $cardsIds)) {
+            throw new UserException("You cannot take these cubes together");
+        };
 
         foreach ($cardsIds as $cardId) {
             $this->Cubes->takeById($activePlayerId, $cardId);

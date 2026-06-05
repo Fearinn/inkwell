@@ -237,27 +237,182 @@ class Cubes extends Cards
         return true;
     }
 
-    public function canPlaceColor(int $playerId, int $colorId): bool
+    public function getValidSpacesByColor(int $playerId, int $colorId): array
     {
-        return array_any(range(1, 24), function ($spaceId) use ($colorId, $playerId) {
-            return $this->isValidSpaceByColor($playerId, $colorId, $spaceId);
+        $candidateSpaces = [];
+
+        foreach (range(1, 24) as $spaceId) {
+            if ($this->isValidSpaceByColor($playerId, $colorId, $spaceId)) {
+                $candidateSpaces[] = $spaceId;
+            }
+        }
+
+        if (empty($candidateSpaces)) {
+            return [];
+        }
+
+        $baseColorDemands = $this->getHandColorDemands($playerId);
+
+        if (!array_key_exists($colorId, $baseColorDemands)) {
+            $baseColorDemands[$colorId] = 0;
+        }
+
+        $baseColorDemands[$colorId]++;
+
+        $validSpaces = [];
+
+        foreach ($candidateSpaces as $forcedSpaceId) {
+            $remainingDemands = $baseColorDemands;
+            $remainingDemands[$colorId]--;
+
+            if ($remainingDemands[$colorId] === 0) {
+                unset($remainingDemands[$colorId]);
+            }
+
+            $usedSpaces = [$forcedSpaceId => true];
+
+            if ($this->canAssignColorsToSpaces($playerId, $remainingDemands, $usedSpaces)) {
+                $validSpaces[] = $forcedSpaceId;
+            }
+        }
+
+        return $validSpaces;
+    }
+
+    private function canAssignColorsToSpaces(
+        int $playerId,
+        array $colorDemands,
+        array $usedSpaces = []
+    ): bool {
+        if (empty($colorDemands)) {
+            return true;
+        }
+
+        $options = [];
+
+        foreach ($colorDemands as $colorId => $count) {
+            $spaces = [];
+
+            foreach (range(1, 24) as $spaceId) {
+                if (array_key_exists($spaceId, $usedSpaces)) {
+                    continue;
+                }
+
+                if ($this->isValidSpaceByColor($playerId, $colorId, $spaceId)) {
+                    $spaces[] = $spaceId;
+                }
+            }
+
+            if (count($spaces) < $count) {
+                return false;
+            }
+
+            $options[$colorId] = $spaces;
+        }
+
+        uasort($options, function (array $a, array $b) {
+            return count($a) <=> count($b);
         });
+
+        $colorIds = array_keys($options);
+        $colorId = (int) $colorIds[0];
+        $spaces = $options[$colorId];
+
+        foreach ($spaces as $spaceId) {
+            if (array_key_exists($spaceId, $usedSpaces)) {
+                continue;
+            }
+
+            $nextUsedSpaces = $usedSpaces;
+            $nextUsedSpaces[$spaceId] = true;
+
+            $nextDemands = $colorDemands;
+            $nextDemands[$colorId]--;
+
+            if ($nextDemands[$colorId] === 0) {
+                unset($nextDemands[$colorId]);
+            }
+
+            if ($this->canAssignColorsToSpaces($playerId, $nextDemands, $nextUsedSpaces)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function canTakeColor(int $playerId, int $colorId): bool
+    {
+        return !!$this->getValidSpacesByColor($playerId, $colorId);
     }
 
     public function getSelectableCards(int $playerId, bool $includeGold = false): array
     {
-        $cards = $this->getCardsInLocation("board", null, false);
+        $boardCards = $this->getCardsInLocation("board", null, false);
+        $baseColorDemands = $this->getHandColorDemands($playerId);
 
-        $selectableCards = array_filter($cards, function ($card) use ($playerId, $includeGold) {
-            $colorId = (int) $card["type_arg"];
-            if (!$includeGold && $colorId === 6) {
+        $selectableCards = array_filter(
+            $boardCards,
+            function ($card) use ($playerId, $includeGold, $baseColorDemands) {
+                $colorId = (int) $card["type_arg"];
+
+                if (!$includeGold && $colorId === 6) {
+                    return false;
+                }
+
+                $colorDemands = $baseColorDemands;
+
+                if (!array_key_exists($colorId, $colorDemands)) {
+                    $colorDemands[$colorId] = 0;
+                }
+
+                $colorDemands[$colorId]++;
+
+                return $this->canAssignColorsToSpaces($playerId, $colorDemands);
+            }
+        );
+
+        return array_values($selectableCards);
+    }
+
+    public function canTakeCards(int $playerId, array $selectedCardIds): bool
+    {
+        $boardCards = $this->getCardsInLocation("board", null, true);
+        $colorDemands = $this->getHandColorDemands($playerId);
+
+        foreach ($selectedCardIds as $cardId) {
+            if (!array_key_exists($cardId, $boardCards)) {
                 return false;
             }
 
-            return $this->canPlaceColor($playerId, $colorId);
-        });
+            $colorId = (int) $boardCards[$cardId]["type_arg"];
 
-        return array_values($selectableCards);
+            if (!array_key_exists($colorId, $colorDemands)) {
+                $colorDemands[$colorId] = 0;
+            }
+
+            $colorDemands[$colorId]++;
+        }
+
+        return $this->canAssignColorsToSpaces($playerId, $colorDemands);
+    }
+
+    private function getHandColorDemands(int $playerId): array
+    {
+        $handCards = $this->getHand($playerId, true);
+        $colorDemands = [];
+
+        foreach ($handCards as $card) {
+            $colorId = (int) $card["type_arg"];
+
+            if (!array_key_exists($colorId, $colorDemands)) {
+                $colorDemands[$colorId] = 0;
+            }
+
+            $colorDemands[$colorId]++;
+        }
+
+        return $colorDemands;
     }
 
     public function takeById(int $playerId, int $cardId): array

@@ -8,10 +8,11 @@ use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\RearrangeCubes;
-use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\TakeCubes;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCircle;
 use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class Technique
 {
@@ -116,7 +117,7 @@ class Technique
             return false;
         }
 
-        return $this->Cubes->canPlaceColor($playerId, $this->id);
+        return $this->Cubes->canTakeColor($playerId, $this->id);
     }
 
     private function canTakeGoldBonus(int $playerId): bool
@@ -129,7 +130,7 @@ class Technique
         }
 
         $colorId = $this->id - 5;
-        return $this->Cubes->canPlaceColor($playerId, $colorId);
+        return $this->Cubes->canTakeColor($playerId, $colorId);
     }
 
     private function canTakeExtraCircle(int $playerId): bool
@@ -151,7 +152,7 @@ class Technique
             return false;
         }
 
-        return $this->Cubes->canPlaceColor($playerId, 6);
+        return $this->Cubes->canTakeColor($playerId, 6);
     }
 
     private function canTakeExtraCommon(int $playerId, string $type): bool
@@ -200,7 +201,7 @@ class Technique
     private function canTakeAbbotBonus(int $playerId): bool
     {
         return array_any(range(1, 5), function ($colorId) use ($playerId) {
-            return $this->Cubes->canPlaceColor($playerId, $colorId);
+            return $this->Cubes->canTakeColor($playerId, $colorId);
         });
     }
 

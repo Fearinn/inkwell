@@ -152,7 +152,7 @@ class Inkwells
         $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
 
         if ($inkwellShape === "diamond") {
-           return $this->Techniques->take($playerId, $inkwellId);
+            return $this->Techniques->take($playerId, $inkwellId);
         }
 
         return null;
@@ -171,16 +171,14 @@ class Inkwells
         return $inkwellIds;
     }
 
-    private function canPlaceCubes(int $playerId, int $inkwellId): bool
+    private function canTakeCubes(int $playerId, int $inkwellId): bool
     {
         $cards = $this->Cubes->getCardsInLocation("board", $inkwellId, true);
-
-        return array_all($cards, function ($card, $cardId) use ($playerId) {
-            return !!$this->Cubes->getValidSpaces($playerId, $cardId);
-        });
+        $cardIds = array_keys($cards);
+        return $this->Cubes->canTakeCards($playerId, $cardIds);
     }
 
-    private function canPlaceTechnique(int $playerId, int $inkwellId): bool
+    private function canTakeTechnique(int $playerId, int $inkwellId): bool
     {
         $INKWELL = $this->INKWELLS[$inkwellId];
 
@@ -199,8 +197,8 @@ class Inkwells
         $inkwellsIds = $this->getNonEmpty();
 
         array_filter($inkwellsIds, function ($inkwellId) use ($playerId) {
-            return $this->canPlaceTechnique($playerId, $inkwellId)
-                && $this->canPlaceCubes($playerId, $inkwellId);
+            return $this->canTakeTechnique($playerId, $inkwellId)
+                && $this->canTakeCubes($playerId, $inkwellId);
         });
 
         return $inkwellsIds;

@@ -82,10 +82,10 @@ class TakeExtraCircle extends GameState
         int $activePlayerId,
         #[IntArrayParam] array $cardsIds,
         #[IntParam(min: 1, max: 16)] int $inkwellId,
-        array $args
     ): string {
         $PlayerTurn = new PlayerTurn($this->game);
-        $nextState = $PlayerTurn->actTakeCubes($activePlayerId, $cardsIds, $inkwellId, $args);
+        $nextState = $PlayerTurn->actTakeCubes($activePlayerId, $cardsIds, $inkwellId);
+
         if ($nextState === PlaceCubes::class) {
             return PlaceExtraCubes::class;
         }
