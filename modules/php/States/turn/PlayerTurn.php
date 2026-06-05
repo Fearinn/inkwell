@@ -193,7 +193,7 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 32)] int $cardId
     ): string {
-        $this->Workspaces->scoreDiscardedTechnique($activePlayerId, $cardId);
+        $this->Workspaces->discardTechnique($activePlayerId, $cardId);
         $this->globals->set(gPerformedAction, true);
         return PlayerTurn::class;
     }

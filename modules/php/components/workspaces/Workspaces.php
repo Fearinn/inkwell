@@ -178,23 +178,26 @@ class Workspaces
         return $Techniques->countCardsInHand($playerId) > 0;
     }
 
-    public function scoreDiscardedTechnique(int $playerId, int $techniqueCardId): int
+    public function discardTechnique(int $playerId, int $cardId): int
     {
         if (!$this->mayDiscardTechnique($playerId)) {
             throw new VisibleSystemException(cErrorMessage . "(code 5)");
         }
 
         $Techniques = new Techniques($this->game);
-        $Techniques->validateHand($playerId, $techniqueCardId);
+        $Techniques->validateHand($playerId, $cardId);
+        $techniqueCard = $Techniques->moveCard($cardId, "box", $playerId);
 
-        $card = $Techniques->moveCard($techniqueCardId, "box", $playerId);
+        $cubeCards = $this->Cubes->getByStorage($playerId, $cardId);
+        $cubeCards = $this->Cubes->discard($cubeCards);
 
         $this->bga->notify->all(
             "discardTechnique",
             clienttranslate('${player_name} discards a Technique'),
             [
                 "playerId" => $playerId,
-                "card" => $card
+                "techniqueCard" => $techniqueCard,
+                "cubeCards" => $cubeCards,
             ]
         );
 

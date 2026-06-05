@@ -996,9 +996,17 @@ class Client_DiscardTechnique extends Undo {
         }, { text: _("cancel"), type: "alert" });
     }
     async notif_discardTechnique(notif) {
-        const { card } = notif;
-        await this.game._techniques.manager.removeCard(card, {
-            slideTo: document.getElementById("player_boards"),
+        const { techniqueCard, cubeCards } = notif;
+        const { _cubes, _techniques } = this.game;
+        const slideTo = document.getElementById("player_boards");
+        const promises = [];
+        cubeCards.forEach((card) => {
+            promises.push(_cubes.manager.removeCard(card), { slideTo });
+        });
+        await Promise.all(promises);
+        await this.bga.gameui.wait(500);
+        await _techniques.manager.removeCard(techniqueCard, {
+            slideTo,
         });
     }
 }

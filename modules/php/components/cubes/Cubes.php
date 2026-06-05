@@ -495,17 +495,15 @@ class Cubes extends Cards
 
     public function clearPage(int $playerId): void
     {
-        $cards = $this->getCardsInLocation("page", $playerId, true);
-
-        foreach ($cards as $cardId => $card) {
-            $location = $card["type_arg"] === 6 ? "goldSupply" : "deck";
-            $this->moveCard($cardId, $location);
-        }
+        $cards = $this->getCardsInLocation("page", $playerId);
+        $this->discard($cards);
 
         $this->bga->notify->all(
             "clearPage",
             "",
-            ["playerId" => $playerId],
+            [
+                "playerId" => $playerId
+            ],
         );
 
         $this->deck->shuffle("deck");
@@ -594,6 +592,21 @@ class Cubes extends Cards
         $this->castCards($cards);
 
         return $cards;
+    }
+
+    public function discard(array $cards): array
+    {
+        $discardedCards = [];
+        
+        foreach ($cards as $card) {
+            $cardId = (int) $card["id"];
+            $location = $card["type_arg"] === 6 ? "goldSupply" : "deck";
+
+            $this->moveCard($cardId, $location);
+            $discardedCards[] = $this->getCard($card);
+        }
+
+        return $discardedCards;
     }
 
     public function getPublicCards(

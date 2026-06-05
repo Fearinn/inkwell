@@ -1,3 +1,4 @@
+import { CubeCard } from "../../components/cubes/Cubes";
 import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "./Undo";
@@ -50,12 +51,24 @@ export class Client_DiscardTechnique extends Undo<Args> {
   }
 
   public async notif_discardTechnique(notif: {
-    card: TechniqueCard;
+    techniqueCard: TechniqueCard;
+    cubeCards: CubeCard[];
   }): Promise<void> {
-    const { card } = notif;
+    const { techniqueCard, cubeCards } = notif;
+    const { _cubes, _techniques } = this.game;
 
-    await this.game._techniques.manager.removeCard(card, {
-      slideTo: document.getElementById("player_boards"),
+    const slideTo = document.getElementById("player_boards");
+    const promises = [];
+
+    cubeCards.forEach((card) => {
+      promises.push(_cubes.manager.removeCard(card), { slideTo });
+    });
+
+    await Promise.all(promises);
+    await this.bga.gameui.wait(500);
+
+    await _techniques.manager.removeCard(techniqueCard, {
+      slideTo,
     });
   }
 }
