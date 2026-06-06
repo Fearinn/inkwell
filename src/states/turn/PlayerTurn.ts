@@ -108,7 +108,7 @@ export class PlayerTurn extends State<Args> {
             },
           );
 
-          if (canIgnoreTechnique) {
+          if (canIgnoreTechnique && inkwellId > 11) {
             this.game.addButton(
               () => {
                 this.game.performAction("actTakeCubes", {
@@ -121,10 +121,7 @@ export class PlayerTurn extends State<Args> {
             );
           }
 
-          const preservedStocks = canIgnoreTechnique
-            ? [cubeBoard, techniqueBoard]
-            : [cubeBoard];
-          this.game.unselectAllOtherStocks(preservedStocks);
+          this.game.unselectAllOtherStocks([cubeBoard]);
         };
 
         techniqueBoard.onSelectionChange = (
@@ -137,24 +134,12 @@ export class PlayerTurn extends State<Args> {
             return;
           }
 
-          if (!canIgnoreTechnique) {
-            this.game.unselectAllOtherStocks([techniqueBoard]);
-          }
-
-          if (
-            canIgnoreTechnique &&
-            cubeCards.some((card) => {
-              return card.location_arg !== inkwellId;
-            })
-          ) {
-            cubeBoard.unselectAll(true);
-            cubeCards = [];
-          }
+          this.game.unselectAllOtherStocks([techniqueBoard]);
 
           this.game.addButton(
             () => {
               this.game.performAction("actTakeCubes", {
-                cardsIds: [],
+                cardsIds: cubeCards.map(({ id }) => id),
                 inkwellId,
                 withTechnique: true,
               });
@@ -167,6 +152,8 @@ export class PlayerTurn extends State<Args> {
       } else {
         cubeBoard.setSlotSelectionMode("single", selectableInkwells);
         cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
+          inkwellId = Number(inkwellId);
+
           this.bga.statusBar.removeActionButtons();
 
           if (selection.length === 0) {
@@ -182,13 +169,14 @@ export class PlayerTurn extends State<Args> {
               });
             },
             {
-              text: canIgnoreTechnique
-                ? _("take cube(s) and Technique")
-                : _("take inkwell"),
+              text:
+                canIgnoreTechnique && inkwellId > 11
+                  ? _("take cube(s) and Technique")
+                  : _("take inkwell"),
             },
           );
 
-          if (canIgnoreTechnique) {
+          if (canIgnoreTechnique && inkwellId > 11) {
             this.game.addButton(
               () => {
                 this.game.performAction("actTakeInkwell", {
