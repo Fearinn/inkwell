@@ -119,16 +119,23 @@ class PlayerTurn extends GameState
     public function actTakeInkwell(
         int $activePlayerId,
         #[IntParam(min: 1, max: 16)] int $inkwellId,
+        bool $withTechnique,
         array $args
     ): string {
         $mustTurn = $args["mustTurn"];
         $selectableInkwells = $args["selectableInkwells"];
+        $canIgnoreTechnique = $args["canIgnoreTechnique"];
 
         if ($mustTurn || !in_array($inkwellId, $selectableInkwells)) {
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
-        $techniqueState = $this->Inkwells->take($activePlayerId, $inkwellId);
+        if (!$canIgnoreTechnique) {
+            $withTechnique = true;
+        }
+
+        $techniqueState = $this->Inkwells->take($activePlayerId, $inkwellId, $withTechnique);
+
         if ($techniqueState) {
             return $techniqueState;
         }
@@ -142,17 +149,27 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         #[IntArrayParam] ?array $cardsIds,
         #[IntParam(min: 1, max: 16)] int $inkwellId,
+        ?bool $withTechnique,
+        array $args
     ): string {
-        if (!$this->Techniques->canIgnoreCubes($activePlayerId)) {
+        $canIgnoreCubes = $args["canIgnoreCubes"];
+        $canIgnoreTechnique = $args["canIgnoreTechnique"];
+        $nextState = PlaceCubes::class;
+
+        if (!$canIgnoreCubes) {
             throw new VisibleSystemException(cErrorMessage . "(code 10)");
         }
 
-        $nextState = PlaceCubes::class;
-
         if ($this->INKWELLS[$inkwellId]["shape"] === "diamond") {
-            $nextState = $this->Techniques->take($activePlayerId, $inkwellId);
+            if (!$canIgnoreTechnique || $withTechnique) {
+                $nextState = $this->Techniques->take($activePlayerId, $inkwellId);
+            }
+
+            if (!$withTechnique && !$cardsIds) {
+                throw new VisibleSystemException(cErrorMessage . "(code 11)");
+            }
         } else if (!$cardsIds) {
-            throw new VisibleSystemException(cErrorMessage . "(code 11)");
+            throw new VisibleSystemException(cErrorMessage . "(code 12)");
         }
 
         if (!$cardsIds) {
@@ -166,7 +183,7 @@ class PlayerTurn extends GameState
                 return (int) $card["location_arg"] !== $inkwellId;
             }
         )) {
-            throw new VisibleSystemException(cErrorMessage . "(code 12)");
+            throw new VisibleSystemException(cErrorMessage . "(code 13)");
         }
 
         if (!$this->Cubes->canTakeCards($activePlayerId, $cardsIds)) {
@@ -242,6 +259,6 @@ class PlayerTurn extends GameState
 
         $selectableInkwells = $args["selectableInkwells"];
         $inkwellId = $this->getRandomZombieChoice($selectableInkwells);
-        return $this->actTakeInkwell($playerId, $inkwellId, $args);
+        return $this->actTakeInkwell($playerId, $inkwellId, true, $args,);
     }
 }

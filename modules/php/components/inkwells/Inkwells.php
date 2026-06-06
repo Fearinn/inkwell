@@ -113,7 +113,7 @@ class Inkwells
         );
     }
 
-    public function take(int $playerId, int $inkwellId): ?string
+    public function take(int $playerId, int $inkwellId, bool $withTechnique = true): ?string
     {
         $cards = $this->Cubes->moveAllCardsInLocation("board", "hand", $inkwellId, $playerId);
         $INKWELL = $this->INKWELLS[$inkwellId];
@@ -151,7 +151,7 @@ class Inkwells
         $Workspaces->scoreRefill($playerId);
         $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
 
-        if ($inkwellShape === "diamond") {
+        if ($inkwellShape === "diamond" && $withTechnique) {
             return $this->Techniques->take($playerId, $inkwellId);
         }
 
