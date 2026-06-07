@@ -3,12 +3,11 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\techniques\ExchangeCubes;
 use Bga\Games\Inkwell\States\techniques\RearrangeCubes;
-use Bga\Games\Inkwell\States\turn\TakeCubes;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCircle;
 use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
@@ -70,7 +69,7 @@ class Technique
         }
 
         if (
-            in_array($this->id, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13]) &&
+            in_array($this->id, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 17]) &&
             in_array($this->cardId, $this->bga->globals->get(tLastUsedTechniques))
         ) {
             return false;
@@ -101,7 +100,7 @@ class Technique
             14 => $this->canIgnoreCubes($playerId, $type),
             15 => $this->canIgnoreTechnique($playerId, $type),
             16 => $this->canRearrangeCubes($playerId),
-            17 => $this->canDiscardCubes($playerId),
+            17 => $this->canExchangeCubes($playerId),
             18 => $this->canStoreCube($playerId),
             20 => $this->canTakeAbbotBonus($playerId),
             default => false,
@@ -189,9 +188,12 @@ class Technique
         return $this->Cubes->countCardsInLocation("page", $playerId) > 0;
     }
 
-    private function canDiscardCubes(int $playerId): bool
+    private function canExchangeCubes(int $playerId): bool
     {
-        return $this->Cubes->countCardsInHand($playerId) >= 2;
+        $ExchangeCubes = new ExchangeCubes($this->game);
+        $exchangeableCubes = $ExchangeCubes->getExchangeableCubes($playerId);
+
+        return $this->Cubes->countCardsInHand($playerId) >= 2 && !!$exchangeableCubes;
     }
 
     private function canStoreCube(int $playerId): bool
@@ -230,6 +232,7 @@ class Technique
             12 => $this->takeExtraGold($playerId),
             13 => $this->takeExtraCommon($playerId),
             16 => $this->rearrangeCubes($playerId),
+            17 => $this->exchangeCubes($playerId),
             default => null,
         };
 
@@ -296,6 +299,11 @@ class Technique
     private function takeExtraCommon(int $playerId): string
     {
         return TakeExtraCommon::class;
+    }
+
+    private function exchangeCubes(int $playerId): string
+    {
+        return ExchangeCubes::class;
     }
 
     private function rearrangeCubes(int $playerId): string

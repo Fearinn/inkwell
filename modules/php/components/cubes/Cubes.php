@@ -237,8 +237,11 @@ class Cubes extends Cards
         return true;
     }
 
-    public function getValidSpacesByColor(int $playerId, int $colorId): array
-    {
+    public function getValidSpacesByColor(
+        int $playerId,
+        int $colorId,
+        array $excludedCards = []
+    ): array {
         $candidateSpaces = [];
 
         foreach (range(1, 24) as $spaceId) {
@@ -251,14 +254,13 @@ class Cubes extends Cards
             return [];
         }
 
-        $baseColorDemands = $this->getHandColorDemands($playerId);
+        $baseColorDemands = $this->getHandColorDemands($playerId, $excludedCards);
 
         if (!array_key_exists($colorId, $baseColorDemands)) {
             $baseColorDemands[$colorId] = 0;
         }
 
         $baseColorDemands[$colorId]++;
-
         $validSpaces = [];
 
         foreach ($candidateSpaces as $forcedSpaceId) {
@@ -282,7 +284,7 @@ class Cubes extends Cards
     private function canAssignColorsToSpaces(
         int $playerId,
         array $colorDemands,
-        array $usedSpaces = []
+        array $usedSpaces = [],
     ): bool {
         if (empty($colorDemands)) {
             return true;
@@ -314,8 +316,8 @@ class Cubes extends Cards
             return count($a) <=> count($b);
         });
 
-        $colorIds = array_keys($options);
-        $colorId = (int) $colorIds[0];
+        $colorsIds = array_keys($options);
+        $colorId = (int) $colorsIds[0];
         $spaces = $options[$colorId];
 
         foreach ($spaces as $spaceId) {
@@ -341,9 +343,23 @@ class Cubes extends Cards
         return false;
     }
 
-    public function canTakeColor(int $playerId, int $colorId): bool
+    public function canTakeColor(int $playerId, int $colorId, array $excludedCards = []): bool
     {
-        return !!$this->getValidSpacesByColor($playerId, $colorId);
+        return !!$this->getValidSpacesByColor($playerId, $colorId, $excludedCards);
+    }
+
+    public function getSelectableColors(int $playerId, array $excludedCards = []): array
+    {
+        $colorsIds = array_keys($this->COLORS);
+
+        $selectableColors = array_filter(
+            $colorsIds,
+            function ($colorId) use ($excludedCards, $playerId) {
+                return $this->canTakeColor($playerId, $colorId, $excludedCards);
+            }
+        );
+
+        return $selectableColors;
     }
 
     public function getSelectableCards(int $playerId, bool $includeGold = false): array
@@ -397,12 +413,16 @@ class Cubes extends Cards
         return $this->canAssignColorsToSpaces($playerId, $colorDemands);
     }
 
-    private function getHandColorDemands(int $playerId): array
+    private function getHandColorDemands(int $playerId, array $excludedCards = []): array
     {
-        $handCards = $this->getHand($playerId, true);
+        $cards = $this->getHand($playerId, true);
         $colorDemands = [];
 
-        foreach ($handCards as $card) {
+        foreach ($cards as $cardId => $card) {
+            if (in_array($cardId, $excludedCards)) {
+                continue;
+            }
+
             $colorId = (int) $card["type_arg"];
 
             if (!array_key_exists($colorId, $colorDemands)) {
@@ -518,13 +538,15 @@ class Cubes extends Cards
         return $cards;
     }
 
-    public function takeByColorId(int $playerId, int $colorId, int $nbr = 1): void
+    public function takeByColorId(int $playerId, int $colorId): array
     {
-        $sql = "UPDATE `{$this->dbTable}` SET `card_location`='hand', `card_location_arg`={$playerId} 
-        WHERE `card_location` IN ('deck', 'goldSupply') AND `card_type_arg`={$colorId} LIMIT {$nbr}";
+        $cardId = $this->game->getUniqueValueFromDB("SELECT `card_id` FROM {$this->dbTable}
+        WHERE `card_location` IN ('deck', 'goldSupply') AND `card_type_arg`={$colorId} LIMIT 1");
 
-        $this->game->DbQuery($sql);
-        $cards = $this->getHand($playerId);
+        $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `card_location`='hand', `card_location_arg`={$playerId} 
+        WHERE `card_id`={$cardId}");
+
+        $card = $this->getCard($cardId);
 
         $this->bga->notify->all(
             "takeCubes",
@@ -532,7 +554,7 @@ class Cubes extends Cards
             [
                 "i18n" => ["shapeLabel"],
                 "playerId" => $playerId,
-                "cards" => $cards,
+                "cards" => [$card],
                 "fromSupply" => true,
             ]
         );
@@ -546,6 +568,8 @@ class Cubes extends Cards
             tLastTakenColors,
             array_unique($tLastTakenColors)
         );
+
+        return $card;
     }
 
     public function store(int $playerId, int $cardId, int $techniqueCardId): void
@@ -597,7 +621,7 @@ class Cubes extends Cards
     public function discard(array $cards): array
     {
         $discardedCards = [];
-        
+
         foreach ($cards as $card) {
             $cardId = (int) $card["id"];
             $location = $card["type_arg"] === 6 ? "goldSupply" : "deck";

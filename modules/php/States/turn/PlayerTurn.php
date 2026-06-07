@@ -187,7 +187,7 @@ class PlayerTurn extends GameState
         }
 
         if (!$this->Cubes->canTakeCards($activePlayerId, $cardsIds)) {
-            throw new UserException("You cannot take these cubes together");
+            throw new UserException(clienttranslate("You cannot take these cubes together"));
         };
 
         foreach ($cardsIds as $cardId) {

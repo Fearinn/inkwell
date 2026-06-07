@@ -56,7 +56,7 @@ class TakeExtraCommon extends GameState
         }
 
         if (!$this->Cubes->canTakeCards($activePlayerId, $cardsIds)) {
-            throw new UserException("You cannot take these cubes together");
+            throw new UserException(clienttranslate("You cannot take these cubes together"));
         };
 
         foreach ($cardsIds as $cardId) {
@@ -82,12 +82,12 @@ class TakeExtraCommon extends GameState
         return PlaceCubes::class;
     }
 
-    public function zombie(int $playerId, array $args): string
+    public function zombie(int $playerId): string
     {
         $cards = $this->Cubes->getSelectableCards($playerId, false);
         $cardsIds = array_column($cards, "id");
         shuffle($cardsIds);
 
-        return $this->actTakeCubes($playerId, array_splice($cardsIds, 0, 2));
+        return $this->actTakeCubes($playerId, array_slice($cardsIds, 0, 2));
     }
 }
