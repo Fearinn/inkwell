@@ -12,6 +12,7 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class RearrangeCubes extends GameState
@@ -101,9 +102,8 @@ class RearrangeCubes extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $this->game->checkPossibleAction("actUndoTurn");
-        $this->game->undoRestorePoint();
-        return PlayerTurn::class;
+        $PlaceCubes = new PlaceCubes($this->game);
+        return $PlaceCubes->actUndoTurn();
     }
 
     public function zombie(int $playerId): string

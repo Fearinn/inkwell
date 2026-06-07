@@ -70,9 +70,8 @@ class TakeExtraGold extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $this->game->checkPossibleAction("actUndoTurn");
-        $this->game->undoRestorePoint();
-        return PlayerTurn::class;
+        $PlaceCubes = new PlaceCubes($this->game);
+        return $PlaceCubes->actUndoTurn();
     }
 
     #[PossibleAction]

@@ -14,6 +14,7 @@ use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class PlaceExtraCubes extends GameState
@@ -101,19 +102,13 @@ class PlaceExtraCubes extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $this->game->checkPossibleAction("actUndoTurn");
-        $this->game->undoRestorePoint();
-        return PlayerTurn::class;
+        $PlaceCubes = new PlaceCubes($this->game);
+        return $PlaceCubes->actUndoTurn();
     }
 
     public function zombie(int $playerId): string
     {
-        $hand = $this->Cubes->getHand($playerId, true);
-        $cardsIds = array_keys($hand);
-        $cardId = $this->getRandomZombieChoice($cardsIds);
-
-        $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
-        $spaceId = $this->getRandomZombieChoice($spacesIds);
-        return $this->actPlaceCube($playerId, $cardId, $spaceId);
+        $PlaceCubes = new PlaceCubes($this->game);
+        return $PlaceCubes->zombie($playerId);
     }
 }

@@ -193,7 +193,8 @@ class Technique
         $ExchangeCubes = new ExchangeCubes($this->game);
         $exchangeableCubes = $ExchangeCubes->getExchangeableCubes($playerId);
 
-        return $this->Cubes->countCardsInHand($playerId) >= 2 && !!$exchangeableCubes;
+        return !!$exchangeableCubes && $this->Cubes->countCardsInHand($playerId) >= 2
+            && $this->cardId !== $this->bga->globals->get(tBlockedTechnique);
     }
 
     private function canStoreCube(int $playerId): bool
@@ -208,9 +209,7 @@ class Technique
 
     private function canTakeAbbotBonus(int $playerId): bool
     {
-        return array_any(range(1, 5), function ($colorId) use ($playerId) {
-            return $this->Cubes->canTakeColor($playerId, $colorId);
-        });
+        return !!$this->Cubes->getSelectableColors($playerId);
     }
 
     public function use(int $playerId): ?string
