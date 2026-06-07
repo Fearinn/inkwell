@@ -31,6 +31,7 @@ import { TakeExtraCircle } from "./states/techniques/TakeExtraCircle";
 import { TakeExtraCommon } from "./states/techniques/TakeExtraCommon";
 import { TakeExtraGold } from "./states/techniques/TakeExtraGold";
 import { Card } from "./components/Cards";
+import { ExchangeCubes } from "./states/techniques/ExchangeCubes";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -185,6 +186,7 @@ export class Game {
       Client_DiscardTechnique: new Client_DiscardTechnique(this),
       ChoosePage: new ChoosePage(this),
       RearrangeCubes: new RearrangeCubes(this),
+      ExchangeCubes: new ExchangeCubes(this),
     };
 
     for (const stateName in states) {
@@ -284,7 +286,7 @@ export class Game {
     callback: () => void,
     params: {
       text: string;
-      args?: Record<string, string>;
+      args?: Record<string, string | number>;
       type?: "general" | "alert" | "undo";
       color?: "primary" | "secondary" | "alert";
       id?: string;
@@ -292,6 +294,7 @@ export class Game {
       destination?: HTMLElement;
       disabled?: boolean;
       tooltip?: string;
+      title?: string;
       confirm?: () => string | null;
     } = { text: _("confirm") },
   ): HTMLButtonElement {
@@ -367,6 +370,12 @@ export class Game {
     Object.keys(args).forEach((key) => {
       if (key.includes("Label")) {
         args[key] = `<span style="font-weight: bold;">${_(args[key])}</span>`;
+      }
+
+      if (key === "cubeIcon" && args["colorId"]) {
+        const backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${args.colorId}.png`)})`;
+        args[key] =
+          `<i class="ink_cubeIcon ink_cube" style="background-image: ${backgroundImage};"></i>`;
       }
     });
 

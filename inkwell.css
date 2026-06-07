@@ -1642,6 +1642,13 @@
   opacity: 0.9;
 }
 
+.ink_cubeIcon {
+  display: inline-block;
+  background-size: cover;
+  height: var(--cubeSize);
+  width: var(--cubeSize);
+}
+
 .ink_scoreTrack .ink_cube,
 .ink_extraScore .ink_cube {
   zoom: 0.7;

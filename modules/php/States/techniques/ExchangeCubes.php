@@ -11,7 +11,6 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\UserException;
-use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
@@ -27,8 +26,8 @@ class ExchangeCubes extends GameState
             $game,
             id: 13,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} may discard 2 cubes and take a common cube from the bag'),
-            descriptionMyTurn: clienttranslate('${you} may discard 2 cubes and take a common cube from the bag'),
+            description: clienttranslate('${actplayer} may exchange 2 taken cubes for one from the bag'),
+            descriptionMyTurn: clienttranslate('${you} may exchange 2 taken cubes for one from the bag'),
         );
 
         $this->Cubes = new Cubes($this->game);
@@ -57,12 +56,11 @@ class ExchangeCubes extends GameState
         $exchangeableCubes = $args["exchangeableCubes"];
         [$cardId1, $cardId2] = $cardsIds;
 
-        if (!isset($exchangeableCubes["{$cardId1}{$cardId2}"])) {
+        if (!isset($exchangeableCubes["{$cardId1}-{$cardId2}"])) {
             throw new UserException(clienttranslate("You cannot discard these cubes together"));
         }
 
-        $discardedCards = $this->Cubes->getCards($cardsIds);
-        $discardedCards = $this->Cubes->discard($discardedCards);
+        $this->Cubes->discard($cardsIds);
         $this->Cubes->takeByColorId($activePlayerId, $colorId);
 
         return PlaceCubes::class;
@@ -81,7 +79,7 @@ class ExchangeCubes extends GameState
         return "";
     }
 
-    public function getExchangeableCubes(int $playerId,): array
+    public function getExchangeableCubes(int $playerId): array
     {
         $exchangeableCubes = [];
 
@@ -89,17 +87,21 @@ class ExchangeCubes extends GameState
         $cardsIds = array_keys($cards);
         $count = count($cardsIds);
 
-        for ($i = 0; $i <= $count; $i++) {
-            for ($j = $i + 1; $j < $count; $j++) {
+        for ($i = 0; $i < $count; $i++) {
+            for ($j = 0; $j < $count; $j++) {
+                if ($i === $j) {
+                    continue;
+                }
+
                 $cardId1 = $cardsIds[$i];
                 $cardId2 = $cardsIds[$j];
-                $selectableColors =  $this->Cubes->getSelectableColors($playerId, [$cardId1, $cardId2]);
+                $selectableColors = $this->Cubes->getSelectableColors($playerId, [$cardId1, $cardId2]);
 
                 if (!$selectableColors) {
                     continue;
                 }
 
-                $exchangeableCubes["{$cardId1}{$cardId2}"] = $selectableColors;
+                $exchangeableCubes["{$cardId1}-{$cardId2}"] = $selectableColors;
             }
         }
 

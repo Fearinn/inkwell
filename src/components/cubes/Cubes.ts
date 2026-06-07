@@ -136,7 +136,6 @@ export class Cubes extends Cards {
         manager,
         document.getElementById(`ink_cubeHand-${playerId}`),
         {
-          gap: "4px",
           autoPlace: ({ location, location_arg }) => {
             return location === "hand" && location_arg === playerId;
           },

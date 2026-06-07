@@ -350,7 +350,7 @@ class Cubes extends Cards
 
     public function getSelectableColors(int $playerId, array $excludedCards = []): array
     {
-        $colorsIds = array_keys($this->COLORS);
+        $colorsIds = range(1, 5);
 
         $selectableColors = array_filter(
             $colorsIds,
@@ -515,23 +515,14 @@ class Cubes extends Cards
 
     public function clearPage(int $playerId): void
     {
-        $cards = $this->getCardsInLocation("page", $playerId);
-        $this->discard($cards);
-
-        $this->bga->notify->all(
-            "clearPage",
-            "",
-            [
-                "playerId" => $playerId
-            ],
-        );
-
-        $this->deck->shuffle("deck");
+        $cards = $this->getCardsInLocation("page", $playerId, true);
+        $cardsIds = array_keys($cards);
+        $this->discard($cardsIds);
     }
 
     public function getByColor(int $colorId, int $location, int $locationArg): array
     {
-        $cards = $this->game->getObjectListFromDB("SELECT {$this->cardFields} FROM {$this->dbTable} WHERE 
+        $cards = $this->game->getObjectListFromDB("SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE 
         `card_location`='{$location}', `card_location_arg`={$locationArg}, `card_type_arg`={$colorId}");
 
         $this->castCards($cards);
@@ -540,7 +531,7 @@ class Cubes extends Cards
 
     public function takeByColorId(int $playerId, int $colorId): array
     {
-        $cardId = $this->game->getUniqueValueFromDB("SELECT `card_id` FROM {$this->dbTable}
+        $cardId = $this->game->getUniqueValueFromDB("SELECT `card_id` FROM `{$this->dbTable}` 
         WHERE `card_location` IN ('deck', 'goldSupply') AND `card_type_arg`={$colorId} LIMIT 1");
 
         $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `card_location`='hand', `card_location_arg`={$playerId} 
@@ -618,19 +609,22 @@ class Cubes extends Cards
         return $cards;
     }
 
-    public function discard(array $cards): array
+    public function discard(array $cardsIds): array
     {
-        $discardedCards = [];
+        $cards = [];
 
-        foreach ($cards as $card) {
-            $cardId = (int) $card["id"];
+        foreach ($cardsIds as $cardId) {
+            $card = $this->getCard($cardId);
             $location = $card["type_arg"] === 6 ? "goldSupply" : "deck";
-
-            $this->moveCard($cardId, $location);
-            $discardedCards[] = $this->getCard($card);
+            $cards[] = $this->moveCard($cardId, $location);
         }
 
-        return $discardedCards;
+        $this->bga->notify->all("discardCubes", "", [
+            "cards" => $cards,
+        ]);
+
+        $this->deck->shuffle("deck");
+        return $cards;
     }
 
     public function getPublicCards(

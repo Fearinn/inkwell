@@ -75,22 +75,6 @@ export class State<T = any> {
     await this.game._techniques.manager.placeCards(cards);
   }
 
-  public async notif_clearPage(notif: { playerId: number }): Promise<void> {
-    const { playerId } = notif;
-    const { manager, stocks } = this.game._cubes;
-
-    const page = stocks.pages[playerId];
-    const cards = page.getCards();
-
-    cards.forEach((card) => {
-      manager.removeCard(card, {
-        slideTo: document.getElementById("player_boards"),
-      });
-    });
-
-    await this.bga.gameui.wait(500);
-  }
-
   public async notif_scorePage(notif: {
     playerId: number;
     points: number;
@@ -145,5 +129,21 @@ export class State<T = any> {
 
     manager.updateCardInformations(card);
     await this.bga.gameui.wait(500);
+  }
+
+  public async notif_discardCubes(notif: { cards: CubeCard[] }): Promise<void> {
+    const { cards } = notif;
+
+    const promises = [];
+
+    cards.forEach((card) => {
+      promises.push(
+        this.game._cubes.manager.removeCard(card, {
+          slideTo: document.getElementById("player_boards"),
+        }),
+      );
+    });
+
+    await Promise.all(promises);
   }
 }

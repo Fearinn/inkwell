@@ -262,7 +262,6 @@ class Cubes extends Cards {
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_cubeHand-${playerId}`), {
-                gap: "4px",
                 autoPlace: ({ location, location_arg }) => {
                     return location === "hand" && location_arg === playerId;
                 },
@@ -632,18 +631,6 @@ class State {
         const { cards } = notif;
         await this.game._techniques.manager.placeCards(cards);
     }
-    async notif_clearPage(notif) {
-        const { playerId } = notif;
-        const { manager, stocks } = this.game._cubes;
-        const page = stocks.pages[playerId];
-        const cards = page.getCards();
-        cards.forEach((card) => {
-            manager.removeCard(card, {
-                slideTo: document.getElementById("player_boards"),
-            });
-        });
-        await this.bga.gameui.wait(500);
-    }
     async notif_scorePage(notif) {
         const { playerId, points } = notif;
         await this.game.displayScoring(`ink_pageHand-${playerId}`, playerId, points);
@@ -670,6 +657,16 @@ class State {
         const { manager } = this.game._techniques;
         manager.updateCardInformations(card);
         await this.bga.gameui.wait(500);
+    }
+    async notif_discardCubes(notif) {
+        const { cards } = notif;
+        const promises = [];
+        cards.forEach((card) => {
+            promises.push(this.game._cubes.manager.removeCard(card, {
+                slideTo: document.getElementById("player_boards"),
+            }));
+        });
+        await Promise.all(promises);
     }
 }
 
@@ -1584,6 +1581,63 @@ class TakeExtraGold extends Undo {
     }
 }
 
+class ExchangeCubes extends Undo {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const { exchangeableCubes } = args;
+        const { gamedatas, _cubes } = this.game;
+        const hand = _cubes.stocks.hands[playerId];
+        hand.setSelectionMode("multiple");
+        hand.onSelectionChange = (selection) => {
+            if (selection.length > 2) {
+                this.bga.dialogs.showMessage(_("You must select exactly 2 cubes"), "error");
+                return;
+            }
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length < 2) {
+                this.restoreButtons(args);
+                return;
+            }
+            const cardsIds = selection.map(({ id }) => {
+                return id;
+            });
+            const [cardId1, cardId2] = cardsIds;
+            const selectableColors = exchangeableCubes[`${cardId1}-${cardId2}`];
+            if (!selectableColors) {
+                this.bga.dialogs.showMessage(_("You cannot discard these two cubes"), "error");
+                hand.unselectAll(true);
+                return;
+            }
+            selectableColors.forEach((colorId) => {
+                const { label: colorLabel } = gamedatas.COLORS[colorId];
+                const title = this.bga.gameui.format_string("${colorLabel}", {
+                    colorLabel: _(colorLabel),
+                });
+                this.game.addButton(() => {
+                    this.game.performAction("actExchangeCubes", { cardsIds, colorId });
+                }, {
+                    text: "${cubeIcon}",
+                    args: { cubeIcon: "", colorId },
+                    title,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -1698,6 +1752,7 @@ class Game {
             Client_DiscardTechnique: new Client_DiscardTechnique(this),
             ChoosePage: new ChoosePage(this),
             RearrangeCubes: new RearrangeCubes(this),
+            ExchangeCubes: new ExchangeCubes(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];
@@ -1799,6 +1854,11 @@ class Game {
         Object.keys(args).forEach((key) => {
             if (key.includes("Label")) {
                 args[key] = `<span style="font-weight: bold;">${_(args[key])}</span>`;
+            }
+            if (key === "cubeIcon" && args["colorId"]) {
+                const backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${args.colorId}.png`)})`;
+                args[key] =
+                    `<i class="ink_cubeIcon ink_cube" style="background-image: ${backgroundImage};"></i>`;
             }
         });
         return { log, args };
