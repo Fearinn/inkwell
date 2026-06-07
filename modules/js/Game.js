@@ -398,9 +398,12 @@ class Techniques extends Cards {
                 element.insertAdjacentHTML("beforeend", `<div id="ink_cubeStorage-${card.id}" class="ink_cubeStorage"></div>`);
                 this.createCubeStorage(card);
             },
-            setupFrontDiv: ({ type_arg: techniqueId }, element) => {
-                const { description } = this.TECHNIQUES[techniqueId];
+            setupFrontDiv: ({ type_arg: techniqueId, uses }, element) => {
+                const { description, useLimit } = this.TECHNIQUES[techniqueId];
                 this.bga.gameui.addTooltip(element.id, _(description), "");
+                if (uses === 1 && useLimit > 1) {
+                    element.classList.add("ink_technique-used");
+                }
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
             },
             setupBackDiv: (card, element) => {
@@ -427,7 +430,7 @@ class Techniques extends Cards {
                 },
                 selectableCardStyle: {
                     outlineSize: 0,
-                }
+                },
             }),
             hands: {},
             storages: {},
@@ -652,7 +655,7 @@ class State {
             this.game.updateScore(playerId, value);
         }
     }
-    async notif_flipTechnique(notif) {
+    async notif_registerUse(notif) {
         const { card } = notif;
         const { manager } = this.game._techniques;
         manager.updateCardInformations(card);

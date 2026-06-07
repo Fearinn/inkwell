@@ -247,16 +247,18 @@ class Technique
         $this->bga->globals->set(tLastUsedTechniques, $lastUsedTechniques);
 
         $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `uses`=`uses`+1 WHERE `card_id`={$this->cardId}");
-        $used = $this->game->getUniqueValueFromDB("SELECT `uses` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
+        $uses = $this->game->getUniqueValueFromDB("SELECT `uses` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
 
-        if ($this->useLimit === 0 || $used < $this->useLimit) {
+        if ($this->useLimit === 0) {
             return;
         }
 
-        $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `flipped`=1 WHERE `card_id`={$this->cardId}");
+        if ($uses === $this->useLimit) {
+            $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `flipped`=1 WHERE `card_id`={$this->cardId}");
+        }
 
         $this->bga->notify->all(
-            "flipTechnique",
+            "registerUse",
             "",
             [
                 "playerId" => $playerId,

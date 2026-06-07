@@ -45,9 +45,13 @@ export class Techniques extends Cards {
         );
         this.createCubeStorage(card);
       },
-      setupFrontDiv: ({ type_arg: techniqueId }, element) => {
-        const { description } = this.TECHNIQUES[techniqueId];
+      setupFrontDiv: ({ type_arg: techniqueId, uses }, element) => {
+        const { description, useLimit } = this.TECHNIQUES[techniqueId];
         this.bga.gameui.addTooltip(element.id, _(description), "");
+
+        if (uses === 1 && useLimit > 1) {
+          element.classList.add("ink_technique-used");
+        }
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`techniques/technique_${techniqueId}.jpg`)})`;
       },
@@ -79,7 +83,7 @@ export class Techniques extends Cards {
           },
           selectableCardStyle: {
             outlineSize: 0,
-          }
+          },
         },
       ),
       hands: {},

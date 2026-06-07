@@ -8,6 +8,18 @@
   &-highlight {
     outline: 3px solid darkgoldenrod;
   }
+
+  &-used {
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-style: solid;
+      border-width: 15px 15px 0 0;
+      border-color: firebrick transparent transparent transparent;
+    }
+  }
 }
 
 .ink_techniqueInkwells {

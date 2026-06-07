@@ -121,7 +121,7 @@ export class State<T = any> {
     }
   }
 
-  public async notif_flipTechnique(notif: {
+  public async notif_registerUse(notif: {
     card: TechniqueCard;
   }): Promise<void> {
     const { card } = notif;
