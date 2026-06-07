@@ -121,6 +121,23 @@ class Techniques extends Cards
         });
     }
 
+    public function abbotBonus(): ?string
+    {
+        $players = $this->game->loadPlayersBasicInfos();
+
+
+        foreach ($players as $playerId => $player) {
+            $usableCards = $this->getUsableCards($playerId, "passive");
+
+            $hasBonus = array_any($usableCards, function ($card) {
+                $Technique = new Technique($this->game, $card["id"]);
+                return $Technique->id === 20;
+            });
+        }
+
+        return null;
+    }
+
     public function getPublicCards(
         bool $includeKeys = false,
         array $locations = ["board", "hand", "storage"]

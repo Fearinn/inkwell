@@ -32,6 +32,7 @@ define("gPerformedAction", "gPerformedAction");
 define("tBlockedTechnique", "tBlockedTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
+define("tAbbotBonus", "tAbbotBonus");
 define("wDiscardCount", "wDiscardCount");
 
 class Game extends \Bga\GameFramework\Table

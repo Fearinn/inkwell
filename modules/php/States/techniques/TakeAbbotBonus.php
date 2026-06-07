@@ -5,16 +5,13 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell\States\techniques;
 
 use Bga\GameFramework\Actions\CheckAction;
-use Bga\GameFramework\Actions\Types\IntArrayParam;
+use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
-use Bga\Games\Inkwell\States\techniques\PlaceExtraCubes;
-use Bga\Games\Inkwell\States\turn\PlayerTurn;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class TakeAbbotBonus extends GameState
@@ -45,27 +42,19 @@ class TakeAbbotBonus extends GameState
     }
 
     #[PossibleAction]
-    public function actTakeCubes(
+    public function actTakeColor(
         int $activePlayerId,
-        #[IntArrayParam(min: 1, max: 2)] array $cardsIds,
+        #[IntParam(min: 1, max: 5)] int $colorId,
+        array $args,
     ): string {
-        if (count($cardsIds) > 2) {
-            throw new VisibleSystemException(cErrorMessage . "(code 8)");
+        $selectableColors = $args["selectableColors"];
+
+        if (!in_array($colorId, $selectableColors)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 15)");
         }
 
-        if ($cardsIds[0] === $cardsIds[1]) {
-            throw new VisibleSystemException(cErrorMessage . "(code 9)");
-        }
-
-        if (!$this->Cubes->canTakeCards($activePlayerId, $cardsIds)) {
-            throw new UserException(clienttranslate("You cannot take these cubes together"));
-        };
-
-        foreach ($cardsIds as $cardId) {
-            $this->Cubes->takeById($activePlayerId, $cardId);
-        }
-
-        return PlaceExtraCubes::class;
+        $this->Cubes->takeByColorId($activePlayerId, $colorId);
+        return PlaceAbbotBonus::class;
     }
 
     #[PossibleAction]
@@ -83,12 +72,10 @@ class TakeAbbotBonus extends GameState
         return PlaceCubes::class;
     }
 
-    public function zombie(int $playerId): string
+    public function zombie(int $playerId, array $args): string
     {
-        $cards = $this->Cubes->getSelectableCards($playerId, false);
-        $cardsIds = array_column($cards, "id");
-        shuffle($cardsIds);
-
-        return $this->actTakeCubes($playerId, array_slice($cardsIds, 0, 2));
+        $selectableColors = $args["selectableColors"];
+        $colorId = $this->getRandomZombieChoice($selectableColors);
+        return $this->actTakeColor($playerId, $colorId, $args);
     }
 }

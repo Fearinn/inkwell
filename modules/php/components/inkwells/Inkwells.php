@@ -111,6 +111,8 @@ class Inkwells
                 "round" => $round,
             ]
         );
+
+        $this->Techniques->abbotBonus();
     }
 
     public function take(int $playerId, int $inkwellId, bool $withTechnique = true): ?string

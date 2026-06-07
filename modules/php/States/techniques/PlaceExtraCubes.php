@@ -69,9 +69,8 @@ class PlaceExtraCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
-        $this->Cubes->validateHand($activePlayerId, $cardId);
-        $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
-        $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+        $PlaceCubes = new PlaceCubes($this->game);
+        $PlaceCubes->actPlaceCube($activePlayerId, $cardId, $spaceId);
         return $this::class;
     }
 
@@ -81,8 +80,8 @@ class PlaceExtraCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 32)] int $storageId,
     ): string {
-        $this->Cubes->validateHand($activePlayerId, $cardId);
-        $this->Cubes->store($activePlayerId, $cardId, $storageId);
+        $PlaceCubes = new PlaceCubes($this->game);
+        $PlaceCubes->actStoreCube($activePlayerId, $cardId, $storageId);
         return $this::class;
     }
 
@@ -92,9 +91,8 @@ class PlaceExtraCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
-        $this->Cubes->validateStorage($activePlayerId, $cardId);
-        $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
-        $this->Cubes->place($activePlayerId, $cardId, $spaceId);
+        $PlaceCubes = new PlaceCubes($this->game);
+        $PlaceCubes->actMoveCube($activePlayerId, $cardId, $spaceId);
         return $this::class;
     }
 

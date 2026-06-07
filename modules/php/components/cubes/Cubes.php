@@ -316,8 +316,8 @@ class Cubes extends Cards
             return count($a) <=> count($b);
         });
 
-        $colorsIds = array_keys($options);
-        $colorId = (int) $colorsIds[0];
+        $colorIds = array_keys($options);
+        $colorId = (int) $colorIds[0];
         $spaces = $options[$colorId];
 
         foreach ($spaces as $spaceId) {
@@ -350,10 +350,10 @@ class Cubes extends Cards
 
     public function getSelectableColors(int $playerId, array $excludedCards = []): array
     {
-        $colorsIds = range(1, 5);
+        $colorIds = range(1, 5);
 
         $selectableColors = array_filter(
-            $colorsIds,
+            $colorIds,
             function ($colorId) use ($excludedCards, $playerId) {
                 return $this->canTakeColor($playerId, $colorId, $excludedCards);
             }

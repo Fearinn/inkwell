@@ -1,0 +1,107 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\Inkwell\States\techniques;
+
+use Bga\GameFramework\Actions\CheckAction;
+use Bga\GameFramework\Actions\Types\IntParam;
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\pages\Pages;
+use Bga\Games\Inkwell\components\techniques\Techniques;
+use Bga\Games\Inkwell\components\workspaces\Workspaces;
+use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
+
+class PlaceAbbotBonus extends GameState
+{
+    protected readonly Cubes $Cubes;
+    protected readonly Workspaces $Workspaces;
+    protected readonly Pages $Pages;
+    protected readonly Techniques $Techniques;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 15,
+            type: StateType::ACTIVE_PLAYER,
+            description: clienttranslate('${actplayer} must place ${nbr} cube(s) on his Page'),
+            descriptionMyTurn: clienttranslate('${you} must place ${nbr} cube(s) on your Page'),
+        );
+
+        $this->Cubes = new Cubes($this->game);
+        $this->Pages = new Pages($this->game);
+        $this->Techniques = new Techniques($this->game);
+    }
+
+    public function onEnteringState(array $args)
+    {
+        if ($args["_no_notify"]) {
+            return PlayerTurn::class;
+        }
+    }
+
+    public function getArgs(int $activePlayerId): array
+    {
+        $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
+        $passiveTechniqueCards = $this->Techniques->getUsableCards($activePlayerId, "passive");
+
+        return [
+            "selectableSpaces" => $selectableSpaces,
+            "passiveTechniqueCards" => $passiveTechniqueCards,
+        ];
+    }
+
+    #[PossibleAction]
+    public function actPlaceCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+        #[IntParam(min: 1, max: 24)] int $spaceId,
+    ): string {
+        $PlaceCubes = new PlaceCubes($this->game);
+        $PlaceCubes->actPlaceCube($activePlayerId, $cardId, $spaceId);
+        return $this::class;
+    }
+
+    #[PossibleAction]
+    public function actStoreCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+        #[IntParam(min: 1, max: 32)] int $storageId,
+    ): string {
+        $PlaceCubes = new PlaceCubes($this->game);
+        $PlaceCubes->actStoreCube($activePlayerId, $cardId, $storageId);
+        return $this::class;
+    }
+
+    #[PossibleAction]
+    public function actMoveCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+        #[IntParam(min: 1, max: 24)] int $spaceId,
+    ): string {
+        $PlaceCubes = new PlaceCubes($this->game);
+        $PlaceCubes->actMoveCube($activePlayerId, $cardId, $spaceId);
+        return $this::class;
+    }
+
+    #[PossibleAction]
+    #[CheckAction(false)]
+    public function actUndoTurn(): string
+    {
+        $PlaceCubes = new PlaceCubes($this->game);
+        return $PlaceCubes->actUndoTurn();
+    }
+
+    public function zombie(int $playerId): string
+    {
+        $PlaceCubes = new PlaceCubes($this->game);
+        return $PlaceCubes->zombie($playerId);
+    }
+}
