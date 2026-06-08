@@ -29,6 +29,7 @@ define("gLastTakenShape", "gLastTakenShape");
 define("gUniqueValues", "gUniqueValues");
 define("gTurnBonus", "gTurnBonus");
 define("gPerformedAction", "gPerformedAction");
+define("gNextPlayer", "gNextPlayer");
 define("tBlockedTechnique", "tBlockedTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");

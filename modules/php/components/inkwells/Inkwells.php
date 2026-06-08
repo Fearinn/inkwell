@@ -44,10 +44,10 @@ class Inkwells
         );
     }
 
-    public function refill(): void
+    public function refill(): ?string
     {
         if (!$this->mustRefill()) {
-            return;
+            return null;
         }
 
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
@@ -106,13 +106,13 @@ class Inkwells
 
         $this->bga->notify->all(
             "advanceAbbot",
-            clienttranslate('The mat is refilled and the Abbot advances one space.'),
+            clienttranslate('The mat is refilled and the Abbot advances one space'),
             [
                 "round" => $round,
             ]
         );
 
-        $this->Techniques->abbotBonus();
+        return $this->Techniques->abbotBonus();
     }
 
     public function take(int $playerId, int $inkwellId, bool $withTechnique = true): ?string

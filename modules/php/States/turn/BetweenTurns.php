@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell\States\turn;
 
 use Bga\GameFramework\StateType;
+use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\EndScore;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class BetweenTurns extends \Bga\GameFramework\States\GameState
 {
+    protected readonly Inkwells $Inkwells;
 
     function __construct(
         protected Game $game,
@@ -20,6 +22,8 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
             id: 90,
             type: StateType::GAME,
         );
+
+        $this->Inkwells = new Inkwells($this->game);
     }
 
     public function onEnteringState(): string
@@ -43,7 +47,14 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
         $this->globals->set(tLastTakenColors, []);
         $this->globals->set(tLastUsedTechniques, []);
 
-        $this->game->activeNextPlayer();
-        return PlayerTurn::class;
+        $playerId = $this->game->activeNextPlayer();
+        $this->bga->globals->set(gNextPlayer, $playerId);
+
+        $nextState = $this->Inkwells->refill();
+        if (!$nextState) {
+            $nextState = PlayerTurn::class;
+        }
+
+        return $nextState;
     }
 }

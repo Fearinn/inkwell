@@ -3,6 +3,7 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
@@ -79,7 +80,7 @@ class Technique
             return false;
         }
 
-        if ($type === "passive" && !in_array($this->id, [14, 15, 18])) {
+        if ($type === "passive" && !in_array($this->id, [14, 15, 17, 18, 20])) {
             return false;
         }
 
@@ -102,7 +103,7 @@ class Technique
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canExchangeCubes($playerId),
             18 => $this->canStoreCube($playerId),
-            20 => $this->canTakeAbbotBonus($playerId),
+            20 => $this->canTakeAbbotBonus($playerId, $type),
             default => false,
         };
     }
@@ -207,9 +208,10 @@ class Technique
         return count($cards) < 3;
     }
 
-    private function canTakeAbbotBonus(int $playerId): bool
+    private function canTakeAbbotBonus(int $playerId, string $type): bool
     {
-        return !!$this->Cubes->getSelectableColors($playerId);
+        $selectableColors = $this->Cubes->getSelectableColors($playerId);
+        return $type === "passive" && !!$selectableColors;
     }
 
     public function use(int $playerId): ?string

@@ -5,6 +5,7 @@ namespace Bga\Games\Inkwell\components\techniques;
 use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
+use Bga\Games\Inkwell\States\techniques\TakeAbbotBonus;
 
 class Techniques extends Cards
 {
@@ -99,7 +100,6 @@ class Techniques extends Cards
             ARRAY_FILTER_USE_KEY
         );
 
-
         return array_values($cards);
     }
 
@@ -124,15 +124,27 @@ class Techniques extends Cards
     public function abbotBonus(): ?string
     {
         $players = $this->game->loadPlayersBasicInfos();
-
-
-        foreach ($players as $playerId => $player) {
+        $players = array_filter($players, function ($playerId) {
             $usableCards = $this->getUsableCards($playerId, "passive");
 
-            $hasBonus = array_any($usableCards, function ($card) {
+            return array_any($usableCards, function ($card) {
                 $Technique = new Technique($this->game, $card["id"]);
                 return $Technique->id === 20;
             });
+        }, ARRAY_FILTER_USE_KEY);
+
+        $playerIds = array_keys($players);
+        $this->bga->globals->set(tAbbotBonus, $playerIds);
+
+        if ($playerIds) {
+            uasort($playerIds, function ($a, $b) {
+                return $this->game->getPlayerNoById($a) <=> $this->game->getPlayerNoById($b);
+            });
+
+            $playerId = reset($playerIds);
+            $this->game->gamestate->changeActivePlayer($playerId);
+
+            return TakeAbbotBonus::class;
         }
 
         return null;

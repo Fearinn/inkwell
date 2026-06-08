@@ -52,8 +52,6 @@ class PlayerTurn extends GameState
 
     public function onEnteringState(int $activePlayerId, array $args)
     {
-        $this->Inkwells->refill();
-
         if ($args["hasFinished"]) {
             $this->playerScore->inc(
                 $activePlayerId,
@@ -63,19 +61,27 @@ class PlayerTurn extends GameState
 
             $round = $this->globals->get(gRound);
 
-            if ($round < 10) {
-                $round = $this->globals->inc(gRound, 1);
-
-                $this->bga->notify->all(
-                    "advanceAbbot",
-                    clienttranslate('${player_name} advances the Abbot one space.'),
-                    [
-                        "round" => $round,
-                    ]
-                );
+            if ($round === 10) {
+                return BetweenTurns::class;
             }
 
-            return BetweenTurns::class;
+            $round = $this->globals->inc(gRound, 1);
+
+            $this->bga->notify->all(
+                "advanceAbbot",
+                clienttranslate('${player_name} advances the Abbot one space.'),
+                [
+                    "round" => $round,
+                ]
+            );
+
+            $nextState = $this->Techniques->abbotBonus();
+
+            if (!$nextState) {
+                $nextState = BetweenTurns::class;
+            }
+
+            return $nextState;
         }
 
         $this->game->undoSavepoint();
