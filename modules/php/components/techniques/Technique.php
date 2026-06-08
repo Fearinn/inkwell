@@ -13,7 +13,11 @@ use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
-define("sPlaceCubes", 5);
+define("sPlayerTurn", 5);
+define("sPlaceCubes", 6);
+define("sTakeExtraCircle", 10);
+define("sPlaceExtraCubes", 11);
+define("sPlaceAbbotBonus", 15);
 
 class Technique
 {
@@ -112,7 +116,7 @@ class Technique
     private function canTakeCommonBonus(int $playerId): bool
     {
         if (
-            !in_array($this->currentStateId, [6, 11, 15])
+            !in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus])
             || $this->cardId === $this->bga->globals->get(tBlockedTechnique)
             || !in_array($this->id, $this->bga->globals->get(tLastTakenColors))
         ) {
@@ -125,7 +129,7 @@ class Technique
     private function canTakeGoldBonus(int $playerId): bool
     {
         if (
-            !in_array($this->currentStateId, [6, 11, 15]) ||
+            !in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus]) ||
             !in_array(6, $this->bga->globals->get(tLastTakenColors))
         ) {
             return false;
@@ -137,7 +141,7 @@ class Technique
 
     private function canTakeExtraCircle(int $playerId): bool
     {
-        if ($this->currentStateId !== 5 || $this->bga->globals->get(gPerformedAction)) {
+        if ($this->currentStateId !== sPlayerTurn || $this->bga->globals->get(gPerformedAction)) {
             return false;
         }
 
@@ -146,11 +150,11 @@ class Technique
 
     private function canTakeExtraGold(int $playerId, string $type): bool
     {
-        if ($type === "immediate" && $this->currentStateId !== 6) {
+        if ($this->currentStateId !== sPlayerTurn) {
             return false;
         }
 
-        if ($type === "active" && $this->currentStateId !== 5) {
+        if ($type === "active" && $this->bga->globals->get(gPerformedAction)) {
             return false;
         }
 
@@ -159,39 +163,40 @@ class Technique
 
     private function canTakeExtraCommon(int $playerId, string $type): bool
     {
-        if ($type === "immediate" && $this->currentStateId !== 5) {
+        if ($this->currentStateId !== sPlayerTurn) {
             return false;
         }
 
-        if ($type === "active" && $this->currentStateId !== 6) {
+        if ($type === "active" && $this->bga->globals->get(gPerformedAction)) {
             return false;
         }
 
-        $selectableCards = $this->Cubes->getSelectableCards($playerId, false);
-        return count($selectableCards) >= 2;
+        return !!$this->Cubes->getSelectableCards($playerId, false);
     }
 
     private function canIgnoreCubes(int $playerId, string $type): bool
     {
-        return $type === "passive" && in_array($this->currentStateId, [5, 10]);
+        return $type === "passive"
+            && in_array($this->currentStateId, [sPlaceCubes, sTakeExtraCircle]);
     }
 
     private function canIgnoreTechnique(int $playerId, string $type): bool
     {
-        return $type === "passive" && $this->currentStateId === 5;
+        return $type === "passive" && $this->currentStateId === sPlayerTurn;
     }
 
     private function canRearrangeCubes(int $playerId): bool
     {
-        if ($this->currentStateId !== 5) {
-            return false;
-        }
-
-        return $this->Cubes->countCardsInLocation("page", $playerId) > 0;
+        return $this->currentStateId === sPlayerTurn
+            && $this->Cubes->countCardsInLocation("page", $playerId) > 0;
     }
 
     private function canExchangeCubes(int $playerId): bool
     {
+        if (!in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus])) {
+            return false;
+        }
+
         $ExchangeCubes = new ExchangeCubes($this->game);
         $exchangeableCubes = $ExchangeCubes->getExchangeableCubes($playerId);
 
@@ -201,7 +206,7 @@ class Technique
 
     private function canStoreCube(int $playerId): bool
     {
-        if (!in_array($this->currentStateId, [6, 11])) {
+        if (!in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus])) {
             return false;
         }
 
