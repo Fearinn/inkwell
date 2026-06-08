@@ -36,13 +36,13 @@ class PlaceAbbotBonus extends GameState
         $this->Techniques = new Techniques($this->game);
     }
 
-    public function onEnteringState(array $args)
+    public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            $playersIds = $this->globals->get(tAbbotBonus);
+            $abbotBonus = $this->removeAbbotBonus($activePlayerId);
 
-            if ($playersIds) {
-                $playerId = reset($playersIds);
+            if ($abbotBonus) {
+                $playerId = reset($abbotBonus);
                 $this->game->gamestate->changeActivePlayer($playerId);
                 return TakeAbbotBonus::class;
             }
@@ -64,6 +64,7 @@ class PlaceAbbotBonus extends GameState
             "selectableSpaces" => $selectableSpaces,
             "usableTechniqueCards" => $usableTechniqueCards,
             "storageTechniqueCards" => $storageTechniqueCards,
+            "_no_notify" => $nbr === 0,
         ];
     }
 
@@ -103,6 +104,20 @@ class PlaceAbbotBonus extends GameState
     public function zombie(int $playerId): string
     {
         $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->zombie($playerId);
+        $PlaceCubes->zombie($playerId);
+        return $this::class;
+    }
+
+    public function removeAbbotBonus(int $playerId): array
+    {
+        $abbotBonus = $this->bga->globals->get(tAbbotBonus);
+        $abbotBonus = array_filter(
+            $abbotBonus,
+            function ($pId) use ($playerId) {
+                return $pId !== $playerId;
+            }
+        );
+        $this->bga->globals->set(tAbbotBonus, $abbotBonus);
+        return $abbotBonus;
     }
 }

@@ -77,7 +77,6 @@ class TakeExtraGold extends GameState
     #[PossibleAction]
     public function actSkip(): string
     {
-        $this->game->checkPossibleAction("actSkip");
         return PlaceCubes::class;
     }
 

@@ -142,17 +142,16 @@ class Techniques extends Cards
             });
         }, ARRAY_FILTER_USE_KEY);
 
-        $playerIds = array_keys($players);
-        $this->bga->globals->set(tAbbotBonus, $playerIds);
+        $abbotBonus = array_keys($players);
+        uasort($abbotBonus, function ($a, $b) {
+            return $this->game->getPlayerNoById($a) <=> $this->game->getPlayerNoById($b);
+        });
 
-        if ($playerIds) {
-            uasort($playerIds, function ($a, $b) {
-                return $this->game->getPlayerNoById($a) <=> $this->game->getPlayerNoById($b);
-            });
+        $this->bga->globals->set(tAbbotBonus, $abbotBonus);
 
-            $playerId = reset($playerIds);
+        if ($abbotBonus) {
+            $playerId = reset($abbotBonus);
             $this->game->gamestate->changeActivePlayer($playerId);
-
             return TakeAbbotBonus::class;
         }
 

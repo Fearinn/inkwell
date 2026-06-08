@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell\States\techniques;
 
-use Bga\GameFramework\Actions\CheckAction;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
@@ -58,9 +57,10 @@ class TakeAbbotBonus extends GameState
     }
 
     #[PossibleAction]
-    public function actSkip(): string
+    public function actSkip(int $activePlayerId): string
     {
-        $this->game->checkPossibleAction("actSkip");
+        $PlaceAbbotBonus = new PlaceAbbotBonus($this->game);
+        $PlaceAbbotBonus->removeAbbotBonus($activePlayerId);
         return PlaceCubes::class;
     }
 
