@@ -42,7 +42,7 @@ class TakeAbbotBonus extends GameState
     }
 
     #[PossibleAction]
-    public function actTakeColor(
+    public function actTakeAbbotBonus(
         int $activePlayerId,
         #[IntParam(min: 1, max: 5)] int $colorId,
         array $args,
@@ -76,6 +76,6 @@ class TakeAbbotBonus extends GameState
     {
         $selectableColors = $args["selectableColors"];
         $colorId = $this->getRandomZombieChoice($selectableColors);
-        return $this->actTakeColor($playerId, $colorId, $args);
+        return $this->actTakeAbbotBonus($playerId, $colorId, $args);
     }
 }

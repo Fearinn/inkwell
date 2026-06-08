@@ -1507,15 +1507,6 @@ class TakeExtraCommon extends Undo {
             return;
         }
         this.restoreButtons(args);
-        this.game.addButton(() => {
-            this.game.performAction("actSkip", {});
-        }, {
-            text: _("skip"),
-            type: "alert",
-            confirm: () => {
-                return _("You'll waste the immediate use of this Technique");
-            },
-        });
         const { selectableCubeCards } = args;
         const { board: cubeBoard } = this.game._cubes.stocks;
         cubeBoard.setSelectionMode("multiple", selectableCubeCards);
@@ -1543,6 +1534,18 @@ class TakeExtraCommon extends Undo {
             this.restoreButtons(args);
         };
     }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        this.game.addButton(() => {
+            this.game.performAction("actSkip");
+        }, {
+            text: _("skip"),
+            type: "alert",
+            confirm: () => {
+                return _("You'll waste the immediate use of this Technique");
+            },
+        });
+    }
 }
 
 class TakeExtraGold extends Undo {
@@ -1555,15 +1558,6 @@ class TakeExtraGold extends Undo {
             return;
         }
         this.restoreButtons(args);
-        this.game.addButton(() => {
-            this.game.performAction("actSkip", {});
-        }, {
-            text: _("skip"),
-            type: "alert",
-            confirm: () => {
-                return _("You'll waste the immediate use of this Technique");
-            },
-        });
         const { selectableInkwells } = args;
         const { board: cubeBoard } = this.game._cubes.stocks;
         cubeBoard.setSlotSelectionMode("single", selectableInkwells);
@@ -1581,6 +1575,18 @@ class TakeExtraGold extends Undo {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        this.game.addButton(() => {
+            this.game.performAction("actSkip");
+        }, {
+            text: _("skip"),
+            type: "alert",
+            confirm: () => {
+                return _("You'll waste the immediate use of this Technique");
+            },
+        });
     }
 }
 
@@ -1638,6 +1644,46 @@ class ExchangeCubes extends Undo {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+    }
+}
+
+class TakeAbbotBonus extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        const { selectableColors } = args;
+        const { gamedatas } = this.game;
+        selectableColors.forEach((colorId) => {
+            const { label: colorLabel } = gamedatas.COLORS[colorId];
+            const title = this.bga.gameui.format_string("${colorLabel}", {
+                colorLabel: _(colorLabel),
+            });
+            this.game.addButton(() => {
+                this.game.performAction("actTakeAbbotBonus", { colorId });
+            }, {
+                text: "${cubeIcon}",
+                args: { cubeIcon: "", colorId },
+                title,
+            });
+        });
+        this.restoreButtons(args);
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        this.game.addButton(() => {
+            this.game.performAction("actSkip");
+        }, {
+            text: _("skip"),
+            type: "alert",
+        });
     }
 }
 
@@ -1756,6 +1802,7 @@ class Game {
             ChoosePage: new ChoosePage(this),
             RearrangeCubes: new RearrangeCubes(this),
             ExchangeCubes: new ExchangeCubes(this),
+            TakeAbbotBonus: new TakeAbbotBonus(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

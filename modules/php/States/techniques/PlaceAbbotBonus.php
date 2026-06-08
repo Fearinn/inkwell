@@ -10,18 +10,15 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
-use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
-use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class PlaceAbbotBonus extends GameState
 {
     protected readonly Cubes $Cubes;
     protected readonly Workspaces $Workspaces;
-    protected readonly Pages $Pages;
     protected readonly Techniques $Techniques;
 
     function __construct(
@@ -31,29 +28,23 @@ class PlaceAbbotBonus extends GameState
             $game,
             id: 15,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} must place ${nbr} cube(s) on his Page'),
-            descriptionMyTurn: clienttranslate('${you} must place ${nbr} cube(s) on your Page'),
+            description: clienttranslate('${actplayer} must place the cube(s) on his Page'),
+            descriptionMyTurn: clienttranslate('${you} must place the cube(s) on your Page'),
         );
 
         $this->Cubes = new Cubes($this->game);
-        $this->Pages = new Pages($this->game);
         $this->Techniques = new Techniques($this->game);
-    }
-
-    public function onEnteringState(array $args)
-    {
-        if ($args["_no_notify"]) {
-            return PlayerTurn::class;
-        }
     }
 
     public function getArgs(int $activePlayerId): array
     {
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
+        $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
         $passiveTechniqueCards = $this->Techniques->getUsableCards($activePlayerId, "passive");
 
         return [
             "selectableSpaces" => $selectableSpaces,
+            "usableTechniqueCards" => $usableTechniqueCards,
             "passiveTechniqueCards" => $passiveTechniqueCards,
         ];
     }
