@@ -58,14 +58,6 @@ class TakeAbbotBonus extends GameState
     }
 
     #[PossibleAction]
-    #[CheckAction(false)]
-    public function actUndoTurn(): string
-    {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->actUndoTurn();
-    }
-
-    #[PossibleAction]
     public function actSkip(): string
     {
         $this->game->checkPossibleAction("actSkip");

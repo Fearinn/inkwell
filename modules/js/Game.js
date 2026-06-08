@@ -1022,7 +1022,7 @@ class PlaceCubes extends Undo {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const { selectableSpaces, mayDiscardTechnique, passiveTechniqueCards } = args;
+        const { selectableSpaces, mayDiscardTechnique, storageTechniqueCards } = args;
         const { _cubes, _workspaces } = this.game;
         const cubeHand = _cubes.stocks.hands[playerId];
         cubeHand.setSelectionMode("single");
@@ -1051,7 +1051,7 @@ class PlaceCubes extends Undo {
             this.game.unselectAllOtherStocks([cubeHand]);
             actionArgs.cardId = cardId;
             actionArgs.spaceId = null;
-            _Techniques.setSelectionMode("single", passiveTechniqueCards);
+            _Techniques.setSelectionMode("single", storageTechniqueCards);
             _Spaces.setSelectionMode("single", (spaceId, selected) => {
                 this.bga.statusBar.removeActionButtons();
                 if (!selected) {
@@ -1326,7 +1326,7 @@ class PlaceExtraCubes extends Undo {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const { selectableSpaces, usableTechniqueCards, passiveTechniqueCards } = args;
+        const { selectableSpaces, storageTechniqueCards } = args;
         const { _cubes } = this.game;
         const cubeHand = _cubes.stocks.hands[playerId];
         cubeHand.setSelectionMode("single");
@@ -1349,7 +1349,7 @@ class PlaceExtraCubes extends Undo {
             this.game.unselectAllOtherStocks([cubeHand]);
             actionArgs.cardId = cardId;
             actionArgs.spaceId = null;
-            _Techniques.setSelectionMode("single", usableTechniqueCards);
+            _Techniques.setSelectionMode("single", storageTechniqueCards);
             _Spaces.setSelectionMode("single", (spaceId, selected) => {
                 this.bga.statusBar.removeActionButtons();
                 if (!selected) {
@@ -1687,6 +1687,105 @@ class TakeAbbotBonus extends State {
     }
 }
 
+class PlaceAbbotBonus extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const { selectableSpaces, usableTechniqueCards, storageTechniqueCards } = args;
+        const { _cubes } = this.game;
+        const cubeHand = _cubes.stocks.hands[playerId];
+        cubeHand.setSelectionMode("single");
+        const actionArgs = {
+            cardId: null,
+            spaceId: null,
+        };
+        const _Spaces = new Spaces(this.game);
+        const _Techniques = new Techniques(this.game);
+        cubeHand.onSelectionChange = (selection, { id: cardId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                _Spaces.setSelectionMode("none");
+                _Techniques.setSelectionMode("none");
+                actionArgs.cardId = null;
+                actionArgs.spaceId = null;
+                return;
+            }
+            this.game.unselectAllOtherStocks([cubeHand]);
+            actionArgs.cardId = cardId;
+            actionArgs.spaceId = null;
+            _Techniques.setSelectionMode("single", storageTechniqueCards);
+            _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                this.bga.statusBar.removeActionButtons();
+                if (!selected) {
+                    this.restoreButtons(args);
+                    actionArgs.spaceId = null;
+                    return;
+                }
+                actionArgs.spaceId = spaceId;
+                if (actionArgs.cardId !== null) {
+                    this.game.addButton(() => {
+                        this.game.performAction("actPlaceCube", {
+                            cardId: actionArgs.cardId,
+                            spaceId: actionArgs.spaceId,
+                        });
+                    }, { text: _("place") });
+                }
+            }, selectableSpaces[cardId]);
+        };
+        Object.values(_cubes.stocks.storages).forEach((storage) => {
+            storage.setSelectionMode("single");
+            storage.onSelectionChange = (selection, { id: cardId }) => {
+                this.bga.statusBar.removeActionButtons();
+                if (selection.length === 0) {
+                    this.restoreButtons(args);
+                    _Spaces.setSelectionMode("none");
+                    actionArgs.cardId = null;
+                    actionArgs.spaceId = null;
+                    return;
+                }
+                this.game.unselectAllOtherStocks([storage]);
+                _Techniques.setSelectionMode("none");
+                actionArgs.cardId = cardId;
+                actionArgs.spaceId = null;
+                _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                    this.bga.statusBar.removeActionButtons();
+                    if (!selected) {
+                        this.restoreButtons(args);
+                        actionArgs.spaceId = null;
+                        return;
+                    }
+                    actionArgs.spaceId = spaceId;
+                    if (actionArgs.cardId !== null) {
+                        this.game.addButton(() => {
+                            this.game.performAction("actMoveCube", {
+                                cardId: actionArgs.cardId,
+                                spaceId: actionArgs.spaceId,
+                            });
+                        }, { text: _("move") });
+                    }
+                }, selectableSpaces[cardId]);
+            };
+        });
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        const { usableTechniqueCards } = args;
+        const _Techniques = new Techniques(this.game);
+        _Techniques.setSelectionMode("single", usableTechniqueCards);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -1803,6 +1902,7 @@ class Game {
             RearrangeCubes: new RearrangeCubes(this),
             ExchangeCubes: new ExchangeCubes(this),
             TakeAbbotBonus: new TakeAbbotBonus(this),
+            PlaceAbbotBonus: new PlaceAbbotBonus(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

@@ -541,10 +541,11 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "takeCubes",
-            "",
+            clienttranslate('${player_name} takes a ${colorLabel} cube from the bag'),
             [
-                "i18n" => ["shapeLabel"],
+                "i18n" => ["colorLabel"],
                 "playerId" => $playerId,
+                "colorLabel" => $this->COLORS[$colorId]["label"],
                 "cards" => [$card],
                 "fromSupply" => true,
             ]

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell\States\techniques;
 
-use Bga\GameFramework\Actions\CheckAction;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
@@ -14,6 +13,7 @@ use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class PlaceAbbotBonus extends GameState
 {
@@ -28,24 +28,42 @@ class PlaceAbbotBonus extends GameState
             $game,
             id: 15,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} must place the cube(s) on his Page'),
-            descriptionMyTurn: clienttranslate('${you} must place the cube(s) on your Page'),
+            description: clienttranslate('${actplayer} must place ${nbr} cube(s) on his Page'),
+            descriptionMyTurn: clienttranslate('${you} must place ${nbr} cube(s) on your Page'),
         );
 
         $this->Cubes = new Cubes($this->game);
         $this->Techniques = new Techniques($this->game);
     }
 
+    public function onEnteringState(array $args)
+    {
+        if ($args["_no_notify"]) {
+            $playersIds = $this->globals->get(tAbbotBonus);
+
+            if ($playersIds) {
+                $playerId = reset($playersIds);
+                $this->game->gamestate->changeActivePlayer($playerId);
+                return TakeAbbotBonus::class;
+            }
+
+            $playerId = $this->globals->get(gNextPlayer);
+            return PlayerTurn::class;
+        }
+    }
+
     public function getArgs(int $activePlayerId): array
     {
+        $nbr = $this->Cubes->countCardsInHand($activePlayerId);
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
         $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
-        $passiveTechniqueCards = $this->Techniques->getUsableCards($activePlayerId, "passive");
+        $storageTechniqueCards = $this->Techniques->getStorageCards($activePlayerId);
 
         return [
+            "nbr" => $nbr,
             "selectableSpaces" => $selectableSpaces,
             "usableTechniqueCards" => $usableTechniqueCards,
-            "passiveTechniqueCards" => $passiveTechniqueCards,
+            "storageTechniqueCards" => $storageTechniqueCards,
         ];
     }
 
@@ -80,14 +98,6 @@ class PlaceAbbotBonus extends GameState
         $PlaceCubes = new PlaceCubes($this->game);
         $PlaceCubes->actMoveCube($activePlayerId, $cardId, $spaceId);
         return $this::class;
-    }
-
-    #[PossibleAction]
-    #[CheckAction(false)]
-    public function actUndoTurn(): string
-    {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->actUndoTurn();
     }
 
     public function zombie(int $playerId): string

@@ -33,6 +33,7 @@ import { TakeExtraGold } from "./states/techniques/TakeExtraGold";
 import { Card } from "./components/Cards";
 import { ExchangeCubes } from "./states/techniques/ExchangeCubes";
 import { TakeAbbotBonus } from "./states/techniques/TakeAbbotBonus";
+import { PlaceAbbotBonus } from "./states/techniques/PlaceAbbotBonus";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -189,6 +190,7 @@ export class Game {
       RearrangeCubes: new RearrangeCubes(this),
       ExchangeCubes: new ExchangeCubes(this),
       TakeAbbotBonus: new TakeAbbotBonus(this),
+      PlaceAbbotBonus: new PlaceAbbotBonus(this),
     };
 
     for (const stateName in states) {

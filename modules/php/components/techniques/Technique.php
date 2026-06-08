@@ -3,7 +3,6 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
@@ -13,6 +12,8 @@ use Bga\Games\Inkwell\States\techniques\TakeExtraCircle;
 use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
+
+define("sPlaceCubes", 5);
 
 class Technique
 {
@@ -111,7 +112,7 @@ class Technique
     private function canTakeCommonBonus(int $playerId): bool
     {
         if (
-            !in_array($this->currentStateId, [6, 11])
+            !in_array($this->currentStateId, [6, 11, 15])
             || $this->cardId === $this->bga->globals->get(tBlockedTechnique)
             || !in_array($this->id, $this->bga->globals->get(tLastTakenColors))
         ) {
@@ -124,7 +125,7 @@ class Technique
     private function canTakeGoldBonus(int $playerId): bool
     {
         if (
-            !in_array($this->currentStateId, [6, 11]) ||
+            !in_array($this->currentStateId, [6, 11, 15]) ||
             !in_array(6, $this->bga->globals->get(tLastTakenColors))
         ) {
             return false;

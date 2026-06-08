@@ -52,6 +52,8 @@ class PlayerTurn extends GameState
 
     public function onEnteringState(int $activePlayerId, array $args)
     {
+        $this->globals->set(gNextPlayer, null);
+
         if ($args["hasFinished"]) {
             $this->playerScore->inc(
                 $activePlayerId,

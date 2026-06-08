@@ -22,7 +22,7 @@ export class PlaceCubes extends Undo<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const { selectableSpaces, mayDiscardTechnique, passiveTechniqueCards } =
+    const { selectableSpaces, mayDiscardTechnique, storageTechniqueCards } =
       args;
     const { _cubes, _workspaces } = this.game;
 
@@ -64,10 +64,7 @@ export class PlaceCubes extends Undo<Args> {
       actionArgs.cardId = cardId;
       actionArgs.spaceId = null;
 
-      _Techniques.setSelectionMode(
-        "single",
-        passiveTechniqueCards,
-      );
+      _Techniques.setSelectionMode("single", storageTechniqueCards);
 
       _Spaces.setSelectionMode(
         "single",
@@ -157,10 +154,7 @@ export class PlaceCubes extends Undo<Args> {
     const { usableTechniqueCards } = args;
 
     const _Techniques = new Techniques(this.game);
-    _Techniques.setSelectionMode(
-      "single",
-      usableTechniqueCards,
-    );
+    _Techniques.setSelectionMode("single", usableTechniqueCards);
   }
 
   public async notif_storeCube(notif: { card: CubeCard }): Promise<void> {
@@ -173,5 +167,5 @@ interface Args {
   selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
   mayDiscardTechnique: boolean;
   usableTechniqueCards: TechniqueCard[];
-  passiveTechniqueCards: TechniqueCard[];
+  storageTechniqueCards: TechniqueCard[];
 }
