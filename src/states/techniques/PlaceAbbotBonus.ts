@@ -1,8 +1,8 @@
 import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE, Spaces } from "../../components/spaces/Spaces";
 import {
-    TechniqueCard,
-    Techniques,
+  TechniqueCard,
+  Techniques,
 } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { State } from "../State";
@@ -58,10 +58,10 @@ export class PlaceAbbotBonus extends State {
 
       _Spaces.setSelectionMode(
         "single",
-        (spaceId, selected) => {
+        (selection, spaceId) => {
           this.bga.statusBar.removeActionButtons();
 
-          if (!selected) {
+          if (selection.length === 0) {
             this.restoreButtons(args);
             actionArgs.spaceId = null;
             return;
@@ -106,10 +106,10 @@ export class PlaceAbbotBonus extends State {
 
         _Spaces.setSelectionMode(
           "single",
-          (spaceId, selected) => {
+          (selection, spaceId) => {
             this.bga.statusBar.removeActionButtons();
 
-            if (!selected) {
+            if (selection.length === 0) {
               this.restoreButtons(args);
               actionArgs.spaceId = null;
               return;

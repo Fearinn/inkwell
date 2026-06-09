@@ -57,10 +57,10 @@ export class PlaceExtraCubes extends Undo<Args> {
 
       _Spaces.setSelectionMode(
         "single",
-        (spaceId, selected) => {
+        (selection, spaceId) => {
           this.bga.statusBar.removeActionButtons();
 
-          if (!selected) {
+          if (selection.length === 0) {
             this.restoreButtons(args);
             actionArgs.spaceId = null;
             return;
@@ -105,10 +105,10 @@ export class PlaceExtraCubes extends Undo<Args> {
 
         _Spaces.setSelectionMode(
           "single",
-          (spaceId, selected) => {
+          (selection, spaceId) => {
             this.bga.statusBar.removeActionButtons();
 
-            if (!selected) {
+            if (selection.length === 0) {
               this.restoreButtons(args);
               actionArgs.spaceId = null;
               return;

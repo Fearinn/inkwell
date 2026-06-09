@@ -322,7 +322,7 @@ class Spaces extends Cards {
             .querySelectorAll("[data-space-id]");
         return spaceElements;
     }
-    setSelectionMode(selectionMode, onSelectionChange = (spaceId, selected) => { }, selectableSpaces) {
+    setSelectionMode(selectionMode, onSelectionChange = (selection, spaceId) => { }, selectableSpaces) {
         const spaceElements = document.querySelectorAll("[data-space-id]");
         if (selectionMode === "none") {
             spaceElements.forEach((spaceElement) => {
@@ -333,39 +333,35 @@ class Spaces extends Cards {
             });
             return;
         }
+        spaceElements.forEach((spaceElement) => {
+            const spaceId = Number(spaceElement.dataset.spaceId);
+            spaceElement.classList.remove(this.unselectableClass);
+            if (selectableSpaces && !selectableSpaces.includes(spaceId)) {
+                spaceElement.classList.add(this.unselectableClass);
+                spaceElement.onclick = undefined;
+                return;
+            }
+            spaceElement.classList.add(this.selectableClass);
+            this.toggleSelection(spaceElement, selectionMode, onSelectionChange);
+        });
+    }
+    toggleSelection(targetElement, selectionMode, onSelectionChange) {
+        targetElement.classList.toggle(this.selectedClass);
+        const targetSpaceId = Number(targetElement.dataset.spaceId);
+        const spaceElements = this.getSpaceElements();
         if (selectionMode === "single") {
             spaceElements.forEach((spaceElement) => {
                 const spaceId = Number(spaceElement.dataset.spaceId);
-                spaceElement.classList.remove(this.unselectableClass);
-                if (selectableSpaces && !selectableSpaces.includes(spaceId)) {
-                    spaceElement.classList.add(this.unselectableClass);
-                    spaceElement.onclick = undefined;
-                    return;
+                if (spaceId !== targetSpaceId) {
+                    spaceElement.classList.add(this.selectableClass);
+                    spaceElement.classList.remove(this.selectedClass);
                 }
-                spaceElement.classList.add(this.selectableClass);
-                spaceElement.onclick = () => {
-                    this.toggleSelection(spaceElement, onSelectionChange);
-                };
             });
-            return;
         }
-    }
-    toggleSelection(selectedElement, onSelectionChange) {
-        selectedElement.classList.toggle(this.selectedClass);
-        const selectedSpaceId = Number(selectedElement.dataset.spaceId);
-        const spaceElements = this.getSpaceElements();
-        spaceElements.forEach((spaceElement) => {
-            const spaceId = Number(spaceElement.dataset.spaceId);
-            if (spaceId !== selectedSpaceId) {
-                spaceElement.classList.add(this.selectableClass);
-                spaceElement.classList.remove(this.selectedClass);
-            }
+        const selection = Array.from(document.querySelectorAll(`[data-space-id].${this.selectedClass}`)).map((element) => {
+            return Number(element.dataset.spaceId);
         });
-        if (selectedElement.classList.contains(this.selectedClass)) {
-            onSelectionChange(selectedSpaceId, true);
-            return;
-        }
-        onSelectionChange(selectedSpaceId, false);
+        onSelectionChange(selection, targetSpaceId);
     }
 }
 
@@ -1052,9 +1048,9 @@ class PlaceCubes extends Undo {
             actionArgs.cardId = cardId;
             actionArgs.spaceId = null;
             _Techniques.setSelectionMode("single", storageTechniqueCards);
-            _Spaces.setSelectionMode("single", (spaceId, selected) => {
+            _Spaces.setSelectionMode("single", (selection, spaceId) => {
                 this.bga.statusBar.removeActionButtons();
-                if (!selected) {
+                if (selection.length === 0) {
                     this.restoreButtons(args);
                     actionArgs.spaceId = null;
                     return;
@@ -1085,9 +1081,9 @@ class PlaceCubes extends Undo {
                 _Techniques.setSelectionMode("none");
                 actionArgs.cardId = cardId;
                 actionArgs.spaceId = null;
-                _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                _Spaces.setSelectionMode("single", (selection, spaceId) => {
                     this.bga.statusBar.removeActionButtons();
-                    if (!selected) {
+                    if (selection.length === 0) {
                         this.restoreButtons(args);
                         actionArgs.spaceId = null;
                         return;
@@ -1350,9 +1346,9 @@ class PlaceExtraCubes extends Undo {
             actionArgs.cardId = cardId;
             actionArgs.spaceId = null;
             _Techniques.setSelectionMode("single", storageTechniqueCards);
-            _Spaces.setSelectionMode("single", (spaceId, selected) => {
+            _Spaces.setSelectionMode("single", (selection, spaceId) => {
                 this.bga.statusBar.removeActionButtons();
-                if (!selected) {
+                if (selection.length === 0) {
                     this.restoreButtons(args);
                     actionArgs.spaceId = null;
                     return;
@@ -1383,9 +1379,9 @@ class PlaceExtraCubes extends Undo {
                 _Techniques.setSelectionMode("none");
                 actionArgs.cardId = cardId;
                 actionArgs.spaceId = null;
-                _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                _Spaces.setSelectionMode("single", (selection, spaceId) => {
                     this.bga.statusBar.removeActionButtons();
-                    if (!selected) {
+                    if (selection.length === 0) {
                         this.restoreButtons(args);
                         actionArgs.spaceId = null;
                         return;
@@ -1722,9 +1718,9 @@ class PlaceAbbotBonus extends State {
             actionArgs.cardId = cardId;
             actionArgs.spaceId = null;
             _Techniques.setSelectionMode("single", storageTechniqueCards);
-            _Spaces.setSelectionMode("single", (spaceId, selected) => {
+            _Spaces.setSelectionMode("single", (selection, spaceId) => {
                 this.bga.statusBar.removeActionButtons();
-                if (!selected) {
+                if (selection.length === 0) {
                     this.restoreButtons(args);
                     actionArgs.spaceId = null;
                     return;
@@ -1755,9 +1751,9 @@ class PlaceAbbotBonus extends State {
                 _Techniques.setSelectionMode("none");
                 actionArgs.cardId = cardId;
                 actionArgs.spaceId = null;
-                _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                _Spaces.setSelectionMode("single", (selection, spaceId) => {
                     this.bga.statusBar.removeActionButtons();
-                    if (!selected) {
+                    if (selection.length === 0) {
                         this.restoreButtons(args);
                         actionArgs.spaceId = null;
                         return;

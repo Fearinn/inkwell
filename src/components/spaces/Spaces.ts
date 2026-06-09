@@ -26,11 +26,12 @@ export class Spaces extends Cards {
   }
 
   public setSelectionMode(
-    selectionMode: "none" | "single",
-    onSelectionChange = (spaceId: SPACE["id"], selected?: boolean) => {},
+    selectionMode: "none" | "single" | "multiple",
+    onSelectionChange = (selection: SPACE["id"][], spaceId: SPACE["id"]) => {},
     selectableSpaces?: SPACE["id"][],
   ): void {
-    const spaceElements: NodeListOf<HTMLElement> = document.querySelectorAll("[data-space-id]");
+    const spaceElements: NodeListOf<HTMLElement> =
+      document.querySelectorAll("[data-space-id]");
 
     if (selectionMode === "none") {
       spaceElements.forEach((spaceElement) => {
@@ -43,52 +44,49 @@ export class Spaces extends Cards {
       return;
     }
 
-    if (selectionMode === "single") {
-      spaceElements.forEach((spaceElement) => {
-        const spaceId = Number(spaceElement.dataset.spaceId);
-        spaceElement.classList.remove(this.unselectableClass);
+    spaceElements.forEach((spaceElement) => {
+      const spaceId = Number(spaceElement.dataset.spaceId);
+      spaceElement.classList.remove(this.unselectableClass);
 
-        if (selectableSpaces && !selectableSpaces.includes(spaceId)) {
-          spaceElement.classList.add(this.unselectableClass);
-          spaceElement.onclick = undefined;
-          return;
-        }
+      if (selectableSpaces && !selectableSpaces.includes(spaceId)) {
+        spaceElement.classList.add(this.unselectableClass);
+        spaceElement.onclick = undefined;
+        return;
+      }
 
-        spaceElement.classList.add(this.selectableClass);
-
-        spaceElement.onclick = () => {
-          this.toggleSelection(spaceElement, onSelectionChange);
-        };
-      });
-
-      return;
-    }
+      spaceElement.classList.add(this.selectableClass);
+      this.toggleSelection(spaceElement, selectionMode, onSelectionChange);
+    });
   }
 
   public toggleSelection(
-    selectedElement: HTMLElement,
-    onSelectionChange: (spaceId: SPACE["id"], selected?: boolean) => void,
+    targetElement: HTMLElement,
+    selectionMode: "single" | "multiple",
+    onSelectionChange: (selection: SPACE["id"][], spaceId: SPACE["id"]) => void,
   ): void {
-    selectedElement.classList.toggle(this.selectedClass);
+    targetElement.classList.toggle(this.selectedClass);
 
-    const selectedSpaceId = Number(selectedElement.dataset.spaceId);
+    const targetSpaceId = Number(targetElement.dataset.spaceId);
     const spaceElements = this.getSpaceElements();
 
-    spaceElements.forEach((spaceElement) => {
-      const spaceId = Number(spaceElement.dataset.spaceId);
+    if (selectionMode === "single") {
+      spaceElements.forEach((spaceElement) => {
+        const spaceId = Number(spaceElement.dataset.spaceId);
 
-      if (spaceId !== selectedSpaceId) {
-        spaceElement.classList.add(this.selectableClass);
-        spaceElement.classList.remove(this.selectedClass);
-      }
-    });
-
-    if (selectedElement.classList.contains(this.selectedClass)) {
-      onSelectionChange(selectedSpaceId, true);
-      return;
+        if (spaceId !== targetSpaceId) {
+          spaceElement.classList.add(this.selectableClass);
+          spaceElement.classList.remove(this.selectedClass);
+        }
+      });
     }
 
-    onSelectionChange(selectedSpaceId, false);
+    const selection = Array.from(
+      document.querySelectorAll(`[data-space-id].${this.selectedClass}`),
+    ).map((element: HTMLElement) => {
+      return Number(element.dataset.spaceId);
+    });
+
+    onSelectionChange(selection, targetSpaceId);
   }
 }
 
