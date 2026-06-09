@@ -116,9 +116,11 @@ class Cubes extends Cards
         $PAGE = $Pages->getPlayerPage($playerId);
         $SPACES = $PAGE["spaces"];
 
-        return array_filter(array_keys($SPACES), function ($spaceId) use ($playerId) {
-            return $this->isSpaceOccupied($playerId, $spaceId);
+        $emptySpaces = array_filter(array_keys($SPACES), function ($spaceId) use ($playerId) {
+            return !$this->isSpaceOccupied($playerId, $spaceId);
         });
+
+        return array_values($emptySpaces);
     }
 
     private function isValidSpace(

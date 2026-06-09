@@ -85,7 +85,7 @@ class Technique
             return false;
         }
 
-        if ($type === "passive" && !in_array($this->id, [14, 15, 17, 18, 20])) {
+        if ($type === "passive" && !in_array($this->id, [14, 15, 17, 18, 19, 20])) {
             return false;
         }
 

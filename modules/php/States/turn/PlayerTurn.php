@@ -19,6 +19,7 @@ use Bga\Games\Inkwell\components\techniques\Technique;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\techniques\IgnoreSpaces;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class PlayerTurn extends GameState
@@ -110,6 +111,7 @@ class PlayerTurn extends GameState
             : [];
 
         $canIgnoreTechnique = $this->Techniques->canIgnoreTechnique($activePlayerId);
+        $canIgnoreSpaces = $this->Techniques->canIgnoreSpaces($activePlayerId);
 
         return [
             "selectableInkwells" => $selectableInkwells,
@@ -121,6 +123,7 @@ class PlayerTurn extends GameState
             "canIgnoreCubes" => $canIgnoreCubes,
             "selectableCubeCards" => $selectableCubeCards,
             "canIgnoreTechnique" => $canIgnoreTechnique,
+            "canIgnoreSpaces" => $canIgnoreSpaces,
         ];
     }
 
@@ -207,11 +210,16 @@ class PlayerTurn extends GameState
     }
 
     #[PossibleAction]
-    public function actTurnPage(int $activePlayerId): string
+    public function actTurnPage(int $activePlayerId, array $args): string
     {
+        $this->globals->set(gPerformedAction, true);
+
+        if ($args["canIgnoreSpaces"]) {
+            return IgnoreSpaces::class;
+        }
+
         $this->globals->set(gLastTakenShape, null);
         $this->globals->set(gTurnBonus, true);
-        $this->globals->set(gPerformedAction, true);
 
         $this->Pages->turn($activePlayerId);
         return ChoosePage::class;
@@ -263,7 +271,7 @@ class PlayerTurn extends GameState
     public function zombie(int $playerId, array $args): string
     {
         if ($args["mustTurn"]) {
-            return $this->actTurnPage($playerId);
+            return $this->actTurnPage($playerId, $args);
         }
 
         $selectableInkwells = $args["selectableInkwells"];

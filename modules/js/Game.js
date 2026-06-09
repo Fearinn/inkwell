@@ -1782,6 +1782,39 @@ class PlaceAbbotBonus extends State {
     }
 }
 
+class IgnoreSpaces extends Undo {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { selectableSpaces } = args;
+        const _Spaces = new Spaces(this.game);
+        _Spaces.setSelectionMode("multiple", (spaceIds, selected) => {
+            this.bga.statusBar.removeActionButtons();
+            if (spaceIds.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton(() => {
+                this.game.performAction("actIgnoreSpace", {
+                    spaceIds: spaceIds,
+                });
+            }, { text: _("turn Page") });
+        }, selectableSpaces);
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -1899,6 +1932,7 @@ class Game {
             ExchangeCubes: new ExchangeCubes(this),
             TakeAbbotBonus: new TakeAbbotBonus(this),
             PlaceAbbotBonus: new PlaceAbbotBonus(this),
+            IgnoreSpaces: new IgnoreSpaces(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

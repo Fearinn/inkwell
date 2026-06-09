@@ -1,13 +1,8 @@
-import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE, Spaces } from "../../components/spaces/Spaces";
-import {
-  TechniqueCard,
-  Techniques,
-} from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "../turn/Undo";
 
-export class PlaceExtraCubes extends Undo<Args> {
+export class IgnoreSpaces extends Undo<Args> {
   constructor(game: Game) {
     super(game);
   }

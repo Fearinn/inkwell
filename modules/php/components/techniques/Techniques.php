@@ -60,7 +60,6 @@ class Techniques extends Cards
             [
                 "playerId" => $playerId,
                 "card" => $card,
-
             ]
         );
 
@@ -106,10 +105,13 @@ class Techniques extends Cards
     public function getStorageCards(int $playerId): array
     {
         $usableCards = $this->getUsableCards($playerId, "passive");
-        return array_filter($usableCards, function ($card) {
+        
+        $storageCards = array_filter($usableCards, function ($card) {
             $Technique = new Technique($this->game, $card["id"]);
             return $Technique->id === 18;
         });
+
+        return array_values($storageCards);
     }
 
     public function canIgnoreCubes(int $playerId): bool
@@ -127,6 +129,15 @@ class Techniques extends Cards
         return array_any($usableCards, function ($card) {
             $Technique = new Technique($this->game, $card["id"]);
             return $Technique->id === 15;
+        });
+    }
+
+    public function canIgnoreSpaces(int $playerId): bool
+    {
+        $usableCards = $this->getUsableCards($playerId, "passive");
+        return array_any($usableCards, function ($card) {
+            $Technique = new Technique($this->game, $card["id"]);
+            return $Technique->id === 19;
         });
     }
 
