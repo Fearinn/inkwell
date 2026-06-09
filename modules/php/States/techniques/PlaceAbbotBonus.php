@@ -84,9 +84,10 @@ class PlaceAbbotBonus extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 32)] int $storageId,
+        array $args,
     ): string {
         $PlaceCubes = new PlaceCubes($this->game);
-        $PlaceCubes->actStoreCube($activePlayerId, $cardId, $storageId);
+        $PlaceCubes->actStoreCube($activePlayerId, $cardId, $storageId, $args);
         return $this::class;
     }
 

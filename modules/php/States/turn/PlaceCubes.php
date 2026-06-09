@@ -83,8 +83,17 @@ class PlaceCubes extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 32)] int $storageId,
+        array $args
     ): string {
         $this->Cubes->validateHand($activePlayerId, $cardId);
+
+        $storageCards = $args["storageCards"];
+        $storageIds = array_column($storageCards, "id");
+
+        if (!in_array($storageId, $storageIds)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 16)");
+        }
+
         $this->Cubes->store($activePlayerId, $cardId, $storageId);
         return $this::class;
     }
