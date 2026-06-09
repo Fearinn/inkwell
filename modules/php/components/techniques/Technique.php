@@ -18,6 +18,7 @@ define("sPlaceCubes", 6);
 define("sTakeExtraCircle", 10);
 define("sPlaceExtraCubes", 11);
 define("sPlaceAbbotBonus", 15);
+define("sIgnoreSpaces", 16);
 
 class Technique
 {
@@ -217,7 +218,7 @@ class Technique
 
     private function canIgnoreSpaces(int $playerId, string $type): bool
     {
-        if ($this->currentStateId !== sPlayerTurn) {
+        if (!in_array($this->currentStateId, [sPlayerTurn, sIgnoreSpaces])) {
             return false;
         }
 
@@ -226,6 +227,10 @@ class Technique
 
     private function canTakeAbbotBonus(int $playerId, string $type): bool
     {
+        if ($this->currentStateId !== sPlayerTurn) {
+            return false;
+        }
+
         $selectableColors = $this->Cubes->getSelectableColors($playerId);
         return $type === "passive" && !!$selectableColors;
     }

@@ -105,7 +105,7 @@ class Techniques extends Cards
     public function getStorageCards(int $playerId): array
     {
         $usableCards = $this->getUsableCards($playerId, "passive");
-        
+
         $storageCards = array_filter($usableCards, function ($card) {
             $Technique = new Technique($this->game, $card["id"]);
             return $Technique->id === 18;
@@ -126,6 +126,7 @@ class Techniques extends Cards
     public function canIgnoreTechnique(int $playerId): bool
     {
         $usableCards = $this->getUsableCards($playerId, "passive");
+
         return array_any($usableCards, function ($card) {
             $Technique = new Technique($this->game, $card["id"]);
             return $Technique->id === 15;

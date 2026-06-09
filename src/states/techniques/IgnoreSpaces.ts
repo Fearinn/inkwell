@@ -15,15 +15,27 @@ export class IgnoreSpaces extends Undo<Args> {
     }
 
     this.restoreButtons(args);
-    const { selectableSpaces } = args;
+    const { selectableSpaces, nbr } = args;
     const _Spaces = new Spaces(this.game);
 
     _Spaces.setSelectionMode(
       "multiple",
-      (spaceIds, selected) => {
+      (selection) => {
         this.bga.statusBar.removeActionButtons();
 
-        if (spaceIds.length === 0) {
+        if (selection.length === 0) {
+          this.restoreButtons(args);
+          return;
+        }
+
+        if (selection.length > nbr) {
+          this.bga.dialogs.showMessage(
+            _("You cannot ignore more spaces"),
+            "error",
+          );
+          _Spaces.setSelectionMode("none");
+          _Spaces.setSelectionMode("multiple");
+
           this.restoreButtons(args);
           return;
         }
@@ -31,10 +43,15 @@ export class IgnoreSpaces extends Undo<Args> {
         this.game.addButton(
           () => {
             this.game.performAction("actIgnoreSpace", {
-              spaceIds: spaceIds,
+              spaceIds: selection,
             });
           },
-          { text: _("turn Page") },
+          {
+            text: _("turn Page"),
+            confirm: () => {
+              return _("You'll score your Page as it is");
+            },
+          },
         );
       },
       selectableSpaces,
@@ -47,9 +64,24 @@ export class IgnoreSpaces extends Undo<Args> {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+
+    this.game.addButton(
+      () => {
+        this.game.performAction("actIgnoreSpace", {
+          spaceIds: [],
+        });
+      },
+      {
+        text: _("turn Page"),
+        confirm: () => {
+          return _("You'll score your Page as it is");
+        },
+      },
+    );
   }
 }
 
 interface Args {
   selectableSpaces: SPACE["id"][];
+  nbr: number;
 }

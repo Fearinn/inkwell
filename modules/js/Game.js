@@ -342,7 +342,9 @@ class Spaces extends Cards {
                 return;
             }
             spaceElement.classList.add(this.selectableClass);
-            this.toggleSelection(spaceElement, selectionMode, onSelectionChange);
+            spaceElement.onclick = () => {
+                this.toggleSelection(spaceElement, selectionMode, onSelectionChange);
+            };
         });
     }
     toggleSelection(targetElement, selectionMode, onSelectionChange) {
@@ -1124,7 +1126,7 @@ class PlayerTurn extends State {
         super.onEnteringState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
         isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
-        const { selectableInkwells, mayDiscardTechnique, mustTurn, usableTechniqueCards, selectableSpaces, canIgnoreCubes, selectableCubeCards, canIgnoreTechnique, } = args;
+        const { selectableInkwells, mayDiscardTechnique, mustTurn, usableTechniqueCards, selectableSpaces, canIgnoreCubes, selectableCubeCards, canIgnoreTechnique, canIgnoreSpaces, } = args;
         if (mustTurn) {
             const title = isCurrentPlayerActive
                 ? _("${you} must turn your Page")
@@ -1257,7 +1259,9 @@ class PlayerTurn extends State {
             }, {
                 text: _("turn Page"),
                 confirm: () => {
-                    return _("You'll score your Page as it is");
+                    return canIgnoreSpaces
+                        ? null
+                        : _("You'll score your Page as it is");
                 },
             });
         };
@@ -1792,19 +1796,31 @@ class IgnoreSpaces extends Undo {
             return;
         }
         this.restoreButtons(args);
-        const { selectableSpaces } = args;
+        const { selectableSpaces, nbr } = args;
         const _Spaces = new Spaces(this.game);
-        _Spaces.setSelectionMode("multiple", (spaceIds, selected) => {
+        _Spaces.setSelectionMode("multiple", (selection) => {
             this.bga.statusBar.removeActionButtons();
-            if (spaceIds.length === 0) {
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            if (selection.length > nbr) {
+                this.bga.dialogs.showMessage(_("You cannot ignore more spaces"), "error");
+                _Spaces.setSelectionMode("none");
+                _Spaces.setSelectionMode("multiple");
                 this.restoreButtons(args);
                 return;
             }
             this.game.addButton(() => {
                 this.game.performAction("actIgnoreSpace", {
-                    spaceIds: spaceIds,
+                    spaceIds: selection,
                 });
-            }, { text: _("turn Page") });
+            }, {
+                text: _("turn Page"),
+                confirm: () => {
+                    return _("You'll score your Page as it is");
+                },
+            });
         }, selectableSpaces);
     }
     onLeavingState(args, isCurrentPlayerActive) {
@@ -1812,6 +1828,16 @@ class IgnoreSpaces extends Undo {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+        this.game.addButton(() => {
+            this.game.performAction("actIgnoreSpace", {
+                spaceIds: [],
+            });
+        }, {
+            text: _("turn Page"),
+            confirm: () => {
+                return _("You'll score your Page as it is");
+            },
+        });
     }
 }
 

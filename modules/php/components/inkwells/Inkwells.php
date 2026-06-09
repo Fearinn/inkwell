@@ -3,6 +3,7 @@
 namespace Bga\Games\Inkwell\components\inkwells;
 
 use Bga\GameFramework\Bga;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
@@ -188,7 +189,7 @@ class Inkwells
 
         if (
             $this->INKWELLS[$inkwellId]["shape"] === "diamond"
-            && $this->Techniques->countCardsInHand($playerId) >= 2
+            && $this->Techniques->countCardsInHand($playerId) === 2
         ) {
             return false;
         }
@@ -198,14 +199,14 @@ class Inkwells
 
     public function getSelectableInkwells(int $playerId): array
     {
-        $inkwellsIds = $this->getNonEmpty();
+        $inkwellIds = $this->getNonEmpty();
 
-        array_filter($inkwellsIds, function ($inkwellId) use ($playerId) {
-            return $this->canTakeTechnique($playerId, $inkwellId)
-                && $this->canTakeCubes($playerId, $inkwellId);
+        $selectableInkwells = array_filter($inkwellIds, function ($inkwellId) use ($playerId) {
+            $isSelectable = $this->canTakeTechnique($playerId, $inkwellId) && $this->canTakeCubes($playerId, $inkwellId);
+            return $isSelectable;
         });
 
-        return $inkwellsIds;
+        return array_values($selectableInkwells);
     }
 
     public function canTakeShape(int $playerId, string $shape): bool
@@ -219,9 +220,9 @@ class Inkwells
 
     public function canTakeColor(int $playerId, int $colorId): bool
     {
-        $inkwellsIds = $this->getNonEmpty();
+        $inkwellIds = $this->getNonEmpty();
 
-        return array_any($inkwellsIds, function ($inkwellId) use ($colorId) {
+        return array_any($inkwellIds, function ($inkwellId) use ($colorId) {
             return !!$this->Cubes->getByColor($colorId, "board", $inkwellId);
         });
     }

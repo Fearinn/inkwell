@@ -55,7 +55,9 @@ export class Spaces extends Cards {
       }
 
       spaceElement.classList.add(this.selectableClass);
-      this.toggleSelection(spaceElement, selectionMode, onSelectionChange);
+      spaceElement.onclick = () => {
+        this.toggleSelection(spaceElement, selectionMode, onSelectionChange);
+      };
     });
   }
 

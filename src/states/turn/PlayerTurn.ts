@@ -26,6 +26,7 @@ export class PlayerTurn extends State<Args> {
       canIgnoreCubes,
       selectableCubeCards,
       canIgnoreTechnique,
+      canIgnoreSpaces,
     } = args;
 
     if (mustTurn) {
@@ -220,7 +221,9 @@ export class PlayerTurn extends State<Args> {
         {
           text: _("turn Page"),
           confirm: () => {
-            return _("You'll score your Page as it is");
+            return canIgnoreSpaces
+              ? null
+              : _("You'll score your Page as it is");
           },
         },
       );
@@ -310,4 +313,5 @@ interface Args {
   canIgnoreCubes: boolean;
   selectableCubeCards: CubeCard[];
   canIgnoreTechnique: boolean;
+  canIgnoreSpaces: boolean;
 }
