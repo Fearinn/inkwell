@@ -237,7 +237,7 @@ class Cubes extends Cards {
                     return board.getCardElement(card);
                 });
                 cubeElements.forEach((cubeElement) => {
-                    let scale = 1 - 0.05 * cardCount;
+                    let scale = 1 - 0.05 * (cardCount - 3);
                     if (scale < 0.7) {
                         scale = 0.7;
                     }

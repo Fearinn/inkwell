@@ -15,13 +15,13 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell;
 
 use Bga\GameFramework\Components\Deck;
-use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\States\setup\Setup;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
 define("gRound", "gRound");
@@ -197,20 +197,16 @@ class Game extends \Bga\GameFramework\Table
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
     }
 
-    public function debug_refill(): void
+    public function debug_refill(): string
     {
         $Inkwells = new Inkwells($this);
         $Inkwells->refill();
+        return PlayerTurn::class;
     }
 
     public function debug_turnPage(int $playerId): void
     {
         $Pages = new Pages($this);
         $Pages->turn($playerId);
-    }
-
-    public function debug_score(int $playerId): void
-    {
-        $this->playerScore->inc($playerId, 102, new NotificationMessage(""));
     }
 }

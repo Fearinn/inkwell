@@ -95,7 +95,7 @@ export class Cubes extends Cards {
         });
 
         cubeElements.forEach((cubeElement) => {
-          let scale = 1 - 0.05 * cardCount;
+          let scale = 1 - 0.05 * (cardCount - 3);
           if (scale < 0.7) {
             scale = 0.7;
           }
