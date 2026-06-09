@@ -57,14 +57,14 @@ class Cards
         return $card;
     }
 
-    public function getCards(array $cardsIds, ?bool $includeKeys = false): array
+    public function getCards(array $cardIds, ?bool $includeKeys = false): array
     {
-        if (!$cardsIds) {
+        if (!$cardIds) {
             return [];
         }
 
-        $cardsIds = implode(",", $cardsIds);
-        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_id IN ($cardsIds)";
+        $cardIds = implode(",", $cardIds);
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_id IN ($cardIds)";
 
         if ($includeKeys) {
             $cards = $this->game->getCollectionFromDB($sql);
@@ -83,10 +83,10 @@ class Cards
         return $card;
     }
 
-    public function moveCards(array $cardsIds, string $location, ?int $locationArg = 0): array
+    public function moveCards(array $cardIds, string $location, ?int $locationArg = 0): array
     {
-        $this->deck->moveCards($cardsIds, $location, $locationArg);
-        $cards = $this->getCards($cardsIds);
+        $this->deck->moveCards($cardIds, $location, $locationArg);
+        $cards = $this->getCards($cardIds);
         return $cards;
     }
 
@@ -131,8 +131,8 @@ class Cards
             $sql = str_replace("LIMIT {$nbr}", " AND card_location_arg={$locationArg} LIMIT {$nbr}", $sql);
         }
 
-        $cardsIds = $this->game->getObjectListFromDB($sql, true);
-        return $cardsIds;
+        $cardIds = $this->game->getObjectListFromDB($sql, true);
+        return $cardIds;
     }
 
     public function moveStrayCards(
@@ -142,8 +142,8 @@ class Cards
         ?int $fromLocationArg = 0,
         ?int $toLocationArg = 0
     ): array {
-        $cardsIds = $this->getStrayCardsIds($nbr, $fromLocation, $fromLocationArg);
-        $cards = $this->moveCards($cardsIds, $toLocation, $toLocationArg);
+        $cardIds = $this->getStrayCardsIds($nbr, $fromLocation, $fromLocationArg);
+        $cards = $this->moveCards($cardIds, $toLocation, $toLocationArg);
         return $cards;
     }
 
@@ -174,8 +174,8 @@ class Cards
             return [];
         }
 
-        $cardsIds = array_keys($cards);
-        return $this->moveCards($cardsIds, $toLocation, $toLocationArg);
+        $cardIds = array_keys($cards);
+        return $this->moveCards($cardIds, $toLocation, $toLocationArg);
     }
 
     public function getPublicCards(bool $includeKeys = false, array $locations = ["board", "discard", "hand"]): array

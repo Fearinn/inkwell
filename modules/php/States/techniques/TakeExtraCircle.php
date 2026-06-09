@@ -80,14 +80,14 @@ class TakeExtraCircle extends GameState
     #[PossibleAction]
     public function actTakeCubes(
         int $activePlayerId,
-        #[IntArrayParam] array $cardsIds,
+        #[IntArrayParam] array $cardIds,
         #[IntParam(min: 1, max: 16)] int $inkwellId,
         array $args,
     ): string {
         $PlayerTurn = new PlayerTurn($this->game);
         $nextState = $PlayerTurn->actTakeCubes(
             $activePlayerId,
-            $cardsIds,
+            $cardIds,
             $inkwellId,
             false,
             $args

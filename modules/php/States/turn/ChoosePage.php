@@ -68,7 +68,7 @@ class ChoosePage extends GameState
     public function zombie(int $playerId): string
     {
         $cards = $this->Pages->getCardsInLocation("board", null, true);
-        $cardsIds = array_keys($cards);
-        return $this->actChoosePage($playerId, $this->getRandomZombieChoice($cardsIds));
+        $cardIds = array_keys($cards);
+        return $this->actChoosePage($playerId, $this->getRandomZombieChoice($cardIds));
     }
 }

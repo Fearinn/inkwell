@@ -110,6 +110,17 @@ class Cubes extends Cards
        WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`={$spaceId}") > 0;
     }
 
+    public function getEmptySpaces(int $playerId): array
+    {
+        $Pages = new Pages($this->game);
+        $PAGE = $Pages->getPlayerPage($playerId);
+        $SPACES = $PAGE["spaces"];
+
+        return array_filter(array_keys($SPACES), function ($spaceId) use ($playerId) {
+            return $this->isSpaceOccupied($playerId, $spaceId);
+        });
+    }
+
     private function isValidSpace(
         int $playerId,
         int $cardId,
@@ -516,8 +527,8 @@ class Cubes extends Cards
     public function clearPage(int $playerId): void
     {
         $cards = $this->getCardsInLocation("page", $playerId, true);
-        $cardsIds = array_keys($cards);
-        $this->discard($cardsIds);
+        $cardIds = array_keys($cards);
+        $this->discard($cardIds);
     }
 
     public function getByColor(int $colorId, int $location, int $locationArg): array
@@ -610,11 +621,11 @@ class Cubes extends Cards
         return $cards;
     }
 
-    public function discard(array $cardsIds): array
+    public function discard(array $cardIds): array
     {
         $cards = [];
 
-        foreach ($cardsIds as $cardId) {
+        foreach ($cardIds as $cardId) {
             $card = $this->getCard($cardId);
             $location = $card["type_arg"] === 6 ? "goldSupply" : "deck";
             $cards[] = $this->moveCard($cardId, $location);

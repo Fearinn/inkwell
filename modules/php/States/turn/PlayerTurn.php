@@ -156,7 +156,7 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actTakeCubes(
         int $activePlayerId,
-        #[IntArrayParam] ?array $cardsIds,
+        #[IntArrayParam] ?array $cardIds,
         #[IntParam(min: 1, max: 16)] int $inkwellId,
         ?bool $withTechnique,
         array $args
@@ -174,19 +174,19 @@ class PlayerTurn extends GameState
                 $nextState = $this->Techniques->take($activePlayerId, $inkwellId);
             }
 
-            if (!$withTechnique && !$cardsIds) {
+            if (!$withTechnique && !$cardIds) {
                 throw new VisibleSystemException(cErrorMessage . "(code 11)");
             }
-        } else if (!$cardsIds) {
+        } else if (!$cardIds) {
             throw new VisibleSystemException(cErrorMessage . "(code 12)");
         }
 
-        if (!$cardsIds) {
+        if (!$cardIds) {
             return $nextState;
         }
 
         if (array_any(
-            $cardsIds,
+            $cardIds,
             function ($cardId) use ($inkwellId) {
                 $card = $this->Cubes->getCard($cardId);
                 return (int) $card["location_arg"] !== $inkwellId;
@@ -195,11 +195,11 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 13)");
         }
 
-        if (!$this->Cubes->canTakeCards($activePlayerId, $cardsIds)) {
+        if (!$this->Cubes->canTakeCards($activePlayerId, $cardIds)) {
             throw new UserException(clienttranslate("You cannot take these cubes together"));
         };
 
-        foreach ($cardsIds as $cardId) {
+        foreach ($cardIds as $cardId) {
             $this->Cubes->takeById($activePlayerId, $cardId);
         }
 

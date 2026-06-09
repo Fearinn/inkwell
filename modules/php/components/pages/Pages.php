@@ -55,22 +55,31 @@ class Pages extends Cards
         return $this->PAGES[$pageId];
     }
 
-    private function scoreIllustrations(int $playerId): int
+    private function scoreIllustrations(int $playerId, array $ignoredSpaces = []): int
     {
         $points = 0;
 
         $PAGE = $this->getPlayerPage($playerId);
         $ILLUSTRATIONS = $PAGE["illustrations"];
+        $SPACES = $PAGE["spaces"];
 
         $Cubes = new Cubes($this->game);
         $counts = $Cubes->countByIllustrations($playerId);
 
         foreach ($ILLUSTRATIONS as $illustrationId => $ILLUSTRATION) {
             if (!array_key_exists($illustrationId, $counts)) {
-                continue;
+                $counts[$illustrationId] = 0;
             }
 
             $count = $counts[$illustrationId];
+
+            foreach ($ignoredSpaces as $key => $spaceId) {
+                if ($SPACES[$spaceId]["illustrationId"] === $illustrationId) {
+                    $count++;
+
+                    unset($ignoredSpaces[$key]);
+                }
+            }
 
             if ($ILLUSTRATION["totalCost"] > $count) {
                 continue;
@@ -117,9 +126,10 @@ class Pages extends Cards
     }
 
 
-    public function turn(int $playerId): void
+    public function turn(int $playerId, array $ignoredSpaces = []): void
     {
-        $points = $this->scoreIllustrations($playerId) + $this->scoreMultiplier($playerId);
+        $points = $this->scoreIllustrations($playerId, $ignoredSpaces) +
+            $this->scoreMultiplier($playerId);
 
         $this->bga->notify->all(
             "scorePage",

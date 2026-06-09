@@ -76,8 +76,8 @@ class SetupCubes extends GameState
     public function zombie(int $playerId): void
     {
         $hand = $this->Cubes->getHand($playerId, true);
-        $cardsIds = array_keys($hand);
-        $cardId = $this->getRandomZombieChoice($cardsIds);
+        $cardIds = array_keys($hand);
+        $cardId = $this->getRandomZombieChoice($cardIds);
 
         $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
         $spaceId = $this->getRandomZombieChoice($spacesIds);

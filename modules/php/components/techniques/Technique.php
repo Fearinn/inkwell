@@ -108,6 +108,7 @@ class Technique
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canExchangeCubes($playerId),
             18 => $this->canStoreCube($playerId),
+            19 => $this->canIgnoreSpaces($playerId),
             20 => $this->canTakeAbbotBonus($playerId, $type),
             default => false,
         };
@@ -212,6 +213,15 @@ class Technique
 
         $cards = $this->Cubes->getByStorage($playerId, $this->cardId);
         return count($cards) < 3;
+    }
+
+    private function canIgnoreSpaces(int $playerId): bool
+    {
+        if ($this->currentStateId !== sPlayerTurn) {
+            return false;
+        }
+
+        return !!$this->Cubes->getEmptySpaces($playerId);
     }
 
     private function canTakeAbbotBonus(int $playerId, string $type): bool

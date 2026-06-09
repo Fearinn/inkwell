@@ -160,7 +160,7 @@ class Inkwells
         return null;
     }
 
-    public function getNonEmpty(): array
+    private function getNonEmpty(): array
     {
         $inkwellIds = [];
 

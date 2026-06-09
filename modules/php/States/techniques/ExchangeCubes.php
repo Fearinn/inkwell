@@ -45,22 +45,22 @@ class ExchangeCubes extends GameState
     #[PossibleAction]
     public function actExchangeCubes(
         int $activePlayerId,
-        #[IntArrayParam(min: 2, max: 2)] array $cardsIds,
+        #[IntArrayParam(min: 2, max: 2)] array $cardIds,
         #[IntParam(min: 1, max: 5)] int $colorId,
         array $args,
     ): string {
-        foreach ($cardsIds as $cardId) {
+        foreach ($cardIds as $cardId) {
             $this->Cubes->validateHand($activePlayerId, $cardId);
         }
 
         $exchangeableCubes = $args["exchangeableCubes"];
-        [$cardId1, $cardId2] = $cardsIds;
+        [$cardId1, $cardId2] = $cardIds;
 
         if (!isset($exchangeableCubes["{$cardId1}-{$cardId2}"])) {
             throw new UserException(clienttranslate("You cannot discard these cubes together"));
         }
 
-        $this->Cubes->discard($cardsIds);
+        $this->Cubes->discard($cardIds);
         $this->Cubes->takeByColorId($activePlayerId, $colorId);
 
         return PlaceCubes::class;
@@ -84,8 +84,8 @@ class ExchangeCubes extends GameState
         $exchangeableCubes = [];
 
         $cards = $this->Cubes->getHand($playerId, true);
-        $cardsIds = array_keys($cards);
-        $count = count($cardsIds);
+        $cardIds = array_keys($cards);
+        $count = count($cardIds);
 
         for ($i = 0; $i < $count; $i++) {
             for ($j = 0; $j < $count; $j++) {
@@ -93,8 +93,8 @@ class ExchangeCubes extends GameState
                     continue;
                 }
 
-                $cardId1 = $cardsIds[$i];
-                $cardId2 = $cardsIds[$j];
+                $cardId1 = $cardIds[$i];
+                $cardId2 = $cardIds[$j];
                 $selectableColors = $this->Cubes->getSelectableColors($playerId, [$cardId1, $cardId2]);
 
                 if (!$selectableColors) {
