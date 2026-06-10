@@ -17,6 +17,7 @@ namespace Bga\Games\Inkwell;
 use Bga\GameFramework\Components\Deck;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\dice\Dice;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
@@ -46,6 +47,7 @@ class Game extends \Bga\GameFramework\Table
     public readonly array $COLORS;
     public readonly array $TECHNIQUES;
     public readonly Deck $technique_cards;
+    public readonly Deck $dice_cards;
 
     public function __construct()
     {
@@ -56,6 +58,7 @@ class Game extends \Bga\GameFramework\Table
         $this->page_cards = $this->bga->deckFactory->createDeck("page");
         $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
         $this->technique_cards = $this->bga->deckFactory->createDeck("technique");
+        $this->dice_cards = $this->bga->deckFactory->createDeck("dice");
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
@@ -93,6 +96,7 @@ class Game extends \Bga\GameFramework\Table
         $Pages = new Pages($this);
         $Cubes = new Cubes($this);
         $Techniques = new Techniques($this);
+        $Dice = new Dice($this);
 
         $gamedatas = [
             "players" => $this->getPlayersData(),
@@ -105,6 +109,7 @@ class Game extends \Bga\GameFramework\Table
             $Pages->getGamedatatas(),
             $Cubes->getGamedatatas($currentPlayerId),
             $Techniques->getGamedatatas(),
+            $Dice->getGamedatas()
         );
 
         return $gamedatas;
@@ -155,6 +160,9 @@ class Game extends \Bga\GameFramework\Table
 
         $Techniques = new Techniques($this);
         $Techniques->setup();
+
+        $Dice = new Dice($this);
+        $Dice->setup();
 
         return Setup::class;
     }

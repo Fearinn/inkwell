@@ -35,6 +35,7 @@ import { ExchangeCubes } from "./states/techniques/ExchangeCubes";
 import { TakeAbbotBonus } from "./states/techniques/TakeAbbotBonus";
 import { PlaceAbbotBonus } from "./states/techniques/PlaceAbbotBonus";
 import { IgnoreSpaces } from "./states/techniques/IgnoreSpaces";
+import { _dice, Dice, DiceDatas } from "./components/dice/Dice";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -45,6 +46,7 @@ export class Game {
   public _abbot: _abbot;
   public _cubes: _cubes;
   public _techniques: _techniques;
+  public _dice: _dice;
 
   constructor(bga: Bga<InkPlayer, InkGamedatas>) {
     this.bga = bga;
@@ -107,6 +109,7 @@ export class Game {
           <div id="ink_extraScore-50" class="ink_extraScore ink_extraScore-50"></div>
           <div id="ink_extraScore-100" class="ink_extraScore ink_extraScore-100"></div>
           <div id="ink_scoreTrack" class="ink_scoreTrack"></div>
+          <div id="ink_diceSlots" class="ink_diceSlots"></div>
         </div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
@@ -173,6 +176,9 @@ export class Game {
 
     const _Techniques = new Techniques(this);
     _Techniques.setup();
+
+    const _Dice = new Dice(this);
+    _Dice.setup();
   }
 
   private registerStates(): void {
@@ -434,7 +440,8 @@ export interface InkGamedatas
     WorkspaceDatas,
     AbbotDatas,
     CubeDatas,
-    TechniqueDatas {}
+    TechniqueDatas,
+    DiceDatas {}
 
 export interface InkPlayer extends Player {
   workspaceId: WORKSPACE["id"];

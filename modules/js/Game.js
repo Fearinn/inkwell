@@ -1,5 +1,6 @@
 const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
 const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
+const BgaDice = await globalThis.importEsmLib("bga-dice", "1.x");
 const [BgaHelp, BgaZoom] = (await globalThis.importDojoLibs([
     `${g_gamethemeurl}modules/js/bga-help.js`,
     `${g_gamethemeurl}modules/js/bga-zoom.js`,
@@ -1845,6 +1846,44 @@ class IgnoreSpaces extends Undo {
     }
 }
 
+class Dice extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaDice.Manager({
+            animationManager: this.game.animations,
+            type: "ink_dice",
+            size: 40,
+            getDieFace: ({ face }) => face,
+            setupFaceDiv: (dice, element, face) => {
+                element.classList.add("ink_diceFace");
+                element.style.backgroundPosition = `${(face - 1) * -100}%`;
+            },
+        });
+        this.game._dice = {
+            manager,
+            stocks: {
+                board: new BgaDice.SlotStock(manager, document.getElementById("ink_diceSlots"), {
+                    slotsIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+                    mapDieToSlot: ({ location_arg: slotId }) => {
+                        return slotId;
+                    },
+                    autoPlace: () => true,
+                }),
+            },
+        };
+    }
+    setup() {
+        this.build();
+        const { dice } = this.gamedatas;
+        if (!dice) {
+            return;
+        }
+        this.game._dice.manager.placeDie(dice);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -1893,6 +1932,7 @@ class Game {
           <div id="ink_extraScore-50" class="ink_extraScore ink_extraScore-50"></div>
           <div id="ink_extraScore-100" class="ink_extraScore ink_extraScore-100"></div>
           <div id="ink_scoreTrack" class="ink_scoreTrack"></div>
+          <div id="ink_diceSlots" class="ink_diceSlots"></div>
         </div>
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
@@ -1944,6 +1984,8 @@ class Game {
         _Cubes.setup();
         const _Techniques = new Techniques(this);
         _Techniques.setup();
+        const _Dice = new Dice(this);
+        _Dice.setup();
     }
     registerStates() {
         const states = {
