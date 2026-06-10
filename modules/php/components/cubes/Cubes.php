@@ -6,6 +6,7 @@ use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 use Bga\Games\Inkwell\components\pages\Pages;
+use Bga\Games\Inkwell\components\techniques\Techniques;
 
 class Cubes extends Cards
 {
@@ -294,12 +295,43 @@ class Cubes extends Cards
         return $validSpaces;
     }
 
+    private function countFreeStorageSlots(int $playerId): int
+    {
+        $Techniques = new Techniques($this->game);
+        $storageCards = $Techniques->getStorageCards($playerId);
+
+        if (empty($storageCards)) {
+            return 0;
+        }
+
+        $freeSlots = 0;
+
+        foreach ($storageCards as $storageCard) {
+            $storageId = (int) $storageCard["card_id"];
+            $storedCubes = $this->getByStorage($playerId, $storageId);
+            $used = count($storedCubes);
+            $freeSlots += max(0, 3 - $used);
+        }
+
+        return $freeSlots;
+    }
+
     private function canAssignColorsToSpaces(
         int $playerId,
         array $colorDemands,
         array $usedSpaces = [],
+        ?int $freeStorageSlots = null,
     ): bool {
+        if ($freeStorageSlots === null) {
+            $freeStorageSlots = $this->countFreeStorageSlots($playerId);
+        }
+
         if (empty($colorDemands)) {
+            return true;
+        }
+
+        $totalDemand = array_sum($colorDemands);
+        if ($totalDemand <= $freeStorageSlots) {
             return true;
         }
 
@@ -318,7 +350,7 @@ class Cubes extends Cards
                 }
             }
 
-            if (count($spaces) < $count) {
+            if (count($spaces) + $freeStorageSlots < $count) {
                 return false;
             }
 
@@ -331,6 +363,25 @@ class Cubes extends Cards
 
         $colorIds = array_keys($options);
         $colorId = (int) $colorIds[0];
+
+        if ($freeStorageSlots > 0) {
+            $nextDemands = $colorDemands;
+            $nextDemands[$colorId]--;
+
+            if ($nextDemands[$colorId] === 0) {
+                unset($nextDemands[$colorId]);
+            }
+
+            if ($this->canAssignColorsToSpaces(
+                $playerId,
+                $nextDemands,
+                $usedSpaces,
+                $freeStorageSlots - 1
+            )) {
+                return true;
+            }
+        }
+
         $spaces = $options[$colorId];
 
         foreach ($spaces as $spaceId) {
@@ -348,7 +399,12 @@ class Cubes extends Cards
                 unset($nextDemands[$colorId]);
             }
 
-            if ($this->canAssignColorsToSpaces($playerId, $nextDemands, $nextUsedSpaces)) {
+            if ($this->canAssignColorsToSpaces(
+                $playerId,
+                $nextDemands,
+                $nextUsedSpaces,
+                $freeStorageSlots
+            )) {
                 return true;
             }
         }
