@@ -48,11 +48,21 @@ class Pages extends Cards
         }
     }
 
-    public function getPlayerPage(int $playerId): array
+    public function getPlayerPage(int $playerId): ?array
     {
-        $card = $this->getStrayCard("hand", $playerId);
-        $pageId = (int) $card["type_arg"];
-        return $this->PAGES[$pageId];
+        $cards = $this->getHand($playerId);
+
+        foreach ($cards as $card) {
+            $pageId = (int) $card["type_arg"];
+            $PAGE = $this->PAGES[$pageId];
+
+
+            if ($PAGE["level"] === count($cards)) {
+                return $PAGE;
+            };
+        }
+
+        return null;
     }
 
     private function scoreIllustrations(int $playerId, array $ignoredSpaces = []): int
@@ -150,7 +160,7 @@ class Pages extends Cards
         $Techniques->clearWorkspace($playerId);
 
         $PAGE = $this->getPlayerPage($playerId);
-        $card = $this->moveStrayCard("hand", "discard", $playerId, $playerId);
+        $card = $this->getStrayCard("hand", $playerId);
 
         $this->bga->notify->all(
             "turnPage",

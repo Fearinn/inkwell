@@ -323,9 +323,10 @@ class Spaces extends Cards {
         return spaceElements;
     }
     setSelectionMode(selectionMode, onSelectionChange = (selection, spaceId) => { }, selectableSpaces) {
-        const spaceElements = document.querySelectorAll("[data-space-id]");
         if (selectionMode === "none") {
-            spaceElements.forEach((spaceElement) => {
+            document
+                .querySelectorAll("[data-space-id]")
+                .forEach((spaceElement) => {
                 spaceElement.classList.remove(this.selectableClass);
                 spaceElement.classList.remove(this.selectedClass);
                 spaceElement.classList.remove(this.unselectableClass);
@@ -333,6 +334,7 @@ class Spaces extends Cards {
             });
             return;
         }
+        const spaceElements = this.getSpaceElements();
         spaceElements.forEach((spaceElement) => {
             const spaceId = Number(spaceElement.dataset.spaceId);
             spaceElement.classList.remove(this.unselectableClass);
@@ -1812,7 +1814,7 @@ class IgnoreSpaces extends Undo {
                 return;
             }
             this.game.addButton(() => {
-                this.game.performAction("actIgnoreSpace", {
+                this.game.performAction("actIgnoreSpaces", {
                     spaceIds: selection,
                 });
             }, {
@@ -1825,11 +1827,13 @@ class IgnoreSpaces extends Undo {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
+        const _Spaces = new Spaces(this.game);
+        _Spaces.setSelectionMode("none");
     }
     restoreButtons(args) {
         super.restoreButtons(args);
         this.game.addButton(() => {
-            this.game.performAction("actIgnoreSpace", {
+            this.game.performAction("actIgnoreSpaces", {
                 spaceIds: [],
             });
         }, {

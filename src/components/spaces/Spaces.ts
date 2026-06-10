@@ -30,19 +30,20 @@ export class Spaces extends Cards {
     onSelectionChange = (selection: SPACE["id"][], spaceId: SPACE["id"]) => {},
     selectableSpaces?: SPACE["id"][],
   ): void {
-    const spaceElements: NodeListOf<HTMLElement> =
-      document.querySelectorAll("[data-space-id]");
-
     if (selectionMode === "none") {
-      spaceElements.forEach((spaceElement) => {
-        spaceElement.classList.remove(this.selectableClass);
-        spaceElement.classList.remove(this.selectedClass);
-        spaceElement.classList.remove(this.unselectableClass);
-        spaceElement.onclick = undefined;
-      });
+      document
+        .querySelectorAll("[data-space-id]")
+        .forEach((spaceElement: HTMLElement) => {
+          spaceElement.classList.remove(this.selectableClass);
+          spaceElement.classList.remove(this.selectedClass);
+          spaceElement.classList.remove(this.unselectableClass);
+          spaceElement.onclick = undefined;
+        });
 
       return;
     }
+
+    const spaceElements = this.getSpaceElements();
 
     spaceElements.forEach((spaceElement) => {
       const spaceId = Number(spaceElement.dataset.spaceId);

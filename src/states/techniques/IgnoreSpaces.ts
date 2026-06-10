@@ -42,7 +42,7 @@ export class IgnoreSpaces extends Undo<Args> {
 
         this.game.addButton(
           () => {
-            this.game.performAction("actIgnoreSpace", {
+            this.game.performAction("actIgnoreSpaces", {
               spaceIds: selection,
             });
           },
@@ -60,6 +60,8 @@ export class IgnoreSpaces extends Undo<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onLeavingState(args, isCurrentPlayerActive);
+    const _Spaces = new Spaces(this.game);
+    _Spaces.setSelectionMode("none");
   }
 
   protected restoreButtons(args: Args): void {
@@ -67,7 +69,7 @@ export class IgnoreSpaces extends Undo<Args> {
 
     this.game.addButton(
       () => {
-        this.game.performAction("actIgnoreSpace", {
+        this.game.performAction("actIgnoreSpaces", {
           spaceIds: [],
         });
       },

@@ -9,10 +9,12 @@ use Bga\GameFramework\Actions\Types\IntArrayParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\ChoosePage;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class IgnoreSpaces extends GameState
@@ -51,10 +53,24 @@ class IgnoreSpaces extends GameState
     #[PossibleAction]
     public function actIgnoreSpaces(
         int $activePlayerId,
-        #[IntArrayParam(min: 1, max: 2)] array $spaceIds,
+        array $args,
+        #[IntArrayParam(max: 4)] array $spaceIds = [],
     ): string {
+        $nbr = $args["nbr"];
+        $selectableSpaces = $args["selectableSpaces"];
+
+        if (count($spaceIds) > $nbr) {
+            throw new VisibleSystemException(cErrorMessage . "(code 16)");
+        }
+
+        foreach ($spaceIds as $spaceId) {
+            if (!in_array($spaceId, $selectableSpaces)) {
+                throw new VisibleSystemException(cErrorMessage . "(code 17)");
+            }
+        }
+
         $this->Pages->turn($activePlayerId, $spaceIds);
-        return self::class;
+        return ChoosePage::class;
     }
 
     #[PossibleAction]
@@ -69,6 +85,6 @@ class IgnoreSpaces extends GameState
     {
         $selectableSpaces = $args["selectableSpaces"];
         $spaceIds = array_slice($selectableSpaces, 0, count($selectableSpaces));
-        return $this->actIgnoreSpaces($playerId, $spaceIds);
+        return $this->actIgnoreSpaces($playerId, $args, $spaceIds);
     }
 }
