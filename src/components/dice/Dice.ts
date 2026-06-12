@@ -16,6 +16,7 @@ export class Dice extends Cards {
       getDieFace: ({ face }) => face,
       setupDieDiv: (dice, element) => {
         element.classList.add("ink_dice");
+        this.bga.gameui.addTooltip(element.id, _("die"), "");
       },
       setupFaceDiv: (dice, element, face) => {
         element.classList.add("ink_diceFace");
