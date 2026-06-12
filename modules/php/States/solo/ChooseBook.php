@@ -42,6 +42,7 @@ class ChooseBook extends GameState
 
     public function zombie(int $playerId): string
     {
-        return ChooseWorkspace::class;
+        $bookId = bga_rand(1, 6);
+        return $this->actChooseBook($playerId, $bookId);
     }
 }
