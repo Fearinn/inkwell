@@ -1854,8 +1854,11 @@ class Dice extends Cards {
         const manager = new BgaDice.Manager({
             animationManager: this.game.animations,
             type: "ink_dice",
-            size: 40,
+            size: 32,
             getDieFace: ({ face }) => face,
+            setupDieDiv: (dice, element) => {
+                element.classList.add("ink_dice");
+            },
             setupFaceDiv: (dice, element, face) => {
                 element.classList.add("ink_diceFace");
                 element.style.backgroundPosition = `${(face - 1) * -100}%`;
