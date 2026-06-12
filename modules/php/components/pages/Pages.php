@@ -37,6 +37,19 @@ class Pages extends Cards
             $cards[$level][] = $card;
         }
 
+        if ($this->game->getPlayerCount() === 1) {
+            foreach ($cards as $level => $levelCards) {
+                if ($level === 1) {
+                    $this->deck->createCards($levelCards, "board");
+                    continue;
+                }
+
+                $this->deck->createCards($levelCards, "box");
+            }
+
+            return;
+        }
+
         foreach ($cards as $level => $levelCards) {
             $this->deck->createCards($levelCards, "deck-{$level}");
             $this->deck->shuffle("deck-{$level}");
@@ -211,6 +224,37 @@ class Pages extends Cards
 
         $level = $PAGE["level"];
         $this->moveAllCardsInLocation("board", "deck-{$level}");
+    }
+
+    public function chooseBook(int $playerId, int $bookId): void
+    {
+        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_type='{$bookId}'";
+        $cards = (array) $this->game->getCollectionFromDB($sql);
+
+        $firstCard = null;
+
+        foreach ($cards as $cardId => $card) {
+            $pageId = (int) $card["type_arg"];
+            $PAGE = $this->PAGES[$pageId];
+
+            if ($PAGE["level"] === 1) {
+                $firstCard = $this->moveCard($cardId, "hand", $playerId);
+                continue;
+            }
+
+            $this->moveCard($cardId, "solo", $playerId);
+        }
+
+        $this->bga->notify->all(
+            "chooseBook",
+            clienttranslate('${player_name} chooses ${bookLabel} as his set of pages'),
+            [
+                "i18n" => ["bookLabel"],
+                "playerId" => $playerId,
+                "bookLabel" => $PAGE["bookLabel"],
+                "card" => $firstCard,
+            ]
+        );
     }
 
     public function getGamedatatas(): array

@@ -30,6 +30,10 @@ export class Pages extends Cards {
           return true;
         }
 
+        if (location === "board" && this.gamedatas.isSolo) {
+          return false;
+        }
+
         return !!pageId;
       },
       setupDiv: ({ type_arg: pageId }, element) => {
@@ -62,15 +66,15 @@ export class Pages extends Cards {
           return;
         }
 
-        const { label, sourceLabel } = this.PAGES[pageId];
+        const { label, bookLabel } = this.PAGES[pageId];
 
         this.bga.gameui.addTooltip(
           element.id,
           this.bga.gameui.format_string_recursive(
-            "${sourceLabel} - ${pageLabel}",
+            "${bookLabel} - ${pageLabel}",
             {
               pageLabel: _(label),
-              sourceLabel: _(sourceLabel),
+              bookLabel: _(bookLabel),
             },
           ),
           "",
@@ -134,7 +138,7 @@ export class Pages extends Cards {
 
   public getPageCardId(playerId: number): number {
     const hand = this.game._pages.stocks.hands[playerId];
-    
+
     const card = hand.getCards().find((card) => {
       return card.location === "hand";
     });
@@ -155,7 +159,7 @@ export interface PAGE {
   type: 1 | 2 | 3 | 4 | 5 | 6;
   level: 1 | 2 | 3;
   label: string;
-  sourceLabel: string;
+  bookLabel: string;
   spaces: Record<number, SPACE>;
 }
 

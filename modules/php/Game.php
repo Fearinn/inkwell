@@ -22,6 +22,7 @@ use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\States\setup\Setup;
+use Bga\Games\Inkwell\States\solo\ChooseBook;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
@@ -100,6 +101,7 @@ class Game extends \Bga\GameFramework\Table
 
         $gamedatas = [
             "players" => $this->getPlayersData(),
+            "isSolo" => $this->getPlayerCount() === 1,
             "round" => $this->globals->get(gRound),
             "WORKSPACES" => $this->WORKSPACES,
         ];
@@ -109,7 +111,7 @@ class Game extends \Bga\GameFramework\Table
             $Pages->getGamedatatas(),
             $Cubes->getGamedatatas($currentPlayerId),
             $Techniques->getGamedatatas(),
-            $Dice->getGamedatas()
+            $Dice->getGamedatas(),
         );
 
         return $gamedatas;
@@ -163,6 +165,10 @@ class Game extends \Bga\GameFramework\Table
 
         $Dice = new Dice($this);
         $Dice->setup();
+
+        if ($this->getPlayerCount() === 1) {
+            return ChooseBook::class;
+        }
 
         return Setup::class;
     }

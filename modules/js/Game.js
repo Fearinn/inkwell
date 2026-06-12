@@ -86,6 +86,9 @@ class Pages extends Cards {
                 if (location === "hand") {
                     return true;
                 }
+                if (location === "board" && this.gamedatas.isSolo) {
+                    return false;
+                }
                 return !!pageId;
             },
             setupDiv: ({ type_arg: pageId }, element) => {
@@ -111,10 +114,10 @@ class Pages extends Cards {
                 if (!pageId) {
                     return;
                 }
-                const { label, sourceLabel } = this.PAGES[pageId];
-                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string_recursive("${sourceLabel} - ${pageLabel}", {
+                const { label, bookLabel } = this.PAGES[pageId];
+                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string_recursive("${bookLabel} - ${pageLabel}", {
                     pageLabel: _(label),
-                    sourceLabel: _(sourceLabel),
+                    bookLabel: _(bookLabel),
                 }), "");
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
             },
@@ -1887,6 +1890,45 @@ class Dice extends Cards {
     }
 }
 
+class ChooseBook extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { board } = this.game._pages.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { type: bookId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton(() => {
+                this.game.performAction("actChooseBook", { bookId: Number(bookId) });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+    async notif_chooseBook(notif) {
+        const { card } = notif;
+        const { manager, stocks } = this.game._pages;
+        await manager.placeCard(card);
+        await stocks.board.removeAll({
+            slideTo: document.getElementById("player_boards"),
+        });
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -2008,6 +2050,7 @@ class Game {
             TakeAbbotBonus: new TakeAbbotBonus(this),
             PlaceAbbotBonus: new PlaceAbbotBonus(this),
             IgnoreSpaces: new IgnoreSpaces(this),
+            ChooseBook: new ChooseBook(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];
