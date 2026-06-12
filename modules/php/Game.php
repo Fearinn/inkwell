@@ -126,13 +126,14 @@ class Game extends \Bga\GameFramework\Table
         $query_values = [];
         foreach ($players as $playerId => $player) {
             $color = array_shift($colors);
-            $workspaceId = array_search($color, $gameinfos["player_colors"]) + 1;
+
+            $workspaceId = count($players) === 1 ? 0 : array_search($color, $gameinfos["player_colors"]) + 1;
 
             $query_values[] = vsprintf("('%s', '%s', '%s', '%s')", [
                 $playerId,
                 $color,
                 addslashes($player["player_name"]),
-                $workspaceId,
+                $workspaceId
             ]);
         }
 

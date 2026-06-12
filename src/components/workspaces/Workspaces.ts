@@ -1,7 +1,7 @@
 import type { LineStock, Manager } from "../../../bga-cards.d";
 import { Game, InkPlayer } from "../../inkwell";
 import { BgaCards } from "../../libs";
-import { Cards } from "../Cards";
+import { Card, Cards } from "../Cards";
 
 export class Workspaces extends Cards {
   protected readonly WORKSPACES: WorkspaceDatas["WORKSPACES"];
@@ -42,6 +42,15 @@ export class Workspaces extends Cards {
 
     const { players } = this.gamedatas;
     const stocks: _workspaces["stocks"] = {
+      board: new BgaCards.LineStock(
+        manager,
+        document.getElementById("ink_workspaceBoard"),
+        {
+          autoPlace: ({ location }) => {
+            return location === "board";
+          },
+        },
+      ),
       hands: {},
     };
 
@@ -50,9 +59,9 @@ export class Workspaces extends Cards {
         manager,
         document.getElementById(`ink_workspaceHand-${playerId}`),
         {
-          autoPlace: ({ id }) => {
-            const { workspaceId } = this.bga.players.getPlayer(playerId);
-            return id === workspaceId;
+          autoPlace: ({ id, location }) => {
+            const { workspaceId } = this.bga.players.getPlayerById(playerId);
+            return location === "hand" && id === workspaceId;
           },
         },
       );
@@ -67,18 +76,27 @@ export class Workspaces extends Cards {
   public async setup(): Promise<void> {
     this.build();
     const { _workspaces, keysToNumbers, gamedatas } = this.game;
+    const { players, gamestate } = gamedatas;
 
-    const cards: WorkspaceCard[] = keysToNumbers(gamedatas.players).map(
-      (playerId) => {
-        const { workspaceId, workspaceSide } =
-          this.bga.players.getPlayer(playerId);
+    if (gamestate.name === "ChooseWorkspace") {
+      const cards: WorkspaceCard[] = [1, 2, 3, 4, 5].map((workspaceId) => {
+        return { id: workspaceId, side: "B", location: "board" };
+      });
 
-        return {
-          id: workspaceId,
-          side: workspaceSide,
-        };
-      },
-    );
+      _workspaces.manager.placeCards(cards);
+      return;
+    }
+
+    const cards: WorkspaceCard[] = keysToNumbers(players).map((playerId) => {
+      const { workspaceId, workspaceSide } =
+        this.bga.players.getPlayerById(playerId);
+
+      return {
+        id: workspaceId,
+        side: workspaceSide,
+        location: "hand",
+      };
+    });
 
     _workspaces.manager.placeCards(cards);
   }
@@ -87,19 +105,21 @@ export class Workspaces extends Cards {
 export interface _workspaces<T = WorkspaceCard> {
   manager: Manager<T>;
   stocks: {
+    board: LineStock<T>;
     hands: Record<number, LineStock<T>>;
   };
 }
 
 export interface WORKSPACE {
-  id: 1 | 2 | 3 | 4 | 5;
+  id: number;
   A: string;
   B: string;
 }
 
-interface WorkspaceCard {
+export interface WorkspaceCard {
   id: InkPlayer["workspaceId"];
   side: InkPlayer["workspaceSide"];
+  location: "hand" | "board";
 }
 
 export interface WorkspaceDatas {

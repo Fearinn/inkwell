@@ -2164,6 +2164,11 @@
   zoom: 1.5;
 }
 
+.ink_workspaceHand {
+  height: var(--pageHeight);
+  width: var(--pageWidth);
+}
+
 :root {
   --diceSize: 32px;
 }

@@ -578,13 +578,18 @@ class Workspaces extends Cards {
         });
         const { players } = this.gamedatas;
         const stocks = {
+            board: new BgaCards.LineStock(manager, document.getElementById("ink_workspaceBoard"), {
+                autoPlace: ({ location }) => {
+                    return location === "board";
+                },
+            }),
             hands: {},
         };
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_workspaceHand-${playerId}`), {
-                autoPlace: ({ id }) => {
-                    const { workspaceId } = this.bga.players.getPlayer(playerId);
-                    return id === workspaceId;
+                autoPlace: ({ id, location }) => {
+                    const { workspaceId } = this.bga.players.getPlayerById(playerId);
+                    return location === "hand" && id === workspaceId;
                 },
             });
         });
@@ -596,11 +601,20 @@ class Workspaces extends Cards {
     async setup() {
         this.build();
         const { _workspaces, keysToNumbers, gamedatas } = this.game;
-        const cards = keysToNumbers(gamedatas.players).map((playerId) => {
-            const { workspaceId, workspaceSide } = this.bga.players.getPlayer(playerId);
+        const { players, gamestate } = gamedatas;
+        if (gamestate.name === "ChooseWorkspace") {
+            const cards = [1, 2, 3, 4, 5].map((workspaceId) => {
+                return { id: workspaceId, side: "B", location: "board" };
+            });
+            _workspaces.manager.placeCards(cards);
+            return;
+        }
+        const cards = keysToNumbers(players).map((playerId) => {
+            const { workspaceId, workspaceSide } = this.bga.players.getPlayerById(playerId);
             return {
                 id: workspaceId,
                 side: workspaceSide,
+                location: "hand",
             };
         });
         _workspaces.manager.placeCards(cards);
@@ -1933,11 +1947,16 @@ class ChooseBook extends State {
     }
     async notif_chooseBook(notif) {
         const { card } = notif;
-        const { manager, stocks } = this.game._pages;
+        const { _pages, _workspaces } = this.game;
+        const { manager, stocks } = _pages;
         await manager.placeCard(card);
         await stocks.board.removeAll({
             slideTo: document.getElementById("player_boards"),
         });
+        const cards = [1, 2, 3, 4, 5].map((workspaceId) => {
+            return { id: workspaceId, side: "B", location: "board" };
+        });
+        await _workspaces.manager.placeCards(cards);
     }
 }
 
@@ -1981,6 +2000,7 @@ class Game {
         /* html */
         `
       <div id="ink_pageBoard" class="ink_pageBoard"></div>
+      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
       <div id="ink_main" class="ink_main">
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
@@ -2018,7 +2038,7 @@ class Game {
             <div id="ink_cubeHand-${playerId}" class="ink_cubeHand"></div>
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
-            <div id="ink_workspaceHand-${playerId}">
+            <div id="ink_workspaceHand-${playerId}" class="ink_workspaceHand">
               <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
             <div id="ink_pageHand-${playerId}" class="ink_pageHand">
@@ -2152,7 +2172,7 @@ class Game {
         document.getElementById("ink_undoActions").innerHTML = "";
     }
     async displayScoring(elementId, playerId, score) {
-        this.bga.gameui.displayScoring(elementId, this.bga.players.getPlayer(playerId).color, score);
+        this.bga.gameui.displayScoring(elementId, this.bga.players.getPlayerById(playerId).color, score);
         await this.bga.gameui.wait(1000);
     }
     bgaFormatText(log, args) {

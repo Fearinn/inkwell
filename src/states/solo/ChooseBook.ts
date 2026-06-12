@@ -1,4 +1,5 @@
 import { PageCard } from "../../components/pages/Pages";
+import { WorkspaceCard } from "../../components/workspaces/Workspaces";
 import { Game } from "../../inkwell";
 import { State } from "../State";
 
@@ -43,12 +44,19 @@ export class ChooseBook extends State {
 
   public async notif_chooseBook(notif: { card: PageCard }): Promise<void> {
     const { card } = notif;
-    const { manager, stocks } = this.game._pages;
+    const { _pages, _workspaces } = this.game;
+    const { manager, stocks } = _pages;
 
     await manager.placeCard(card);
     await stocks.board.removeAll({
       slideTo: document.getElementById("player_boards"),
     });
+
+    const cards: WorkspaceCard[] = [1, 2, 3, 4, 5].map((workspaceId) => {
+      return { id: workspaceId, side: "B", location: "board" };
+    });
+
+    await _workspaces.manager.placeCards(cards);
   }
 }
 

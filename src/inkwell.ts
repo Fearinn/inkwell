@@ -102,6 +102,7 @@ export class Game {
       /* html */
       `
       <div id="ink_pageBoard" class="ink_pageBoard"></div>
+      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
       <div id="ink_main" class="ink_main">
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
@@ -148,7 +149,7 @@ export class Game {
             <div id="ink_cubeHand-${playerId}" class="ink_cubeHand"></div>
           </div>
           <div id="ink_playerResources-${playerId}" class="ink_playerResources">
-            <div id="ink_workspaceHand-${playerId}">
+            <div id="ink_workspaceHand-${playerId}" class="ink_workspaceHand">
               <div id="ink_techniqueHand-${playerId}" class="ink_techniqueHand"></div>
             </div>
             <div id="ink_pageHand-${playerId}" class="ink_pageHand">
@@ -366,7 +367,7 @@ export class Game {
   ): Promise<void> {
     this.bga.gameui.displayScoring(
       elementId,
-      this.bga.players.getPlayer(playerId).color,
+      this.bga.players.getPlayerById(playerId).color,
       score,
     );
     await this.bga.gameui.wait(1000);

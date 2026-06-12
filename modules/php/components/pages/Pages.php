@@ -245,6 +245,8 @@ class Pages extends Cards
             $this->moveCard($cardId, "solo", $playerId);
         }
 
+        $this->moveAllCardsInLocation("board", "box");
+
         $this->bga->notify->all(
             "chooseBook",
             clienttranslate('${player_name} chooses ${bookLabel} as his set of pages'),
