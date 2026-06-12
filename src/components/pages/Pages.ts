@@ -82,8 +82,25 @@ export class Pages extends Cards {
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)})`;
       },
-      setupBackDiv: ({ type }, element) => {
+      setupBackDiv: ({ id, type }, element) => {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
+
+        const bookId = Number(type);
+        const pageIds = [bookId * 3 - 2, bookId * 3 - 1, bookId];
+
+        let tooltipContent = "";
+        pageIds.forEach((pageId) => {
+          tooltipContent += `<div class="ink_card ink_page ink_pageTooltip"
+               style="background-image: url(${this.bga.images.getImgUrl(`pages/page_${pageId}.jpg`)});"></div>`;
+        });
+
+        this.bga.gameui.addTooltipHtml(
+          element.id,
+          `<div id="ink_bookTooltip-${bookId}-${id}" class="ink_bookTooltip">
+          <div class="ink_pageTooltips">${tooltipContent}</div>
+          <h4 class="ink_bookTitle">${_(this.PAGES[pageIds[0]].bookLabel)}</h4>
+          </div>`,
+        );
       },
     });
 

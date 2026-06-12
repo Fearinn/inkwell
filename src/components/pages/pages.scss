@@ -11,3 +11,29 @@
     position: absolute;
   }
 }
+
+.ink_bookTooltip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ink_bookTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.ink_pageTooltips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ink_pageTooltip {
+  height: calc(var(--pageHeight) * 0.65);
+  width: calc(var(--pageWidth) * 0.65);
+  box-shadow: 1px 1px 2px 1px #00000080;
+}
