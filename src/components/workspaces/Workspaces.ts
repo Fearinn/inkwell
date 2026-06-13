@@ -46,8 +46,12 @@ export class Workspaces extends Cards {
         manager,
         document.getElementById("ink_workspaceBoard"),
         {
+          gap: "8px",
           autoPlace: ({ location }) => {
             return location === "board";
+          },
+          selectableCardStyle: {
+            outlineSize: 0,
           },
         },
       ),

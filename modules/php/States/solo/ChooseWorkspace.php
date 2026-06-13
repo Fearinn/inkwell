@@ -37,10 +37,20 @@ class ChooseWorkspace extends GameState
     #[PossibleAction]
     public function actChooseWorkspace(
         int $activePlayerId,
-        #[IntParam(min: 1, max: 6)] int $cardId,
-        #[StringParam(enum: ["A", "B"])] string $workspaceSide,
+        #[IntParam(min: 1, max: 5)] int $workspaceId,
     ): string {
-        return ChooseWorkspace::class;
+        $this->game->DbQuery("UPDATE `player` SET `workspaceId`={$workspaceId} WHERE player_id={$activePlayerId}");
+
+        $this->bga->notify->all(
+            "chooseWorkspace",
+            clienttranslate('${player_name} chooses his workspace'),
+            [
+                "playerId" => $activePlayerId,
+                "workspaceId" => $activePlayerId,
+            ]
+        );
+
+        return ChooseSideSolo::class;
     }
 
     public function zombie(int $playerId): string

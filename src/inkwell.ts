@@ -37,6 +37,7 @@ import { PlaceAbbotBonus } from "./states/techniques/PlaceAbbotBonus";
 import { IgnoreSpaces } from "./states/techniques/IgnoreSpaces";
 import { _dice, Dice, DiceDatas } from "./components/dice/Dice";
 import { ChooseBook } from "./states/solo/ChooseBook";
+import { ChooseWorkspace } from "./states/solo/ChooseWorkspace";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -202,6 +203,7 @@ export class Game {
       PlaceAbbotBonus: new PlaceAbbotBonus(this),
       IgnoreSpaces: new IgnoreSpaces(this),
       ChooseBook: new ChooseBook(this),
+      ChooseWorkspace: new ChooseWorkspace(this),
     };
 
     for (const stateName in states) {

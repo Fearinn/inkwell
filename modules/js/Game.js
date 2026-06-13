@@ -579,8 +579,12 @@ class Workspaces extends Cards {
         const { players } = this.gamedatas;
         const stocks = {
             board: new BgaCards.LineStock(manager, document.getElementById("ink_workspaceBoard"), {
+                gap: "8px",
                 autoPlace: ({ location }) => {
                     return location === "board";
+                },
+                selectableCardStyle: {
+                    outlineSize: 0,
                 },
             }),
             hands: {},
@@ -749,10 +753,10 @@ class ChooseSide extends State {
     async notif_chooseSide(notif) {
         const { playerId, workspaceSide } = notif;
         const { gamedatas, _workspaces } = this.game;
-        const board = _workspaces.stocks.hands[playerId];
+        const hand = _workspaces.stocks.hands[playerId];
         const player = gamedatas.players[playerId];
         player.workspaceSide = workspaceSide;
-        board.setCardVisible({ id: player.workspaceId, side: workspaceSide }, workspaceSide === "A");
+        hand.setCardVisible({ id: player.workspaceId, side: workspaceSide, location: "hand" }, workspaceSide === "A");
     }
 }
 
@@ -1960,6 +1964,47 @@ class ChooseBook extends State {
     }
 }
 
+class ChooseWorkspace extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { board } = this.game._workspaces.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { id: workspaceId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addButton(() => {
+                this.game.performAction("actChooseWorkspace", {
+                    workspaceId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+    async notif_chooseWorkspace(notif) {
+        const { workspaceId } = notif;
+        await this.game._workspaces.manager.placeCard({
+            id: workspaceId,
+            side: "A",
+            location: "hand",
+        });
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -2083,6 +2128,7 @@ class Game {
             PlaceAbbotBonus: new PlaceAbbotBonus(this),
             IgnoreSpaces: new IgnoreSpaces(this),
             ChooseBook: new ChooseBook(this),
+            ChooseWorkspace: new ChooseWorkspace(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];
