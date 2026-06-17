@@ -1996,11 +1996,62 @@ class ChooseWorkspace extends State {
         super.restoreButtons(args);
     }
     async notif_chooseWorkspace(notif) {
-        const { workspaceId } = notif;
-        await this.game._workspaces.manager.placeCard({
+        const { playerId, workspaceId } = notif;
+        const { hands, board } = this.game._workspaces.stocks;
+        const hand = hands[playerId];
+        await hand.addCard({
             id: workspaceId,
             side: "A",
             location: "hand",
+        });
+        await board.removeAll({
+            slideTo: document.getElementById("player_boards"),
+        });
+    }
+}
+
+class ChooseSideSolo extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        this.restoreButtons(args);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const board = this.game._workspaces.stocks.hands[playerId];
+        board.setSelectionMode("single");
+        let { workspaceSide } = args;
+        board.onSelectionChange = (selection, card) => {
+            board.unselectCard(card, true);
+            board.flipCard(card);
+            workspaceSide = workspaceSide === "A" ? "B" : "A";
+            this.bga.statusBar.removeActionButtons();
+            this.game.addButton(() => {
+                this.game.performAction("actChooseSide", { workspaceSide });
+            }, {
+                text: _("confirm (${workspaceSide})"),
+                args: {
+                    workspaceSide,
+                },
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        const { workspaceSide } = args;
+        this.game.addButton(() => {
+            this.game.performAction("actChooseSide", { workspaceSide });
+        }, {
+            text: _("confirm (${workspaceSide})"),
+            args: {
+                workspaceSide,
+            },
         });
     }
 }
@@ -2129,6 +2180,7 @@ class Game {
             IgnoreSpaces: new IgnoreSpaces(this),
             ChooseBook: new ChooseBook(this),
             ChooseWorkspace: new ChooseWorkspace(this),
+            ChooseSideSolo: new ChooseSideSolo(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

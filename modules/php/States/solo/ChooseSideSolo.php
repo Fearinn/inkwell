@@ -30,9 +30,9 @@ class ChooseSideSolo extends GameState
         $this->Workspaces = new Workspaces($this->game);
     }
 
-    public function getArgs(int $currentPlayerId): array
+    public function getArgs(int $activePlayerId): array
     {
-        $workspaceSide = $this->Workspaces->getSide($currentPlayerId);
+        $workspaceSide = $this->Workspaces->getSide($activePlayerId);
 
         return [
             "workspaceSide" => $workspaceSide,
@@ -41,16 +41,16 @@ class ChooseSideSolo extends GameState
 
     #[PossibleAction]
     public function actChooseSide(
-        int $currentPlayerId,
+        int $activePlayerId,
         #[StringParam(enum: ["A", "B"])] string $workspaceSide,
     ): string {
-        $this->Workspaces->chooseSide($currentPlayerId, $workspaceSide);
+        $this->Workspaces->chooseSide($activePlayerId, $workspaceSide);
         return PlayerTurn::class;
     }
 
-    public function zombie(int $playerId): void
+    public function zombie(int $playerId): string
     {
-        $this->actChooseSide(
+        return $this->actChooseSide(
             $playerId,
             $this->getRandomZombieChoice(["A", "B"])
         );

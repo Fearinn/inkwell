@@ -45,14 +45,22 @@ export class ChooseWorkspace extends State {
   }
 
   public async notif_chooseWorkspace(notif: {
+    playerId: number;
     workspaceId: WorkspaceCard["id"];
   }): Promise<void> {
-    const { workspaceId } = notif;
-    
-    await this.game._workspaces.manager.placeCard({
+    const { playerId, workspaceId } = notif;
+
+    const { hands, board } = this.game._workspaces.stocks;
+    const hand = hands[playerId];
+
+    await hand.addCard({
       id: workspaceId,
       side: "A",
       location: "hand",
+    });
+
+    await board.removeAll({
+      slideTo: document.getElementById("player_boards"),
     });
   }
 }

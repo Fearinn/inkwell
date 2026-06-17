@@ -38,6 +38,7 @@ import { IgnoreSpaces } from "./states/techniques/IgnoreSpaces";
 import { _dice, Dice, DiceDatas } from "./components/dice/Dice";
 import { ChooseBook } from "./states/solo/ChooseBook";
 import { ChooseWorkspace } from "./states/solo/ChooseWorkspace";
+import { ChooseSideSolo } from "./states/solo/ChooseSideSolo";
 
 export class Game {
   public bga: Bga<InkPlayer, InkGamedatas>;
@@ -204,6 +205,7 @@ export class Game {
       IgnoreSpaces: new IgnoreSpaces(this),
       ChooseBook: new ChooseBook(this),
       ChooseWorkspace: new ChooseWorkspace(this),
+      ChooseSideSolo: new ChooseSideSolo(this),
     };
 
     for (const stateName in states) {

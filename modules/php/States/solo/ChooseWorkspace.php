@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell\States\solo;
 
 use Bga\GameFramework\Actions\Types\IntParam;
-use Bga\GameFramework\Actions\Types\StringParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
@@ -46,7 +45,7 @@ class ChooseWorkspace extends GameState
             clienttranslate('${player_name} chooses his workspace'),
             [
                 "playerId" => $activePlayerId,
-                "workspaceId" => $activePlayerId,
+                "workspaceId" => $workspaceId,
             ]
         );
 
