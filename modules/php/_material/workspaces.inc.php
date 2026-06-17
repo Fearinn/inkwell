@@ -1,6 +1,11 @@
 <?php
 
 $this->WORKSPACES = [
+    0 => [
+        "id" => 0,
+        "A" => clienttranslate("If the die lands on diamond inkwell, the Technique is placed here. If there are two cards here, the die skips diamond inkwells when moving. When the Abbot moves over an arrow, any Techniques cards here are discarded to make more space."),
+        "B" => "",
+    ],
     1 => [
         "id" => 1,
         "A" => clienttranslate('A side: when scoring, score 1 more point for each blue cube you have.'),

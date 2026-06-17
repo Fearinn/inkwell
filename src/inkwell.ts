@@ -120,7 +120,7 @@ export class Game {
       `,
     );
 
-    const { players } = this.gamedatas;
+    const { players, isSolo } = this.gamedatas;
 
     this.keysToNumbers(players).forEach((playerId) => {
       const isCurrentPlayer =
@@ -162,6 +162,15 @@ export class Game {
         </div>
         `,
       );
+
+      if (isSolo) {
+        document
+          .getElementById(`ink_playerResources-${playerId}`)
+          .insertAdjacentHTML(
+            "beforeend",
+            `<div id="ink_workspaceHand-0" class="ink_workspaceHand"></div>`,
+          );
+      }
     });
   }
 

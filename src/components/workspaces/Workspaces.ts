@@ -20,7 +20,11 @@ export class Workspaces extends Cards {
       selectableCardStyle: {
         outlineColor: "darkgoldenrod",
       },
-      isCardVisible: ({ side }) => {
+      isCardVisible: ({ id, side }) => {
+        if (id === 0) {
+          return true;
+        }
+
         return side === "A";
       },
       setupDiv: (card, element) => {
@@ -30,9 +34,18 @@ export class Workspaces extends Cards {
         const { A } = this.WORKSPACES[id];
         this.bga.gameui.addTooltip(element.id, _(A), "");
 
+        if (id === 0) {
+          element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_0.jpg`)})`;
+          return;
+        }
+
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}A.jpg`)})`;
       },
       setupBackDiv: ({ id }, element) => {
+        if (id === 0) {
+          return;
+        }
+
         const { B } = this.WORKSPACES[id];
         this.bga.gameui.addTooltip(element.id, _(B), "");
 
@@ -40,7 +53,8 @@ export class Workspaces extends Cards {
       },
     });
 
-    const { players } = this.gamedatas;
+    const { players, isSolo } = this.gamedatas;
+
     const stocks: _workspaces["stocks"] = {
       board: new BgaCards.LineStock(
         manager,
@@ -71,6 +85,18 @@ export class Workspaces extends Cards {
       );
     });
 
+    if (isSolo) {
+      stocks.hands[0] = new BgaCards.LineStock(
+        manager,
+        document.getElementById(`ink_workspaceHand-0`),
+        {
+          autoPlace: ({ id, location }) => {
+            return location === "hand" && id === 0;
+          },
+        },
+      );
+    }
+
     this.game._workspaces = {
       manager,
       stocks,
@@ -80,15 +106,18 @@ export class Workspaces extends Cards {
   public async setup(): Promise<void> {
     this.build();
     const { _workspaces, keysToNumbers, gamedatas } = this.game;
-    const { players, gamestate } = gamedatas;
+    const { players, gamestate, isSolo } = gamedatas;
 
-    if (gamestate.name === "ChooseWorkspace") {
-      const cards: WorkspaceCard[] = [1, 2, 3, 4, 5].map((workspaceId) => {
-        return { id: workspaceId, side: "B", location: "board" };
-      });
+    if (isSolo) {
+      _workspaces.manager.placeCard({ id: 0, location: "hand" });
 
-      _workspaces.manager.placeCards(cards);
-      return;
+      if (gamestate.name === "ChooseWorkspace") {
+        const cards: WorkspaceCard[] = [1, 2, 3, 4, 5].map((workspaceId) => {
+          return { id: workspaceId, side: "B", location: "board" };
+        });
+
+        _workspaces.manager.placeCards(cards);
+      }
     }
 
     const cards: WorkspaceCard[] = keysToNumbers(players).map((playerId) => {
@@ -122,8 +151,8 @@ export interface WORKSPACE {
 
 export interface WorkspaceCard {
   id: InkPlayer["workspaceId"];
-  side: InkPlayer["workspaceSide"];
   location: "hand" | "board";
+  side?: InkPlayer["workspaceSide"];
 }
 
 export interface WorkspaceDatas {

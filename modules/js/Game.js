@@ -115,7 +115,7 @@ class Pages extends Cards {
                     return;
                 }
                 const { label, bookLabel } = this.PAGES[pageId];
-                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string_recursive("${bookLabel} - ${pageLabel}", {
+                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string("${bookLabel} - ${pageLabel}", {
                     pageLabel: _(label),
                     bookLabel: _(bookLabel),
                 }), "");
@@ -559,7 +559,10 @@ class Workspaces extends Cards {
             selectableCardStyle: {
                 outlineColor: "darkgoldenrod",
             },
-            isCardVisible: ({ side }) => {
+            isCardVisible: ({ id, side }) => {
+                if (id === 0) {
+                    return true;
+                }
                 return side === "A";
             },
             setupDiv: (card, element) => {
@@ -568,15 +571,22 @@ class Workspaces extends Cards {
             setupFrontDiv: ({ id }, element) => {
                 const { A } = this.WORKSPACES[id];
                 this.bga.gameui.addTooltip(element.id, _(A), "");
+                if (id === 0) {
+                    element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_0.jpg`)})`;
+                    return;
+                }
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}A.jpg`)})`;
             },
             setupBackDiv: ({ id }, element) => {
+                if (id === 0) {
+                    return;
+                }
                 const { B } = this.WORKSPACES[id];
                 this.bga.gameui.addTooltip(element.id, _(B), "");
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}B.jpg`)})`;
             },
         });
-        const { players } = this.gamedatas;
+        const { players, isSolo } = this.gamedatas;
         const stocks = {
             board: new BgaCards.LineStock(manager, document.getElementById("ink_workspaceBoard"), {
                 gap: "8px",
@@ -597,6 +607,13 @@ class Workspaces extends Cards {
                 },
             });
         });
+        if (isSolo) {
+            stocks.hands[0] = new BgaCards.LineStock(manager, document.getElementById(`ink_workspaceHand-0`), {
+                autoPlace: ({ id, location }) => {
+                    return location === "hand" && id === 0;
+                },
+            });
+        }
         this.game._workspaces = {
             manager,
             stocks,
@@ -605,13 +622,15 @@ class Workspaces extends Cards {
     async setup() {
         this.build();
         const { _workspaces, keysToNumbers, gamedatas } = this.game;
-        const { players, gamestate } = gamedatas;
-        if (gamestate.name === "ChooseWorkspace") {
-            const cards = [1, 2, 3, 4, 5].map((workspaceId) => {
-                return { id: workspaceId, side: "B", location: "board" };
-            });
-            _workspaces.manager.placeCards(cards);
-            return;
+        const { players, gamestate, isSolo } = gamedatas;
+        if (isSolo) {
+            _workspaces.manager.placeCard({ id: 0, location: "hand" });
+            if (gamestate.name === "ChooseWorkspace") {
+                const cards = [1, 2, 3, 4, 5].map((workspaceId) => {
+                    return { id: workspaceId, side: "B", location: "board" };
+                });
+                _workspaces.manager.placeCards(cards);
+            }
         }
         const cards = keysToNumbers(players).map((playerId) => {
             const { workspaceId, workspaceSide } = this.bga.players.getPlayerById(playerId);
@@ -2110,7 +2129,7 @@ class Game {
       </div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
       `);
-        const { players } = this.gamedatas;
+        const { players, isSolo } = this.gamedatas;
         this.keysToNumbers(players).forEach((playerId) => {
             const isCurrentPlayer = playerId === this.bga.players.getCurrentPlayerId();
             const { color } = players[playerId];
@@ -2144,6 +2163,11 @@ class Game {
           <div id="ink_techniqueStorage-${playerId}" class="ink_techniqueStorage"></div>
         </div>
         `);
+            if (isSolo) {
+                document
+                    .getElementById(`ink_playerResources-${playerId}`)
+                    .insertAdjacentHTML("beforeend", `<div id="ink_workspaceHand-0" class="ink_workspaceHand"></div>`);
+            }
         });
     }
     setupStocks() {

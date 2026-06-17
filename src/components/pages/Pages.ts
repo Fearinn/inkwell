@@ -70,13 +70,10 @@ export class Pages extends Cards {
 
         this.bga.gameui.addTooltip(
           element.id,
-          this.bga.gameui.format_string_recursive(
-            "${bookLabel} - ${pageLabel}",
-            {
-              pageLabel: _(label),
-              bookLabel: _(bookLabel),
-            },
-          ),
+          this.bga.gameui.format_string("${bookLabel} - ${pageLabel}", {
+            pageLabel: _(label),
+            bookLabel: _(bookLabel),
+          }),
           "",
         );
 

@@ -97,7 +97,7 @@ $this->TECHNIQUES = [
         "useLimit" => 0,
     ],
     20 => [
-        "description" => clienttranslate("when the abbot advances, take a common cube of your choice from the bag"),
+        "description" => clienttranslate("when the Abbot advances, take a common cube of your choice from the bag"),
         "nbr" => 2,
         "useLimit" => 0,
     ],
