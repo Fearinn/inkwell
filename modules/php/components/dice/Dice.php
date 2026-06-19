@@ -38,6 +38,7 @@ class Dice extends Cards
             clienttranslate('The monk rolls a ${faceLabel}'),
             [
                 "dice" => $this->getDice(),
+                "faceLabel" => $face,
             ]
         );
 

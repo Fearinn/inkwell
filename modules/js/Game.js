@@ -723,6 +723,14 @@ class State {
         });
         await Promise.all(promises);
     }
+    async notif_rollDice(notif) {
+        const { dice } = notif;
+        const { board } = this.game._dice.stocks;
+        await board.rollDie(dice, {
+            effect: "rollOutPauseAndBack",
+            duration: [500, 1000],
+        });
+    }
 }
 
 class ChooseSide extends State {

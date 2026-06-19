@@ -1,4 +1,5 @@
 import { CubeCard } from "../components/cubes/Cubes";
+import { Dice, DiceCard } from "../components/dice/Dice";
 import { PageCard } from "../components/pages/Pages";
 import { TechniqueCard } from "../components/techniques/Techniques";
 import { Game, InkGamedatas } from "../inkwell";
@@ -145,5 +146,15 @@ export class State<T = any> {
     });
 
     await Promise.all(promises);
+  }
+
+  public async notif_rollDice(notif: { dice: DiceCard }): Promise<void> {
+    const { dice } = notif;
+    const { board } = this.game._dice.stocks;
+
+    await board.rollDie(dice, {
+      effect: "rollOutPauseAndBack",
+      duration: [500, 1000],
+    });
   }
 }

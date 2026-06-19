@@ -9,6 +9,7 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\dice\Dice;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\BetweenTurns;
@@ -31,9 +32,11 @@ class BotTurn extends GameState
         $this->Pages = new Pages($this->game);
     }
 
-    public function onEnteringState(int $playerId): string
+    public function onEnteringState(int $activePlayerId): string
     {
-        
+        $Dice = new Dice($this->game);
+        $face = $Dice->roll();
+
         $this->bga->globals->get(gBotTurn, false);
         return BetweenTurns::class;
     }
