@@ -33,12 +33,6 @@ export class Workspaces extends Cards {
       setupFrontDiv: ({ id }, element) => {
         const { A } = this.WORKSPACES[id];
         this.bga.gameui.addTooltip(element.id, _(A), "");
-
-        if (id === 0) {
-          element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_0.jpg`)})`;
-          return;
-        }
-
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}A.jpg`)})`;
       },
       setupBackDiv: ({ id }, element) => {
@@ -61,8 +55,8 @@ export class Workspaces extends Cards {
         document.getElementById("ink_workspaceBoard"),
         {
           gap: "8px",
-          autoPlace: ({ location }) => {
-            return location === "board";
+          autoPlace: (card) => {
+            return card.location === "board";
           },
           selectableCardStyle: {
             outlineSize: 0,
@@ -79,7 +73,7 @@ export class Workspaces extends Cards {
         {
           autoPlace: ({ id, location }) => {
             const { workspaceId } = this.bga.players.getPlayerById(playerId);
-            return location === "hand" && id === workspaceId;
+            return location === "hand" && id === workspaceId && id !== 0;
           },
         },
       );
@@ -120,15 +114,21 @@ export class Workspaces extends Cards {
       }
     }
 
-    const cards: WorkspaceCard[] = keysToNumbers(players).map((playerId) => {
+    const cards: WorkspaceCard[] = [];
+
+    keysToNumbers(players).forEach((playerId) => {
       const { workspaceId, workspaceSide } =
         this.bga.players.getPlayerById(playerId);
 
-      return {
+      if (workspaceId === 0) {
+        return;
+      }
+
+      cards.push({
         id: workspaceId,
         side: workspaceSide,
         location: "hand",
-      };
+      });
     });
 
     _workspaces.manager.placeCards(cards);

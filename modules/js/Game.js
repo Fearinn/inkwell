@@ -571,10 +571,6 @@ class Workspaces extends Cards {
             setupFrontDiv: ({ id }, element) => {
                 const { A } = this.WORKSPACES[id];
                 this.bga.gameui.addTooltip(element.id, _(A), "");
-                if (id === 0) {
-                    element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_0.jpg`)})`;
-                    return;
-                }
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}A.jpg`)})`;
             },
             setupBackDiv: ({ id }, element) => {
@@ -590,8 +586,8 @@ class Workspaces extends Cards {
         const stocks = {
             board: new BgaCards.LineStock(manager, document.getElementById("ink_workspaceBoard"), {
                 gap: "8px",
-                autoPlace: ({ location }) => {
-                    return location === "board";
+                autoPlace: (card) => {
+                    return card.location === "board";
                 },
                 selectableCardStyle: {
                     outlineSize: 0,
@@ -603,7 +599,7 @@ class Workspaces extends Cards {
             stocks.hands[playerId] = new BgaCards.LineStock(manager, document.getElementById(`ink_workspaceHand-${playerId}`), {
                 autoPlace: ({ id, location }) => {
                     const { workspaceId } = this.bga.players.getPlayerById(playerId);
-                    return location === "hand" && id === workspaceId;
+                    return location === "hand" && id === workspaceId && id !== 0;
                 },
             });
         });
@@ -632,13 +628,17 @@ class Workspaces extends Cards {
                 _workspaces.manager.placeCards(cards);
             }
         }
-        const cards = keysToNumbers(players).map((playerId) => {
+        const cards = [];
+        keysToNumbers(players).forEach((playerId) => {
             const { workspaceId, workspaceSide } = this.bga.players.getPlayerById(playerId);
-            return {
+            if (workspaceId === 0) {
+                return;
+            }
+            cards.push({
                 id: workspaceId,
                 side: workspaceSide,
                 location: "hand",
-            };
+            });
         });
         _workspaces.manager.placeCards(cards);
     }
@@ -736,12 +736,12 @@ class ChooseSide extends State {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const board = this.game._workspaces.stocks.hands[playerId];
-        board.setSelectionMode("single");
+        const hand = this.game._workspaces.stocks.hands[playerId];
+        hand.setSelectionMode("single");
         let { workspaceSide } = args;
-        board.onSelectionChange = (selection, card) => {
-            board.unselectCard(card, true);
-            board.flipCard(card);
+        hand.onSelectionChange = (selection, card) => {
+            hand.unselectCard(card, true);
+            hand.flipCard(card);
             workspaceSide = workspaceSide === "A" ? "B" : "A";
             this.bga.statusBar.removeActionButtons();
             this.game.addButton(() => {
@@ -2040,12 +2040,12 @@ class ChooseSideSolo extends State {
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const board = this.game._workspaces.stocks.hands[playerId];
-        board.setSelectionMode("single");
+        const hand = this.game._workspaces.stocks.hands[playerId];
+        hand.setSelectionMode("single");
         let { workspaceSide } = args;
-        board.onSelectionChange = (selection, card) => {
-            board.unselectCard(card, true);
-            board.flipCard(card);
+        hand.onSelectionChange = (selection, card) => {
+            hand.unselectCard(card, true);
+            hand.flipCard(card);
             workspaceSide = workspaceSide === "A" ? "B" : "A";
             this.bga.statusBar.removeActionButtons();
             this.game.addButton(() => {

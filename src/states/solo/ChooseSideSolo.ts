@@ -16,14 +16,14 @@ export class ChooseSideSolo extends State<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const board = this.game._workspaces.stocks.hands[playerId];
-    board.setSelectionMode("single");
+    const hand = this.game._workspaces.stocks.hands[playerId];
+    hand.setSelectionMode("single");
 
     let { workspaceSide } = args;
 
-    board.onSelectionChange = (selection, card) => {
-      board.unselectCard(card, true);
-      board.flipCard(card);
+    hand.onSelectionChange = (selection, card) => {
+      hand.unselectCard(card, true);
+      hand.flipCard(card);
 
       workspaceSide = workspaceSide === "A" ? "B" : "A";
       this.bga.statusBar.removeActionButtons();

@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell;
 
 use Bga\GameFramework\Components\Deck;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\dice\Dice;
@@ -32,6 +33,7 @@ define("gUniqueValues", "gUniqueValues");
 define("gTurnBonus", "gTurnBonus");
 define("gPerformedAction", "gPerformedAction");
 define("gNextPlayer", "gNextPlayer");
+define("gBotTurn", "gBotTurn");
 define("tBlockedTechnique", "tBlockedTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
@@ -150,6 +152,7 @@ class Game extends \Bga\GameFramework\Table
         $this->bga->globals->set(gPerformedAction, false);
         $this->bga->globals->set(gTurnBonus, false);
         $this->bga->globals->set(gRound, 1);
+        $this->globals->get(gBotTurn, false);
         $this->bga->globals->set(tBlockedTechnique, null);
         $this->bga->globals->set(tLastTakenColors, []);
         $this->bga->globals->set(tLastUsedTechniques, []);
@@ -178,8 +181,16 @@ class Game extends \Bga\GameFramework\Table
 
     public function getPlayersData(): array
     {
-        return $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
+        $players = $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
         `player_name` `name`, `workspaceId`, `workspaceSide`, `level` FROM `player`");
+
+        $players = array_map(function ($player) {
+            $player["workspaceId"] = (int) $player["workspaceId"];
+            $player["level"] = (int) $player["level"];
+            return $player;
+        }, $players);
+
+        return $players;
     }
 
     public function checkPossibleAction(string $actionName): void

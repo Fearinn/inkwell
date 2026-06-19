@@ -8,6 +8,7 @@ use Bga\GameFramework\StateType;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\EndScore;
+use Bga\Games\Inkwell\States\solo\BotTurn;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class BetweenTurns extends \Bga\GameFramework\States\GameState
@@ -53,6 +54,13 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
         $nextState = $this->Inkwells->refill();
         if (!$nextState) {
             $nextState = PlayerTurn::class;
+
+            $botTurn = $this->globals->get(gBotTurn);
+            $this->globals->set(gBotTurn, !$botTurn);
+
+            if (!$botTurn) {
+                $nextState = BotTurn::class;
+            }
         }
 
         return $nextState;
