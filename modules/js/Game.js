@@ -730,6 +730,12 @@ class State {
             effect: "rollOutPauseAndBack",
             duration: [500, 1000],
         });
+        await this.bga.gameui.wait(1000);
+    }
+    async notif_moveDice(notif) {
+        const { dice } = notif;
+        const { board } = this.game._dice.stocks;
+        await board.addDie(dice);
     }
 }
 

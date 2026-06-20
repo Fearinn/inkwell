@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell\States\solo;
 
-use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
-use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\dice\Dice;
 use Bga\Games\Inkwell\components\pages\Pages;
@@ -35,7 +33,7 @@ class BotTurn extends GameState
     public function onEnteringState(int $activePlayerId): string
     {
         $Dice = new Dice($this->game);
-        $face = $Dice->roll();
+        $inkwellId = $Dice->roll($activePlayerId);
 
         $this->bga->globals->get(gBotTurn, false);
         return BetweenTurns::class;

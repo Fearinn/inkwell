@@ -156,5 +156,14 @@ export class State<T = any> {
       effect: "rollOutPauseAndBack",
       duration: [500, 1000],
     });
+
+    await this.bga.gameui.wait(1000);
+  }
+
+  public async notif_moveDice(notif: { dice: DiceCard }): Promise<void> {
+    const { dice } = notif;
+    const { board } = this.game._dice.stocks;
+
+    await board.addDie(dice);
   }
 }
