@@ -66,15 +66,7 @@ class PlayerTurn extends GameState
                 return BetweenTurns::class;
             }
 
-            $round = $this->globals->inc(gRound, 1);
-
-            $this->bga->notify->all(
-                "advanceAbbot",
-                clienttranslate('${player_name} advances the Abbot one space.'),
-                [
-                    "round" => $round,
-                ]
-            );
+            $this->game->advanceAbbot();
 
             $playerId = $this->game->activeNextPlayer();
             $this->bga->globals->set(gNextPlayer, $playerId);

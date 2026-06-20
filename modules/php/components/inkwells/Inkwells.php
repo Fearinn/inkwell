@@ -100,16 +100,12 @@ class Inkwells
             );
         }
 
-        $round = $this->bga->globals->inc(gRound, 1);
-
         $this->bga->notify->all(
-            "advanceAbbot",
-            clienttranslate('The mat is refilled and the Abbot advances one space'),
-            [
-                "round" => $round,
-            ]
+            "message",
+            clienttranslate('The mat is refilled')
         );
 
+        $this->game->advanceAbbot();
         return $this->Techniques->abbotBonus();
     }
 

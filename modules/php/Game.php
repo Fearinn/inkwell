@@ -213,6 +213,31 @@ class Game extends \Bga\GameFramework\Table
         return $this->getPlayerLevel($playerId);
     }
 
+    public function advanceAbbot(): int
+    {
+        $round = $this->globals->inc(gRound, 1);
+
+        $this->notify->all(
+            "advanceAbbot",
+            clienttranslate('The mat is refilled and the Abbot advances one space'),
+            [
+                "round" => $round,
+            ]
+        );
+
+        if ($this->getPlayerCount() === 1) {
+            $Techniques = new Techniques($this);
+            $Techniques->moveAllCardsInLocation("solo", "discard");
+
+            $this->notify->all(
+                "clearWorkspaceSolo",
+                clienttranslate('The monk frees up his workspace'),
+            );
+        }
+
+        return $round;
+    }
+
     public function debug_goToState(int $state = 3)
     {
         $this->gamestate->jumpToState($state);

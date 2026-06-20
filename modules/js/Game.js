@@ -748,6 +748,10 @@ class State {
         const hand = this.game._techniques.stocks.hands[0];
         await hand.addCard(card);
     }
+    async notif_clearWorkspaceSolo() {
+        const hand = this.game._techniques.stocks.hands[0];
+        await hand.removeAll({ slideTo: document.getElementById("player_boards") });
+    }
 }
 
 class ChooseSide extends State {

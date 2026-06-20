@@ -174,4 +174,9 @@ export class State<T = any> {
     const hand = this.game._techniques.stocks.hands[0];
     await hand.addCard(card);
   }
+
+  public async notif_clearWorkspaceSolo(): Promise<void> {
+    const hand = this.game._techniques.stocks.hands[0];
+    await hand.removeAll({ slideTo: document.getElementById("player_boards") });
+  }
 }
