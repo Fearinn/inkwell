@@ -3,14 +3,14 @@
 namespace Bga\Games\Inkwell\components\dice;
 
 use Bga\Games\Inkwell\components\Cards;
-use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
 
 class Dice extends Cards
 {
     protected readonly array $INKWELLS;
-    
+
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->dice_cards, "dice");
@@ -78,7 +78,7 @@ class Dice extends Cards
     private function calcNewInkwell(int $face): int
     {
         $Techniques = new Techniques($this->game);
-        $Cubes = new Cubes($this->game);
+        $Inkwells = new Inkwells($this->game);
 
         $inkwellId = $this->getCurrentInkwell();
         $steps = $face;
@@ -90,7 +90,7 @@ class Dice extends Cards
                 $inkwellId = 1;
             }
 
-            if ($Cubes->countCardsInLocation("board", $inkwellId) === 0) {
+            if ($Inkwells->isEmpty($inkwellId)) {
                 continue;
             }
 

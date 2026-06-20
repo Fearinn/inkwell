@@ -53,8 +53,7 @@ class Inkwells
 
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
             if (
-                $this->Cubes->countCardsInLocation("board", $inkwellId) > 0
-                || $this->Techniques->countCardsInLocation("board", $inkwellId) > 0
+                !$this->isEmpty($inkwellId)
             ) {
                 $cubeCards = $this->Cubes->pickCardsForLocation(1, "deck", "board", $inkwellId);
 
@@ -161,12 +160,22 @@ class Inkwells
         return null;
     }
 
+    public function isEmpty(int $inkwellId): bool
+    {
+        $noCubes = $this->Cubes->countCardsInLocation("board", $inkwellId) === 0;
+
+        $noTechnique = $this->INKWELLS[$inkwellId]["shape"] !== "diamond"
+            && $this->Techniques->countCardsInLocation("board", $inkwellId) === 0;
+
+        return $noCubes && $noTechnique;;
+    }
+
     private function getNonEmpty(): array
     {
         $inkwellIds = [];
 
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
-            if ($this->Cubes->countCardsInLocation("board", $inkwellId) > 0) {
+            if (!$this->isEmpty($inkwellId)) {
                 $inkwellIds[] = $inkwellId;
             }
         }
@@ -201,10 +210,13 @@ class Inkwells
     {
         $inkwellIds = $this->getNonEmpty();
 
-        $selectableInkwells = array_filter($inkwellIds, function ($inkwellId) use ($playerId) {
-            $isSelectable = $this->canTakeTechnique($playerId, $inkwellId) && $this->canTakeCubes($playerId, $inkwellId);
-            return $isSelectable;
-        });
+        $selectableInkwells = array_filter(
+            $inkwellIds,
+            function ($inkwellId) use ($playerId) {
+                return $this->canTakeTechnique($playerId, $inkwellId)
+                    && $this->canTakeCubes($playerId, $inkwellId);
+            }
+        );
 
         return array_values($selectableInkwells);
     }
