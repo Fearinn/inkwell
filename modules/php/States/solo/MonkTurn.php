@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\Inkwell\States\solo;
+
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\Games\Inkwell\components\cubes\Cubes;
+use Bga\Games\Inkwell\components\dice\Dice;
+use Bga\Games\Inkwell\components\pages\Pages;
+use Bga\Games\Inkwell\components\techniques\Techniques;
+use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\BetweenTurns;
+
+class MonkTurn extends GameState
+{
+    protected readonly Pages $Pages;
+    protected readonly Cubes $Cubes;
+    protected readonly Techniques $Techniques;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 20,
+            type: StateType::GAME,
+            description: "Rolling and moving the die...",
+        );
+
+        $this->Pages = new Pages($this->game);
+        $this->Techniques = new Techniques($this->game);
+        $this->Cubes = new Cubes($this->game);
+    }
+
+    public function onEnteringState(): string
+    {
+        $Dice = new Dice($this->game);
+        $inkwellId = $Dice->roll();
+
+        $cubeCards = $this->Cubes->getCardsInLocation("board", $inkwellId);
+
+        if ($cubeCards) {
+            $cubeCardsIds = array_column($cubeCards, "id");
+            $this->Cubes->discard($cubeCardsIds);
+
+            $this->bga->notify->all(
+                "discardCubes",
+                clienttranslate('The monk discards all cubes from an inkwell'),
+                [
+                    "cards" => $cubeCards,
+                ],
+            );
+        }
+
+        $techniqueCard = $this->Techniques->moveStrayCard("board", "solo", $inkwellId);
+
+        if ($techniqueCard) {
+            $this->bga->notify->all(
+                "takeTechniqueSolo",
+                clienttranslate('The monk takes a technique card'),
+                [
+                    "techniqueCard" => $techniqueCard,
+                ],
+            );
+        }
+
+        $this->bga->globals->get(gMonkTurn, false);
+        return BetweenTurns::class;
+    }
+}

@@ -153,7 +153,7 @@ export class State<T = any> {
     const { board } = this.game._dice.stocks;
 
     await board.rollDie(dice, {
-      effect: "rollOutPauseAndBack",
+      effect: "rollIn",
       duration: [500, 1000],
     });
 
@@ -165,5 +165,13 @@ export class State<T = any> {
     const { board } = this.game._dice.stocks;
 
     await board.addDie(dice);
+  }
+
+  public async notif_takeTechniqueSolo(notif: {
+    card: TechniqueCard;
+  }): Promise<void> {
+    const { card } = notif;
+    const hand = this.game._techniques.stocks.hands[0];
+    await hand.addCard(card);
   }
 }

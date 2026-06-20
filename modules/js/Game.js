@@ -447,7 +447,13 @@ class Techniques extends Cards {
                     outlineSize: 0,
                 },
             }),
-            hands: {},
+            hands: {
+                0: new BgaCards.CardStock(manager, document.getElementById("ink_techniqueHand-0"), {
+                    autoPlace: ({ location, location_arg }) => {
+                        return location === "solo";
+                    },
+                }),
+            },
             storages: {},
         };
         const { players } = this.gamedatas;
@@ -727,7 +733,7 @@ class State {
         const { dice } = notif;
         const { board } = this.game._dice.stocks;
         await board.rollDie(dice, {
-            effect: "rollOutPauseAndBack",
+            effect: "rollIn",
             duration: [500, 1000],
         });
         await this.bga.gameui.wait(1000);
@@ -736,6 +742,11 @@ class State {
         const { dice } = notif;
         const { board } = this.game._dice.stocks;
         await board.addDie(dice);
+    }
+    async notif_takeTechniqueSolo(notif) {
+        const { card } = notif;
+        const hand = this.game._techniques.stocks.hands[0];
+        await hand.addCard(card);
     }
 }
 
@@ -2180,7 +2191,9 @@ class Game {
             if (isSolo) {
                 document
                     .getElementById(`ink_playerResources-${playerId}`)
-                    .insertAdjacentHTML("beforeend", `<div id="ink_workspaceHand-0" class="ink_workspaceHand"></div>`);
+                    .insertAdjacentHTML("beforeend", `<div id="ink_workspaceHand-0" class="ink_workspaceHand">
+              <div id="ink_techniqueHand-0" class="ink_techniqueHand"></div>
+            </div>`);
             }
         });
     }

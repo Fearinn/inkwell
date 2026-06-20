@@ -86,7 +86,17 @@ export class Techniques extends Cards {
           },
         },
       ),
-      hands: {},
+      hands: {
+        0: new BgaCards.CardStock(
+          manager,
+          document.getElementById("ink_techniqueHand-0"),
+          {
+            autoPlace: ({ location, location_arg }) => {
+              return location === "solo";
+            },
+          },
+        ),
+      },
       storages: {},
     };
 
@@ -257,7 +267,7 @@ export interface _techniques<T = TechniqueCard> {
 }
 
 export interface TechniqueCard extends Card {
-  location: "board" | "hand" | "storage";
+  location: "board" | "hand" | "storage" | "solo";
   uses: number;
   flipped: number;
 }

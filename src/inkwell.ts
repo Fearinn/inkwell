@@ -168,7 +168,9 @@ export class Game {
           .getElementById(`ink_playerResources-${playerId}`)
           .insertAdjacentHTML(
             "beforeend",
-            `<div id="ink_workspaceHand-0" class="ink_workspaceHand"></div>`,
+            `<div id="ink_workspaceHand-0" class="ink_workspaceHand">
+              <div id="ink_techniqueHand-0" class="ink_techniqueHand"></div>
+            </div>`,
           );
       }
     });

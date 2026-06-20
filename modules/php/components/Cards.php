@@ -76,7 +76,7 @@ class Cards
         return $cards;
     }
 
-    public function moveCard(int $cardId, string $location, ?int $locationArg = 0): array
+    public function moveCard(int $cardId, string $location, ?int $locationArg = 0): ?array
     {
         $this->deck->moveCard($cardId, $location, $locationArg);
         $card = $this->getCard($cardId);
@@ -118,7 +118,7 @@ class Cards
         string $toLocation,
         ?int $fromLocationArg = 0,
         ?int $toLocationArg = 0
-    ): array {
+    ): ?array {
         $cardId = $this->getStrayCardId($fromLocation, $fromLocationArg);
         $card = $this->moveCard($cardId, $toLocation, $toLocationArg);
         return $card;
@@ -170,7 +170,7 @@ class Cards
     ): array {
         $cards = $this->getCardsInLocation($fromLocation, $fromLocationArg, true);
 
-        if (empty($cards)) {
+        if (!$cards) {
             return [];
         }
 

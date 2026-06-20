@@ -33,7 +33,7 @@ define("gUniqueValues", "gUniqueValues");
 define("gTurnBonus", "gTurnBonus");
 define("gPerformedAction", "gPerformedAction");
 define("gNextPlayer", "gNextPlayer");
-define("gBotTurn", "gBotTurn");
+define("gMonkTurn", "gMonkTurn");
 define("tBlockedTechnique", "tBlockedTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
@@ -152,7 +152,7 @@ class Game extends \Bga\GameFramework\Table
         $this->bga->globals->set(gPerformedAction, false);
         $this->bga->globals->set(gTurnBonus, false);
         $this->bga->globals->set(gRound, 1);
-        $this->globals->get(gBotTurn, false);
+        $this->globals->get(gMonkTurn, false);
         $this->bga->globals->set(tBlockedTechnique, null);
         $this->bga->globals->set(tLastTakenColors, []);
         $this->bga->globals->set(tLastUsedTechniques, []);

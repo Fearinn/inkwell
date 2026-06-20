@@ -172,7 +172,7 @@ class Techniques extends Cards
 
     public function getPublicCards(
         bool $includeKeys = false,
-        array $locations = ["board", "hand", "storage"]
+        array $locations = ["board", "hand", "storage", "solo"]
     ): array {
         return parent::getPublicCards($includeKeys, $locations);
     }
