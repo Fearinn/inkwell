@@ -52,9 +52,11 @@ class Inkwells
         }
 
         foreach ($this->INKWELLS as $inkwellId => $INKWELL) {
-            if (
-                !$this->isEmpty($inkwellId)
-            ) {
+            if ($this->game->getPlayerCount() < $INKWELL["minPlayers"]) {
+                continue;
+            }
+
+            if (!$this->isEmpty($inkwellId)) {
                 $cubeCards = $this->Cubes->pickCardsForLocation(1, "deck", "board", $inkwellId);
 
                 $this->bga->notify->all(
@@ -65,10 +67,6 @@ class Inkwells
                     ]
                 );
 
-                continue;
-            }
-
-            if ($this->game->getPlayerCount() < $INKWELL["minPlayers"]) {
                 continue;
             }
 
@@ -165,9 +163,9 @@ class Inkwells
         $noCubes = $this->Cubes->countCardsInLocation("board", $inkwellId) === 0;
 
         $noTechnique = $this->INKWELLS[$inkwellId]["shape"] !== "diamond"
-            && $this->Techniques->countCardsInLocation("board", $inkwellId) === 0;
+            || $this->Techniques->countCardsInLocation("board", $inkwellId) === 0;
 
-        return $noCubes && $noTechnique;;
+        return $noCubes && $noTechnique;
     }
 
     private function getNonEmpty(): array

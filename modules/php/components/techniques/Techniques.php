@@ -22,6 +22,10 @@ class Techniques extends Cards
 
     public function castCard(?array &$card): void
     {
+        if (!$card) {
+            return;
+        }
+
         parent::castCard($card);
         $card["uses"] = isset($card["uses"]) ? (int) $card["uses"] : null;
         $card["flipped"] = isset($card["flipped"]) ? (int) $card["flipped"] : null;

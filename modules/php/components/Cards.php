@@ -49,7 +49,7 @@ class Cards
         return $cards;
     }
 
-    public function getCard(int $cardId): array
+    public function getCard(int $cardId): ?array
     {
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_id={$cardId}";
         $card = $this->game->getObjectFromDB($sql);

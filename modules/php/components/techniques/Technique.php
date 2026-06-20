@@ -56,7 +56,7 @@ class Technique
         $this->currentStateId = $this->game->gamestate->getCurrentMainStateId();
     }
 
-    protected function getCard(): array
+    protected function getCard(): ?array
     {
         return $this->Techniques->getCard($this->cardId);
     }
