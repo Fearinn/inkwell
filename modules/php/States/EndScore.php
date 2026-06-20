@@ -22,8 +22,14 @@ class EndScore extends \Bga\GameFramework\States\GameState
         );
     }
 
-    public function onEnteringState()
+    public function onEnteringState(int $activePlayerId): int
     {
+        if ($this->game->getPlayerCount() === 1) {
+            if ($this->playerScore->get($activePlayerId) < 100) {
+                $this->playerScore->set($activePlayerId, 0);
+            }
+        }
+
         return ST_END_GAME;
     }
 }

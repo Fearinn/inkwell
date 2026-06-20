@@ -45,7 +45,7 @@ class MonkTurn extends GameState
             $cubeCardsIds = array_column($cubeCards, "id");
             $this->Cubes->discard($cubeCardsIds);
 
-            $this->bga->notify->all(
+            $this->notify->all(
                 "discardCubes",
                 clienttranslate('The monk discards all cubes from an inkwell'),
                 [
@@ -57,7 +57,7 @@ class MonkTurn extends GameState
         $techniqueCard = $this->Techniques->moveStrayCard("board", "solo", $inkwellId);
 
         if ($techniqueCard) {
-            $this->bga->notify->all(
+            $this->notify->all(
                 "takeTechniqueSolo",
                 clienttranslate('The monk takes a technique card'),
                 [
@@ -66,7 +66,7 @@ class MonkTurn extends GameState
             );
         }
 
-        $this->bga->globals->get(gMonkTurn, false);
+        $this->globals->get(gMonkTurn, false);
         return BetweenTurns::class;
     }
 }
