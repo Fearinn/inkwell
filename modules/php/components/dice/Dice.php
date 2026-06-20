@@ -9,10 +9,14 @@ use Bga\Games\Inkwell\Game;
 
 class Dice extends Cards
 {
+    protected readonly array $INKWELLS;
+    
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->dice_cards, "dice");
         $this->cardFields .= ", `face`";
+
+        $this->INKWELLS = $this->game->INKWELLS;
     }
 
     public function setup(): void
@@ -49,21 +53,7 @@ class Dice extends Cards
 
     private function moveBy(int $face): int
     {
-        $prevInkwellId = $this->getDiceInkwell();
-        $inkwellId = $prevInkwellId + $face;
-
-        if ($inkwellId > 16) {
-            $inkwellId -= 16;
-        }
-
-        $Techniques = new Techniques($this->game);
-
-        if (
-            $inkwellId >= 11 &&
-            $Techniques->countCardsInLocation("solo") === 2
-        ) {
-            $inkwellId = 1;
-        }
+        $inkwellId = $this->calcNewInkwell($face);
 
         $this->game->DbQuery("UPDATE {$this->dbTable} SET `card_location_arg`={$inkwellId}");
         $dice = $this->getDice();
@@ -79,10 +69,42 @@ class Dice extends Cards
         return $inkwellId;
     }
 
-    private function getDiceInkwell(): int
+    private function getCurrentInkwell(): int
     {
         $sql = "SELECT `card_location_arg` FROM {$this->dbTable} WHERE card_id=1";
         return $this->game->getUniqueValueFromDB($sql);
+    }
+
+    private function calcNewInkwell(int $face): int
+    {
+        $Techniques = new Techniques($this->game);
+        $Cubes = new Cubes($this->game);
+
+        $inkwellId = $this->getCurrentInkwell();
+        $steps = $face;
+
+        while ($steps > 0) {
+            $inkwellId++;
+
+            if ($inkwellId > 16) {
+                $inkwellId = 1;
+            }
+
+            if ($Cubes->countCardsInLocation("board", $inkwellId) === 0) {
+                continue;
+            }
+
+            if (
+                $inkwellId >= 11 &&
+                $Techniques->countCardsInLocation("solo") === 2
+            ) {
+                continue;
+            }
+
+            $steps--;
+        }
+
+        return $inkwellId;
     }
 
     public function getGamedatas(): array

@@ -61,7 +61,7 @@ class MonkTurn extends GameState
                 "takeTechniqueSolo",
                 clienttranslate('The monk takes a technique card'),
                 [
-                    "techniqueCard" => $techniqueCard,
+                    "card" => $techniqueCard,
                 ],
             );
         }
