@@ -210,7 +210,17 @@ class Game extends \Bga\GameFramework\Table
     public function incPlayerLevel(int $playerId): int
     {
         $this->DbQuery("UPDATE `player` SET `level`=`level`+1 WHERE `player_id`={$playerId}");
-        return $this->getPlayerLevel($playerId);
+        $playerLevel = $this->getPlayerLevel($playerId);
+
+        if ($playerLevel === 4) {
+            $sql = "SELECT COUNT(`player_id`) FROM `player` WHERE `level`>=4";
+            $finishedPlayersCount = $this->getUniqueValueFromDB($sql);
+
+            $scoreAux = 5 - $finishedPlayersCount;
+            $this->playerScoreAux->set($playerId, $scoreAux);
+        }
+
+        return $playerLevel;
     }
 
     public function advanceAbbot(): int
