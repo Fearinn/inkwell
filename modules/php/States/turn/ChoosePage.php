@@ -42,9 +42,25 @@ class ChoosePage extends GameState
         ];
     }
 
-    public function onEnteringState(array $args)
+    public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
+            return BetweenTurns::class;
+        }
+
+        if ($this->game->getPlayerCount() === 1) {
+            $playerLevel = $args["playerLevel"];
+            $card = $this->Pages->moveStrayCard("solo", "hand", $playerLevel, $activePlayerId);
+
+            $this->notify->all(
+                "takePage",
+                clienttranslate('${player_name} takes his next Page'),
+                [
+                    "playerId" => $activePlayerId,
+                    "card" => $card,
+                ]
+            );
+
             return BetweenTurns::class;
         }
     }

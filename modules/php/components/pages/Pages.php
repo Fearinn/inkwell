@@ -236,13 +236,14 @@ class Pages extends Cards
         foreach ($cards as $cardId => $card) {
             $pageId = (int) $card["type_arg"];
             $PAGE = $this->PAGES[$pageId];
+            $pageLevel = (int) $PAGE["level"];
 
-            if ($PAGE["level"] === 1) {
+            if ($pageLevel === 1) {
                 $firstCard = $this->moveCard($cardId, "hand", $playerId);
                 continue;
             }
 
-            $this->moveCard($cardId, "solo", $playerId);
+            $this->moveCard($cardId, "solo", $pageLevel);
         }
 
         $this->moveAllCardsInLocation("board", "box");

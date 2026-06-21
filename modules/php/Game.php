@@ -227,12 +227,14 @@ class Game extends \Bga\GameFramework\Table
 
         if ($this->getPlayerCount() === 1) {
             $Techniques = new Techniques($this);
-            $Techniques->moveAllCardsInLocation("solo", "discard");
+            $cards = $Techniques->moveAllCardsInLocation("solo", "discard");
 
-            $this->notify->all(
-                "clearWorkspaceSolo",
-                clienttranslate('The monk frees up his workspace'),
-            );
+            if ($cards) {
+                $this->notify->all(
+                    "clearWorkspaceSolo",
+                    clienttranslate('The monk frees up his workspace'),
+                );
+            }
         }
 
         return $round;

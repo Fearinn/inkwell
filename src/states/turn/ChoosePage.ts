@@ -58,6 +58,18 @@ export class ChoosePage extends Undo<Args> {
       slideTo: document.getElementById("player_boards"),
     });
   }
+
+  public async notif_takePage(notif: {
+    playerId: number;
+    card: PageCard;
+  }): Promise<void> {
+    const { playerId, card } = notif;
+    const hand = this.game._pages.stocks.hands[playerId];
+
+    await hand.addCard(card, {
+      fromElement: document.getElementById("player_boards"),
+    });
+  }
 }
 
 interface Args {}

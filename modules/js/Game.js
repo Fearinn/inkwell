@@ -1041,6 +1041,13 @@ class ChoosePage extends Undo {
             slideTo: document.getElementById("player_boards"),
         });
     }
+    async notif_takePage(notif) {
+        const { playerId, card } = notif;
+        const hand = this.game._pages.stocks.hands[playerId];
+        await hand.addCard(card, {
+            fromElement: document.getElementById("player_boards"),
+        });
+    }
 }
 
 class Client_DiscardTechnique extends Undo {
