@@ -47,7 +47,7 @@ class MonkTurn extends GameState
 
             $this->notify->all(
                 "discardCubes",
-                clienttranslate('The monk discards all cubes from an inkwell'),
+                clienttranslate('Brother Dicelius discards all cubes from an inkwell'),
                 [
                     "cards" => $cubeCards,
                 ],
@@ -59,7 +59,7 @@ class MonkTurn extends GameState
         if ($techniqueCard) {
             $this->notify->all(
                 "takeTechniqueSolo",
-                clienttranslate('The monk takes a technique card'),
+                clienttranslate('Brother Dicelius takes a technique card'),
                 [
                     "card" => $techniqueCard,
                 ],

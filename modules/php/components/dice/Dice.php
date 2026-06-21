@@ -41,7 +41,7 @@ class Dice extends Cards
 
         $this->bga->notify->all(
             "rollDice",
-            clienttranslate('The monk rolls a ${face}'),
+            clienttranslate('Brother Dicelius rolls a ${face}'),
             [
                 "dice" => $this->getDice(),
                 "face" => $face,

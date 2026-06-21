@@ -242,7 +242,7 @@ class Game extends \Bga\GameFramework\Table
             if ($cards) {
                 $this->notify->all(
                     "clearWorkspaceSolo",
-                    clienttranslate('The monk frees up his workspace'),
+                    clienttranslate('Brother Dicelius frees up his workspace'),
                 );
             }
         }
