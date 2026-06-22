@@ -80,6 +80,7 @@ class PlayerTurn extends GameState
             return $nextState;
         }
 
+        $this->game->giveExtraTime($activePlayerId);
         $this->game->undoSavepoint();
     }
 
