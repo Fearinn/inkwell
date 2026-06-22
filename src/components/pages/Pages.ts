@@ -83,7 +83,7 @@ export class Pages extends Cards {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`pages/pageBack_${type}.jpg`)})`;
 
         const bookId = Number(type);
-        const pageIds = [bookId * 3 - 2, bookId * 3 - 1, bookId];
+        const pageIds = [bookId * 3 - 2, bookId * 3 - 1, bookId * 3];
 
         let tooltipContent = "";
         pageIds.forEach((pageId) => {
@@ -113,6 +113,7 @@ export class Pages extends Cards {
           selectableCardStyle: {
             outlineSize: 0,
           },
+          sort: BgaCards.sort("type"),
         },
       ),
     };
