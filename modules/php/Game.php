@@ -15,7 +15,6 @@ declare(strict_types=1);
 namespace Bga\Games\Inkwell;
 
 use Bga\GameFramework\Components\Deck;
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\dice\Dice;
@@ -34,11 +33,18 @@ define("gTurnBonus", "gTurnBonus");
 define("gPerformedAction", "gPerformedAction");
 define("gNextPlayer", "gNextPlayer");
 define("gMonkTurn", "gMonkTurn");
+
+define("gDiscardCount", "gDiscardCount");
 define("tBlockedTechnique", "tBlockedTechnique");
 define("tLastTakenColors", "tLastTakenColors");
 define("tLastUsedTechniques", "tLastUsedTechniques");
 define("tAbbotBonus", "tAbbotBonus");
-define("wDiscardCount", "wDiscardCount");
+
+define("sRoundFinished", "sRoundFinished");
+define("sGoldUsed", "sGoldUsed");
+define("sCubesTaken", "sCubesTaken");
+define("sTechniquesTaken", "sTechniquesTaken");
+define("sSpacesFilled", "sSpacesFilled");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -58,10 +64,10 @@ class Game extends \Bga\GameFramework\Table
 
         parent::__construct();
 
-        $this->page_cards = $this->bga->deckFactory->createDeck("page");
-        $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
-        $this->technique_cards = $this->bga->deckFactory->createDeck("technique");
-        $this->dice_cards = $this->bga->deckFactory->createDeck("dice");
+        $this->page_cards = $this->deckFactory->createDeck("page");
+        $this->cube_cards = $this->deckFactory->createDeck("cube");
+        $this->technique_cards = $this->deckFactory->createDeck("technique");
+        $this->dice_cards = $this->deckFactory->createDeck("dice");
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
@@ -149,14 +155,22 @@ class Game extends \Bga\GameFramework\Table
         $this->reloadPlayersBasicInfos();
         $this->activeNextPlayer();
 
-        $this->bga->globals->set(gPerformedAction, false);
-        $this->bga->globals->set(gTurnBonus, false);
-        $this->bga->globals->set(gRound, 1);
+        $this->globals->set(gPerformedAction, false);
+        $this->globals->set(gTurnBonus, false);
+        $this->globals->set(gRound, 1);
         $this->globals->get(gMonkTurn, false);
-        $this->bga->globals->set(tBlockedTechnique, null);
-        $this->bga->globals->set(tLastTakenColors, []);
-        $this->bga->globals->set(tLastUsedTechniques, []);
-        $this->bga->globals->set(wDiscardCount, 0);
+        $this->globals->set(tBlockedTechnique, null);
+        $this->globals->set(tLastTakenColors, []);
+        $this->globals->set(tLastUsedTechniques, []);
+        $this->globals->set(gDiscardCount, 0);
+
+        $this->playerStats->init([
+            sRoundFinished,
+            sGoldUsed,
+            sCubesTaken,
+            sTechniquesTaken,
+            sSpacesFilled
+        ], 0);
 
         $Pages = new Pages($this);
         $Pages->setup();
@@ -181,8 +195,8 @@ class Game extends \Bga\GameFramework\Table
 
     public function getPlayersData(): array
     {
-        $players = $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
-        `player_name` `name`, `workspaceId`, `workspaceSide`, `level` FROM `player`");
+        $players = $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, 
+        `player_color` `color`, `player_name` `name`, `workspaceId`, `workspaceSide`, `level` FROM `player`");
 
         $players = array_map(function ($player) {
             $player["workspaceId"] = (int) $player["workspaceId"];
@@ -218,6 +232,9 @@ class Game extends \Bga\GameFramework\Table
 
             $scoreAux = 5 - $finishedPlayersCount;
             $this->playerScoreAux->set($playerId, $scoreAux);
+
+            $round = $this->globals->get(gRound);
+            $this->playerStats->set(sRoundFinished, $round, $playerId);
         }
 
         return $playerLevel;
@@ -257,7 +274,7 @@ class Game extends \Bga\GameFramework\Table
 
     public function debug_playOneMove()
     {
-        $this->bga->debug->playUntil(fn(int $count) => $count == 1);
+        $this->debug->playUntil(fn(int $count) => $count == 1);
     }
 
     public function debug_refill(): string

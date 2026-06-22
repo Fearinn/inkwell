@@ -103,6 +103,11 @@ class Cubes extends Cards
                 "colorLabel" => $colorLabel,
             ]
         );
+
+
+        if ($colorId === 6) {
+            $this->bga->playerStats->inc(sGoldUsed, 1, $playerId);
+        }
     }
 
     public function isSpaceOccupied(int $playerId, int $spaceId): bool
@@ -518,7 +523,6 @@ class Cubes extends Cards
             ]
         );
 
-        $this->bga->globals->set(tBlockedTechnique, null);
 
         $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
         $tLastTakenColors[] = (int) $card["type_arg"];
@@ -527,6 +531,9 @@ class Cubes extends Cards
             tLastTakenColors,
             array_unique($tLastTakenColors)
         );
+
+        $this->bga->globals->set(tBlockedTechnique, null);
+        $this->bga->playerStats->inc(sCubesTaken, 1, $playerId);
 
         return $card;
     }
@@ -620,8 +627,6 @@ class Cubes extends Cards
             ]
         );
 
-        $this->bga->globals->set(tBlockedTechnique, null);
-
         $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
         $tLastTakenColors[] = $colorId;
 
@@ -629,6 +634,9 @@ class Cubes extends Cards
             tLastTakenColors,
             array_unique($tLastTakenColors)
         );
+
+        $this->bga->globals->set(tBlockedTechnique, null);
+        $this->bga->playerStats->inc(sCubesTaken, 1, $playerId);
 
         return $card;
     }

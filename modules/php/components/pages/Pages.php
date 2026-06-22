@@ -200,7 +200,7 @@ class Pages extends Cards
 
         $Workspaces = new Workspaces($this->game);
         if ($Workspaces->getId($playerId) === 5) {
-            $this->bga->globals->set(wDiscardCount, 0);
+            $this->bga->globals->set(gDiscardCount, 0);
         }
     }
 

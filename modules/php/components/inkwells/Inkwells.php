@@ -112,21 +112,21 @@ class Inkwells
     public function take(int $playerId, int $inkwellId, bool $withTechnique = true): ?string
     {
         $cards = $this->Cubes->moveAllCardsInLocation("board", "hand", $inkwellId, $playerId);
+        $nbr = count($cards);
         $INKWELL = $this->INKWELLS[$inkwellId];
 
         $this->bga->notify->all(
             "takeCubes",
-            clienttranslate('${player_name} takes all cubes from a ${shapeLabel} inkwell'),
+            clienttranslate('${player_name} takes ${nbr} cubes from a ${shapeLabel} inkwell'),
             [
                 "i18n" => ["shapeLabel"],
                 "playerId" => $playerId,
                 "shapeLabel" => $INKWELL["shapeLabel"],
                 "cards" => $cards,
+                "nbr" => $nbr,
                 "fromSupply" => false,
             ]
         );
-
-        $this->bga->globals->set(tBlockedTechnique, null);
 
         $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
 
@@ -146,6 +146,9 @@ class Inkwells
         $Workspaces = new Workspaces($this->game);
         $Workspaces->scoreRefill($playerId);
         $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
+
+        $this->bga->globals->set(tBlockedTechnique, null);
+        $this->bga->playerStats->inc(sCubesTaken, $nbr, $playerId);
 
         if ($inkwellShape === "diamond" && $withTechnique) {
             return $this->Techniques->take($playerId, $inkwellId);

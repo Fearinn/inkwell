@@ -47,9 +47,10 @@ class MonkTurn extends GameState
 
             $this->notify->all(
                 "discardCubes",
-                clienttranslate('Brother Dicelius discards all cubes from an inkwell'),
+                clienttranslate('Brother Dicelius discards ${nbr} cubes from an inkwell'),
                 [
                     "cards" => $cubeCards,
+                    "nbr" => count($cubeCards),
                 ],
             );
         }

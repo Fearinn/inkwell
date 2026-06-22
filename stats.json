@@ -1,1 +1,30 @@
-{}
+{
+  "table": {},
+  "player": {
+    "sRoundFinished": {
+      "id": 10,
+      "name": "Round finished",
+      "type": "int"
+    },
+    "sGoldUsed": {
+      "id": 11,
+      "name": "Gold cubes used",
+      "type": "int"
+    },
+    "sCubesTaken": {
+      "id": 12,
+      "name": "Cubes taken",
+      "type": "int"
+    },
+    "sTechniquesTaken": {
+      "id": 13,
+      "name": "Techniques taken",
+      "type": "int"
+    },
+    "sSpacesFilled": {
+      "id": 14,
+      "name": "% of spaces filled",
+      "type": "float"
+    }
+  }
+}
