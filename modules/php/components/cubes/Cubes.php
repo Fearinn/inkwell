@@ -584,7 +584,6 @@ class Cubes extends Cards
         if ($fromLocationArg !== null) {
             $sql .= "`card_location_arg`={$fromLocationArg} AND ";
         }
-
         $sql .= $includeGold ? "(`card_type_arg`={$colorId} OR `card_type_arg`=6)" : "`card_type_arg`={$colorId}";
         return (int) $this->game->getUniqueValueFromDB($sql);
     }
@@ -593,6 +592,11 @@ class Cubes extends Cards
     {
         $cards = $this->getCardsInLocation("page", $playerId, true);
         $cardIds = array_keys($cards);
+
+        $nbr = count($cards);
+        $spacePercentage = round($nbr / 65, 1);
+        $this->bga->playerStats->inc(sSpacesFilled, $spacePercentage, $playerId);
+
         $this->discard($cardIds);
     }
 
