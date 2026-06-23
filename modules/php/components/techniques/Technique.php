@@ -13,12 +13,12 @@ use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
-define("sPlayerTurn", 5);
-define("sPlaceCubes", 6);
-define("sTakeExtraCircle", 10);
-define("sPlaceExtraCubes", 11);
-define("sPlaceAbbotBonus", 15);
-define("sIgnoreSpaces", 16);
+define("statePlayerTurn", 5);
+define("statePlaceCubes", 6);
+define("stateTakeExtraCircle", 10);
+define("statePlaceExtraCubes", 11);
+define("statePlaceAbbotBonus", 15);
+define("stateIgnoreSpaces", 16);
 
 class Technique
 {
@@ -118,7 +118,7 @@ class Technique
     private function canTakeCommonBonus(int $playerId): bool
     {
         if (
-            !in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus])
+            !in_array($this->currentStateId, [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus])
             || $this->cardId === $this->bga->globals->get(tBlockedTechnique)
             || !in_array($this->id, $this->bga->globals->get(tLastTakenColors))
         ) {
@@ -131,7 +131,7 @@ class Technique
     private function canTakeGoldBonus(int $playerId): bool
     {
         if (
-            !in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus]) ||
+            !in_array($this->currentStateId, [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus]) ||
             !in_array(6, $this->bga->globals->get(tLastTakenColors))
         ) {
             return false;
@@ -143,7 +143,7 @@ class Technique
 
     private function canTakeExtraCircle(int $playerId): bool
     {
-        if ($this->currentStateId !== sPlayerTurn || $this->bga->globals->get(gPerformedAction)) {
+        if ($this->currentStateId !== statePlayerTurn || $this->bga->globals->get(gPerformedAction)) {
             return false;
         }
 
@@ -152,7 +152,7 @@ class Technique
 
     private function canTakeExtraGold(int $playerId, string $type): bool
     {
-        if ($this->currentStateId !== sPlayerTurn) {
+        if ($this->currentStateId !== statePlayerTurn) {
             return false;
         }
 
@@ -165,7 +165,7 @@ class Technique
 
     private function canTakeExtraCommon(int $playerId, string $type): bool
     {
-        if ($this->currentStateId !== sPlayerTurn) {
+        if ($this->currentStateId !== statePlayerTurn) {
             return false;
         }
 
@@ -179,23 +179,23 @@ class Technique
     private function canIgnoreCubes(int $playerId, string $type): bool
     {
         return $type === "passive"
-            && in_array($this->currentStateId, [sPlaceCubes, sTakeExtraCircle]);
+            && in_array($this->currentStateId, [statePlaceCubes, stateTakeExtraCircle]);
     }
 
     private function canIgnoreTechnique(int $playerId, string $type): bool
     {
-        return $type === "passive" && $this->currentStateId === sPlayerTurn;
+        return $type === "passive" && $this->currentStateId === statePlayerTurn;
     }
 
     private function canRearrangeCubes(int $playerId): bool
     {
-        return $this->currentStateId === sPlayerTurn
+        return $this->currentStateId === statePlayerTurn
             && $this->Cubes->countCardsInLocation("page", $playerId) > 0;
     }
 
     private function canExchangeCubes(int $playerId): bool
     {
-        if (!in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus])) {
+        if (!in_array($this->currentStateId, [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus])) {
             return false;
         }
 
@@ -208,7 +208,7 @@ class Technique
 
     private function canStoreCube(int $playerId): bool
     {
-        if (!in_array($this->currentStateId, [sPlaceCubes, sPlaceExtraCubes, sPlaceAbbotBonus])) {
+        if (!in_array($this->currentStateId, [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus])) {
             return false;
         }
 
@@ -218,7 +218,7 @@ class Technique
 
     private function canIgnoreSpaces(int $playerId, string $type): bool
     {
-        if (!in_array($this->currentStateId, [sPlayerTurn, sIgnoreSpaces])) {
+        if (!in_array($this->currentStateId, [statePlayerTurn, stateIgnoreSpaces])) {
             return false;
         }
 
@@ -227,7 +227,7 @@ class Technique
 
     private function canTakeAbbotBonus(int $playerId, string $type): bool
     {
-        if ($this->currentStateId !== sPlayerTurn) {
+        if ($this->currentStateId !== statePlayerTurn) {
             return false;
         }
 
