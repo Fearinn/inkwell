@@ -33,6 +33,7 @@ define("gTurnBonus", "gTurnBonus");
 define("gPerformedAction", "gPerformedAction");
 define("gNextPlayer", "gNextPlayer");
 define("gMonkTurn", "gMonkTurn");
+define("gPrevState", "gPrevState");
 
 define("gDiscardCount", "gDiscardCount");
 define("tBlockedTechnique", "tBlockedTechnique");
@@ -45,6 +46,13 @@ define("sGoldUsed", "sGoldUsed");
 define("sCubesTaken", "sCubesTaken");
 define("sTechniquesTaken", "sTechniquesTaken");
 define("sSpacesFilled", "sSpacesFilled");
+
+define("statePlayerTurn", 5);
+define("statePlaceCubes", 6);
+define("stateTakeExtraCircle", 10);
+define("statePlaceExtraCubes", 11);
+define("statePlaceAbbotBonus", 15);
+define("stateIgnoreSpaces", 16);
 
 class Game extends \Bga\GameFramework\Table
 {

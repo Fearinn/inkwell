@@ -12,8 +12,8 @@ use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\BetweenTurns;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
-use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class PlaceAbbotBonus extends GameState
 {
@@ -47,8 +47,8 @@ class PlaceAbbotBonus extends GameState
                 return TakeAbbotBonus::class;
             }
 
-            $playerId = $this->globals->get(gNextPlayer);
-            return PlayerTurn::class;
+            $this->globals->set(gPrevState, statePlaceAbbotBonus);
+            return BetweenTurns::class;
         }
     }
 

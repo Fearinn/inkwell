@@ -48,11 +48,17 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
         $this->globals->set(tLastTakenColors, []);
         $this->globals->set(tLastUsedTechniques, []);
 
-        $playerId = $this->game->activeNextPlayer();
-        $this->bga->globals->set(gNextPlayer, $playerId);
+        $prevState = $this->globals->get(gPrevState);
+
+        $playerId = $prevState === statePlaceAbbotBonus
+            ? $this->globals->get(gNextPlayer)
+            : $this->game->activeNextPlayer();
+
+        $this->globals->set(gPrevState, null);
+        $this->globals->set(gNextPlayer, $playerId);
 
         $nextState = $this->Inkwells->refill();
-        
+
         if (!$nextState) {
             $nextState = PlayerTurn::class;
 

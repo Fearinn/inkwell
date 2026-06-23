@@ -37,20 +37,18 @@ export class TakeExtraCommon extends Undo<Args> {
         return;
       }
 
-      if (selection.length === 2) {
-        const cardIds = selection.map(({ id }) => id);
-        this.game.addButton(
-          () => {
-            this.game.performAction("actTakeCubes", {
-              cardIds,
-            });
-          },
-          { text: _("take cubes") },
-        );
+      const cardIds = selection.map(({ id }) => id);
+      this.game.addButton(
+        () => {
+          this.game.performAction("actTakeCubes", {
+            cardIds,
+          });
+        },
+        { text: _("take cube(s)") },
+      );
 
-        this.game.unselectAllOtherStocks([cubeBoard]);
-        return;
-      }
+      this.game.unselectAllOtherStocks([cubeBoard]);
+      return;
 
       this.restoreButtons(args);
     };

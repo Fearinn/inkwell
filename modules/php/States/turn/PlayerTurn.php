@@ -225,7 +225,7 @@ class PlayerTurn extends GameState
     ): string {
         $this->Workspaces->discardTechnique($activePlayerId, $cardId);
         $this->globals->set(gPerformedAction, true);
-        return PlayerTurn::class;
+        return $this::class;
     }
 
     #[PossibleAction]
@@ -258,7 +258,7 @@ class PlayerTurn extends GameState
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
 
         $this->globals->set(gPerformedAction, true);
-        return PlayerTurn::class;
+        return $this::class;
     }
 
     public function zombie(int $playerId, array $args): string

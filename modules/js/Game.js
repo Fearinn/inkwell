@@ -1615,16 +1615,14 @@ class TakeExtraCommon extends Undo {
                 this.restoreButtons(args);
                 return;
             }
-            if (selection.length === 2) {
-                const cardIds = selection.map(({ id }) => id);
-                this.game.addButton(() => {
-                    this.game.performAction("actTakeCubes", {
-                        cardIds,
-                    });
-                }, { text: _("take cubes") });
-                this.game.unselectAllOtherStocks([cubeBoard]);
-                return;
-            }
+            const cardIds = selection.map(({ id }) => id);
+            this.game.addButton(() => {
+                this.game.performAction("actTakeCubes", {
+                    cardIds,
+                });
+            }, { text: _("take cube(s)") });
+            this.game.unselectAllOtherStocks([cubeBoard]);
+            return;
             this.restoreButtons(args);
         };
     }

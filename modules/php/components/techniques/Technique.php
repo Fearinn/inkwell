@@ -13,13 +13,6 @@ use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
-define("statePlayerTurn", 5);
-define("statePlaceCubes", 6);
-define("stateTakeExtraCircle", 10);
-define("statePlaceExtraCubes", 11);
-define("statePlaceAbbotBonus", 15);
-define("stateIgnoreSpaces", 16);
-
 class Technique
 {
     protected readonly Game $game;

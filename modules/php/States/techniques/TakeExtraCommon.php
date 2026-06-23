@@ -28,8 +28,8 @@ class TakeExtraCommon extends GameState
             $game,
             id: 12,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} may take 2 common cubes from the mat'),
-            descriptionMyTurn: clienttranslate('${you} may take 2 common cubes from the mat'),
+            description: clienttranslate('${actplayer} may take up to 2 common cubes from the mat'),
+            descriptionMyTurn: clienttranslate('${you} may take up to 2 common cubes from the mat'),
         );
 
         $this->Cubes = new Cubes($this->game);
