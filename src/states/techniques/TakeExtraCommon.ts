@@ -38,11 +38,11 @@ export class TakeExtraCommon extends Undo<Args> {
       }
 
       if (selection.length === 2) {
-        const cardsIds = selection.map(({ id }) => id);
+        const cardIds = selection.map(({ id }) => id);
         this.game.addButton(
           () => {
             this.game.performAction("actTakeCubes", {
-              cardsIds,
+              cardIds,
             });
           },
           { text: _("take cubes") },

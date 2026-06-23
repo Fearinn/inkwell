@@ -55,7 +55,7 @@ export class TakeExtraCircle extends Undo<Args> {
         this.game.addButton(
           () => {
             this.game.performAction("actTakeCubes", {
-              cardsIds: cubeCards.map(({ id }) => id),
+              cardIds: cubeCards.map(({ id }) => id),
               inkwellId,
             });
           },
@@ -87,7 +87,7 @@ export class TakeExtraCircle extends Undo<Args> {
         this.game.addButton(
           () => {
             this.game.performAction("actTakeCubes", {
-              cardsIds: cubeCards.map(({ id }) => id),
+              cardIds: cubeCards.map(({ id }) => id),
               inkwellId,
             });
           },

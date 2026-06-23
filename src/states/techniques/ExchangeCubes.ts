@@ -37,10 +37,10 @@ export class ExchangeCubes extends Undo<Args> {
         return;
       }
 
-      const cardsIds = selection.map(({ id }) => {
+      const cardIds = selection.map(({ id }) => {
         return id;
       });
-      const [cardId1, cardId2] = cardsIds;
+      const [cardId1, cardId2] = cardIds;
 
       const selectableColors = exchangeableCubes[`${cardId1}-${cardId2}`];
 
@@ -61,7 +61,7 @@ export class ExchangeCubes extends Undo<Args> {
 
         this.game.addButton(
           () => {
-            this.game.performAction("actExchangeCubes", { cardsIds, colorId });
+            this.game.performAction("actExchangeCubes", { cardIds, colorId });
           },
           {
             text: "${cubeIcon}",

@@ -42,8 +42,8 @@ class MonkTurn extends GameState
         $cubeCards = $this->Cubes->getCardsInLocation("board", $inkwellId);
 
         if ($cubeCards) {
-            $cubeCardsIds = array_column($cubeCards, "id");
-            $this->Cubes->discard($cubeCardsIds);
+            $cubeCardIds = array_column($cubeCards, "id");
+            $this->Cubes->discard($cubeCardIds);
 
             $this->notify->all(
                 "discardCubes",

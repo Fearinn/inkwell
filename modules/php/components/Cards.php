@@ -124,7 +124,7 @@ class Cards
         return $card;
     }
 
-    protected function getStrayCardsIds(int $nbr, string $location, ?int $locationArg = 0): array
+    protected function getStrayCardIds(int $nbr, string $location, ?int $locationArg = 0): array
     {
         $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT {$nbr}";
         if ($locationArg) {
@@ -142,7 +142,7 @@ class Cards
         ?int $fromLocationArg = 0,
         ?int $toLocationArg = 0
     ): array {
-        $cardIds = $this->getStrayCardsIds($nbr, $fromLocation, $fromLocationArg);
+        $cardIds = $this->getStrayCardIds($nbr, $fromLocation, $fromLocationArg);
         $cards = $this->moveCards($cardIds, $toLocation, $toLocationArg);
         return $cards;
     }

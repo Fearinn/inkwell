@@ -91,12 +91,12 @@ export class PlayerTurn extends State<Args> {
             techniqueBoard.unselectAll(true);
           }
 
-          const cardsIds = cubeCards.map(({ id }) => id);
+          const cardIds = cubeCards.map(({ id }) => id);
 
           this.game.addButton(
             () => {
               this.game.performAction("actTakeCubes", {
-                cardsIds,
+                cardIds,
                 inkwellId,
                 withTechnique: true,
               });
@@ -113,7 +113,7 @@ export class PlayerTurn extends State<Args> {
             this.game.addButton(
               () => {
                 this.game.performAction("actTakeCubes", {
-                  cardsIds,
+                  cardIds,
                   inkwellId,
                   withTechnique: false,
                 });
@@ -140,7 +140,7 @@ export class PlayerTurn extends State<Args> {
           this.game.addButton(
             () => {
               this.game.performAction("actTakeCubes", {
-                cardsIds: cubeCards.map(({ id }) => id),
+                cardIds: cubeCards.map(({ id }) => id),
                 inkwellId,
                 withTechnique: true,
               });
