@@ -24,7 +24,7 @@ export class TakeExtraCommon extends Undo<Args> {
       if (selection.length > 2) {
         cubeBoard.unselectCard(lastChange, true);
         this.bga.dialogs.showMessage(
-          _("You cannot select more than two cubes"),
+          _("You cannot select more than 2 cubes"),
           "error",
         );
         return;

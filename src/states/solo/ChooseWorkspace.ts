@@ -49,11 +49,13 @@ export class ChooseWorkspace extends State {
     workspaceId: WorkspaceCard["id"];
   }): Promise<void> {
     const { playerId, workspaceId } = notif;
+    const { _workspaces, gamedatas } = this.game;
+    const { hands, board } = _workspaces.stocks;
 
-    const { hands, board } = this.game._workspaces.stocks;
-    const hand = hands[playerId];
+    const player = gamedatas.players[playerId];
+    player.workspaceId = workspaceId;
 
-    await hand.addCard({
+    await hands[playerId].addCard({
       id: workspaceId,
       side: "A",
       location: "hand",

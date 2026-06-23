@@ -70,14 +70,14 @@ export class ChooseSide extends State<Args> {
     const { playerId, workspaceSide } = notif;
     const { gamedatas, _workspaces } = this.game;
 
-    const hand = _workspaces.stocks.hands[playerId];
     const player = gamedatas.players[playerId];
     player.workspaceSide = workspaceSide;
 
-    hand.setCardVisible(
-      { id: player.workspaceId, side: workspaceSide, location: "hand" },
-      workspaceSide === "A",
-    );
+    _workspaces.manager.updateCardInformations({
+      id: player.workspaceId,
+      side: workspaceSide,
+      location: "hand",
+    });
   }
 }
 

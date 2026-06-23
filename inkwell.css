@@ -2331,7 +2331,7 @@
   flex-direction: column;
   gap: 8px;
   background-color: rgba(255, 255, 255, 0.5019607843);
-  padding: 4px 12px 12px 12px;
+  padding: 4px 16px 12px 12px;
 }
 
 .ink_playerZoneHeader {
@@ -2353,6 +2353,7 @@
   display: flex;
   gap: 16px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 :root {

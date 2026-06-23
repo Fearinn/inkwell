@@ -802,10 +802,13 @@ class ChooseSide extends State {
     async notif_chooseSide(notif) {
         const { playerId, workspaceSide } = notif;
         const { gamedatas, _workspaces } = this.game;
-        const hand = _workspaces.stocks.hands[playerId];
         const player = gamedatas.players[playerId];
         player.workspaceSide = workspaceSide;
-        hand.setCardVisible({ id: player.workspaceId, side: workspaceSide, location: "hand" }, workspaceSide === "A");
+        _workspaces.manager.updateCardInformations({
+            id: player.workspaceId,
+            side: workspaceSide,
+            location: "hand",
+        });
     }
 }
 
@@ -1259,10 +1262,10 @@ class PlayerTurn extends State {
                     if (techniqueCard && techniqueCard.location_arg !== inkwellId) {
                         techniqueBoard.unselectAll(true);
                     }
-                    const cardsIds = cubeCards.map(({ id }) => id);
+                    const cardIds = cubeCards.map(({ id }) => id);
                     this.game.addButton(() => {
                         this.game.performAction("actTakeCubes", {
-                            cardsIds,
+                            cardIds,
                             inkwellId,
                             withTechnique: true,
                         });
@@ -1274,7 +1277,7 @@ class PlayerTurn extends State {
                     if (canIgnoreTechnique && inkwellId > 11) {
                         this.game.addButton(() => {
                             this.game.performAction("actTakeCubes", {
-                                cardsIds,
+                                cardIds,
                                 inkwellId,
                                 withTechnique: false,
                             });
@@ -1290,7 +1293,7 @@ class PlayerTurn extends State {
                     this.game.unselectAllOtherStocks([techniqueBoard]);
                     this.game.addButton(() => {
                         this.game.performAction("actTakeCubes", {
-                            cardsIds: cubeCards.map(({ id }) => id),
+                            cardIds: cubeCards.map(({ id }) => id),
                             inkwellId,
                             withTechnique: true,
                         });
@@ -1541,7 +1544,7 @@ class TakeExtraCircle extends Undo {
                 }
                 this.game.addButton(() => {
                     this.game.performAction("actTakeCubes", {
-                        cardsIds: cubeCards.map(({ id }) => id),
+                        cardIds: cubeCards.map(({ id }) => id),
                         inkwellId,
                     });
                 }, { text: _("take") });
@@ -1560,7 +1563,7 @@ class TakeExtraCircle extends Undo {
                 }
                 this.game.addButton(() => {
                     this.game.performAction("actTakeCubes", {
-                        cardsIds: cubeCards.map(({ id }) => id),
+                        cardIds: cubeCards.map(({ id }) => id),
                         inkwellId,
                     });
                 }, { text: _("take") });
@@ -1604,7 +1607,7 @@ class TakeExtraCommon extends Undo {
         cubeBoard.onSelectionChange = (selection, lastChange) => {
             if (selection.length > 2) {
                 cubeBoard.unselectCard(lastChange, true);
-                this.bga.dialogs.showMessage(_("You cannot select more than two cubes"), "error");
+                this.bga.dialogs.showMessage(_("You cannot select more than 2 cubes"), "error");
                 return;
             }
             this.bga.statusBar.removeActionButtons();
@@ -1613,10 +1616,10 @@ class TakeExtraCommon extends Undo {
                 return;
             }
             if (selection.length === 2) {
-                const cardsIds = selection.map(({ id }) => id);
+                const cardIds = selection.map(({ id }) => id);
                 this.game.addButton(() => {
                     this.game.performAction("actTakeCubes", {
-                        cardsIds,
+                        cardIds,
                     });
                 }, { text: _("take cubes") });
                 this.game.unselectAllOtherStocks([cubeBoard]);
@@ -1705,10 +1708,10 @@ class ExchangeCubes extends Undo {
                 this.restoreButtons(args);
                 return;
             }
-            const cardsIds = selection.map(({ id }) => {
+            const cardIds = selection.map(({ id }) => {
                 return id;
             });
-            const [cardId1, cardId2] = cardsIds;
+            const [cardId1, cardId2] = cardIds;
             const selectableColors = exchangeableCubes[`${cardId1}-${cardId2}`];
             if (!selectableColors) {
                 this.bga.dialogs.showMessage(_("You cannot discard these two cubes"), "error");
@@ -1721,7 +1724,7 @@ class ExchangeCubes extends Undo {
                     colorLabel: _(colorLabel),
                 });
                 this.game.addButton(() => {
-                    this.game.performAction("actExchangeCubes", { cardsIds, colorId });
+                    this.game.performAction("actExchangeCubes", { cardIds, colorId });
                 }, {
                     text: "${cubeIcon}",
                     args: { cubeIcon: "", colorId },
@@ -2053,9 +2056,11 @@ class ChooseWorkspace extends State {
     }
     async notif_chooseWorkspace(notif) {
         const { playerId, workspaceId } = notif;
-        const { hands, board } = this.game._workspaces.stocks;
-        const hand = hands[playerId];
-        await hand.addCard({
+        const { _workspaces, gamedatas } = this.game;
+        const { hands, board } = _workspaces.stocks;
+        const player = gamedatas.players[playerId];
+        player.workspaceId = workspaceId;
+        await hands[playerId].addCard({
             id: workspaceId,
             side: "A",
             location: "hand",

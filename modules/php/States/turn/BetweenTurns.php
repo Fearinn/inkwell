@@ -52,13 +52,14 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
         $this->bga->globals->set(gNextPlayer, $playerId);
 
         $nextState = $this->Inkwells->refill();
+        
         if (!$nextState) {
             $nextState = PlayerTurn::class;
 
-            $botTurn = $this->globals->get(gMonkTurn);
-            $this->globals->set(gMonkTurn, !$botTurn);
+            $monkTurn = $this->globals->get(gMonkTurn);
+            $this->globals->set(gMonkTurn, !$monkTurn);
 
-            if (!$botTurn) {
+            if (!$monkTurn) {
                 $nextState = MonkTurn::class;
             }
         }
