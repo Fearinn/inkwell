@@ -705,7 +705,7 @@ class State {
         const { card } = notif;
         const { manager } = this.game._pages;
         manager.updateCardInformations(card);
-        manager.flipCard(card);
+        manager.setCardVisible(card, false);
         await this.bga.gameui.wait(500);
     }
     async notif_setPlayerCounter(notif) {

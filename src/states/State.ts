@@ -105,7 +105,7 @@ export class State<T = any> {
     const { manager } = this.game._pages;
 
     manager.updateCardInformations(card);
-    manager.flipCard(card);
+    manager.setCardVisible(card, false);
 
     await this.bga.gameui.wait(500);
   }
