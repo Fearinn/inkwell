@@ -51,7 +51,7 @@ class TakeExtraCommon extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 8)");
         }
 
-        if ($cardIds[0] === $cardIds[1]) {
+        if (isset($cardIds[1]) && $cardIds[0] === $cardIds[1]) {
             throw new VisibleSystemException(cErrorMessage . "(code 9)");
         }
 

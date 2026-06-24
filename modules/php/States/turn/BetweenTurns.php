@@ -42,8 +42,9 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
             return EndScore::class;
         }
 
-        $this->globals->set(gTurnBonus, false);
         $this->globals->set(gPerformedAction, false);
+        $this->globals->set(gTookFromMat, false);
+        $this->globals->set(gPageBonus, false);
         $this->globals->set(tBlockedTechnique, null);
         $this->globals->set(tLastTakenColors, []);
         $this->globals->set(tLastUsedTechniques, []);

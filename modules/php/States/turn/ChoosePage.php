@@ -73,7 +73,7 @@ class ChoosePage extends GameState
     ): string {
         $this->Pages->choose($activePlayerId, $cardId);
 
-        if ($this->globals->get(gTurnBonus)) {
+        if ($this->globals->get(gPageBonus)) {
             $this->Cubes->takeByColorId($activePlayerId, 6);
             return PlaceCubes::class;
         }

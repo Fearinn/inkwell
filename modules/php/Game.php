@@ -29,11 +29,12 @@ define("cErrorMessage", "Unexpected error. Please open a bug report ");
 define("gRound", "gRound");
 define("gLastTakenShape", "gLastTakenShape");
 define("gUniqueValues", "gUniqueValues");
-define("gTurnBonus", "gTurnBonus");
+define("gPageBonus", "gPageBonus");
 define("gPerformedAction", "gPerformedAction");
 define("gNextPlayer", "gNextPlayer");
 define("gMonkTurn", "gMonkTurn");
 define("gPrevState", "gPrevState");
+define("gTookFromMat", "gTookFromMat");
 
 define("gDiscardCount", "gDiscardCount");
 define("tBlockedTechnique", "tBlockedTechnique");
@@ -164,9 +165,10 @@ class Game extends \Bga\GameFramework\Table
         $this->activeNextPlayer();
 
         $this->globals->set(gPerformedAction, false);
-        $this->globals->set(gTurnBonus, false);
+        $this->globals->set(gTookFromMat, false);
+        $this->globals->set(gPageBonus, false);
         $this->globals->set(gRound, 1);
-        $this->globals->get(gMonkTurn, false);
+        $this->globals->set(gMonkTurn, false);
         $this->globals->set(tBlockedTechnique, null);
         $this->globals->set(tLastTakenColors, []);
         $this->globals->set(tLastUsedTechniques, []);

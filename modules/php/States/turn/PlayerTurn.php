@@ -53,35 +53,39 @@ class PlayerTurn extends GameState
 
     public function onEnteringState(int $activePlayerId, array $args)
     {
-        if ($args["hasFinished"]) {
-            $this->playerScore->inc(
-                $activePlayerId,
-                3,
-                new NotificationMessage('${player_name} scores ${absInc} bonus point(s)')
-            );
-
-            $round = $this->globals->get(gRound);
-
-            if ($round === 10) {
-                return BetweenTurns::class;
-            }
-
-            $this->game->advanceAbbot();
-
-            $playerId = $this->game->activeNextPlayer();
-            $this->bga->globals->set(gNextPlayer, $playerId);
-
-            $nextState = $this->Techniques->abbotBonus();
-
-            if (!$nextState) {
-                $nextState = BetweenTurns::class;
-            }
-
-            return $nextState;
+        if ($this->globals->get(gTookFromMat)) {
+            return BetweenTurns::class;
         }
 
-        $this->game->giveExtraTime($activePlayerId);
-        $this->game->undoSavepoint();
+        if (!$args["hasFinished"]) {
+            $this->game->giveExtraTime($activePlayerId);
+            $this->game->undoSavepoint();
+            return;
+        }
+
+        $this->playerScore->inc(
+            $activePlayerId,
+            3,
+            new NotificationMessage('${player_name} scores ${absInc} bonus point(s)')
+        );
+
+        $round = $this->globals->get(gRound);
+
+        if ($round === 10) {
+            return BetweenTurns::class;
+        }
+
+        $this->game->advanceAbbot();
+        $playerId = $this->game->activeNextPlayer();
+        $this->bga->globals->set(gNextPlayer, $playerId);
+
+        $nextState = $this->Techniques->abbotBonus();
+
+        if (!$nextState) {
+            $nextState = BetweenTurns::class;
+        }
+
+        return $nextState;
     }
 
     public function getArgs(int $activePlayerId): array
@@ -127,6 +131,9 @@ class PlayerTurn extends GameState
         bool $withTechnique,
         array $args
     ): string {
+        $this->globals->set(gPerformedAction, true);
+        $this->globals->set(gTookFromMat, true);
+
         $mustTurn = $args["mustTurn"];
         $selectableInkwells = $args["selectableInkwells"];
         $canIgnoreTechnique = $args["canIgnoreTechnique"];
@@ -145,7 +152,6 @@ class PlayerTurn extends GameState
             return $techniqueState;
         }
 
-        $this->globals->set(gPerformedAction, true);
         return PlaceCubes::class;
     }
 
@@ -157,6 +163,9 @@ class PlayerTurn extends GameState
         ?bool $withTechnique,
         array $args
     ): string {
+        $this->globals->set(gPerformedAction, true);
+        $this->globals->set(gTookFromMat, true);
+
         $canIgnoreCubes = $args["canIgnoreCubes"];
         $canIgnoreTechnique = $args["canIgnoreTechnique"];
         $nextState = PlaceCubes::class;
@@ -212,7 +221,7 @@ class PlayerTurn extends GameState
         }
 
         $this->globals->set(gLastTakenShape, null);
-        $this->globals->set(gTurnBonus, true);
+        $this->globals->set(gPageBonus, true);
 
         $this->Pages->turn($activePlayerId);
         return ChoosePage::class;
@@ -223,8 +232,8 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 32)] int $cardId
     ): string {
-        $this->Workspaces->discardTechnique($activePlayerId, $cardId);
         $this->globals->set(gPerformedAction, true);
+        $this->Workspaces->discardTechnique($activePlayerId, $cardId);
         return $this::class;
     }
 
@@ -253,11 +262,12 @@ class PlayerTurn extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
+        $this->globals->set(gPerformedAction, true);
+
         $this->Cubes->validateStorage($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
 
-        $this->globals->set(gPerformedAction, true);
         return $this::class;
     }
 
