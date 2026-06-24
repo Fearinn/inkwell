@@ -125,7 +125,6 @@ class Technique
     {
         if (
             !in_array($this->currentStateId, [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus])
-            || $this->cardId === $this->bga->globals->get(tBlockedTechnique)
             || !in_array($this->id, $this->bga->globals->get(tLastTakenColors))
         ) {
             return false;
@@ -208,8 +207,7 @@ class Technique
         $ExchangeCubes = new ExchangeCubes($this->game);
         $exchangeableCubes = $ExchangeCubes->getExchangeableCubes($playerId);
 
-        return !!$exchangeableCubes && $this->Cubes->countCardsInHand($playerId) >= 2
-            && $this->cardId !== $this->bga->globals->get(tBlockedTechnique);
+        return !!$exchangeableCubes && $this->Cubes->countCardsInHand($playerId) >= 2;
     }
 
     private function canStoreCube(int $playerId): bool
