@@ -3,6 +3,7 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
@@ -262,7 +263,7 @@ class Technique
         $this->bga->globals->set(tLastUsedTechniques, $lastUsedTechniques);
 
         $this->game->DbQuery("UPDATE `{$this->dbTable}` SET `uses`=`uses`+1 WHERE `card_id`={$this->cardId}");
-        $uses = $this->game->getUniqueValueFromDB("SELECT `uses` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
+        $uses = (int) $this->game->getUniqueValueFromDB("SELECT `uses` FROM {$this->dbTable} WHERE `card_id`={$this->cardId}");
 
         if ($this->useLimit === 0) {
             return;

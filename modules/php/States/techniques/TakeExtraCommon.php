@@ -14,7 +14,6 @@ use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\PlaceExtraCubes;
-use Bga\Games\Inkwell\States\turn\PlayerTurn;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class TakeExtraCommon extends GameState
