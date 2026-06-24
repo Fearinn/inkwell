@@ -1634,7 +1634,7 @@ class TakeExtraCommon extends Undo {
             text: _("skip"),
             type: "alert",
             confirm: () => {
-                return _("You'll waste the immediate use of this Technique");
+                return _("You'll waste an use of this Technique");
             },
         });
     }
@@ -1676,7 +1676,7 @@ class TakeExtraGold extends Undo {
             text: _("skip"),
             type: "alert",
             confirm: () => {
-                return _("You'll waste the immediate use of this Technique");
+                return _("You'll waste an use of this Technique");
             },
         });
     }
