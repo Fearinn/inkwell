@@ -56,14 +56,14 @@ class PlaceAbbotBonus extends GameState
     {
         $nbr = $this->Cubes->countCardsInHand($activePlayerId);
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
-        $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
-        $storageTechniqueCards = $this->Techniques->getStorageCards($activePlayerId);
+        $usableTechniques = $this->Techniques->getUsableCards($activePlayerId);
+        $storageTechniques = $this->Techniques->getStorageCards($activePlayerId);
 
         return [
             "nbr" => $nbr,
             "selectableSpaces" => $selectableSpaces,
-            "usableTechniqueCards" => $usableTechniqueCards,
-            "storageTechniqueCards" => $storageTechniqueCards,
+            "usableTechniques" => $usableTechniques,
+            "storageTechniques" => $storageTechniques,
             "_no_notify" => $nbr === 0,
         ];
     }

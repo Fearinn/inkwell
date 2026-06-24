@@ -114,7 +114,7 @@ class Technique
             15 => $this->canIgnoreTechnique($playerId, $type),
             16 => $this->canRearrangeCubes($playerId),
             17 => $this->canExchangeCubes($playerId),
-            18 => $this->canStoreCube($playerId),
+            18 => $this->canStoreCube($playerId, $type),
             19 => $this->canIgnoreSpaces($playerId, $type),
             20 => $this->canTakeAbbotBonus($playerId, $type),
             default => false,
@@ -200,7 +200,10 @@ class Technique
 
     private function canExchangeCubes(int $playerId): bool
     {
-        if (!in_array($this->currentStateId, [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus])) {
+        if (!in_array(
+            $this->currentStateId,
+            [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus]
+        )) {
             return false;
         }
 
@@ -210,9 +213,15 @@ class Technique
         return !!$exchangeableCubes && $this->Cubes->countCardsInHand($playerId) >= 2;
     }
 
-    private function canStoreCube(int $playerId): bool
+    private function canStoreCube(int $playerId, string $type): bool
     {
-        if (!in_array($this->currentStateId, [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus])) {
+        if (
+            $type !== "passive" ||
+            !in_array(
+                $this->currentStateId,
+                [statePlaceCubes, statePlaceExtraCubes, statePlaceAbbotBonus]
+            )
+        ) {
             return false;
         }
 

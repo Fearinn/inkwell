@@ -21,7 +21,7 @@ export class PlayerTurn extends State<Args> {
       selectableInkwells,
       mayDiscardTechnique,
       mustTurn,
-      usableTechniqueCards,
+      usableTechniques,
       selectableSpaces,
       canIgnoreCubes,
       selectableCubeCards,
@@ -197,7 +197,7 @@ export class PlayerTurn extends State<Args> {
     }
 
     const _Techniques = new Techniques(this.game);
-    _Techniques.setSelectionMode("single", usableTechniqueCards);
+    _Techniques.setSelectionMode("single", usableTechniques);
     const _Spaces = new Spaces(this.game);
 
     const pageHand = _pages.stocks.hands[playerId];
@@ -308,7 +308,7 @@ interface Args {
   selectableInkwells: number[];
   mayDiscardTechnique: boolean;
   mustTurn: boolean;
-  usableTechniqueCards: TechniqueCard[];
+  usableTechniques: TechniqueCard[];
   selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
   canIgnoreCubes: boolean;
   selectableCubeCards: CubeCard[];

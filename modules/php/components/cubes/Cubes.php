@@ -303,15 +303,15 @@ class Cubes extends Cards
     private function countFreeStorageSlots(int $playerId): int
     {
         $Techniques = new Techniques($this->game);
-        $storageCards = $Techniques->getStorageCards($playerId);
+        $storageTechniques = $Techniques->getStorageCards($playerId);
 
-        if (empty($storageCards)) {
+        if (empty($storageTechniques)) {
             return 0;
         }
 
         $freeSlots = 0;
 
-        foreach ($storageCards as $storageCard) {
+        foreach ($storageTechniques as $storageCard) {
             $storageId = (int) $storageCard["card_id"];
             $storedCubes = $this->getByStorage($playerId, $storageId);
             $used = count($storedCubes);

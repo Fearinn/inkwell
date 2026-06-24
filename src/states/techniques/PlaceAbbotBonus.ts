@@ -22,7 +22,7 @@ export class PlaceAbbotBonus extends State {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const { selectableSpaces, usableTechniqueCards, storageTechniqueCards } =
+    const { selectableSpaces, usableTechniques, storageTechniques } =
       args;
     const { _cubes } = this.game;
 
@@ -54,7 +54,7 @@ export class PlaceAbbotBonus extends State {
       actionArgs.cardId = cardId;
       actionArgs.spaceId = null;
 
-      _Techniques.setSelectionMode("single", storageTechniqueCards);
+      _Techniques.setSelectionMode("single", storageTechniques);
 
       _Spaces.setSelectionMode(
         "single",
@@ -141,15 +141,15 @@ export class PlaceAbbotBonus extends State {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
-    const { usableTechniqueCards } = args;
+    const { usableTechniques } = args;
 
     const _Techniques = new Techniques(this.game);
-    _Techniques.setSelectionMode("single", usableTechniqueCards);
+    _Techniques.setSelectionMode("single", usableTechniques);
   }
 }
 
 interface Args {
   selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
-  usableTechniqueCards: TechniqueCard[];
-  storageTechniqueCards: TechniqueCard[];
+  usableTechniques: TechniqueCard[];
+  storageTechniques: TechniqueCard[];
 }

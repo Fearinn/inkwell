@@ -112,12 +112,12 @@ class Techniques extends Cards
     {
         $usableCards = $this->getUsableCards($playerId, "passive");
 
-        $storageCards = array_filter($usableCards, function ($card) {
+        $storageTechniques = array_filter($usableCards, function ($card) {
             $Technique = new Technique($this->game, $card["id"]);
             return $Technique->id === 18;
         });
 
-        return array_values($storageCards);
+        return array_values($storageTechniques);
     }
 
     public function canIgnoreCubes(int $playerId): bool

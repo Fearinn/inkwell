@@ -53,15 +53,15 @@ class PlaceCubes extends GameState
         $nbr = $this->Cubes->countCardsInHand($activePlayerId);
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
-        $usableTechniqueCards = $this->Techniques->getUsableCards($activePlayerId);
-        $storageTechniqueCards = $this->Techniques->getStorageCards($activePlayerId);
+        $usableTechniques = $this->Techniques->getUsableCards($activePlayerId);
+        $storageTechniques = $this->Techniques->getStorageCards($activePlayerId);
 
         return [
             "nbr" => $nbr,
             "selectableSpaces" => $selectableSpaces,
             "mayDiscardTechnique" => $mayDiscardTechnique,
-            "usableTechniqueCards" => $usableTechniqueCards,
-            "storageTechniqueCards" => $storageTechniqueCards,
+            "usableTechniques" => $usableTechniques,
+            "storageTechniques" => $storageTechniques,
             "_no_notify" => $nbr === 0,
         ];
     }
@@ -87,8 +87,8 @@ class PlaceCubes extends GameState
     ): string {
         $this->Cubes->validateHand($activePlayerId, $cardId);
 
-        $storageCards = $args["storageCards"];
-        $storageIds = array_column($storageCards, "id");
+        $storageTechniques = $args["storageTechniques"];
+        $storageIds = array_column($storageTechniques, "id");
 
         if (!in_array($storageId, $storageIds)) {
             throw new VisibleSystemException(cErrorMessage . "(code 16)");
