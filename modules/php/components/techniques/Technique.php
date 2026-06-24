@@ -63,8 +63,20 @@ class Technique
             && $card["location_arg"] === $playerId;
     }
 
+    private function isFlipped(): bool
+    {
+        $flipped = (int) $this->game->getUniqueValueFromDB("SELECT `flipped` FROM `{$this->dbTable}` 
+        WHERE `card_id`={$this->cardId}");
+
+        return !!$flipped;
+    }
+
     public function isUsable(int $playerId, string $type = "active"): bool
     {
+        if ($this->isFlipped()) {
+            return false;
+        }
+
         if (!$this->isWithPlayer($playerId)) {
             return false;
         }
