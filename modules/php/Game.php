@@ -262,7 +262,10 @@ class Game extends \Bga\GameFramework\Table
             ]
         );
 
-        if ($this->getPlayerCount() === 1) {
+        if (
+            $this->getPlayerCount() === 1
+            && in_array($round, [4, 7])
+        ) {
             $Techniques = new Techniques($this);
             $cards = $Techniques->moveAllCardsInLocation("solo", "discard");
 
