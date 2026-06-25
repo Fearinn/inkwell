@@ -2,6 +2,7 @@
 
 namespace Bga\Games\Inkwell\components\pages;
 
+use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 use Bga\Games\Inkwell\components\cubes\Cubes;
@@ -68,11 +69,7 @@ class Pages extends Cards
         foreach ($cards as $card) {
             $pageId = (int) $card["type_arg"];
             $PAGE = $this->PAGES[$pageId];
-
-
-            if ($PAGE["level"] === count($cards)) {
-                return $PAGE;
-            };
+            return $PAGE;
         }
 
         return null;
