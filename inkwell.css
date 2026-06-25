@@ -1395,7 +1395,7 @@
   left: 19%;
 }
 .ink_space[data-page-id="16"][data-space-id="2"] {
-  top: 18.5%;
+  top: 18.2%;
   left: 16.7%;
 }
 .ink_space[data-page-id="16"][data-space-id="3"] {
@@ -1419,11 +1419,11 @@
   left: 52%;
 }
 .ink_space[data-page-id="16"][data-space-id="8"] {
-  top: 21%;
-  left: 32%;
+  top: 20.5%;
+  left: 32.2%;
 }
 .ink_space[data-page-id="16"][data-space-id="9"] {
-  top: 26.5%;
+  top: 26.2%;
   left: 68.5%;
 }
 .ink_space[data-page-id="16"][data-space-id="10"] {
@@ -1435,7 +1435,7 @@
   left: 78%;
 }
 .ink_space[data-page-id="16"][data-space-id="12"] {
-  top: 38.5%;
+  top: 38.3%;
   left: 85%;
 }
 .ink_space[data-page-id="16"][data-space-id="13"] {
@@ -1459,7 +1459,7 @@
   left: 20.5%;
 }
 .ink_space[data-page-id="16"][data-space-id="18"] {
-  top: 65.3%;
+  top: 65%;
   left: 56%;
 }
 .ink_space[data-page-id="16"][data-space-id="19"] {
@@ -1664,8 +1664,26 @@
 }
 .ink_cube-selected {
   cursor: pointer;
-  transform: scale(1.25);
-  opacity: 0.9;
+  transform: scale(1.25) rotate(15deg);
+}
+
+.ink_space .ink_cube [data-color-id="1"] {
+  filter: drop-shadow(0 0 2px dodgerblue) drop-shadow(0 0 4px dodgerblue);
+}
+.ink_space .ink_cube [data-color-id="2"] {
+  filter: drop-shadow(0 0 2px green) drop-shadow(0 0 4px green);
+}
+.ink_space .ink_cube [data-color-id="3"] {
+  filter: drop-shadow(0 0 2px red) drop-shadow(0 0 4px red);
+}
+.ink_space .ink_cube [data-color-id="4"] {
+  filter: drop-shadow(0 0 2px yellow) drop-shadow(0 0 4px yellow);
+}
+.ink_space .ink_cube [data-color-id="5"] {
+  filter: drop-shadow(0 0 2px gray) drop-shadow(0 0 4px gray);
+}
+.ink_space .ink_cube [data-color-id="6"] {
+  filter: drop-shadow(0 0 2px darkgoldenrod) drop-shadow(0 0 8px darkgoldenrod);
 }
 
 .ink_cubeIcon {
@@ -1673,6 +1691,21 @@
   background-size: cover;
   height: var(--cubeSize);
   width: var(--cubeSize);
+}
+
+.ink_cubePage {
+  position: absolute !important;
+}
+
+.ink_cubeStorage {
+  position: absolute !important;
+  top: 28%;
+  left: 14%;
+  display: flex;
+  gap: 13px;
+  width: 72%;
+  transform: scale(0.6666666667) translateY(-50%);
+  z-index: 1;
 }
 
 .ink_scoreTrack .ink_cube,
@@ -1904,21 +1937,6 @@
 }
 .ink_extraScore-100 {
   top: 72.3%;
-}
-
-.ink_cubePage {
-  position: absolute !important;
-}
-
-.ink_cubeStorage {
-  position: absolute !important;
-  top: 28%;
-  left: 14%;
-  display: flex;
-  gap: 13px;
-  width: 72%;
-  transform: scale(0.6666666667) translateY(-50%);
-  z-index: 1;
 }
 
 .ink_inkwell {
@@ -2346,7 +2364,7 @@
   font-weight: bold;
   color: var(--playerColor);
   margin: 0;
-  text-shadow: 1px 0 1px rgba(0, 0, 0, 0.2509803922), 0 -1px 1px rgba(0, 0, 0, 0.2509803922), 0 1px 1px rgba(0, 0, 0, 0.2509803922), -1px 0 1px rgba(0, 0, 0, 0.2509803922);
+  text-shadow: 0 0 1px black, 0 0 2px black, 0 0 3px black;
 }
 
 .ink_playerResources {

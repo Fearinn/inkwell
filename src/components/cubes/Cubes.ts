@@ -41,6 +41,7 @@ export class Cubes extends Cards {
         this.bga.gameui.addTooltip(element.id, _(label), "");
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/cube_${colorId}`)}.png)`;
+        element.dataset.colorId = `${colorId}`;
       },
       autoPlace: {
         addSettings: ({ location, location_arg, spaceId }) => {

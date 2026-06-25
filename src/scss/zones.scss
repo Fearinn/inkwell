@@ -28,10 +28,9 @@
   color: var(--playerColor);
   margin: 0;
   text-shadow:
-    1px 0 1px #00000040,
-    0 -1px 1px #00000040,
-    0 1px 1px #00000040,
-    -1px 0 1px #00000040;
+    0 0 1px black,
+    0 0 2px black,
+    0 0 3px black;
 }
 
 .ink_playerResources {
