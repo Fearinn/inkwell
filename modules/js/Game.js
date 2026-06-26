@@ -578,7 +578,7 @@ class Workspaces extends Cards {
             },
             setupFrontDiv: ({ id }, element) => {
                 const { A } = this.WORKSPACES[id];
-                this.bga.gameui.addTooltip(element.id, _(A), "");
+                this.bga.gameui.addTooltip(element.id, _(A), id !== 0 ? _("While choosing a side, click to flip it") : "");
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}A.jpg`)})`;
             },
             setupBackDiv: ({ id }, element) => {
@@ -586,7 +586,7 @@ class Workspaces extends Cards {
                     return;
                 }
                 const { B } = this.WORKSPACES[id];
-                this.bga.gameui.addTooltip(element.id, _(B), "");
+                this.bga.gameui.addTooltip(element.id, _(B), _("While choosing a side, click to flip it"));
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`workspaces/workspace_${id}B.jpg`)})`;
             },
         });
