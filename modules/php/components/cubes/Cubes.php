@@ -600,7 +600,7 @@ class Cubes extends Cards
         $cardIds = array_keys($cards);
 
         $nbr = count($cards);
-        $spacePercentage = round($nbr / 65, 1);
+        $spacePercentage = round($nbr / 65 * 100, 1);
         $this->bga->playerStats->inc(sSpacesFilled, $spacePercentage, $playerId);
 
         $this->discard($cardIds);
