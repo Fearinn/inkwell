@@ -102,7 +102,7 @@ class Workspaces
         return $points;
     }
 
-    public function scoreLastInkwell(int $playerId, string $inkwellShape): int
+    public function scoreLastShape(int $playerId, string $shape): int
     {
         $workspaceId = $this->getId($playerId);
         $workspaceSide = $this->getSide($playerId);
@@ -114,7 +114,7 @@ class Workspaces
         $points = 0;
         $lastInkwellShape = $this->bga->globals->get(gLastTakenShape);
 
-        if ($lastInkwellShape && $lastInkwellShape !== $inkwellShape) {
+        if ($lastInkwellShape && $lastInkwellShape !== $shape) {
             $points = 1;
             $this->notifyScore($playerId, $points);
         }

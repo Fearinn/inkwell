@@ -140,17 +140,17 @@ class Inkwells
             array_unique($tLastTakenColors)
         );
 
-        $inkwellShape = $INKWELL["shape"];
-        $this->bga->globals->set(gLastTakenShape, $inkwellShape);
+        $shape = $INKWELL["shape"];
 
         $Workspaces = new Workspaces($this->game);
         $Workspaces->scoreRefill($playerId);
-        $Workspaces->scoreLastInkwell($playerId, $inkwellShape);
+        $Workspaces->scoreLastShape($playerId, $shape);
 
         $this->bga->globals->set(tBlockedTechnique, null);
+        $this->bga->globals->set(gLastTakenShape, $shape);
         $this->bga->playerStats->inc(sCubesTaken, $nbr, $playerId);
 
-        if ($inkwellShape === "diamond" && $withTechnique) {
+        if ($shape === "diamond" && $withTechnique) {
             return $this->Techniques->take($playerId, $inkwellId);
         }
 

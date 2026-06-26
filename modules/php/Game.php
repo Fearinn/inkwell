@@ -256,7 +256,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->notify->all(
             "advanceAbbot",
-            clienttranslate('The mat is refilled and the Abbot advances one space'),
+            clienttranslate('The Abbot advances one space'),
             [
                 "round" => $round,
             ]
