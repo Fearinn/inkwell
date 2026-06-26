@@ -18,6 +18,7 @@ class MonkTurn extends GameState
     protected readonly Pages $Pages;
     protected readonly Cubes $Cubes;
     protected readonly Techniques $Techniques;
+    protected readonly array $INKWELLS;
 
     function __construct(
         protected Game $game,
@@ -32,12 +33,16 @@ class MonkTurn extends GameState
         $this->Pages = new Pages($this->game);
         $this->Techniques = new Techniques($this->game);
         $this->Cubes = new Cubes($this->game);
+        $this->INKWELLS = $this->game->INKWELLS;
     }
 
     public function onEnteringState(): string
     {
         $Dice = new Dice($this->game);
         $inkwellId = $Dice->roll();
+
+        $shape = $this->INKWELLS[$inkwellId]["shape"];
+        $this->globals->set(gLastTakenShape, $shape);
 
         $cubeCards = $this->Cubes->getCardsInLocation("board", $inkwellId);
 
