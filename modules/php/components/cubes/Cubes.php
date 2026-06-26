@@ -2,6 +2,7 @@
 
 namespace Bga\Games\Inkwell\components\cubes;
 
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
@@ -549,6 +550,11 @@ class Cubes extends Cards
 
         foreach ($cards as $card) {
             $spaceId = $card["spaceId"];
+
+            if ($spaceId === 0) {
+                continue;
+            }
+
             $SPACE = $SPACES[$spaceId];
             $illustrationId = $SPACE["illustrationId"];
 
