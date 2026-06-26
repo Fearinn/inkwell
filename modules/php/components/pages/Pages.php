@@ -132,6 +132,10 @@ class Pages extends Cards
         $colorId = $Cubes->getPageMultiplierId($playerId);
         $points = $Cubes->countByColorId($colorId, true, "page", $playerId);
 
+        if ($colorId === 6) {
+            $points *= 2;
+        }
+
         $this->bga->notify->all(
             "scoreMultiplier",
             clienttranslate('${player_name} scores ${points} point(s) from his Page multiplier'),
