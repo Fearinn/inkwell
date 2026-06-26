@@ -2174,22 +2174,17 @@ class Game {
         this.keysToNumbers(players).forEach((playerId) => {
             const isCurrentPlayer = playerId === this.bga.players.getCurrentPlayerId();
             const { color } = players[playerId];
-            const name = this.bga.players.getFormattedPlayerName(playerId);
+            const playerName = this.bga.players.getFormattedPlayerName(playerId);
             const container = isCurrentPlayer
                 ? document.getElementById("ink_main")
                 : document.getElementById("ink_playerZones");
-            const title = isCurrentPlayer
-                ? this.bga.gameui.format_string(_("${player_name} (You)"), {
-                    player_name: name,
-                })
-                : name;
             container.insertAdjacentHTML("beforeend", 
             /* html */
             `
         <div id="ink_playerZone-${playerId}" class="ink_playerZone" style="--playerColor: #${color};">
           <div id="ink_playerZoneHeader" class="ink_playerZoneHeader">
             <h3 id="ink_playerZoneTitle-${playerId}" class="ink_playerZoneTitle ink_title">
-              ${title}
+              ${playerName}
             </h3>
             <div id="ink_cubeHand-${playerId}" class="ink_cubeHand"></div>
           </div>
