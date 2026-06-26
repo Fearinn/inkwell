@@ -313,7 +313,7 @@ class Cubes extends Cards
         $freeSlots = 0;
 
         foreach ($storageTechniques as $storageCard) {
-            $storageId = (int) $storageCard["card_id"];
+            $storageId = (int) $storageCard["id"];
             $storedCubes = $this->getByStorage($playerId, $storageId);
             $used = count($storedCubes);
             $freeSlots += max(0, 3 - $used);
