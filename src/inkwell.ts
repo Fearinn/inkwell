@@ -245,7 +245,6 @@ export class Game {
     ];
 
     const stocks: Array<CardStock<Card> | SlotStock<Card>> = [];
-    console.log(stockComponents);
 
     const extractStocks = (
       value: CardStock<Card> | Record<number, CardStock<Card>>,

@@ -43,18 +43,12 @@ export class SetupCubes extends State<Args> {
 
       actionArgs.cardId = cardId;
 
-      if (actionArgs.spaceId) {
-        this.game.addButton(() => {
-          this.game.performAction("actSetupCube", actionArgs);
-        });
-      }
-
       _Spaces.setSelectionMode(
         "single",
-        (spaceId, selected) => {
+        (selection, spaceId) => {
           this.bga.statusBar.removeActionButtons();
 
-          if (!selected) {
+          if (selection.length === 0) {
             this.restoreButtons(args);
             actionArgs.spaceId = null;
             return;

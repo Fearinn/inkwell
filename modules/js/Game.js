@@ -876,14 +876,9 @@ class SetupCubes extends State {
                 return;
             }
             actionArgs.cardId = cardId;
-            if (actionArgs.spaceId) {
-                this.game.addButton(() => {
-                    this.game.performAction("actSetupCube", actionArgs);
-                });
-            }
-            _Spaces.setSelectionMode("single", (spaceId, selected) => {
+            _Spaces.setSelectionMode("single", (selection, spaceId) => {
                 this.bga.statusBar.removeActionButtons();
-                if (!selected) {
+                if (selection.length === 0) {
                     this.restoreButtons(args);
                     actionArgs.spaceId = null;
                     return;
@@ -956,9 +951,9 @@ class RearrangeCubes extends Undo {
             this.restoreButtons(args);
             techniqueHand.unselectAll(true);
             actionArgs.cardId = cardId;
-            _Spaces.setSelectionMode("single", (spaceId, selected) => {
+            _Spaces.setSelectionMode("single", (selection, spaceId) => {
                 this.bga.statusBar.removeActionButtons();
-                if (!selected) {
+                if (selection.length === 0) {
                     if (!actionArgs.cardId) {
                         this.restoreButtons(args);
                     }
@@ -1373,9 +1368,9 @@ class PlayerTurn extends State {
                 }
                 this.game.unselectAllOtherStocks([storage]);
                 pageHand.setSelectionMode("none");
-                _Spaces.setSelectionMode("single", (spaceId, selected) => {
+                _Spaces.setSelectionMode("single", (selection, spaceId) => {
                     this.bga.statusBar.removeActionButtons();
-                    if (!selected) {
+                    if (selection.length === 0) {
                         this.restoreButtons(args);
                         return;
                     }
@@ -2266,7 +2261,6 @@ class Game {
             this._techniques?.stocks,
         ];
         const stocks = [];
-        console.log(stockComponents);
         const extractStocks = (value) => {
             if ("unselectAll" in value) {
                 stocks.push(value);

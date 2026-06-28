@@ -51,10 +51,10 @@ export class RearrangeCubes extends Undo<Args> {
 
       _Spaces.setSelectionMode(
         "single",
-        (spaceId, selected) => {
+        (selection, spaceId) => {
           this.bga.statusBar.removeActionButtons();
 
-          if (!selected) {
+          if (selection.length === 0) {
             if (!actionArgs.cardId) {
               this.restoreButtons(args);
             }

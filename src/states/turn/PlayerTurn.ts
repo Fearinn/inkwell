@@ -247,10 +247,10 @@ export class PlayerTurn extends State<Args> {
 
         _Spaces.setSelectionMode(
           "single",
-          (spaceId, selected) => {
+          (selection, spaceId) => {
             this.bga.statusBar.removeActionButtons();
 
-            if (!selected) {
+            if (selection.length === 0) {
               this.restoreButtons(args);
               return;
             }
