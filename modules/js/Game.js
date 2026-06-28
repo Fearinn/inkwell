@@ -449,16 +449,17 @@ class Techniques extends Cards {
                     outlineSize: 0,
                 },
             }),
-            hands: {
-                0: new BgaCards.CardStock(manager, document.getElementById("ink_techniqueHand-0"), {
-                    autoPlace: ({ location, location_arg }) => {
-                        return location === "solo";
-                    },
-                }),
-            },
+            hands: {},
             storages: {},
         };
-        const { players } = this.gamedatas;
+        const { players, isSolo } = this.gamedatas;
+        if (isSolo) {
+            stocks.hands[0] = new BgaCards.CardStock(manager, document.getElementById("ink_techniqueHand-0"), {
+                autoPlace: ({ location, location_arg }) => {
+                    return location === "solo";
+                },
+            });
+        }
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.hands[playerId] = new BgaCards.CardStock(manager, document.getElementById(`ink_techniqueHand-${playerId}`), {
                 autoPlace: ({ location, location_arg }) => {
@@ -2265,6 +2266,7 @@ class Game {
             this._techniques?.stocks,
         ];
         const stocks = [];
+        console.log(stockComponents);
         const extractStocks = (value) => {
             if ("unselectAll" in value) {
                 stocks.push(value);

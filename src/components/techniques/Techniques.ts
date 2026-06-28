@@ -86,21 +86,23 @@ export class Techniques extends Cards {
           },
         },
       ),
-      hands: {
-        0: new BgaCards.CardStock(
-          manager,
-          document.getElementById("ink_techniqueHand-0"),
-          {
-            autoPlace: ({ location, location_arg }) => {
-              return location === "solo";
-            },
-          },
-        ),
-      },
+      hands: {},
       storages: {},
     };
 
-    const { players } = this.gamedatas;
+    const { players, isSolo } = this.gamedatas;
+
+    if (isSolo) {
+      stocks.hands[0] = new BgaCards.CardStock(
+        manager,
+        document.getElementById("ink_techniqueHand-0"),
+        {
+          autoPlace: ({ location, location_arg }) => {
+            return location === "solo";
+          },
+        },
+      );
+    }
 
     this.game.keysToNumbers(players).forEach((playerId) => {
       stocks.hands[playerId] = new BgaCards.CardStock(
