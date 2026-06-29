@@ -606,11 +606,16 @@ class Cubes extends Cards
         $this->discard($cardIds);
     }
 
-    public function getByColor(int $colorId, int $location, int $locationArg): array
+    public function getByColor(int $colorId, string $location, int $locationArg = 0): array
     {
-        $cards = $this->game->getObjectListFromDB("SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE 
-        `card_location`='{$location}', `card_location_arg`={$locationArg}, `card_type_arg`={$colorId}");
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE 
+        `card_location`='{$location}' AND `card_type_arg`={$colorId}";
 
+        if ($locationArg) {
+            $sql .= " AND card_location_arg={$locationArg}";
+        }
+
+        $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
         return $cards;
     }

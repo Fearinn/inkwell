@@ -1,3 +1,4 @@
+import { CubeCard } from "../../components/cubes/Cubes";
 import { Game } from "../../inkwell";
 import { Undo } from "../turn/Undo";
 
@@ -15,11 +16,11 @@ export class TakeExtraGold extends Undo<Args> {
 
     this.restoreButtons(args);
 
-    const { selectableInkwells } = args;
-    const { board: cubeBoard } = this.game._cubes.stocks;
+    const { selectableCubes } = args;
+    const { board } = this.game._cubes.stocks;
 
-    cubeBoard.setSlotSelectionMode("single", selectableInkwells);
-    cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
+    board.setSelectionMode("single", selectableCubes);
+    board.onSelectionChange = (selection, { id: cardId }) => {
       this.bga.statusBar.removeActionButtons();
 
       if (selection.length === 0) {
@@ -29,12 +30,12 @@ export class TakeExtraGold extends Undo<Args> {
 
       this.game.addButton(
         () => {
-          this.game.performAction("actTakeInkwell", { inkwellId });
+          this.game.performAction("actTakeCube", { cardId });
         },
-        { text: _("take inkwell") },
+        { text: _("take") },
       );
 
-      this.game.unselectAllOtherStocks([cubeBoard]);
+      this.game.unselectAllOtherStocks([board]);
     };
   }
 
@@ -61,5 +62,5 @@ export class TakeExtraGold extends Undo<Args> {
 }
 
 interface Args {
-  selectableInkwells: number[];
+  selectableCubes: CubeCard[];
 }

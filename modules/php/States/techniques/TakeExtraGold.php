@@ -11,16 +11,12 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
-use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\PlaceExtraCubes;
-use Bga\Games\Inkwell\States\turn\PlayerTurn;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class TakeExtraGold extends GameState
 {
-    protected readonly Inkwells $Inkwells;
-    protected readonly array $INKWELLS;
     protected readonly Cubes $Cubes;
 
     function __construct(
@@ -34,35 +30,32 @@ class TakeExtraGold extends GameState
             descriptionMyTurn: clienttranslate('${you} may take an extra gold cube from a star inkwell'),
         );
 
-        $this->Inkwells = new Inkwells($this->game);
-        $this->INKWELLS = $this->game->INKWELLS;
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function getArgs(int $activePlayerId): array
     {
-        $selectableInkwells = $this->Inkwells->getSelectableInkwells($activePlayerId);
-        $selectableInkwells = array_filter($selectableInkwells, function ($inkwellId) {
-            return $this->INKWELLS[$inkwellId]["shape"] === "star";
-        });
+        $selectableCubes = $this->Cubes->getByColor(6, "board");
 
         return [
-            "selectableInkwells" => array_values($selectableInkwells),
+            "selectableCubes" => $selectableCubes,
         ];
     }
 
     #[PossibleAction]
-    public function actTakeInkwell(
+    public function actTakeCube(
         int $activePlayerId,
-        #[IntParam(min: 1, max: 10)] int $inkwellId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
         array $args
     ): string {
-        $selectableInkwells = $args["selectableInkwells"];
+        $selectableCubes = $args["selectableCubes"];
+        $cardIds = array_column($selectableCubes, "id");
 
-        if (!in_array($inkwellId, $selectableInkwells)) {
-            throw new VisibleSystemException(cErrorMessage . "(code 4)");
+        if (!in_array($cardId, $cardIds)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 14)");
         }
 
-        $this->Inkwells->take($activePlayerId, $inkwellId);
+        $this->Cubes->takeById($activePlayerId, $cardId);
         return PlaceExtraCubes::class;
     }
 
@@ -82,8 +75,9 @@ class TakeExtraGold extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $selectableInkwells = $args["selectableInkwells"];
-        $inkwellId = $this->getRandomZombieChoice($selectableInkwells);
-        return $this->actTakeInkwell($playerId, $inkwellId, $args);
+        $selectableCubes = $args["selectableCubes"];
+        $cardIds = array_column($selectableCubes, "id");
+        $cardId = $this->getRandomZombieChoice($cardIds);
+        return $this->actTakeCube($playerId, $cardId, $args);
     }
 }

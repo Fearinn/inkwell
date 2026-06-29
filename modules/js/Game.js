@@ -1647,19 +1647,19 @@ class TakeExtraGold extends Undo {
             return;
         }
         this.restoreButtons(args);
-        const { selectableInkwells } = args;
-        const { board: cubeBoard } = this.game._cubes.stocks;
-        cubeBoard.setSlotSelectionMode("single", selectableInkwells);
-        cubeBoard.onSlotSelectionChange = (selection, inkwellId) => {
+        const { selectableCubes } = args;
+        const { board } = this.game._cubes.stocks;
+        board.setSelectionMode("single", selectableCubes);
+        board.onSelectionChange = (selection, { id: cardId }) => {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
                 this.restoreButtons(args);
                 return;
             }
             this.game.addButton(() => {
-                this.game.performAction("actTakeInkwell", { inkwellId });
-            }, { text: _("take inkwell") });
-            this.game.unselectAllOtherStocks([cubeBoard]);
+                this.game.performAction("actTakeCube", { cardId });
+            }, { text: _("take") });
+            this.game.unselectAllOtherStocks([board]);
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
