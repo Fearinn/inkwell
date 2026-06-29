@@ -1217,7 +1217,7 @@ class PlayerTurn extends State {
         super.onEnteringState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
         isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
-        const { selectableInkwells, mayDiscardTechnique, mustTurn, usableTechniques, selectableSpaces, canIgnoreCubes, selectableCubeCards, canIgnoreTechnique, canIgnoreSpaces, } = args;
+        const { selectableInkwells, mayDiscardTechnique, mustTurn, usableTechniques, selectableSpaces, canIgnoreCubes, selectableCubes, canIgnoreTechnique, canIgnoreSpaces, } = args;
         if (mustTurn) {
             const title = isCurrentPlayerActive
                 ? _("${you} must turn your Page")
@@ -1242,7 +1242,7 @@ class PlayerTurn extends State {
                 const { board: techniqueBoard } = _techniques.stocks;
                 techniqueBoard.setSelectionMode("single");
                 let cubeCards = [];
-                cubeBoard.setSelectionMode("multiple", selectableCubeCards);
+                cubeBoard.setSelectionMode("multiple", selectableCubes);
                 cubeBoard.onSelectionChange = (selection, { location_arg: inkwellId }) => {
                     cubeBoard.unselectAll(true);
                     selection = selection.filter((card) => card.location_arg === inkwellId);
@@ -1515,14 +1515,14 @@ class TakeExtraCircle extends Undo {
             return;
         }
         this.restoreButtons(args);
-        const { selectableInkwells, selectableCubeCards, canIgnoreCubes } = args;
+        const { selectableInkwells, selectableCubes, canIgnoreCubes } = args;
         const { _cubes, _techniques } = this.game;
         const { board: cubeBoard } = _cubes.stocks;
         if (canIgnoreCubes) {
             const { board: techniqueBoard } = _techniques.stocks;
             techniqueBoard.setSelectionMode("single");
             let cubeCards = [];
-            cubeBoard.setSelectionMode("multiple", selectableCubeCards);
+            cubeBoard.setSelectionMode("multiple", selectableCubes);
             cubeBoard.onSelectionChange = (selection, { location_arg: inkwellId }) => {
                 cubeBoard.unselectAll(true);
                 selection = selection.filter((card) => card.location_arg === inkwellId);
@@ -1598,9 +1598,9 @@ class TakeExtraCommon extends Undo {
             return;
         }
         this.restoreButtons(args);
-        const { selectableCubeCards } = args;
+        const { selectableCubes } = args;
         const { board: cubeBoard } = this.game._cubes.stocks;
-        cubeBoard.setSelectionMode("multiple", selectableCubeCards);
+        cubeBoard.setSelectionMode("multiple", selectableCubes);
         cubeBoard.onSelectionChange = (selection, lastChange) => {
             if (selection.length > 2) {
                 cubeBoard.unselectCard(lastChange, true);
