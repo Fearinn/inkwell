@@ -54,12 +54,12 @@ $this->TECHNIQUES = [
     11 => [
         "description" => clienttranslate("at the start of one future turn, take from an additional circle inkwell"),
         "nbr" => 2,
-        "useLimit" => 0,
+        "useLimit" => 1,
     ],
     12 => [
         "description" => clienttranslate("immediately, and at the start of a future turn, take a gold cube from a star inkwell"),
         "nbr" => 2,
-        "useLimit" => 1,
+        "useLimit" => 2,
     ],
     13 => [
         "description" => clienttranslate("immediately, and at the start of a future turn, take any two common cubes from the mat"),
