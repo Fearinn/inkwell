@@ -123,8 +123,6 @@ class PlayerTurn extends GameState
             "canIgnoreSpaces" => $canIgnoreSpaces,
         ];
 
-        throw new UserException(json_encode($args));
-
         return $args;
     }
 
