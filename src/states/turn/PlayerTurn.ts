@@ -24,7 +24,7 @@ export class PlayerTurn extends State<Args> {
       usableTechniques,
       selectableSpaces,
       canIgnoreCubes,
-      selectableCubeCards,
+      selectableCubes,
       canIgnoreTechnique,
       canIgnoreSpaces,
     } = args;
@@ -61,7 +61,7 @@ export class PlayerTurn extends State<Args> {
         techniqueBoard.setSelectionMode("single");
 
         let cubeCards = [];
-        cubeBoard.setSelectionMode("multiple", selectableCubeCards);
+        cubeBoard.setSelectionMode("multiple", selectableCubes);
 
         cubeBoard.onSelectionChange = (
           selection,
@@ -311,7 +311,7 @@ interface Args {
   usableTechniques: TechniqueCard[];
   selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
   canIgnoreCubes: boolean;
-  selectableCubeCards: CubeCard[];
+  selectableCubes: CubeCard[];
   canIgnoreTechnique: boolean;
   canIgnoreSpaces: boolean;
 }

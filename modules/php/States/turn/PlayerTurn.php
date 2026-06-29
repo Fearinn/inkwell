@@ -103,25 +103,29 @@ class PlayerTurn extends GameState
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
 
         $canIgnoreCubes = $this->Techniques->canIgnoreCubes($activePlayerId);
-        $selectableCubeCards = $canIgnoreCubes
+        $selectableCubes = $canIgnoreCubes
             ? $this->Cubes->getSelectableCards($activePlayerId, true)
             : [];
 
         $canIgnoreTechnique = $this->Techniques->canIgnoreTechnique($activePlayerId);
         $canIgnoreSpaces = $this->Techniques->canIgnoreSpaces($activePlayerId);
 
-        return [
+        $args = [
             "selectableInkwells" => $selectableInkwells,
             "mayDiscardTechnique" => $mayDiscardTechnique,
-            "mustTurn" => (!$selectableInkwells && !$selectableCubeCards) || $forcedToTurn,
+            "mustTurn" => (!$selectableInkwells && !$selectableCubes) || $forcedToTurn,
             "hasFinished" => $playerLevel === 4,
             "usableTechniques" => $usableTechniques,
             "selectableSpaces" => $selectableSpaces,
             "canIgnoreCubes" => $canIgnoreCubes,
-            "selectableCubeCards" => $selectableCubeCards,
+            "selectableCubes" => $selectableCubes,
             "canIgnoreTechnique" => $canIgnoreTechnique,
             "canIgnoreSpaces" => $canIgnoreSpaces,
         ];
+
+        throw new UserException(json_encode($args));
+
+        return $args;
     }
 
     #[PossibleAction]
@@ -134,9 +138,9 @@ class PlayerTurn extends GameState
         $this->globals->set(gPerformedAction, true);
         $this->globals->set(gTookFromMat, true);
 
-        $mustTurn = $args["mustTurn"];
+        $mustTurn = !empty($args["mustTurn"]);
+        $canIgnoreTechnique = !empty($args["canIgnoreTechnique"]);
         $selectableInkwells = $args["selectableInkwells"];
-        $canIgnoreTechnique = $args["canIgnoreTechnique"];
 
         if ($mustTurn || !in_array($inkwellId, $selectableInkwells)) {
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
@@ -166,8 +170,8 @@ class PlayerTurn extends GameState
         $this->globals->set(gPerformedAction, true);
         $this->globals->set(gTookFromMat, true);
 
-        $canIgnoreCubes = $args["canIgnoreCubes"];
-        $canIgnoreTechnique = $args["canIgnoreTechnique"];
+        $canIgnoreCubes = !empty($args["canIgnoreCubes"]);
+        $canIgnoreTechnique = !empty($args["canIgnoreTechnique"]);
         $nextState = PlaceCubes::class;
 
         if (!$canIgnoreCubes) {
@@ -216,7 +220,7 @@ class PlayerTurn extends GameState
     {
         $this->globals->set(gPerformedAction, true);
 
-        if ($args["canIgnoreSpaces"]) {
+        if (!empty($args["canIgnoreSpaces"])) {
             return IgnoreSpaces::class;
         }
 
@@ -273,7 +277,7 @@ class PlayerTurn extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        if ($args["mustTurn"]) {
+        if (!empty($args["mustTurn"])) {
             return $this->actTurnPage($playerId, $args);
         }
 

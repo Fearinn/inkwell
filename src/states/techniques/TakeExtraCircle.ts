@@ -16,7 +16,7 @@ export class TakeExtraCircle extends Undo<Args> {
 
     this.restoreButtons(args);
 
-    const { selectableInkwells, selectableCubeCards, canIgnoreCubes } = args;
+    const { selectableInkwells, selectableCubes, canIgnoreCubes } = args;
     const { _cubes, _techniques } = this.game;
     const { board: cubeBoard } = _cubes.stocks;
 
@@ -25,7 +25,7 @@ export class TakeExtraCircle extends Undo<Args> {
       techniqueBoard.setSelectionMode("single");
 
       let cubeCards = [];
-      cubeBoard.setSelectionMode("multiple", selectableCubeCards);
+      cubeBoard.setSelectionMode("multiple", selectableCubes);
 
       cubeBoard.onSelectionChange = (
         selection,
@@ -125,6 +125,6 @@ export class TakeExtraCircle extends Undo<Args> {
 
 interface Args {
   selectableInkwells: number[];
-  selectableCubeCards: CubeCard[];
+  selectableCubes: CubeCard[];
   canIgnoreCubes: boolean;
 }

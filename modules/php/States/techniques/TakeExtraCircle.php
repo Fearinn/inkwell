@@ -50,11 +50,11 @@ class TakeExtraCircle extends GameState
 
         $canIgnoreCubes = $this->Techniques->canIgnoreCubes($activePlayerId);
 
-        $selectableCubeCards = $canIgnoreCubes
+        $selectableCubes = $canIgnoreCubes
             ? $this->Cubes->getSelectableCards($activePlayerId, false)
             : [];
 
-        $selectableCubeCards = array_filter($selectableCubeCards, function ($card) {
+        $selectableCubes = array_filter($selectableCubes, function ($card) {
             $inkwellId = $card["location_arg"];
             return $this->INKWELLS[$inkwellId]["shape"] === "circle";
         });
@@ -62,7 +62,7 @@ class TakeExtraCircle extends GameState
         return [
             "selectableInkwells" => array_values($selectableInkwells),
             "canIgnoreCubes" => $canIgnoreCubes,
-            "selectableCubeCards" => array_values($selectableCubeCards),
+            "selectableCubes" => array_values($selectableCubes),
         ];
     }
 
@@ -85,6 +85,7 @@ class TakeExtraCircle extends GameState
         array $args,
     ): string {
         $PlayerTurn = new PlayerTurn($this->game);
+
         $nextState = $PlayerTurn->actTakeCubes(
             $activePlayerId,
             $cardIds,

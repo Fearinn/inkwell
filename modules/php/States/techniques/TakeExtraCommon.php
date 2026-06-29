@@ -37,7 +37,7 @@ class TakeExtraCommon extends GameState
     public function getArgs(int $activePlayerId): array
     {
         return [
-            "selectableCubeCards" => $this->Cubes->getSelectableCards($activePlayerId, false),
+            "selectableCubes" => $this->Cubes->getSelectableCards($activePlayerId, false),
         ];
     }
 

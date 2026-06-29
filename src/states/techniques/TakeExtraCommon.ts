@@ -16,10 +16,10 @@ export class TakeExtraCommon extends Undo<Args> {
 
     this.restoreButtons(args);
 
-    const { selectableCubeCards } = args;
+    const { selectableCubes } = args;
     const { board: cubeBoard } = this.game._cubes.stocks;
 
-    cubeBoard.setSelectionMode("multiple", selectableCubeCards);
+    cubeBoard.setSelectionMode("multiple", selectableCubes);
     cubeBoard.onSelectionChange = (selection, lastChange) => {
       if (selection.length > 2) {
         cubeBoard.unselectCard(lastChange, true);
@@ -73,5 +73,5 @@ export class TakeExtraCommon extends Undo<Args> {
 }
 
 interface Args {
-  selectableCubeCards: CubeCard[];
+  selectableCubes: CubeCard[];
 }
