@@ -943,12 +943,12 @@
   left: 65%;
 }
 .ink_space[data-page-id="10"][data-space-id="21"] {
-  top: 73%;
-  left: 51.3%;
-}
-.ink_space[data-page-id="10"][data-space-id="22"] {
   top: 33.7%;
   left: 57%;
+}
+.ink_space[data-page-id="10"][data-space-id="22"] {
+  top: 73%;
+  left: 51.3%;
 }
 .ink_space[data-page-id="10"][data-space-id="23"] {
   top: 42%;
