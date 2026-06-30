@@ -72,7 +72,6 @@ class MonkTurn extends GameState
             );
         }
 
-        $this->globals->get(gMonkTurn, false);
         return BetweenTurns::class;
     }
 }

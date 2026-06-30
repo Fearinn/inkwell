@@ -103,7 +103,7 @@ class Dice extends Cards
 
             $steps--;
         }
-
+        
         return $inkwellId;
     }
 

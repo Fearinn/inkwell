@@ -64,10 +64,10 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
             $nextState = PlayerTurn::class;
 
             if ($this->game->getPlayerCount() === 1) {
-                $monkTurn = $this->globals->get(gMonkTurn);
-                $this->globals->set(gMonkTurn, !$monkTurn);
+                $monkTurn = !$this->globals->get(gMonkTurn);
+                $this->globals->set(gMonkTurn, $monkTurn);
 
-                if (!$monkTurn) {
+                if ($monkTurn) {
                     $nextState = MonkTurn::class;
                 }
             }

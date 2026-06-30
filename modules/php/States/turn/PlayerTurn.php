@@ -89,7 +89,7 @@ class PlayerTurn extends GameState
     }
 
     public function getArgs(int $activePlayerId): array
-    {
+    {        
         $selectableInkwells = $this->Inkwells->getSelectableInkwells($activePlayerId);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
