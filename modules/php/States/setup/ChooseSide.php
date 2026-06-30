@@ -8,12 +8,15 @@ use Bga\GameFramework\Actions\Types\StringParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class ChooseSide extends GameState
 {
     protected readonly Workspaces $Workspaces;
+    protected readonly Cubes $Cubes;
 
     function __construct(
         protected Game $game,
@@ -27,6 +30,7 @@ class ChooseSide extends GameState
         );
 
         $this->Workspaces = new Workspaces($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function getArgs(int $currentPlayerId): array
@@ -44,6 +48,12 @@ class ChooseSide extends GameState
         #[StringParam(enum: ["A", "B"])] string $workspaceSide,
     ): void {
         $this->Workspaces->chooseSide($currentPlayerId, $workspaceSide);
+
+        if ($this->Cubes->countCardsInHand($currentPlayerId) === 0) {
+            $this->gamestate->setPlayerNonMultiactive($currentPlayerId, PlayerTurn::class);
+            return;
+        }
+
         $this->gamestate->nextPrivateState($currentPlayerId, SetupCubes::class);
     }
 
