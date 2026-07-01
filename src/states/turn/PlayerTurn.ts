@@ -27,6 +27,7 @@ export class PlayerTurn extends State<Args> {
       selectableCubes,
       canIgnoreTechnique,
       canIgnoreSpaces,
+      isWorkspaceFull,
     } = args;
 
     if (mustTurn) {
@@ -97,23 +98,25 @@ export class PlayerTurn extends State<Args> {
 
           const cardIds = cubeCards.map(({ id }) => id);
 
-          this.game.addButton(
-            () => {
-              this.game.performAction("actTakeCubes", {
-                cardIds,
-                inkwellId,
-                withTechnique: true,
-              });
-            },
-            {
-              text:
-                inkwellId > 11
-                  ? _("take cube(s) and Technique")
-                  : _("take cube(s)"),
-            },
-          );
+          if (!isWorkspaceFull || inkwellId < 11) {
+            this.game.addButton(
+              () => {
+                this.game.performAction("actTakeCubes", {
+                  cardIds,
+                  inkwellId,
+                  withTechnique: true,
+                });
+              },
+              {
+                text:
+                  inkwellId >= 11
+                    ? _("take cube(s) and Technique")
+                    : _("take cube(s)"),
+              },
+            );
+          }
 
-          if (canIgnoreTechnique && inkwellId > 11) {
+          if (canIgnoreTechnique && inkwellId >= 11) {
             this.game.addButton(
               () => {
                 this.game.performAction("actTakeCubes", {
@@ -122,7 +125,7 @@ export class PlayerTurn extends State<Args> {
                   withTechnique: false,
                 });
               },
-              { text: _("take cube(s) only") },
+              { text: _("take cube(s)") },
             );
           }
 
@@ -166,22 +169,24 @@ export class PlayerTurn extends State<Args> {
             return;
           }
 
-          this.game.addButton(
-            () => {
-              this.game.performAction("actTakeInkwell", {
-                inkwellId,
-                withTechnique: true,
-              });
-            },
-            {
-              text:
-                canIgnoreTechnique && inkwellId > 11
-                  ? _("take cube(s) and Technique")
-                  : _("take inkwell"),
-            },
-          );
+          if (!isWorkspaceFull || inkwellId < 11) {
+            this.game.addButton(
+              () => {
+                this.game.performAction("actTakeInkwell", {
+                  inkwellId,
+                  withTechnique: true,
+                });
+              },
+              {
+                text:
+                  canIgnoreTechnique && inkwellId >= 11
+                    ? _("take cube(s) and Technique")
+                    : _("take inkwell"),
+              },
+            );
+          }
 
-          if (canIgnoreTechnique && inkwellId > 11) {
+          if (canIgnoreTechnique && inkwellId >= 11) {
             this.game.addButton(
               () => {
                 this.game.performAction("actTakeInkwell", {
@@ -190,7 +195,7 @@ export class PlayerTurn extends State<Args> {
                 });
               },
               {
-                text: _("take cube(s) only"),
+                text: _("take cube(s)"),
               },
             );
           }
@@ -318,4 +323,5 @@ interface Args {
   selectableCubes: CubeCard[];
   canIgnoreTechnique: boolean;
   canIgnoreSpaces: boolean;
+  isWorkspaceFull: boolean;
 }
