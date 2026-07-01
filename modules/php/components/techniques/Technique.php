@@ -3,7 +3,7 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
-use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\Game;
@@ -117,7 +117,7 @@ class Technique
             18 => $this->canStoreCube($playerId, $type),
             19 => $this->canIgnoreSpaces($playerId, $type),
             20 => $this->canTakeAbbotBonus($playerId, $type),
-            default => false,
+            default => throw new VisibleSystemException(cErrorMessage . "(code 18)"),
         };
     }
 

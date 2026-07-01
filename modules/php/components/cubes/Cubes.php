@@ -304,7 +304,16 @@ class Cubes extends Cards
     private function countFreeStorageSlots(int $playerId): int
     {
         $Techniques = new Techniques($this->game);
-        $storageTechniques = $Techniques->getStorageCards($playerId);
+        $cards = $Techniques->getHand($playerId, true)
+            + $Techniques->getCardsInLocation("storage", $playerId, true);
+
+        $storageTechniques = array_filter(
+            $cards,
+            function ($card) {
+                return (int) $card["type_arg"] === 18
+                    && ($card["flipped"] ?? 0) === 0;
+            }
+        );
 
         if (empty($storageTechniques)) {
             return 0;

@@ -94,7 +94,8 @@ class Techniques extends Cards
 
     public function getUsableCards(int $playerId, string $type = "active"): array
     {
-        $cards = $this->getHand($playerId, true) + $this->getCardsInLocation("storage", $playerId, true);
+        $cards = $this->getHand($playerId, true)
+            + $this->getCardsInLocation("storage", $playerId, true);
 
         $cards = array_filter(
             $cards,
@@ -110,7 +111,8 @@ class Techniques extends Cards
 
     public function getStorageCards(int $playerId): array
     {
-        $usableCards = $this->getUsableCards($playerId, "passive");
+        $usableCards = $this->getHand($playerId, true)
+            + $this->getCardsInLocation("storage", $playerId, true);
 
         $storageTechniques = array_filter($usableCards, function ($card) {
             $Technique = new Technique($this->game, $card["id"]);
@@ -162,7 +164,8 @@ class Techniques extends Cards
 
         $abbotBonus = array_keys($players);
         uasort($abbotBonus, function ($a, $b) {
-            return $this->game->getPlayerNoById($a) <=> $this->game->getPlayerNoById($b);
+            return $this->game->getPlayerNoById($a)
+                <=> $this->game->getPlayerNoById($b);
         });
 
         $this->bga->globals->set(tAbbotBonus, $abbotBonus);
