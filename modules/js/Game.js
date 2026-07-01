@@ -1239,6 +1239,7 @@ class PlayerTurn extends State {
         };
         if (!mustTurn) {
             if (canIgnoreCubes) {
+                this.bga.statusBar.setTitle(_("${you} may take cubes or turn your page"));
                 const { board: techniqueBoard } = _techniques.stocks;
                 techniqueBoard.setSelectionMode("single");
                 let cubeCards = [];
@@ -1519,6 +1520,7 @@ class TakeExtraCircle extends Undo {
         const { _cubes, _techniques } = this.game;
         const { board: cubeBoard } = _cubes.stocks;
         if (canIgnoreCubes) {
+            this.bga.statusBar.setTitle(_("${you} may take cubes or turn your page"));
             const { board: techniqueBoard } = _techniques.stocks;
             techniqueBoard.setSelectionMode("single");
             let cubeCards = [];
@@ -1578,7 +1580,7 @@ class TakeExtraCircle extends Undo {
                 }
                 this.game.addButton(() => {
                     this.game.performAction("actTakeInkwell", { inkwellId });
-                }, { text: _("take inkwell") });
+                }, { text: _("take") });
                 this.game.unselectAllOtherStocks([cubeBoard]);
             };
         }

@@ -184,7 +184,7 @@ class Technique
     private function canIgnoreCubes(int $playerId, string $type): bool
     {
         return $type === "passive"
-            && in_array($this->currentStateId, [statePlaceCubes, stateTakeExtraCircle]);
+            && in_array($this->currentStateId, [statePlayerTurn, stateTakeExtraCircle]);
     }
 
     private function canIgnoreTechnique(int $playerId, string $type): bool

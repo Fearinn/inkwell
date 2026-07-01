@@ -21,6 +21,8 @@ export class TakeExtraCircle extends Undo<Args> {
     const { board: cubeBoard } = _cubes.stocks;
 
     if (canIgnoreCubes) {
+      this.bga.statusBar.setTitle(_("${you} may take cubes or turn your page"));
+
       const { board: techniqueBoard } = _techniques.stocks;
       techniqueBoard.setSelectionMode("single");
 
@@ -110,7 +112,7 @@ export class TakeExtraCircle extends Undo<Args> {
           () => {
             this.game.performAction("actTakeInkwell", { inkwellId });
           },
-          { text: _("take inkwell") },
+          { text: _("take") },
         );
 
         this.game.unselectAllOtherStocks([cubeBoard]);

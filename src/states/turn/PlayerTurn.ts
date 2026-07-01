@@ -57,6 +57,10 @@ export class PlayerTurn extends State<Args> {
 
     if (!mustTurn) {
       if (canIgnoreCubes) {
+        this.bga.statusBar.setTitle(
+          _("${you} may take cubes or turn your page"),
+        );
+
         const { board: techniqueBoard } = _techniques.stocks;
         techniqueBoard.setSelectionMode("single");
 
