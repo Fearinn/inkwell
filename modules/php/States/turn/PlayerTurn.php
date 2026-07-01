@@ -214,6 +214,15 @@ class PlayerTurn extends GameState
             $this->Cubes->takeById($activePlayerId, $cardId);
         }
 
+        $this->notify->all(
+            "message",
+            clienttranslate('${player_name} takes ${nbr} cube(s) from the mat'),
+            [
+                "playerId" => $activePlayerId,
+                "nbr" => count($cardIds),
+            ]
+        );
+
         return $nextState;
     }
 

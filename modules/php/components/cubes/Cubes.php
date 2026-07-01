@@ -525,14 +525,13 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "takeCubes",
-            clienttranslate('${player_name} takes a common cube from the mat'),
+            "",
             [
                 "playerId" => $playerId,
                 "cards" => [$card],
                 "fromSupply" => false,
             ]
         );
-
 
         $tLastTakenColors = $this->bga->globals->get(tLastTakenColors);
         $tLastTakenColors[] = (int) $card["type_arg"];
