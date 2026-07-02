@@ -110,7 +110,7 @@ class PlayerTurn extends GameState
         $canIgnoreTechnique = $this->Techniques->canIgnoreTechnique($activePlayerId);
         $canIgnoreSpaces = $this->Techniques->canIgnoreSpaces($activePlayerId);
 
-        $isWorkspaceFull =  $this->Techniques->countCardsInHand($activePlayerId);
+        $isWorkspaceFull = $this->Techniques->countCardsInHand($activePlayerId) === 2;
 
         $args = [
             "selectableInkwells" => $selectableInkwells,
