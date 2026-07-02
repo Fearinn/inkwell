@@ -8,6 +8,7 @@ use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
+use Bga\Games\Inkwell\components\workspaces\Workspaces;
 
 class Cubes extends Cards
 {
@@ -521,6 +522,7 @@ class Cubes extends Cards
 
     public function takeById(int $playerId, int $cardId): array
     {
+        $inkwellId = (int) $this->getCard($cardId)["location_arg"];
         $card = $this->moveCard($cardId, "hand", $playerId);
 
         $this->bga->notify->all(
@@ -543,6 +545,12 @@ class Cubes extends Cards
 
         $this->bga->globals->set(tBlockedTechnique, null);
         $this->bga->playerStats->inc(sCubesTaken, 1, $playerId);
+
+        $Workspaces = new Workspaces($this->game);
+        $Workspaces->scoreRefill($playerId);
+
+        $shape = $this->INKWELLS[$inkwellId]["shape"];
+        $Workspaces->scoreLastShape($playerId, $shape);
 
         return $card;
     }

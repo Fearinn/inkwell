@@ -3,6 +3,7 @@
 namespace Bga\Games\Inkwell\components\workspaces;
 
 use Bga\GameFramework\Bga;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
@@ -112,9 +113,9 @@ class Workspaces
         }
 
         $points = 0;
-        $lastInkwellShape = $this->bga->globals->get(gLastTakenShape);
+        $lastShape = $this->bga->globals->get(gLastTakenShape);
 
-        if ($lastInkwellShape && $lastInkwellShape !== $shape) {
+        if ($lastShape && $lastShape !== $shape) {
             $points = 1;
             $this->notifyScore($playerId, $points);
         }
