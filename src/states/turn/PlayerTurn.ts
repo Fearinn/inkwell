@@ -63,7 +63,6 @@ export class PlayerTurn extends State<Args> {
         );
 
         const { board: techniqueBoard } = _techniques.stocks;
-        techniqueBoard.setSelectionMode("single");
 
         let cubeCards = [];
         cubeBoard.setSelectionMode("multiple", selectableCubes);
@@ -98,25 +97,7 @@ export class PlayerTurn extends State<Args> {
 
           const cardIds = cubeCards.map(({ id }) => id);
 
-          if (!isWorkspaceFull || inkwellId < 11) {
-            this.game.addButton(
-              () => {
-                this.game.performAction("actTakeCubes", {
-                  cardIds,
-                  inkwellId,
-                  withTechnique: true,
-                });
-              },
-              {
-                text:
-                  inkwellId >= 11
-                    ? _("take cube(s) and Technique")
-                    : _("take cube(s)"),
-              },
-            );
-          }
-
-          if (canIgnoreTechnique && inkwellId >= 11) {
+          if (inkwellId < 11) {
             this.game.addButton(
               () => {
                 this.game.performAction("actTakeCubes", {
@@ -125,12 +106,46 @@ export class PlayerTurn extends State<Args> {
                   withTechnique: false,
                 });
               },
-              { text: _("take cube(s)") },
+              {
+                text: _("take cube(s)"),
+              },
             );
+          }
+
+          if (inkwellId >= 11) {
+            if (!isWorkspaceFull) {
+              this.game.addButton(
+                () => {
+                  this.game.performAction("actTakeCubes", {
+                    cardIds,
+                    inkwellId,
+                    withTechnique: true,
+                  });
+                },
+                {
+                  text: _("take cube(s) and Technique"),
+                },
+              );
+            }
+
+            if (canIgnoreTechnique) {
+              this.game.addButton(
+                () => {
+                  this.game.performAction("actTakeCubes", {
+                    cardIds,
+                    inkwellId,
+                    withTechnique: false,
+                  });
+                },
+                { text: _("take cube(s)") },
+              );
+            }
           }
 
           this.game.unselectAllOtherStocks([cubeBoard]);
         };
+
+        techniqueBoard.setSelectionMode(isWorkspaceFull ? "none" : "single");
 
         techniqueBoard.onSelectionChange = (
           selection,
@@ -169,24 +184,7 @@ export class PlayerTurn extends State<Args> {
             return;
           }
 
-          if (!isWorkspaceFull || inkwellId < 11) {
-            this.game.addButton(
-              () => {
-                this.game.performAction("actTakeInkwell", {
-                  inkwellId,
-                  withTechnique: true,
-                });
-              },
-              {
-                text:
-                  canIgnoreTechnique && inkwellId >= 11
-                    ? _("take cube(s) and Technique")
-                    : _("take inkwell"),
-              },
-            );
-          }
-
-          if (canIgnoreTechnique && inkwellId >= 11) {
+          if (inkwellId < 11) {
             this.game.addButton(
               () => {
                 this.game.performAction("actTakeInkwell", {
@@ -195,9 +193,41 @@ export class PlayerTurn extends State<Args> {
                 });
               },
               {
-                text: _("take cube(s)"),
+                text: _("take inkwell"),
               },
             );
+          }
+
+          if (inkwellId >= 11) {
+            if (!isWorkspaceFull) {
+              this.game.addButton(
+                () => {
+                  this.game.performAction("actTakeInkwell", {
+                    inkwellId,
+                    withTechnique: true,
+                  });
+                },
+                {
+                  text: canIgnoreTechnique
+                    ? _("take cube(s) and Technique")
+                    : _("take inkwell"),
+                },
+              );
+            }
+
+            if (canIgnoreTechnique) {
+              this.game.addButton(
+                () => {
+                  this.game.performAction("actTakeInkwell", {
+                    inkwellId,
+                    withTechnique: false,
+                  });
+                },
+                {
+                  text: _("take cube(s)"),
+                },
+              );
+            }
           }
 
           this.game.unselectAllOtherStocks([cubeBoard]);

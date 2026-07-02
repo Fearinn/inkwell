@@ -136,6 +136,10 @@ class PlayerTurn extends GameState
         bool $withTechnique,
         array $args
     ): string {
+        if ($this->INKWELLS[$inkwellId]["shape"] !== "diamond") {
+            $withTechnique = false;
+        }
+
         $this->globals->set(gPerformedAction, true);
         $this->globals->set(gTookFromMat, true);
 
@@ -148,15 +152,15 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
+        if (!$canIgnoreTechnique) {
+            $withTechnique = true;
+        }
+
         if (
             $withTechnique
             && $isWorkspaceFull
         ) {
             throw new VisibleSystemException(cErrorMessage . "(code 19)");
-        }
-
-        if (!$canIgnoreTechnique) {
-            $withTechnique = true;
         }
 
         $techniqueState = $this->Inkwells->take(
@@ -180,6 +184,10 @@ class PlayerTurn extends GameState
         ?bool $withTechnique,
         array $args
     ): string {
+        if ($this->INKWELLS[$inkwellId]["shape"] !== "diamond") {
+            $withTechnique = false;
+        }
+
         $this->globals->set(gPerformedAction, true);
         $this->globals->set(gTookFromMat, true);
 
