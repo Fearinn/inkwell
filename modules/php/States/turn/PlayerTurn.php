@@ -152,15 +152,15 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
-        if (!$canIgnoreTechnique) {
-            $withTechnique = true;
-        }
-
         if (
             $withTechnique
             && $isWorkspaceFull
         ) {
             throw new VisibleSystemException(cErrorMessage . "(code 19)");
+        }
+
+        if (!$canIgnoreTechnique) {
+            $withTechnique = true;
         }
 
         $techniqueState = $this->Inkwells->take(
