@@ -21,6 +21,8 @@ class Pages extends Cards
 
     public function setup(): void
     {
+        $playerCount = $this->game->getPlayerCount();
+
         $cards = [
             1 => [],
             2 => [],
@@ -38,7 +40,7 @@ class Pages extends Cards
             $cards[$level][] = $card;
         }
 
-        if ($this->game->getPlayerCount() === 1) {
+        if ($playerCount === 1) {
             foreach ($cards as $level => $levelCards) {
                 if ($level === 1) {
                     $this->deck->createCards($levelCards, "board");
@@ -59,6 +61,10 @@ class Pages extends Cards
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
             $this->pickCardForLocation("deck-1", "hand", $playerId);
+        }
+
+        foreach ([2, 3] as $level) {
+            $this->pickCardsForLocation(6 - $playerCount, "deck-{$level}", "box");
         }
     }
 
