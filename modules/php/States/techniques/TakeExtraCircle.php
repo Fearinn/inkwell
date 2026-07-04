@@ -10,6 +10,8 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
 use Bga\Games\Inkwell\components\techniques\Techniques;
@@ -72,33 +74,64 @@ class TakeExtraCircle extends GameState
         #[IntParam(min: 4, max: 10)] int $inkwellId,
         array $args
     ): string {
-        $PlayerTurn = new PlayerTurn($this->game);
-        $PlayerTurn->actTakeInkwell($activePlayerId, $inkwellId, false, $args);
+        $this->globals->set(gPerformedAction, true);
+        $selectableInkwells = $args["selectableInkwells"];
+
+        if (!in_array($inkwellId, $selectableInkwells)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 4)");
+        }
+
+        $techniqueState = $this->Inkwells->take($activePlayerId, $inkwellId);
+
+        if ($techniqueState) {
+            return $techniqueState;
+        }
+
         return PlaceExtraCubes::class;
     }
 
     #[PossibleAction]
     public function actTakeCubes(
         int $activePlayerId,
-        #[IntArrayParam] array $cardIds,
+        #[IntArrayParam(min: 1)] array $cardIds,
         #[IntParam(min: 1, max: 16)] int $inkwellId,
         array $args,
     ): string {
-        $PlayerTurn = new PlayerTurn($this->game);
+        $this->globals->set(gPerformedAction, true);
+        $canIgnoreCubes = !empty($args["canIgnoreCubes"]);
 
-        $nextState = $PlayerTurn->actTakeCubes(
-            $activePlayerId,
-            $cardIds,
-            $inkwellId,
-            false,
-            $args
-        );
-
-        if ($nextState === PlaceCubes::class) {
-            return PlaceExtraCubes::class;
+        if (!$canIgnoreCubes) {
+            throw new VisibleSystemException(cErrorMessage . "(code 10)");
         }
 
-        return $nextState;
+        if (array_any(
+            $cardIds,
+            function ($cardId) use ($inkwellId) {
+                $card = $this->Cubes->getCard($cardId);
+                return (int) $card["location_arg"] !== $inkwellId;
+            }
+        )) {
+            throw new VisibleSystemException(cErrorMessage . "(code 13)");
+        }
+
+        if (!$this->Cubes->canTakeCards($activePlayerId, $cardIds)) {
+            throw new UserException(clienttranslate("You cannot take these cubes together"));
+        };
+
+        foreach ($cardIds as $cardId) {
+            $this->Cubes->takeById($activePlayerId, $cardId);
+        }
+
+        $this->notify->all(
+            "message",
+            clienttranslate('${player_name} takes ${nbr} cube(s) from the mat'),
+            [
+                "playerId" => $activePlayerId,
+                "nbr" => count($cardIds),
+            ]
+        );
+
+        return PlaceExtraCubes::class;;
     }
 
     #[PossibleAction]
