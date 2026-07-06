@@ -76,8 +76,8 @@ class PlayerTurn extends GameState
         }
 
         $this->game->advanceAbbot();
-        $playerId = $this->game->activeNextPlayer();
-        $this->bga->globals->set(gNextPlayer, $playerId);
+        $nextPlayer = $this->game->getPlayerAfter($activePlayerId);
+        $this->globals->set(gNextPlayer, $nextPlayer);
 
         $nextState = $this->Techniques->abbotBonus();
 
