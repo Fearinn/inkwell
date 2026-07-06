@@ -45,7 +45,7 @@ class TakeExtraCircle extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $selectableInkwells = $this->Inkwells->getSelectableInkwells($activePlayerId);
+        $selectableInkwells = $this->Inkwells->getSelectable($activePlayerId);
         $selectableInkwells = array_filter($selectableInkwells, function ($inkwellId) {
             return $this->INKWELLS[$inkwellId]["shape"] === "circle";
         });

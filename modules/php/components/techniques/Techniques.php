@@ -92,10 +92,15 @@ class Techniques extends Cards
         return $cards;
     }
 
+    public function getHandAndStorageCards(int $playerId, bool $includeKeys = true): array
+    {
+        return $this->getHand($playerId, $includeKeys)
+            + $this->getCardsInLocation("storage", $playerId, $includeKeys);
+    }
+
     public function getUsableCards(int $playerId, string $type = "active"): array
     {
-        $cards = $this->getHand($playerId, true)
-            + $this->getCardsInLocation("storage", $playerId, true);
+        $cards = $this->getHandAndStorageCards($playerId, true);
 
         $cards = array_filter(
             $cards,
@@ -111,8 +116,7 @@ class Techniques extends Cards
 
     public function getStorageCards(int $playerId): array
     {
-        $usableCards = $this->getHand($playerId, true)
-            + $this->getCardsInLocation("storage", $playerId, true);
+        $usableCards = $this->getHandAndStorageCards($playerId, true);
 
         $storageTechniques = array_filter($usableCards, function ($card) {
             $Technique = new Technique($this->game, $card["id"]);

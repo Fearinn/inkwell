@@ -19,7 +19,7 @@ export class Pages extends Cards {
       cardHeight: 361,
       cardWidth: 246,
       selectableCardStyle: {
-        outlineColor: "darkgoldenrod",
+        outlineColor: "darkorchid",
       },
       isCardVisible: ({ type_arg: pageId, location }) => {
         if (location === "discard") {

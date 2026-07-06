@@ -184,7 +184,7 @@ class Inkwells
     {
         $cards = $this->Cubes->getCardsInLocation("board", $inkwellId, true);
         $cardIds = array_keys($cards);
-        return $this->Cubes->canTakeCards($playerId, $cardIds);
+        return $this->Cubes->canTakeCards($playerId, $cardIds, $inkwellId);
     }
 
     private function canTakeTechnique(int $playerId, int $inkwellId): bool
@@ -203,7 +203,7 @@ class Inkwells
         return true;
     }
 
-    public function getSelectableInkwells(int $playerId): array
+    public function getSelectable(int $playerId): array
     {
         $inkwellIds = $this->getNonEmpty();
 
@@ -220,7 +220,7 @@ class Inkwells
 
     public function canTakeShape(int $playerId, string $shape): bool
     {
-        $selectableInkwells = $this->getSelectableInkwells($playerId);
+        $selectableInkwells = $this->getSelectable($playerId);
 
         return array_any($selectableInkwells, function ($inkwellId) use ($shape) {
             return $this->INKWELLS[$inkwellId]["shape"] === $shape;

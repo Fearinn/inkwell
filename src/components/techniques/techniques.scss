@@ -5,10 +5,6 @@
 .ink_technique {
   pointer-events: auto;
 
-  &-highlight {
-    outline: 3px solid darkgoldenrod;
-  }
-
   &-used {
     &::after {
       content: "";

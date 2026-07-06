@@ -302,23 +302,18 @@ class Cubes extends Cards
         return $validSpaces;
     }
 
-    private function countFreeStorageSlots(int $playerId): int
+    private function countFreeStorageSlots(int $playerId, ?int $inkwellId = null): int
     {
         $Techniques = new Techniques($this->game);
-        $cards = $Techniques->getHand($playerId, true)
-            + $Techniques->getCardsInLocation("storage", $playerId, true);
+        $cards = $Techniques->getHandAndStorageCards($playerId, true);
 
         $storageTechniques = array_filter(
             $cards,
             function ($card) {
-                return (int) $card["type_arg"] === 18
+                return $card["type_arg"] === 18
                     && ($card["flipped"] ?? 0) === 0;
             }
         );
-
-        if (empty($storageTechniques)) {
-            return 0;
-        }
 
         $freeSlots = 0;
 
@@ -329,6 +324,21 @@ class Cubes extends Cards
             $freeSlots += max(0, 3 - $used);
         }
 
+        if ($inkwellId !== null) {
+            $inkwellTechniques = $Techniques->getCardsInLocation("board", $inkwellId, true);
+            $hasStorageTechnique = array_any(
+                $inkwellTechniques,
+                function ($card) {
+                    return (int) $card["type_arg"] === 18
+                        && ($card["flipped"] ?? 0) === 0;
+                }
+            );
+
+            if ($hasStorageTechnique) {
+                $freeSlots += 3;
+            }
+        }
+
         return $freeSlots;
     }
 
@@ -337,9 +347,10 @@ class Cubes extends Cards
         array $colorDemands,
         array $usedSpaces = [],
         ?int $freeStorageSlots = null,
+        ?int $inkwellId = null,
     ): bool {
         if ($freeStorageSlots === null) {
-            $freeStorageSlots = $this->countFreeStorageSlots($playerId);
+            $freeStorageSlots = $this->countFreeStorageSlots($playerId, $inkwellId);
         }
 
         if (empty($colorDemands)) {
@@ -392,7 +403,8 @@ class Cubes extends Cards
                 $playerId,
                 $nextDemands,
                 $usedSpaces,
-                $freeStorageSlots - 1
+                $freeStorageSlots - 1,
+                $inkwellId
             )) {
                 return true;
             }
@@ -419,7 +431,8 @@ class Cubes extends Cards
                 $playerId,
                 $nextDemands,
                 $nextUsedSpaces,
-                $freeStorageSlots
+                $freeStorageSlots,
+                $inkwellId
             )) {
                 return true;
             }
@@ -430,7 +443,15 @@ class Cubes extends Cards
 
     public function canTakeColor(int $playerId, int $colorId, array $excludedCards = []): bool
     {
-        return !!$this->getValidSpacesByColor($playerId, $colorId, $excludedCards);
+        $colorDemands = $this->getHandColorDemands($playerId, $excludedCards);
+
+        if (!array_key_exists($colorId, $colorDemands)) {
+            $colorDemands[$colorId] = 0;
+        }
+
+        $colorDemands[$colorId]++;
+
+        return $this->canAssignColorsToSpaces($playerId, $colorDemands);
     }
 
     public function getSelectableColors(int $playerId, array $excludedCards = []): array
@@ -444,7 +465,7 @@ class Cubes extends Cards
             }
         );
 
-        return $selectableColors;
+        return array_values($selectableColors);
     }
 
     public function getSelectableCards(int $playerId, bool $includeGold = false): array
@@ -476,17 +497,17 @@ class Cubes extends Cards
         return array_values($selectableCards);
     }
 
-    public function canTakeCards(int $playerId, array $selectedCardIds): bool
+    public function canTakeCards(int $playerId, array $selectedCardIds, ?int $inkwellId = null): bool
     {
-        $boardCards = $this->getCardsInLocation("board", null, true);
+        $board = $this->getCardsInLocation("board", null, true);
         $colorDemands = $this->getHandColorDemands($playerId);
 
         foreach ($selectedCardIds as $cardId) {
-            if (!array_key_exists($cardId, $boardCards)) {
+            if (!array_key_exists($cardId, $board)) {
                 return false;
             }
 
-            $colorId = (int) $boardCards[$cardId]["type_arg"];
+            $colorId = (int) $board[$cardId]["type_arg"];
 
             if (!array_key_exists($colorId, $colorDemands)) {
                 $colorDemands[$colorId] = 0;
@@ -495,7 +516,7 @@ class Cubes extends Cards
             $colorDemands[$colorId]++;
         }
 
-        return $this->canAssignColorsToSpaces($playerId, $colorDemands);
+        return $this->canAssignColorsToSpaces($playerId, $colorDemands, [], null, $inkwellId);
     }
 
     private function getHandColorDemands(int $playerId, array $excludedCards = []): array

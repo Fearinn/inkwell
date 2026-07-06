@@ -77,7 +77,7 @@ class Pages extends Cards {
             cardHeight: 361,
             cardWidth: 246,
             selectableCardStyle: {
-                outlineColor: "darkgoldenrod",
+                outlineColor: "darkorchid",
             },
             isCardVisible: ({ type_arg: pageId, location }) => {
                 if (location === "discard") {
@@ -401,7 +401,7 @@ class Techniques extends Cards {
                 return !flipped;
             },
             selectableCardStyle: {
-                outlineColor: "darkgoldenrod",
+                outlineColor: "darkorchid",
                 outlineSize: 3,
             },
             selectedCardStyle: {
@@ -566,7 +566,7 @@ class Workspaces extends Cards {
             cardHeight: 361,
             cardWidth: 246,
             selectableCardStyle: {
-                outlineColor: "darkgoldenrod",
+                outlineColor: "darkorchid",
             },
             isCardVisible: ({ id, side }) => {
                 if (id === 0) {
@@ -1717,6 +1717,7 @@ class ExchangeCubes extends Undo {
         if (!this.bga.players.isCurrentPlayerActive()) {
             return;
         }
+        this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
         const { exchangeableCubes } = args;
         const { gamedatas, _cubes } = this.game;

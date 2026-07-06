@@ -28,7 +28,7 @@ export class Techniques extends Cards {
         return !flipped;
       },
       selectableCardStyle: {
-        outlineColor: "darkgoldenrod",
+        outlineColor: "darkorchid",
         outlineSize: 3,
       },
       selectedCardStyle: {

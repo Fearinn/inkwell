@@ -14,6 +14,8 @@ export class ExchangeCubes extends Undo<Args> {
       return;
     }
 
+    this.restoreButtons(args);
+
     const playerId = this.bga.players.getCurrentPlayerId();
     const { exchangeableCubes } = args;
     const { gamedatas, _cubes } = this.game;
@@ -40,8 +42,8 @@ export class ExchangeCubes extends Undo<Args> {
       const cardIds = selection.map(({ id }) => {
         return id;
       });
-      const [cardId1, cardId2] = cardIds;
 
+      const [cardId1, cardId2] = cardIds;
       const selectableColors = exchangeableCubes[`${cardId1}-${cardId2}`];
 
       if (!selectableColors) {

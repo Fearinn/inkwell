@@ -26,8 +26,8 @@ class ExchangeCubes extends GameState
             $game,
             id: 13,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} may exchange 2 taken cubes for one from the bag'),
-            descriptionMyTurn: clienttranslate('${you} may exchange 2 taken cubes for one from the bag'),
+            description: clienttranslate('${actplayer} may exchange 2 taken cubes'),
+            descriptionMyTurn: clienttranslate('${you} may exchange 2 taken cubes'),
         );
 
         $this->Cubes = new Cubes($this->game);
@@ -95,7 +95,9 @@ class ExchangeCubes extends GameState
 
                 $cardId1 = $cardIds[$i];
                 $cardId2 = $cardIds[$j];
-                $selectableColors = $this->Cubes->getSelectableColors($playerId, [$cardId1, $cardId2]);
+
+                $selectableColors = $this->Cubes
+                    ->getSelectableColors($playerId, [$cardId1, $cardId2]);
 
                 if (!$selectableColors) {
                     continue;
