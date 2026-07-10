@@ -48,9 +48,6 @@ export class IgnoreSpaces extends Undo<Args> {
           },
           {
             text: _("turn Page"),
-            confirm: () => {
-              return _("You'll score your Page as it is");
-            },
           },
         );
       },
@@ -75,9 +72,6 @@ export class IgnoreSpaces extends Undo<Args> {
       },
       {
         text: _("turn Page"),
-        confirm: () => {
-          return _("You'll score your Page as it is");
-        },
       },
     );
   }

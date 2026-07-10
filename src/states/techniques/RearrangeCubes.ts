@@ -95,9 +95,6 @@ export class RearrangeCubes extends Undo<Args> {
       },
       {
         text: _("finish"),
-        confirm: () => {
-          return _("All unplaced cubes will be discarded");
-        },
         color: "secondary",
       },
     );

@@ -319,7 +319,6 @@ export class Game {
       disabled?: boolean;
       tooltip?: string;
       title?: string;
-      confirm?: () => string | null;
     } = { text: _("confirm") },
   ): HTMLButtonElement {
     let { type = "general" } = params;
@@ -357,9 +356,6 @@ export class Game {
         text: `<i class="fa6 fa6-backward-fast"></i>`,
         id: "ink_undoButton",
         type: "undo",
-        confirm: () => {
-          return _("Your turn will be restarted");
-        },
         tooltip: _("restart turn"),
       },
     );

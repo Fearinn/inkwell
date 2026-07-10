@@ -259,11 +259,6 @@ export class PlayerTurn extends State<Args> {
         },
         {
           text: _("turn Page"),
-          confirm: () => {
-            return canIgnoreSpaces
-              ? null
-              : _("You'll score your Page as it is");
-          },
         },
       );
     };
