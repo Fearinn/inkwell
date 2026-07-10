@@ -95,8 +95,8 @@ export class Game {
     new BgaZoom.ZoomManager({
       element: gameArea,
       localStorageZoomKey: "bga-zoom_inkwell",
-      zoomLevels: [0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.75, 2],
-      defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
+      zoomLevels: [0.5, 0.625, 0.75, 0.875, 1],
+      defaultZoom: window.innerWidth <= 400 ? 0.5 : 1,
     });
 
     gameArea.insertAdjacentHTML(
