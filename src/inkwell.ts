@@ -92,7 +92,7 @@ export class Game {
     );
     const gameArea = document.getElementById("ink_gameArea");
 
-    new BgaZoom.ZoomManager({
+    new BgaZoom.Manager({
       element: gameArea,
       localStorageZoomKey: "bga-zoom_inkwell",
       zoomLevels: [0.5, 0.625, 0.75, 0.875, 1],

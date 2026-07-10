@@ -1,10 +1,7 @@
 const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
 const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
 const BgaDice = await globalThis.importEsmLib("bga-dice", "1.x");
-const [BgaHelp, BgaZoom] = (await globalThis.importDojoLibs([
-    `${g_gamethemeurl}modules/js/bga-help.js`,
-    `${g_gamethemeurl}modules/js/bga-zoom.js`,
-]));
+const BgaZoom = await globalThis.importEsmLib("bga-zoom", "1.x");
 
 class Cards {
     constructor(game) {
@@ -981,9 +978,6 @@ class RearrangeCubes extends Undo {
             this.game.performAction("actFinishRearrangement");
         }, {
             text: _("finish"),
-            confirm: () => {
-                return _("All unplaced cubes will be discarded");
-            },
             color: "secondary",
         });
     }
@@ -1377,11 +1371,6 @@ class PlayerTurn extends State {
                 this.game.performAction("actTurnPage");
             }, {
                 text: _("turn Page"),
-                confirm: () => {
-                    return canIgnoreSpaces
-                        ? null
-                        : _("You'll score your Page as it is");
-                },
             });
         };
         Object.values(_cubes.stocks.storages).forEach((storage) => {
@@ -1659,9 +1648,6 @@ class TakeExtraCommon extends Undo {
         }, {
             text: _("skip"),
             type: "alert",
-            confirm: () => {
-                return _("You'll waste an use of this Technique");
-            },
         });
     }
 }
@@ -1701,9 +1687,6 @@ class TakeExtraGold extends Undo {
         }, {
             text: _("skip"),
             type: "alert",
-            confirm: () => {
-                return _("You'll waste an use of this Technique");
-            },
         });
     }
 }
@@ -1936,9 +1919,6 @@ class IgnoreSpaces extends Undo {
                 });
             }, {
                 text: _("turn Page"),
-                confirm: () => {
-                    return _("You'll score your Page as it is");
-                },
             });
         }, selectableSpaces);
     }
@@ -1955,9 +1935,6 @@ class IgnoreSpaces extends Undo {
             });
         }, {
             text: _("turn Page"),
-            confirm: () => {
-                return _("You'll score your Page as it is");
-            },
         });
     }
 }
@@ -2172,17 +2149,15 @@ class Game {
         /* html */
         `<div id="ink_gameArea" class="ink_gameArea">`);
         const gameArea = document.getElementById("ink_gameArea");
-        new BgaZoom.ZoomManager({
+        new BgaZoom.Manager({
             element: gameArea,
             localStorageZoomKey: "bga-zoom_inkwell",
-            zoomLevels: [0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.75, 2],
-            defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
+            zoomLevels: [0.5, 0.625, 0.75, 0.875, 1],
+            defaultZoom: window.innerWidth <= 400 ? 0.5 : 1,
         });
         gameArea.insertAdjacentHTML("beforeend", 
         /* html */
         `
-      <div id="ink_pageBoard" class="ink_pageBoard"></div>
-      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
       <div id="ink_main" class="ink_main">
         <div id="ink_mat" class="ink_mat">
           <div id="ink_abbotSlots" class="ink_abbotSlots"></div>
@@ -2194,6 +2169,8 @@ class Game {
           <div id="ink_diceSlots" class="ink_diceSlots"></div>
         </div>
       </div>
+      <div id="ink_pageBoard" class="ink_pageBoard"></div>
+      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
       `);
         const { players, isSolo } = this.gamedatas;
@@ -2348,9 +2325,6 @@ class Game {
             text: `<i class="fa6 fa6-backward-fast"></i>`,
             id: "ink_undoButton",
             type: "undo",
-            confirm: () => {
-                return _("Your turn will be restarted");
-            },
             tooltip: _("restart turn"),
         });
     }
