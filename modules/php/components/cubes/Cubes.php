@@ -122,6 +122,7 @@ class Cubes extends Cards
     {
         $Pages = new Pages($this->game);
         $PAGE = $Pages->getPlayerPage($playerId);
+
         $SPACES = $PAGE["spaces"];
 
         $emptySpaces = array_filter(array_keys($SPACES), function ($spaceId) use ($playerId) {

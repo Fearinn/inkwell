@@ -90,13 +90,22 @@ class PlayerTurn extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
+        $playerLevel = $this->game->getPlayerLevel($activePlayerId);
+        $hasFinished = $playerLevel === 4;
+
+        if ($hasFinished) {
+            return [
+                "hasFinished" => $hasFinished,
+                "_no_notify" => true,
+            ];
+        }
+
         $selectableInkwells = $this->Inkwells->getSelectable($activePlayerId);
         $mayDiscardTechnique = $this->Workspaces->mayDiscardTechnique($activePlayerId);
 
         $round = $this->globals->get(gRound);
         $currentLevel = floor(($round - 1) / 3);
 
-        $playerLevel = $this->game->getPlayerLevel($activePlayerId);
         $forcedToTurn = $currentLevel >= $playerLevel;
 
         $usableTechniques = $this->Techniques->getUsableCards($activePlayerId);
@@ -116,7 +125,7 @@ class PlayerTurn extends GameState
             "selectableInkwells" => $selectableInkwells,
             "mayDiscardTechnique" => $mayDiscardTechnique,
             "mustTurn" => (!$selectableInkwells && !$selectableCubes) || $forcedToTurn,
-            "hasFinished" => $playerLevel === 4,
+            "hasFinished" => $hasFinished,
             "usableTechniques" => $usableTechniques,
             "selectableSpaces" => $selectableSpaces,
             "canIgnoreCubes" => $canIgnoreCubes,
