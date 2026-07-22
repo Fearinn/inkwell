@@ -62,6 +62,8 @@ class TakeExtraCommon extends GameState
             $this->Cubes->takeById($activePlayerId, $cardId);
         }
 
+        $this->Cubes->scoreWorkspaceBonuses($activePlayerId, $cardIds);
+
         $this->notify->all(
             "message",
             clienttranslate('${player_name} takes ${nbr} cube(s) from the mat'),

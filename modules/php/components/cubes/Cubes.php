@@ -541,9 +541,25 @@ class Cubes extends Cards
         return $colorDemands;
     }
 
+    public function scoreWorkspaceBonuses(int $playerId, array $cardIds): void
+    {
+        if (empty($cardIds)) {
+            return;
+        }
+
+        $cardIds = (array) $cardIds;
+
+        $firstCard = $this->getCard($cardIds[0]);
+        $inkwellId = (int) $firstCard["location_arg"];
+        $shape = $this->INKWELLS[$inkwellId]["shape"];
+
+        $Workspaces = new Workspaces($this->game);
+        $Workspaces->scoreRefill($playerId);
+        $Workspaces->scoreLastShape($playerId, $shape);
+    }
+
     public function takeById(int $playerId, int $cardId): array
     {
-        $inkwellId = (int) $this->getCard($cardId)["location_arg"];
         $card = $this->moveCard($cardId, "hand", $playerId);
 
         $this->bga->notify->all(
@@ -566,12 +582,6 @@ class Cubes extends Cards
 
         $this->bga->globals->set(tBlockedTechnique, null);
         $this->bga->playerStats->inc(sCubesTaken, 1, $playerId);
-
-        $Workspaces = new Workspaces($this->game);
-        $Workspaces->scoreRefill($playerId);
-
-        $shape = $this->INKWELLS[$inkwellId]["shape"];
-        $Workspaces->scoreLastShape($playerId, $shape);
 
         return $card;
     }

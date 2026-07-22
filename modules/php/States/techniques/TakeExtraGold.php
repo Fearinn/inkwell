@@ -56,6 +56,7 @@ class TakeExtraGold extends GameState
         }
 
         $this->Cubes->takeById($activePlayerId, $cardId);
+        $this->Cubes->scoreWorkspaceBonuses($activePlayerId, [$cardId]);
 
         $this->notify->all(
             "message",
