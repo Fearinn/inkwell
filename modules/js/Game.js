@@ -137,12 +137,19 @@ class Pages extends Cards {
             hands: {},
             board: new BgaCards.LineStock(manager, document.getElementById("ink_pageBoard"), {
                 autoPlace: ({ location }) => {
-                    return location === "board";
+                    return ["board", "solo", "deck-2", "deck-3"].includes(location);
                 },
                 selectableCardStyle: {
                     outlineSize: 0,
                 },
-                sort: BgaCards.sort("type"),
+                sort: ({ type_arg: pageId1 }, { type_arg: pageId2 }) => {
+                    const PAGE1 = this.PAGES[pageId1];
+                    const PAGE2 = this.PAGES[pageId2];
+                    if (PAGE1.level !== PAGE2.level) {
+                        return PAGE1.level - PAGE2.level;
+                    }
+                    return PAGE1.type - PAGE2.type;
+                },
             }),
         };
         const { players } = this.gamedatas;
@@ -169,7 +176,8 @@ class Pages extends Cards {
         _pages.manager.placeCards(publicPageCards);
     }
     getPageCardId(playerId) {
-        const hand = this.game._pages.stocks.hands[playerId];
+        const { stocks } = this.game._pages;
+        const hand = stocks.hands[playerId];
         const card = hand.getCards().find((card) => {
             return card.location === "hand";
         });
@@ -1005,8 +1013,9 @@ class ChoosePage extends Undo {
             return;
         }
         this.restoreButtons(args);
+        const { choosablePages } = args;
         const { board } = this.game._pages.stocks;
-        board.setSelectionMode("single");
+        board.setSelectionMode("single", choosablePages);
         board.onSelectionChange = (selection, { id: cardId }) => {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
@@ -1024,21 +1033,15 @@ class ChoosePage extends Undo {
     restoreButtons(args) {
         super.restoreButtons(args);
     }
-    async notif_revealPageDeck(notif) {
-        const { cards } = notif;
-        await this.game._pages.manager.placeCards(cards);
-    }
     async notif_choosePage(notif) {
         const { card } = notif;
-        const { manager, stocks } = this.game._pages;
+        const { manager } = this.game._pages;
         await manager.placeCard(card);
-        await stocks.board.removeAll({
-            slideTo: document.getElementById("player_boards"),
-        });
     }
     async notif_takePage(notif) {
         const { playerId, card } = notif;
-        const hand = this.game._pages.stocks.hands[playerId];
+        const { stocks } = this.game._pages;
+        const hand = stocks.hands[playerId];
         await hand.addCard(card, {
             fromElement: document.getElementById("player_boards"),
         });
@@ -2169,9 +2172,9 @@ class Game {
           <div id="ink_diceSlots" class="ink_diceSlots"></div>
         </div>
       </div>
-      <div id="ink_pageBoard" class="ink_pageBoard"></div>
-      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
+      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
+      <div id="ink_pageBoard" class="ink_pageBoard"></div>
       `);
         const { players, isSolo } = this.gamedatas;
         this.keysToNumbers(players).forEach((playerId) => {

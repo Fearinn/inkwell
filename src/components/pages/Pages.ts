@@ -108,12 +108,24 @@ export class Pages extends Cards {
         document.getElementById("ink_pageBoard"),
         {
           autoPlace: ({ location }) => {
-            return location === "board";
+            return ["board", "solo", "deck-2", "deck-3"].includes(location);
           },
           selectableCardStyle: {
             outlineSize: 0,
           },
-          sort: BgaCards.sort("type"),
+          sort: (
+            { type_arg: pageId1 }: PageCard,
+            { type_arg: pageId2 }: PageCard,
+          ) => {
+            const PAGE1 = this.PAGES[pageId1];
+            const PAGE2 = this.PAGES[pageId2];
+
+            if (PAGE1.level !== PAGE2.level) {
+              return PAGE1.level - PAGE2.level;
+            }
+
+            return PAGE1.type - PAGE2.type;
+          },
         },
       ),
     };
@@ -152,7 +164,8 @@ export class Pages extends Cards {
   }
 
   public getPageCardId(playerId: number): number {
-    const hand = this.game._pages.stocks.hands[playerId];
+    const {stocks} = this.game._pages;
+    const hand = stocks.hands[playerId];
 
     const card = hand.getCards().find((card) => {
       return card.location === "hand";
@@ -180,7 +193,14 @@ export interface PAGE {
 
 export interface PageCard extends Card {
   type: string;
-  location: "board" | "hand" | "discard";
+  location:
+    | "board"
+    | "hand"
+    | "discard"
+    | "solo"
+    | "deck-1"
+    | "deck-2"
+    | "deck-3";
 }
 
 export interface PageDatas {

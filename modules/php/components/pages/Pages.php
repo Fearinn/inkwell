@@ -2,12 +2,12 @@
 
 namespace Bga\Games\Inkwell\components\pages;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;
+use Override;
 
 class Pages extends Cards
 {
@@ -59,9 +59,12 @@ class Pages extends Cards
         }
 
         $players = $this->game->loadPlayersBasicInfos();
+
         foreach ($players as $playerId => $player) {
             $this->pickCardForLocation("deck-1", "hand", $playerId);
         }
+
+        $this->moveAllCardsInLocation("deck-1", "box");
 
         foreach ([2, 3] as $level) {
             $this->pickCardsForLocation(6 - $playerCount, "deck-{$level}", "box");
@@ -194,18 +197,10 @@ class Pages extends Cards
         );
 
         $level = $this->game->incPlayerLevel($playerId);
-        $cards = $this->moveAllCardsInLocation("deck-{$level}", "board");
-
-        $this->bga->notify->all(
-            "revealPageDeck",
-            "",
-            [
-                "playerId" => $playerId,
-                "cards" => $cards,
-            ],
-        );
+        $this->moveAllCardsInLocation("deck-{$level}", "board");
 
         $Workspaces = new Workspaces($this->game);
+        
         if ($Workspaces->getId($playerId) === 5) {
             $this->bga->globals->set(gDiscardCount, 0);
         }
@@ -265,6 +260,14 @@ class Pages extends Cards
                 "card" => $firstCard,
             ]
         );
+    }
+
+    #[Override]
+    public function getPublicCards(
+        bool $includeKeys = false,
+        array $locations = ["board", "discard", "hand", "deck-2", "deck-3"]
+    ): array {
+        return parent::getPublicCards($includeKeys, $locations);
     }
 
     public function getGamedatatas(): array

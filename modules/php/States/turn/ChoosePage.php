@@ -8,6 +8,7 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\Game;
@@ -35,10 +36,13 @@ class ChoosePage extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $playerLevel = $this->game->getPlayerLevel($activePlayerId);
+        $hasFinished = $playerLevel === 4;
+        $choosablePages = $this->Pages->getCardsInLocation("board");
 
         return [
+            "choosablePages" => $choosablePages,
             "playerLevel" => $playerLevel,
-            "_no_notify" => $playerLevel === 4,
+            "_no_notify" => $hasFinished,
         ];
     }
 
@@ -65,12 +69,19 @@ class ChoosePage extends GameState
         }
     }
 
-
     #[PossibleAction]
     public function actChoosePage(
         int $activePlayerId,
+        array $args,
         #[IntParam(min: 7, max: 18)] int $cardId
     ): string {
+        $choosablePages = $args["choosablePages"];
+        $cardIds = array_column($choosablePages, "id");
+
+        if (!in_array($cardId, $cardIds)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 20");
+        }
+
         $this->Pages->choose($activePlayerId, $cardId);
 
         if ($this->globals->get(gPageBonus)) {
@@ -81,10 +92,15 @@ class ChoosePage extends GameState
         return BetweenTurns::class;
     }
 
-    public function zombie(int $playerId): string
+    public function zombie(int $playerId, array $args): string
     {
-        $cards = $this->Pages->getCardsInLocation("board", null, true);
-        $cardIds = array_keys($cards);
-        return $this->actChoosePage($playerId, $this->getRandomZombieChoice($cardIds));
+        $cards = $args["choosablePages"];
+        $cardIds = array_column($cards, "id");
+        
+        return $this->actChoosePage(
+            $playerId,
+            $args,
+            $this->getRandomZombieChoice($cardIds)
+        );
     }
 }

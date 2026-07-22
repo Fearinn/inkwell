@@ -1,5 +1,4 @@
 import { PageCard } from "../../components/pages/Pages";
-import { TechniqueCard } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "./Undo";
 
@@ -16,9 +15,10 @@ export class ChoosePage extends Undo<Args> {
     }
 
     this.restoreButtons(args);
+    const { choosablePages } = args;
 
     const { board } = this.game._pages.stocks;
-    board.setSelectionMode("single");
+    board.setSelectionMode("single", choosablePages);
 
     board.onSelectionChange = (selection, { id: cardId }) => {
       this.bga.statusBar.removeActionButtons();
@@ -42,21 +42,11 @@ export class ChoosePage extends Undo<Args> {
     super.restoreButtons(args);
   }
 
-  public async notif_revealPageDeck(notif: {
-    cards: PageCard[];
-  }): Promise<void> {
-    const { cards } = notif;
-    await this.game._pages.manager.placeCards(cards);
-  }
-
   public async notif_choosePage(notif: { card: PageCard }): Promise<void> {
     const { card } = notif;
-    const { manager, stocks } = this.game._pages;
+    const { manager } = this.game._pages;
 
     await manager.placeCard(card);
-    await stocks.board.removeAll({
-      slideTo: document.getElementById("player_boards"),
-    });
   }
 
   public async notif_takePage(notif: {
@@ -64,7 +54,9 @@ export class ChoosePage extends Undo<Args> {
     card: PageCard;
   }): Promise<void> {
     const { playerId, card } = notif;
-    const hand = this.game._pages.stocks.hands[playerId];
+
+    const { stocks } = this.game._pages;
+    const hand = stocks.hands[playerId];
 
     await hand.addCard(card, {
       fromElement: document.getElementById("player_boards"),
@@ -72,4 +64,7 @@ export class ChoosePage extends Undo<Args> {
   }
 }
 
-interface Args {}
+interface Args {
+  playerLevel: number;
+  choosablePages: PageCard[];
+}

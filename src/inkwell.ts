@@ -114,9 +114,9 @@ export class Game {
           <div id="ink_diceSlots" class="ink_diceSlots"></div>
         </div>
       </div>
-      <div id="ink_pageBoard" class="ink_pageBoard"></div>
-      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
       <div id="ink_playerZones" class="ink_playerZones"></div>
+      <div id="ink_workspaceBoard" class="ink_workspaceBoard"></div>
+      <div id="ink_pageBoard" class="ink_pageBoard"></div>
       `,
     );
 
