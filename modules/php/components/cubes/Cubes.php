@@ -542,17 +542,23 @@ class Cubes extends Cards
         return $colorDemands;
     }
 
-    public function scoreWorkspaceBonuses(int $playerId, array $cardIds): void
+    public function getShapeForCards(array $cardIds): ?string
     {
         if (empty($cardIds)) {
-            return;
+            return null;
         }
-
-        $cardIds = (array) $cardIds;
 
         $firstCard = $this->getCard($cardIds[0]);
         $inkwellId = (int) $firstCard["location_arg"];
-        $shape = $this->INKWELLS[$inkwellId]["shape"];
+
+        return $this->INKWELLS[$inkwellId]["shape"] ?? null;
+    }
+
+    public function scoreWorkspaceBonuses(int $playerId, ?string $shape = null): void
+    {
+        if ($shape === null) {
+            return;
+        }
 
         $Workspaces = new Workspaces($this->game);
         $Workspaces->scoreRefill($playerId);

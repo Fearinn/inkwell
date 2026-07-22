@@ -55,8 +55,10 @@ class TakeExtraGold extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 14)");
         }
 
+        $shape = $this->Cubes->getShapeForCards([$cardId]);
+
         $this->Cubes->takeById($activePlayerId, $cardId);
-        $this->Cubes->scoreWorkspaceBonuses($activePlayerId, [$cardId]);
+        $this->Cubes->scoreWorkspaceBonuses($activePlayerId, $shape);
 
         $this->notify->all(
             "message",

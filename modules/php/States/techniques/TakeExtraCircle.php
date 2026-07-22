@@ -118,11 +118,13 @@ class TakeExtraCircle extends GameState
             throw new UserException(clienttranslate("You cannot take these cubes together"));
         };
 
+        $shape = $this->Cubes->getShapeForCards($cardIds);
+
         foreach ($cardIds as $cardId) {
             $this->Cubes->takeById($activePlayerId, $cardId);
         }
 
-        $this->Cubes->scoreWorkspaceBonuses($activePlayerId, $cardIds);
+        $this->Cubes->scoreWorkspaceBonuses($activePlayerId, $shape);
 
         $this->notify->all(
             "message",
