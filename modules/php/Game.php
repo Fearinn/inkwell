@@ -26,6 +26,7 @@ use Bga\Games\Inkwell\States\solo\ChooseBook;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
+define("gUndo", "gUndo");
 define("gRound", "gRound");
 define("gLastTakenShape", "gLastTakenShape");
 define("gUniqueValues", "gUniqueValues");

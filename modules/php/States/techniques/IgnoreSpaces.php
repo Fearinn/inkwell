@@ -16,6 +16,7 @@ use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\ChoosePage;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class IgnoreSpaces extends GameState
 {
@@ -77,8 +78,8 @@ class IgnoreSpaces extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->actUndoTurn();
+        $PlayerTurn = new PlayerTurn($this->game);
+        return $PlayerTurn->actUndoTurn();
     }
 
     public function zombie(int $playerId, array $args): string

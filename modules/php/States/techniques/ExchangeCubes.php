@@ -14,6 +14,7 @@ use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class ExchangeCubes extends GameState
 {
@@ -70,8 +71,8 @@ class ExchangeCubes extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->actUndoTurn();
+        $PlayerTurn = new PlayerTurn($this->game);
+        return $PlayerTurn->actUndoTurn();
     }
 
     public function zombie(int $playerId): string

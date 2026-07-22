@@ -84,7 +84,6 @@ class RearrangeCubes extends GameState
             $cards
         );
 
-
         $this->notify->all(
             "finishRearrangement",
             clienttranslate('${player_name} finishes rearranging his cubes. ${nbr} cube(s) discarded'),
@@ -102,8 +101,8 @@ class RearrangeCubes extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->actUndoTurn();
+        $PlayerTurn = new PlayerTurn($this->game);
+        return $PlayerTurn->actUndoTurn();
     }
 
     public function zombie(int $playerId): string

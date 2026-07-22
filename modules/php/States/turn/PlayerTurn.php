@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Inkwell\States\turn;
 
+use Bga\GameFramework\Actions\CheckAction;
 use Bga\GameFramework\Actions\Types\IntArrayParam;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\NotificationMessage;
@@ -59,7 +60,12 @@ class PlayerTurn extends GameState
 
         if (!$args["hasFinished"]) {
             $this->game->giveExtraTime($activePlayerId);
-            $this->game->undoSavepoint();
+
+            if (!$this->globals->get(gUndo)) {
+                $this->game->undoSavepoint();
+                $this->globals->set(gUndo, true);
+            }
+
             return;
         }
 
@@ -329,6 +335,15 @@ class PlayerTurn extends GameState
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
 
         return $this::class;
+    }
+
+    #[PossibleAction]
+    #[CheckAction(false)]
+    public function actUndoTurn(): string
+    {
+        $this->game->checkPossibleAction("actUndoTurn");
+        $this->game->undoRestorePoint();
+        return PlayerTurn::class;
     }
 
     public function zombie(int $playerId, array $args): string

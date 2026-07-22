@@ -142,9 +142,8 @@ class PlaceCubes extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $this->game->checkPossibleAction("actUndoTurn");
-        $this->game->undoRestorePoint();
-        return PlayerTurn::class;
+        $PlayerTurn = new PlayerTurn($this->game);
+        return $PlayerTurn->actUndoTurn();
     }
 
     public function zombie(int $playerId): string

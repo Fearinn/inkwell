@@ -5,9 +5,9 @@ import {
   Techniques,
 } from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
-import { State } from "../State";
+import { Undo } from "./Undo";
 
-export class PlayerTurn extends State<Args> {
+export class PlayerTurn extends Undo<Args> {
   constructor(game: Game) {
     super(game);
   }
@@ -15,7 +15,7 @@ export class PlayerTurn extends State<Args> {
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onEnteringState(args, isCurrentPlayerActive);
     const playerId = this.bga.players.getCurrentPlayerId();
-    isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
+    isCurrentPlayerActive = this.bga.players.isCurrentPlayerActive();
 
     const {
       selectableInkwells,
@@ -26,7 +26,6 @@ export class PlayerTurn extends State<Args> {
       canIgnoreCubes,
       selectableCubes,
       canIgnoreTechnique,
-      canIgnoreSpaces,
       isWorkspaceFull,
     } = args;
 
@@ -37,7 +36,7 @@ export class PlayerTurn extends State<Args> {
       this.bga.statusBar.setTitle(title);
     }
 
-    if (isCurrentPlayerActive) {
+    if (!isCurrentPlayerActive) {
       return;
     }
 

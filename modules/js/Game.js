@@ -1203,22 +1203,22 @@ class PlaceCubes extends Undo {
     }
 }
 
-class PlayerTurn extends State {
+class PlayerTurn extends Undo {
     constructor(game) {
         super(game);
     }
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
         const playerId = this.bga.players.getCurrentPlayerId();
-        isCurrentPlayerActive = !this.bga.players.isCurrentPlayerActive();
-        const { selectableInkwells, mayDiscardTechnique, mustTurn, usableTechniques, selectableSpaces, canIgnoreCubes, selectableCubes, canIgnoreTechnique, canIgnoreSpaces, isWorkspaceFull, } = args;
+        isCurrentPlayerActive = this.bga.players.isCurrentPlayerActive();
+        const { selectableInkwells, mayDiscardTechnique, mustTurn, usableTechniques, selectableSpaces, canIgnoreCubes, selectableCubes, canIgnoreTechnique, isWorkspaceFull, } = args;
         if (mustTurn) {
             const title = isCurrentPlayerActive
                 ? _("${you} must turn your Page")
                 : _("${actplayer} must turn his Page");
             this.bga.statusBar.setTitle(title);
         }
-        if (isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
             return;
         }
         this.restoreButtons(args);

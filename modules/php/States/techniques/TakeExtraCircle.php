@@ -142,8 +142,8 @@ class TakeExtraCircle extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->actUndoTurn();
+        $PlayerTurn = new PlayerTurn($this->game);
+        return $PlayerTurn->actUndoTurn();
     }
 
     public function zombie(int $playerId, array $args): string

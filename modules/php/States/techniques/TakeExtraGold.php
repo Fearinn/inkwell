@@ -14,6 +14,7 @@ use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\States\techniques\PlaceExtraCubes;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class TakeExtraGold extends GameState
 {
@@ -75,8 +76,8 @@ class TakeExtraGold extends GameState
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->actUndoTurn();
+        $PlayerTurn = new PlayerTurn($this->game);
+        return $PlayerTurn->actUndoTurn();
     }
 
     #[PossibleAction]
