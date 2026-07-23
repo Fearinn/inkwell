@@ -605,7 +605,10 @@ class Cubes extends Cards
         foreach ($cards as $card) {
             $spaceId = $card["spaceId"];
 
-            if ($spaceId === 0) {
+            if (
+                $card["location"] === "storage"
+                || $spaceId === 0
+            ) {
                 continue;
             }
 
@@ -713,7 +716,7 @@ class Cubes extends Cards
     public function store(int $playerId, int $cardId, int $techniqueCardId): void
     {
         $this->game->DbQuery("UPDATE `cube` SET `card_location`='storage', `card_location_arg`={$playerId}, 
-        `storageId`={$techniqueCardId} WHERE `card_id`={$cardId}");
+        `storageId`={$techniqueCardId}, `spaceId`=0 WHERE `card_id`={$cardId}");
 
         $card = $this->getCard($cardId);
 
