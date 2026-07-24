@@ -112,6 +112,7 @@ class Inkwells
     public function take(int $playerId, int $inkwellId, bool $withTechnique = true): ?string
     {
         $cards = $this->Cubes->moveAllCardsInLocation("board", "hand", $inkwellId, $playerId);
+
         $nbr = count($cards);
         $INKWELL = $this->INKWELLS[$inkwellId];
 
@@ -141,20 +142,21 @@ class Inkwells
         );
 
         $shape = $INKWELL["shape"];
-
         $Workspaces = new Workspaces($this->game);
-        $Workspaces->scoreRefill($playerId);
         $Workspaces->scoreLastShape($playerId, $shape);
 
         $this->bga->globals->set(tBlockedTechnique, null);
         $this->bga->globals->set(gLastTakenShape, $shape);
         $this->bga->playerStats->inc(sCubesTaken, $nbr, $playerId);
 
+        $nextState = null;
+
         if ($shape === "diamond" && $withTechnique) {
-            return $this->Techniques->take($playerId, $inkwellId);
+            $nextState = $this->Techniques->take($playerId, $inkwellId);
         }
 
-        return null;
+        $Workspaces->scoreRefill($playerId);
+        return $nextState;
     }
 
     public function isEmpty(int $inkwellId): bool
