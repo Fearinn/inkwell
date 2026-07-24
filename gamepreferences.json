@@ -1,1 +1,15 @@
-{}
+{
+  "100": {
+    "name": "Highlight cubes on pages",
+    "values": {
+      "0": {
+        "name": "Off"
+      },
+      "1": {
+        "name": "On",
+        "cssPref": "ink_pref-cubeHighlight"
+      }
+    },
+    "default": 1
+  }
+}

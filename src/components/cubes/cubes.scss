@@ -138,6 +138,11 @@
   }
 }
 
+.ink_pref-cubeHighlight .ink_space .ink_cube {
+  scale: 1.05;
+  rotate: 15deg;
+}
+
 .ink_cubeBoard {
   position: absolute !important;
   height: 100%;
