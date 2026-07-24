@@ -278,6 +278,8 @@ export class PlayerTurn extends Undo<Args> {
         this.game.unselectAllOtherStocks([storage]);
         pageHand.setSelectionMode("none");
 
+        console.log(selectableSpaces);
+        
         _Spaces.setSelectionMode(
           "single",
           (selection, spaceId) => {

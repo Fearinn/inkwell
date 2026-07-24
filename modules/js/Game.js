@@ -1388,6 +1388,7 @@ class PlayerTurn extends Undo {
                 }
                 this.game.unselectAllOtherStocks([storage]);
                 pageHand.setSelectionMode("none");
+                console.log(selectableSpaces);
                 _Spaces.setSelectionMode("single", (selection, spaceId) => {
                     this.bga.statusBar.removeActionButtons();
                     if (selection.length === 0) {

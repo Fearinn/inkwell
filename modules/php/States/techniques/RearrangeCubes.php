@@ -111,8 +111,8 @@ class RearrangeCubes extends GameState
         $cardIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardIds);
 
-        $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
-        $spaceId = $this->getRandomZombieChoice($spacesIds);
+        $spaceIds = $this->Cubes->getValidSpaces($playerId, $cardId);
+        $spaceId = $this->getRandomZombieChoice($spaceIds);
         return $this->actPlaceCube($playerId, $cardId, $spaceId);
     }
 }

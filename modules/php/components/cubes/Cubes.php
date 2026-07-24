@@ -132,11 +132,8 @@ class Cubes extends Cards
         return array_values($emptySpaces);
     }
 
-    private function isValidSpace(
-        int $playerId,
-        int $cardId,
-        int $spaceId,
-    ): bool {
+    private function isValidSpace(int $playerId, int $cardId, int $spaceId): bool
+    {
         if ($this->isSpaceOccupied($playerId, $spaceId)) {
             return false;
         }
@@ -167,30 +164,31 @@ class Cubes extends Cards
 
     public function getValidSpaces(int $playerId, ?int $cardId): array
     {
-        $spacesIds = [];
+        $spaceIds = [];
 
         if ($cardId) {
             for ($spaceId = 1; $spaceId <= 24; $spaceId++) {
                 if ($this->isValidSpace($playerId, $cardId, $spaceId)) {
-                    $spacesIds[] = $spaceId;
+                    $spaceIds[] = $spaceId;
                 }
             }
-            return $spacesIds;
+            return $spaceIds;
         }
 
-        $cards =
-            $this->getHand($playerId, true) +
-            $this->getCardsInLocation("storage", $playerId, true);
+        $cards = $this->getHand($playerId, true)
+            + $this->getCardsInLocation("storage", $playerId, true);
 
         foreach ($cards as $cubeCardId => $card) {
+            $spaceIds[$cubeCardId] = [];
+
             for ($spaceId = 1; $spaceId <= 24; $spaceId++) {
                 if ($this->isValidSpace($playerId, $cubeCardId, $spaceId)) {
-                    $spacesIds[$cubeCardId][] = $spaceId;
+                    $spaceIds[$cubeCardId][] = $spaceId;
                 }
             }
         }
 
-        return $spacesIds;
+        return $spaceIds;
     }
 
     public function getCardsInLocation(

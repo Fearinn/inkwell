@@ -79,8 +79,8 @@ class SetupCubes extends GameState
         $cardIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardIds);
 
-        $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
-        $spaceId = $this->getRandomZombieChoice($spacesIds);
+        $spaceIds = $this->Cubes->getValidSpaces($playerId, $cardId);
+        $spaceId = $this->getRandomZombieChoice($spaceIds);
         $this->actSetupCube($playerId, $cardId, $spaceId);
     }
 }
