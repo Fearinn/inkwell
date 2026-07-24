@@ -94,6 +94,12 @@ class PlaceCubes extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 16)");
         }
 
+        $cards = $this->Cubes->getByStorage($activePlayerId, $storageId);
+
+        if (count($cards) >= 3) {
+            throw new VisibleSystemException(cErrorMessage . "(code 21)");
+        }
+
         $this->Cubes->store($activePlayerId, $cardId, $storageId);
         return $this::class;
     }
@@ -152,8 +158,8 @@ class PlaceCubes extends GameState
         $cardIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardIds);
 
-        $spaceIds = $this->Cubes->getValidSpaces($playerId, $cardId);
-        $spaceId = $this->getRandomZombieChoice($spaceIds);
+        $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
+        $spaceId = $this->getRandomZombieChoice($spacesIds);
         return $this->actPlaceCube($playerId, $cardId, $spaceId);
     }
 }
