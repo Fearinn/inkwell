@@ -733,16 +733,9 @@ class Cubes extends Cards
         );
     }
 
-    public function validateStorage(int $playerId, int $cardId): void
+    public function validateInStorage(int $playerId, int $cardId): void
     {
-        $card = $this->getCard($cardId);
-
-        if (
-            $card["location"] !== "storage"
-            || $card["location_arg"] !== $playerId
-        ) {
-            throw new VisibleSystemException(cErrorMessage . "(code 7)");
-        }
+        $this->validateInLocation($cardId, "storage", $playerId);
     }
 
     public function getByStorage(int $playerId, int $storageId): array

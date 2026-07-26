@@ -938,12 +938,21 @@ class RearrangeCubes extends Undo {
         const { _cubes, _techniques } = this.game;
         const _Spaces = new Spaces(this.game);
         const techniqueHand = _techniques.stocks.hands[playerId];
-        const cubeHand = _cubes.stocks.hands[playerId];
-        cubeHand.setSelectionMode("single");
+        const { hands, pages } = _cubes.stocks;
+        const cubePages = pages[playerId];
+        cubePages.setSelectionMode("single");
+        cubePages.getCards().forEach((card) => {
+            const cardElement = cubePages.getCardElement(card);
+            cardElement.onclick = () => {
+                this.game.performAction("actRemoveCube", { cardId: card.id });
+            };
+        });
         const actionArgs = {
             cardId: null,
             spaceId: null,
         };
+        const cubeHand = hands[playerId];
+        cubeHand.setSelectionMode("single");
         cubeHand.onSelectionChange = (selection, { id: cardId }) => {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
@@ -979,6 +988,17 @@ class RearrangeCubes extends Undo {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { pages } = this.game._cubes.stocks;
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const cubePages = pages[playerId];
+        cubePages.setSelectionMode("single");
+        cubePages.getCards().forEach((card) => {
+            const cardElement = cubePages.getCardElement(card);
+            cardElement.onclick = undefined;
+        });
     }
     restoreButtons(args) {
         super.restoreButtons(args);
@@ -989,10 +1009,10 @@ class RearrangeCubes extends Undo {
             color: "secondary",
         });
     }
-    async notif_rearrangeCubes(notif) {
-        const { playerId, cards } = notif;
+    async notif_removeCube(notif) {
+        const { playerId, card } = notif;
         const hand = this.game._cubes.stocks.hands[playerId];
-        await hand.addCards(cards);
+        await hand.addCard(card);
     }
     async notif_finishRearrangement(notif) {
         const { playerId, cards } = notif;

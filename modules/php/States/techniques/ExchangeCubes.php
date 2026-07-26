@@ -51,7 +51,7 @@ class ExchangeCubes extends GameState
         array $args,
     ): string {
         foreach ($cardIds as $cardId) {
-            $this->Cubes->validateHand($activePlayerId, $cardId);
+            $this->Cubes->validateInHand($activePlayerId, $cardId);
         }
 
         $exchangeableCubes = $args["exchangeableCubes"];

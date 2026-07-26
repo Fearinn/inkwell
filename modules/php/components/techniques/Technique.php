@@ -343,14 +343,11 @@ class Technique
 
     private function rearrangeCubes(int $playerId): string
     {
-        $cards = $this->Cubes->moveAllCardsInLocation("page", "hand", $playerId, $playerId);
-
         $this->bga->notify->all(
-            "rearrangeCubes",
+            "message",
             clienttranslate('${player_name} starts rearranging his cubes'),
             [
                 "playerId" => $playerId,
-                "cards" => $cards,
             ]
         );
 

@@ -72,7 +72,7 @@ class PlaceCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
-        $this->Cubes->validateHand($activePlayerId, $cardId);
+        $this->Cubes->validateInHand($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
         return $this::class;
@@ -85,7 +85,7 @@ class PlaceCubes extends GameState
         #[IntParam(min: 1, max: 32)] int $storageId,
         array $args
     ): string {
-        $this->Cubes->validateHand($activePlayerId, $cardId);
+        $this->Cubes->validateInHand($activePlayerId, $cardId);
 
         $storageTechniques = $args["storageTechniques"];
         $storageIds = array_column($storageTechniques, "id");

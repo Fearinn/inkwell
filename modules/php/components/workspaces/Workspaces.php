@@ -188,7 +188,7 @@ class Workspaces
         $this->bga->globals->inc(gDiscardCount, 1);
 
         $Techniques = new Techniques($this->game);
-        $Techniques->validateHand($playerId, $cardId);
+        $Techniques->validateInHand($playerId, $cardId);
         $techniqueCard = $Techniques->moveCard($cardId, "box", $playerId);
 
         $cubeCards = $this->Cubes->getByStorage($playerId, $cardId);

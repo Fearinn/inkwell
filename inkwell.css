@@ -1667,6 +1667,9 @@
   transform: scale(1.25) rotate(15deg);
 }
 
+.ink_space .ink_cube .bga-cards_card-side {
+  outline: none !important;
+}
 .ink_space .ink_cube [data-color-id="1"] {
   filter: drop-shadow(0 0 2px dodgerblue) drop-shadow(0 0 4px dodgerblue);
 }
@@ -1686,11 +1689,9 @@
   filter: drop-shadow(0 0 2px darkgoldenrod) drop-shadow(0 0 8px darkgoldenrod);
 }
 
-.ink_cubeIcon {
-  display: inline-block;
-  background-size: cover;
-  height: var(--cubeSize);
-  width: var(--cubeSize);
+.ink_pref-cubeHighlight .ink_space .ink_cube {
+  scale: 1.05;
+  rotate: 15deg;
 }
 
 .ink_cubePage {
@@ -1939,6 +1940,13 @@
   top: 72.3%;
 }
 
+.ink_cubeIcon {
+  display: inline-block;
+  background-size: cover;
+  height: var(--cubeSize);
+  width: var(--cubeSize);
+}
+
 .ink_inkwell {
   position: absolute;
   align-content: center;
@@ -1961,11 +1969,6 @@
 }
 .ink_inkwell-selected::before {
   background-color: rgba(138, 43, 226, 0.7490196078);
-}
-
-.ink_pref-cubeHighlight .ink_space .ink_cube {
-  scale: 1.05;
-  rotate: 15deg;
 }
 
 .ink_cubeBoard {

@@ -330,7 +330,7 @@ class PlayerTurn extends GameState
     ): string {
         $this->globals->set(gPerformedAction, true);
 
-        $this->Cubes->validateStorage($activePlayerId, $cardId);
+        $this->Cubes->validateInStorage($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
 

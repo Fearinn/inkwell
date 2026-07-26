@@ -54,7 +54,7 @@ class SetupCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): void {
-        $this->Cubes->validateHand($currentPlayerId, $cardId);
+        $this->Cubes->validateInHand($currentPlayerId, $cardId);
         $this->Cubes->validatePlacement($currentPlayerId, $cardId, $spaceId);
         $this->Cubes->place($currentPlayerId, $cardId, $spaceId, true);
 

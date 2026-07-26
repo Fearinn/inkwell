@@ -35,23 +35,33 @@ class RearrangeCubes extends GameState
         $this->Pages = new Pages($this->game);
     }
 
-    public function onEnteringState(array $args)
-    {
-        if ($args["_no_notify"]) {
-            return PlayerTurn::class;
-        }
-    }
-
     public function getArgs(int $activePlayerId): array
     {
-        $nbr = $this->Cubes->countCardsInHand($activePlayerId);
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
 
         return [
-            "nbr" => $nbr,
             "selectableSpaces" => $selectableSpaces,
-            "_no_notify" => $nbr === 0,
         ];
+    }
+
+    #[PossibleAction]
+    public function actRemoveCube(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 170)] int $cardId,
+    ): string {
+        $this->Cubes->validateInLocation($cardId, "page", $activePlayerId);
+        $card = $this->Cubes->moveCard($cardId, "hand", $activePlayerId);
+
+        $this->notify->all(
+            "removeCube",
+            "",
+            [
+                "playerId" => $activePlayerId,
+                "card" => $card
+            ]
+        );
+
+        return $this::class;
     }
 
     #[PossibleAction]
@@ -60,10 +70,10 @@ class RearrangeCubes extends GameState
         #[IntParam(min: 1, max: 170)] int $cardId,
         #[IntParam(min: 1, max: 24)] int $spaceId,
     ): string {
-        $this->Cubes->validateHand($activePlayerId, $cardId);
+        $this->Cubes->validateInHand($activePlayerId, $cardId);
         $this->Cubes->validatePlacement($activePlayerId, $cardId, $spaceId);
         $this->Cubes->place($activePlayerId, $cardId, $spaceId);
-        return self::class;
+        return $this::class;
     }
 
     #[PossibleAction]
