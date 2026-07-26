@@ -54,8 +54,9 @@ class BetweenTurns extends \Bga\GameFramework\States\GameState
 
         $playerId = $prevState === statePlaceAbbotBonus
             ? $this->globals->get(gNextPlayer)
-            : $this->game->activeNextPlayer();
-
+            : $this->game->activeNextPlayer();      
+            
+        $this->gamestate->changeActivePlayer($playerId);
         $this->globals->set(gPrevState, null);
         $this->globals->set(gNextPlayer, $playerId);
 

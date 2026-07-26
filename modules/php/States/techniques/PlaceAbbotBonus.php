@@ -112,12 +112,14 @@ class PlaceAbbotBonus extends GameState
     public function removeAbbotBonus(int $playerId): array
     {
         $abbotBonus = $this->bga->globals->get(tAbbotBonus);
+
         $abbotBonus = array_filter(
             $abbotBonus,
             function ($pId) use ($playerId) {
                 return $pId !== $playerId;
             }
         );
+
         $this->bga->globals->set(tAbbotBonus, $abbotBonus);
         return $abbotBonus;
     }
