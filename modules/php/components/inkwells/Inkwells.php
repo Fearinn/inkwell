@@ -3,7 +3,6 @@
 namespace Bga\Games\Inkwell\components\inkwells;
 
 use Bga\GameFramework\Bga;
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\components\workspaces\Workspaces;

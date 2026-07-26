@@ -3,7 +3,6 @@
 namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\GameFramework\Bga;
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
@@ -14,6 +13,7 @@ use Bga\Games\Inkwell\States\techniques\TakeExtraCircle;
 use Bga\Games\Inkwell\States\techniques\TakeExtraGold;
 use Bga\Games\Inkwell\States\techniques\TakeExtraCommon;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
+use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
 class Technique
 {
@@ -96,6 +96,7 @@ class Technique
         if ($type === "passive" && !in_array($this->id, [14, 15, 17, 18, 19, 20])) {
             return false;
         }
+
 
         return match ($this->id) {
             1 => $this->canTakeCommonBonus($playerId),
@@ -241,10 +242,6 @@ class Technique
 
     private function canTakeAbbotBonus(int $playerId, string $type): bool
     {
-        if ($this->currentStateId !== statePlayerTurn) {
-            return false;
-        }
-
         $selectableColors = $this->Cubes->getSelectableColors($playerId);
         return $type === "passive" && !!$selectableColors;
     }

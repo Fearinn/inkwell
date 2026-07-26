@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Inkwell\components\techniques;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
 use Bga\Games\Inkwell\States\techniques\TakeAbbotBonus;

@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Inkwell\components\cubes;
 
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;

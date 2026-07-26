@@ -294,8 +294,7 @@ class Game extends \Bga\GameFramework\Table
     public function debug_refill(): string
     {
         $Inkwells = new Inkwells($this);
-        $Inkwells->refill();
-        return PlayerTurn::class;
+        return $Inkwells->refill();
     }
 
     public function debug_turnPage(int $playerId): void
