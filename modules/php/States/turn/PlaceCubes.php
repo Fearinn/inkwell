@@ -41,13 +41,6 @@ class PlaceCubes extends GameState
         $this->Techniques = new Techniques($this->game);
     }
 
-    public function onEnteringState(array $args)
-    {
-        if ($args["_no_notify"]) {
-            return BetweenTurns::class;
-        }
-    }
-
     public function getArgs(int $activePlayerId): array
     {
         $nbr = $this->Cubes->countCardsInHand($activePlayerId);
@@ -62,7 +55,7 @@ class PlaceCubes extends GameState
             "mayDiscardTechnique" => $mayDiscardTechnique,
             "usableTechniques" => $usableTechniques,
             "storageTechniques" => $storageTechniques,
-            "_no_notify" => $nbr === 0,
+            "canFinish" => $nbr === 0,
         ];
     }
 
@@ -145,6 +138,12 @@ class PlaceCubes extends GameState
     }
 
     #[PossibleAction]
+    public function actFinish(): string
+    {
+        return BetweenTurns::class;
+    }
+
+    #[PossibleAction]
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
@@ -152,8 +151,12 @@ class PlaceCubes extends GameState
         return $PlayerTurn->actUndoTurn();
     }
 
-    public function zombie(int $playerId): string
+    public function zombie(int $playerId, array $args): string
     {
+        if ($args["canFinish"]) {
+            return $this->actFinish();
+        }
+
         $hand = $this->Cubes->getHand($playerId, true);
         $cardIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardIds);

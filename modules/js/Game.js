@@ -1123,12 +1123,15 @@ class PlaceCubes extends Undo {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
+        const { selectableSpaces, mayDiscardTechnique, storageTechniques, canFinish, } = args;
         if (!this.bga.players.isCurrentPlayerActive()) {
+            if (canFinish) {
+                this.bga.statusBar.setTitle(_("${actplayer} may finish your turn"));
+            }
             return;
         }
         this.restoreButtons(args);
         const playerId = this.bga.players.getCurrentPlayerId();
-        const { selectableSpaces, mayDiscardTechnique, storageTechniques } = args;
         const { _cubes, _workspaces } = this.game;
         const cubeHand = _cubes.stocks.hands[playerId];
         cubeHand.setSelectionMode("single");
@@ -1216,9 +1219,15 @@ class PlaceCubes extends Undo {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
-        const { usableTechniques } = args;
+        const { usableTechniques, canFinish } = args;
         const _Techniques = new Techniques(this.game);
         _Techniques.setSelectionMode("single", usableTechniques);
+        if (canFinish) {
+            this.bga.statusBar.setTitle(_("${you} may finish your turn"));
+            this.game.addButton(() => {
+                this.game.performAction("actFinish");
+            }, { text: _("finish"), color: "secondary" });
+        }
     }
     async notif_storeCube(notif) {
         const { card } = notif;
