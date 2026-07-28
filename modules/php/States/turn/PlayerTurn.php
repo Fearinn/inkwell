@@ -282,14 +282,17 @@ class PlayerTurn extends GameState
     {
         $this->globals->set(gPerformedAction, true);
 
+        if (empty($args["mustTurn"])) {
+            $this->globals->set(gPageBonus, true);
+        }
+
         if (!empty($args["canIgnoreSpaces"])) {
             return IgnoreSpaces::class;
         }
 
         $this->globals->set(gLastTakenShape, null);
-        $this->globals->set(gPageBonus, true);
-
         $this->Pages->turn($activePlayerId);
+
         return ChoosePage::class;
     }
 

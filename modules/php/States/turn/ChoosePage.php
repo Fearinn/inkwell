@@ -96,7 +96,7 @@ class ChoosePage extends GameState
     {
         $cards = $args["choosablePages"];
         $cardIds = array_column($cards, "id");
-        
+
         return $this->actChoosePage(
             $playerId,
             $args,

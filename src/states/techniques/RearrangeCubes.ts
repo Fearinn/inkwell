@@ -101,7 +101,7 @@ export class RearrangeCubes extends Undo<Args> {
       return;
     }
 
-    const {pages} = this.game._cubes.stocks;
+    const { pages } = this.game._cubes.stocks;
     const playerId = this.bga.players.getCurrentPlayerId();
 
     const cubePages = pages[playerId];
