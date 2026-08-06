@@ -98,16 +98,31 @@ class PlaceExtraCubes extends GameState
     }
 
     #[PossibleAction]
+    public function actUseTechnique(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 32)] int $cardId
+    ): string {
+        $PlaceCubes = new PlaceCubes($this->game);
+        $nextState = $PlaceCubes->actUseTechnique($activePlayerId, $cardId);
+
+        if ($nextState !== PlaceCubes::class) {
+            return $nextState;
+        }
+
+        return $this::class;
+    }
+
+    #[PossibleAction]
     #[CheckAction(false)]
     public function actUndoTurn(): string
     {
         $PlayerTurn = new PlayerTurn($this->game);
         return $PlayerTurn->actUndoTurn();
     }
-    
-    public function zombie(int $playerId): string
+
+    public function zombie(int $playerId, array $args): string
     {
         $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->zombie($playerId);
+        return $PlaceCubes->zombie($playerId, $args);
     }
 }

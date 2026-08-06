@@ -130,6 +130,7 @@ class PlaceCubes extends GameState
         }
 
         $nextState = $Technique->use($activePlayerId);
+
         if ($nextState) {
             return $nextState;
         }
