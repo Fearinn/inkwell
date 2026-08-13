@@ -102,10 +102,25 @@ class PlaceAbbotBonus extends GameState
         return $this::class;
     }
 
-    public function zombie(int $playerId): string
+    #[PossibleAction]
+    public function actUseTechnique(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 32)] int $cardId
+    ): string {
+        $PlaceCubes = new PlaceCubes($this->game);
+        $nextState = $PlaceCubes->actUseTechnique($activePlayerId, $cardId);
+
+        if ($nextState !== PlaceCubes::class) {
+            return $nextState;
+        }
+
+        return $this::class;
+    }
+
+    public function zombie(int $playerId, array $args): string
     {
         $PlaceCubes = new PlaceCubes($this->game);
-        $PlaceCubes->zombie($playerId);
+        $PlaceCubes->zombie($playerId, $args);
         return $this::class;
     }
 
