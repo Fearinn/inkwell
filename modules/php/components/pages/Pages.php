@@ -139,7 +139,7 @@ class Pages extends Cards
     {
         $Cubes = new Cubes($this->game);
         $colorId = $Cubes->getPageMultiplierId($playerId);
-        $points = $Cubes->countByColorId($colorId, true, "page", $playerId);
+        $points = $Cubes->countByColorId($colorId, true, "pageAndStorage", $playerId);
 
         if ($colorId === 6) {
             $points *= 2;

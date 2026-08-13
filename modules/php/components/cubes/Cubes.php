@@ -193,9 +193,9 @@ class Cubes extends Cards
     public function getCardsInLocation(
         string $location,
         ?int $locationArg = 0,
-        ?bool $includeKeys = false
+        ?bool $includeKeys = false,
     ): array {
-        if ($location === "page") {
+        if ($location === "pageAndStorage") {
             $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location IN ('page', 'storage')";
             if ($locationArg) {
                 $sql .= " AND card_location_arg={$locationArg}";
@@ -211,11 +211,13 @@ class Cubes extends Cards
 
     public function countCardsInLocation(string $location, ?int $locationArg = null): int
     {
-        if ($location === "page") {
+        if ($location === "pageAndStorage") {
             $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE card_location IN ('page', 'storage')";
+            
             if ($locationArg) {
                 $sql .= " AND card_location_arg={$locationArg}";
             }
+
             return (int) $this->game->getUniqueValueFromDB($sql);
         }
 
@@ -324,6 +326,7 @@ class Cubes extends Cards
 
         if ($inkwellId !== null) {
             $inkwellTechniques = $Techniques->getCardsInLocation("board", $inkwellId, true);
+
             $hasStorageTechnique = array_any(
                 $inkwellTechniques,
                 function ($card) {
@@ -638,7 +641,7 @@ class Cubes extends Cards
         string $fromLocation,
         ?int $fromLocationArg,
     ): int {
-        $locations = $fromLocation === "page" ? "('page', 'storage')" : "('{$fromLocation}')";
+        $locations = $fromLocation === "pageAndStorage" ? "('page', 'storage')" : "('{$fromLocation}')";
         $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE `card_location` IN {$locations} AND ";
 
         if ($fromLocationArg !== null) {
