@@ -42,6 +42,7 @@ class PlaceAbbotBonus extends GameState
             $abbotBonus = $this->removeAbbotBonus($activePlayerId);
 
             if ($abbotBonus) {
+                $this->globals->set(tLastTakenColors, []);
                 $playerId = reset($abbotBonus);
                 $this->game->gamestate->changeActivePlayer($playerId);
                 return TakeAbbotBonus::class;
