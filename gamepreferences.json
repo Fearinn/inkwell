@@ -11,5 +11,17 @@
       }
     },
     "default": 1
+  },
+  "101": {
+    "name": "Confirm cube placements",
+    "values": {
+      "0": {
+        "name": "Off"
+      },
+      "1": {
+        "name": "On"
+      }
+    },
+    "default": 1
   }
 }

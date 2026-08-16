@@ -199,15 +199,18 @@ export class Techniques extends Cards {
     const selectedCubeCard = _cubes.stocks.hands[playerId].getSelection()[0];
 
     if (techniqueId === 18 && selectedCubeCard) {
-      this.game.addButton(
-        () => {
-          this.game.performAction("actStoreCube", {
-            cardId: selectedCubeCard.id,
-            storageId: cardId,
-          });
-        },
-        { text: _("place") },
-      );
+      const performAction = () => {
+        this.game.performAction("actStoreCube", {
+          cardId: selectedCubeCard.id,
+          storageId: cardId,
+        });
+      };
+
+      if (this.bga.userPreferences.get(101) === 1) {
+        this.game.addButton(performAction, { text: _("place") });
+      } else {
+        performAction();
+      }
 
       return;
     }

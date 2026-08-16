@@ -290,15 +290,18 @@ export class PlayerTurn extends Undo<Args> {
               return;
             }
 
-            this.game.addButton(
-              () => {
-                this.game.performAction("actMoveCube", {
-                  cardId: cardId,
-                  spaceId,
-                });
-              },
-              { text: _("move") },
-            );
+            const performAction = () => {
+              this.game.performAction("actMoveCube", {
+                cardId: cardId,
+                spaceId,
+              });
+            };
+
+            if (this.bga.userPreferences.get(101) === 1) {
+              this.game.addButton(performAction, { text: _("move") });
+            } else {
+              performAction();
+            }
           },
           selectableSpaces[cardId],
         );

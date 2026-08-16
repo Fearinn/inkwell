@@ -520,12 +520,18 @@ class Techniques extends Cards {
         _Spaces.setSelectionMode("none");
         const selectedCubeCard = _cubes.stocks.hands[playerId].getSelection()[0];
         if (techniqueId === 18 && selectedCubeCard) {
-            this.game.addButton(() => {
+            const performAction = () => {
                 this.game.performAction("actStoreCube", {
                     cardId: selectedCubeCard.id,
                     storageId: cardId,
                 });
-            }, { text: _("place") });
+            };
+            if (this.bga.userPreferences.get(101) === 1) {
+                this.game.addButton(performAction, { text: _("place") });
+            }
+            else {
+                performAction();
+            }
             return;
         }
         this.game.unselectAllOtherStocks([techniqueStock]);
@@ -976,12 +982,18 @@ class RearrangeCubes extends Undo {
                 }
                 actionArgs.spaceId = spaceId;
                 if (actionArgs.cardId) {
-                    this.game.addButton(() => {
+                    const performAction = () => {
                         this.game.performAction("actPlaceCube", {
                             cardId: actionArgs.cardId,
                             spaceId: actionArgs.spaceId,
                         });
-                    }, { text: _("place") });
+                    };
+                    if (this.bga.userPreferences.get(101) === 1) {
+                        this.game.addButton(performAction, { text: _("place") });
+                    }
+                    else {
+                        performAction();
+                    }
                 }
             }, selectableSpaces[cardId]);
         };
@@ -1170,12 +1182,18 @@ class PlaceCubes extends Undo {
                 }
                 actionArgs.spaceId = spaceId;
                 if (actionArgs.cardId !== null) {
-                    this.game.addButton(() => {
+                    const performAction = () => {
                         this.game.performAction("actPlaceCube", {
                             cardId: actionArgs.cardId,
                             spaceId: actionArgs.spaceId,
                         });
-                    }, { text: _("place") });
+                    };
+                    if (this.bga.userPreferences.get(101) === 1) {
+                        this.game.addButton(performAction, { text: _("place") });
+                    }
+                    else {
+                        performAction();
+                    }
                 }
             }, selectableSpaces[cardId]);
         };
@@ -1203,12 +1221,18 @@ class PlaceCubes extends Undo {
                     }
                     actionArgs.spaceId = spaceId;
                     if (actionArgs.cardId !== null) {
-                        this.game.addButton(() => {
+                        const performAction = () => {
                             this.game.performAction("actMoveCube", {
                                 cardId: actionArgs.cardId,
                                 spaceId: actionArgs.spaceId,
                             });
-                        }, { text: _("move") });
+                        };
+                        if (this.bga.userPreferences.get(101) === 1) {
+                            this.game.addButton(performAction, { text: _("move") });
+                        }
+                        else {
+                            performAction();
+                        }
                     }
                 }, selectableSpaces[cardId]);
             };
@@ -1424,12 +1448,18 @@ class PlayerTurn extends Undo {
                         this.restoreButtons(args);
                         return;
                     }
-                    this.game.addButton(() => {
+                    const performAction = () => {
                         this.game.performAction("actMoveCube", {
                             cardId: cardId,
                             spaceId,
                         });
-                    }, { text: _("move") });
+                    };
+                    if (this.bga.userPreferences.get(101) === 1) {
+                        this.game.addButton(performAction, { text: _("move") });
+                    }
+                    else {
+                        performAction();
+                    }
                 }, selectableSpaces[cardId]);
             };
         });
@@ -1500,12 +1530,18 @@ class PlaceExtraCubes extends Undo {
                 }
                 actionArgs.spaceId = spaceId;
                 if (actionArgs.cardId !== null) {
-                    this.game.addButton(() => {
+                    const performAction = () => {
                         this.game.performAction("actPlaceCube", {
                             cardId: actionArgs.cardId,
                             spaceId: actionArgs.spaceId,
                         });
-                    }, { text: _("place") });
+                    };
+                    if (this.bga.userPreferences.get(101) === 1) {
+                        this.game.addButton(performAction, { text: _("place") });
+                    }
+                    else {
+                        performAction();
+                    }
                 }
             }, selectableSpaces[cardId]);
         };
@@ -1533,12 +1569,18 @@ class PlaceExtraCubes extends Undo {
                     }
                     actionArgs.spaceId = spaceId;
                     if (actionArgs.cardId !== null) {
-                        this.game.addButton(() => {
+                        const performAction = () => {
                             this.game.performAction("actMoveCube", {
                                 cardId: actionArgs.cardId,
                                 spaceId: actionArgs.spaceId,
                             });
-                        }, { text: _("move") });
+                        };
+                        if (this.bga.userPreferences.get(101) === 1) {
+                            this.game.addButton(performAction, { text: _("move") });
+                        }
+                        else {
+                            performAction();
+                        }
                     }
                 }, selectableSpaces[cardId]);
             };
@@ -1866,12 +1908,18 @@ class PlaceAbbotBonus extends State {
                 }
                 actionArgs.spaceId = spaceId;
                 if (actionArgs.cardId !== null) {
-                    this.game.addButton(() => {
+                    const performAction = () => {
                         this.game.performAction("actPlaceCube", {
                             cardId: actionArgs.cardId,
                             spaceId: actionArgs.spaceId,
                         });
-                    }, { text: _("place") });
+                    };
+                    if (this.bga.userPreferences.get(101) === 1) {
+                        this.game.addButton(performAction, { text: _("place") });
+                    }
+                    else {
+                        performAction();
+                    }
                 }
             }, selectableSpaces[cardId]);
         };
@@ -1899,12 +1947,18 @@ class PlaceAbbotBonus extends State {
                     }
                     actionArgs.spaceId = spaceId;
                     if (actionArgs.cardId !== null) {
-                        this.game.addButton(() => {
+                        const performAction = () => {
                             this.game.performAction("actMoveCube", {
                                 cardId: actionArgs.cardId,
                                 spaceId: actionArgs.spaceId,
                             });
-                        }, { text: _("move") });
+                        };
+                        if (this.bga.userPreferences.get(101) === 1) {
+                            this.game.addButton(performAction, { text: _("move") });
+                        }
+                        else {
+                            performAction();
+                        }
                     }
                 }, selectableSpaces[cardId]);
             };
