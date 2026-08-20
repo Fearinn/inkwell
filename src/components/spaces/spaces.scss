@@ -7,6 +7,7 @@
 
 .ink_space {
   position: absolute;
+  background-color: #ffffff40;
   height: var(--cubeSize);
   width: var(--cubeSize);
   transform: translate(-50%, -50%);
@@ -18,7 +19,6 @@
   }
 
   &-unselectable {
-    background-color: #80808080;
     cursor: not-allowed;
   }
 
