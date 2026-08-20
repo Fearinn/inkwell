@@ -151,7 +151,9 @@ class PlayerTurn extends GameState
         bool $withTechnique,
         array $args
     ): string {
-        if ($this->INKWELLS[$inkwellId]["shape"] !== "diamond") {
+        $hasTechnique = $this->Techniques->countCardsInLocation("board", $inkwellId) > 0;
+
+        if (!$hasTechnique) {
             $withTechnique = false;
         }
 
@@ -167,22 +169,15 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 4)");
         }
 
-        if (
-            $withTechnique
-            && $isWorkspaceFull
-        ) {
+        if ($withTechnique && $isWorkspaceFull) {
             throw new VisibleSystemException(cErrorMessage . "(code 19)");
         }
 
-        if (!$canIgnoreTechnique) {
+        if (!$canIgnoreTechnique && $hasTechnique) {
             $withTechnique = true;
         }
 
-        $techniqueState = $this->Inkwells->take(
-            $activePlayerId,
-            $inkwellId,
-            $withTechnique
-        );
+        $techniqueState = $this->Inkwells->take($activePlayerId, $inkwellId, $withTechnique);
 
         if ($techniqueState) {
             return $techniqueState;
@@ -199,7 +194,9 @@ class PlayerTurn extends GameState
         ?bool $withTechnique,
         array $args
     ): string {
-        if ($this->INKWELLS[$inkwellId]["shape"] !== "diamond") {
+        $hasTechnique = $this->Techniques->countCardsInLocation("board", $inkwellId) > 0;
+
+        if (!$hasTechnique) {
             $withTechnique = false;
         }
 
@@ -210,21 +207,15 @@ class PlayerTurn extends GameState
         $canIgnoreCubes = !empty($args["canIgnoreCubes"]);
         $canIgnoreTechnique = !empty($args["canIgnoreTechnique"]);
 
-        if (
-            $withTechnique
-            && $isWorkspaceFull
-        ) {
+        if (($withTechnique && $isWorkspaceFull) || !$canIgnoreCubes) {
             throw new VisibleSystemException(cErrorMessage . "(code 19)");
         }
 
-        if (!$canIgnoreCubes) {
-            throw new VisibleSystemException(cErrorMessage . "(code 10)");
-        }
-
         $nextState = PlaceCubes::class;
+        $shape = $this->INKWELLS[$inkwellId]["shape"];
 
-        if ($this->INKWELLS[$inkwellId]["shape"] === "diamond") {
-            if (!$canIgnoreTechnique || $withTechnique) {
+        if ($shape === "diamond") {
+            if ((!$canIgnoreTechnique || $withTechnique) && $hasTechnique) {
                 $techniqueState = $this->Techniques->take($activePlayerId, $inkwellId);
 
                 if ($techniqueState) {
@@ -243,21 +234,16 @@ class PlayerTurn extends GameState
             return $nextState;
         }
 
-        if (array_any(
-            $cardIds,
-            function ($cardId) use ($inkwellId) {
-                $card = $this->Cubes->getCard($cardId);
-                return (int) $card["location_arg"] !== $inkwellId;
-            }
-        )) {
+        if (array_any($cardIds, function ($cardId) use ($inkwellId) {
+            $card = $this->Cubes->getCard($cardId);
+            return $card["location_arg"] !== $inkwellId;
+        })) {
             throw new VisibleSystemException(cErrorMessage . "(code 13)");
         }
 
         if (!$this->Cubes->canTakeCards($activePlayerId, $cardIds)) {
             throw new UserException(clienttranslate("You cannot take these cubes together"));
         };
-
-        $shape = $this->Cubes->getShapeForCards($cardIds);
 
         foreach ($cardIds as $cardId) {
             $this->Cubes->takeById($activePlayerId, $cardId);
