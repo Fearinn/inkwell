@@ -111,26 +111,25 @@ class PlayerTurn extends GameState
 
         $round = $this->globals->get(gRound);
         $currentLevel = floor(($round - 1) / 3);
-
         $forcedToTurn = $currentLevel >= $playerLevel;
 
         $usableTechniques = $this->Techniques->getUsableCards($activePlayerId);
         $selectableSpaces = $this->Cubes->getValidSpaces($activePlayerId, null);
 
         $canIgnoreCubes = $this->Techniques->canIgnoreCubes($activePlayerId);
-        $selectableCubes = $canIgnoreCubes
-            ? $this->Cubes->getSelectableCards($activePlayerId, true)
-            : [];
+        $selectableCubes = $canIgnoreCubes ? $this->Cubes->getSelectableCards($activePlayerId, true) : [];
 
         $canIgnoreTechnique = $this->Techniques->canIgnoreTechnique($activePlayerId);
         $canIgnoreSpaces = $this->Techniques->canIgnoreSpaces($activePlayerId);
-
         $isWorkspaceFull = $this->Techniques->countCardsInHand($activePlayerId) === 2;
+
+        $mustTurn = (!$selectableInkwells && !$selectableCubes) || $forcedToTurn;
 
         $args = [
             "selectableInkwells" => $selectableInkwells,
             "mayDiscardTechnique" => $mayDiscardTechnique,
-            "mustTurn" => (!$selectableInkwells && !$selectableCubes) || $forcedToTurn,
+            "forcedToTurn" => $forcedToTurn,
+            "mustTurn" => $mustTurn,
             "hasFinished" => $hasFinished,
             "usableTechniques" => $usableTechniques,
             "selectableSpaces" => $selectableSpaces,
@@ -268,7 +267,7 @@ class PlayerTurn extends GameState
     {
         $this->globals->set(gPerformedAction, true);
 
-        if (empty($args["mustTurn"])) {
+        if (empty($args["forcedToTurn"])) {
             $this->globals->set(gPageBonus, true);
         }
 
