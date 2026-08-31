@@ -97,6 +97,9 @@ export class Game {
       localStorageZoomKey: "bga-zoom_inkwell",
       zoomLevels: [0.5, 0.625, 0.75, 0.875, 1],
       defaultZoom: window.innerWidth <= 400 ? 0.5 : 1,
+      zoomControls: {
+        position: "top-start",
+      }
     });
 
     gameArea.insertAdjacentHTML(
