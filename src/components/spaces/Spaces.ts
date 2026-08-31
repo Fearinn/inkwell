@@ -34,9 +34,9 @@ export class Spaces extends Cards {
       document
         .querySelectorAll("[data-space-id]")
         .forEach((spaceElement: HTMLElement) => {
+          spaceElement.classList.remove(this.unselectableClass);
           spaceElement.classList.remove(this.selectableClass);
           spaceElement.classList.remove(this.selectedClass);
-          spaceElement.classList.remove(this.unselectableClass);
           spaceElement.onclick = undefined;
         });
 
@@ -51,6 +51,8 @@ export class Spaces extends Cards {
 
       if (selectableSpaces && !selectableSpaces.includes(spaceId)) {
         spaceElement.classList.add(this.unselectableClass);
+        spaceElement.classList.remove(this.selectableClass);
+        spaceElement.classList.remove(this.selectedClass);
         spaceElement.onclick = undefined;
         return;
       }

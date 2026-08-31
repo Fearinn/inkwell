@@ -349,9 +349,9 @@ class Spaces extends Cards {
             document
                 .querySelectorAll("[data-space-id]")
                 .forEach((spaceElement) => {
+                spaceElement.classList.remove(this.unselectableClass);
                 spaceElement.classList.remove(this.selectableClass);
                 spaceElement.classList.remove(this.selectedClass);
-                spaceElement.classList.remove(this.unselectableClass);
                 spaceElement.onclick = undefined;
             });
             return;
@@ -362,6 +362,8 @@ class Spaces extends Cards {
             spaceElement.classList.remove(this.unselectableClass);
             if (selectableSpaces && !selectableSpaces.includes(spaceId)) {
                 spaceElement.classList.add(this.unselectableClass);
+                spaceElement.classList.remove(this.selectableClass);
+                spaceElement.classList.remove(this.selectedClass);
                 spaceElement.onclick = undefined;
                 return;
             }

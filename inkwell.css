@@ -57,6 +57,7 @@
   cursor: pointer;
 }
 .ink_space-unselectable {
+  background-color: rgba(255, 255, 255, 0.2509803922);
   cursor: not-allowed;
 }
 .ink_space-selected {
