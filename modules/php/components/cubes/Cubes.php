@@ -783,7 +783,7 @@ class Cubes extends Cards
         return [
             "COLORS" => $this->COLORS,
             "publicCubeCards" => $this->getPublicCards(),
-            "storageCubeCards" => $this->getCardsInLocation("storage", $playerId),
+            "storageCubeCards" => $this->getCardsInLocation("storage"),
         ];
     }
 }
