@@ -127,7 +127,7 @@ class Workspaces
         $workspaceId = $this->getId($playerId);
         $workspaceSide = $this->getSide($playerId);
 
-        if ($workspaceId !== 3 || $workspaceSide !== "B") {
+        if ($workspaceId !== 1 || $workspaceSide !== "B") {
             return 0;
         }
 
