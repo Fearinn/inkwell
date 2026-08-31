@@ -1140,7 +1140,7 @@ class PlaceCubes extends Undo {
         const { selectableSpaces, mayDiscardTechnique, storageTechniques, canFinish, } = args;
         if (!this.bga.players.isCurrentPlayerActive()) {
             if (canFinish) {
-                this.bga.statusBar.setTitle(_("${actplayer} may finish your turn"));
+                this.bga.statusBar.setTitle(_("${actplayer} may finish his turn"));
             }
             return;
         }

@@ -24,7 +24,7 @@ export class PlaceCubes extends Undo<Args> {
 
     if (!this.bga.players.isCurrentPlayerActive()) {
       if (canFinish) {
-        this.bga.statusBar.setTitle(_("${actplayer} may finish your turn"));
+        this.bga.statusBar.setTitle(_("${actplayer} may finish his turn"));
       }
 
       return;
