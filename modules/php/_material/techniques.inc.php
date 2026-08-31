@@ -82,7 +82,7 @@ $this->TECHNIQUES = [
         "useLimit" => 0,
     ],
     17 => [
-        "description" => clienttranslate("when taking, you may discard discard two taken cubes once and take a common cube of your choice from the bag"),
+        "description" => clienttranslate("when taking, you may discard two taken cubes once and take a common cube of your choice from the bag"),
         "nbr" => 3,
         "useLimit" => 0,
     ],
