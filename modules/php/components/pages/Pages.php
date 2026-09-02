@@ -139,6 +139,11 @@ class Pages extends Cards
     {
         $Cubes = new Cubes($this->game);
         $colorId = $Cubes->getPageMultiplierId($playerId);
+
+        if (!$colorId) {
+            return 0;
+        }
+
         $points = $Cubes->countByColorId($colorId, true, "pageAndStorage", $playerId);
 
         if ($colorId === 6) {
@@ -200,7 +205,7 @@ class Pages extends Cards
         $this->moveAllCardsInLocation("deck-{$level}", "board");
 
         $Workspaces = new Workspaces($this->game);
-        
+
         if ($Workspaces->getId($playerId) === 5) {
             $this->bga->globals->set(gDiscardCount, 0);
         }

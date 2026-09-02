@@ -213,7 +213,7 @@ class Cubes extends Cards
     {
         if ($location === "pageAndStorage") {
             $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` WHERE card_location IN ('page', 'storage')";
-            
+
             if ($locationArg) {
                 $sql .= " AND card_location_arg={$locationArg}";
             }
@@ -631,6 +631,10 @@ class Cubes extends Cards
 
     public function getPageMultiplierId(int $playerId): int
     {
+        if (!$this->isSpaceOccupied($playerId, 1)) {
+            return 0;
+        }
+
         return (int) $this->game->getUniqueValueFromDB("SELECT `card_type_arg` FROM `{$this->dbTable}`
         WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`=1");
     }
