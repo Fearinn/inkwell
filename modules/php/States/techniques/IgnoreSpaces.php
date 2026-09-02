@@ -41,7 +41,19 @@ class IgnoreSpaces extends GameState
     }
     public function getArgs(int $activePlayerId): array
     {
-        $selectableSpaces = $this->Cubes->getEmptySpaces($activePlayerId);
+        $emptySpaces = $this->Cubes->getEmptySpaces($activePlayerId);
+
+        $PAGE = $this->Pages->getPlayerPage($activePlayerId);
+        $SPACES = $PAGE["spaces"];
+
+        $selectableSpaces = array_filter(
+            $emptySpaces,
+            function ($spaceId) use ($SPACES) {
+                $SPACE = $SPACES[$spaceId];
+                return $SPACE["illustrationId"] !== 0;
+            }
+        );
+
         $techniqueCards = $this->Techniques->getUsableCards($activePlayerId, "passive");
         $nbr = 2 * count($techniqueCards);
 
