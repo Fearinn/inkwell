@@ -59,7 +59,7 @@ class IgnoreSpaces extends GameState
 
         return [
             "nbr" => $nbr,
-            "selectableSpaces" => $selectableSpaces,
+            "selectableSpaces" => array_values($selectableSpaces),
         ];
     }
 
