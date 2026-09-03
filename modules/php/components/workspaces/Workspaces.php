@@ -219,7 +219,6 @@ class Workspaces
 
         $points = 3;
         $this->notifyScore($playerId, $points);
-        $this->bga->playerScore->inc($playerId, $points);
 
         return $points;
     }
