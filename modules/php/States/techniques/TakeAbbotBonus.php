@@ -53,14 +53,28 @@ class TakeAbbotBonus extends GameState
         }
 
         $this->Cubes->takeByColorId($activePlayerId, $colorId);
+        $abbotBonus = $this->game->bga->globals->get(tAbbotBonus);
+
+        if (in_array($activePlayerId, $abbotBonus)) {
+            return $this::class;
+        }
+
         return PlaceAbbotBonus::class;
     }
 
     #[PossibleAction]
     public function actSkip(int $activePlayerId): string
     {
-        $PlaceAbbotBonus = new PlaceAbbotBonus($this->game);
-        $PlaceAbbotBonus->removeAbbotBonus($activePlayerId);
+        $abbotBonus = $this->game->bga->globals->get(tAbbotBonus);
+        
+        $abbotBonus = array_values(array_filter(
+            $abbotBonus,
+            function ($playerId) use ($activePlayerId) {
+                return $playerId !== $activePlayerId;
+            }
+        ));
+
+        $this->game->bga->globals->set(tAbbotBonus, $abbotBonus);
         return PlaceCubes::class;
     }
 

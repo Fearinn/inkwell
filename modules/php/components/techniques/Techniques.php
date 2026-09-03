@@ -171,7 +171,19 @@ class Techniques extends Cards
             });
         }, ARRAY_FILTER_USE_KEY);
 
-        $abbotBonus = array_keys($players);
+        $abbotBonus = [];
+
+        foreach ($players as $playerId => $player) {
+            $usableCards = $this->getUsableCards($playerId, "passive");
+            
+            foreach ($usableCards as $card) {
+                $Technique = new Technique($this->game, $card["id"]);
+                if ($Technique->id === 20) {
+                    $abbotBonus[] = $playerId;
+                }
+            }
+        }
+
         uasort($abbotBonus, function ($a, $b) {
             return $this->game->getPlayerNoById($a)
                 <=> $this->game->getPlayerNoById($b);
@@ -181,6 +193,8 @@ class Techniques extends Cards
 
         if ($abbotBonus) {
             $playerId = reset($abbotBonus);
+            array_shift($abbotBonus);
+            $this->bga->globals->set(tAbbotBonus, $abbotBonus);
             $this->game->gamestate->changeActivePlayer($playerId);
             return TakeAbbotBonus::class;
         }
