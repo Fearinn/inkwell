@@ -74,11 +74,11 @@ class Workspaces
         if ($workspaceSide === "A") {
             $workspaceId = $this->getId($playerId);
             $points = $this->Cubes->countByColorId($workspaceId, true, "pageAndStorage", $playerId);
+            $this->notifyScore($playerId, $points);
         } else {
             $points = $this->scoreLeastCommon($playerId);
         }
 
-        $this->notifyScore($playerId, $points);
         return $points;
     }
 
@@ -94,7 +94,20 @@ class Workspaces
         $counts = [];
 
         foreach ($this->COLORS as $colorId => $color) {
-            $counts[] = $this->Cubes->countByColorId($colorId, false, "pageAndStorage", $playerId);
+            if ($colorId === 6) {
+                continue;
+            }
+
+            $count = $this->Cubes->countByColorId(
+                $colorId,
+                false,
+                "pageAndStorage",
+                $playerId
+            );
+
+            if ($count > 0) {
+                $counts[] = $count;
+            }
         }
 
         $points = min($counts) * 2;
