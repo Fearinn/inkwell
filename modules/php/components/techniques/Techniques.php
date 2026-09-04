@@ -135,6 +135,30 @@ class Techniques extends Cards
         });
     }
 
+    public function getExchangeableCubeCount(int $playerId, ?int $inkwellId = null): int
+    {
+        $cards = $this->getHandAndStorageCards($playerId, true);
+        $lastUsedTechniques = $this->bga->globals->get(tLastUsedTechniques);
+
+        $exchangeableCubeCount = count(array_filter($cards, function ($card) use ($lastUsedTechniques) {
+            return (int) $card["type_arg"] === 17
+                && empty($card["flipped"])
+                && !in_array($card["id"], $lastUsedTechniques);
+        }));
+
+        if ($inkwellId === null || count($this->getHand($playerId)) === 2) {
+            return $exchangeableCubeCount;
+        }
+
+        $inkwellTechniques = $this->getCardsInLocation("board", $inkwellId, true);
+        $hasExchangeableTechnique = array_any($inkwellTechniques, function ($card) {
+            return (int) $card["type_arg"] === 17
+                && empty($card["flipped"]);
+        });
+
+        return $exchangeableCubeCount + ($hasExchangeableTechnique ? 1 : 0);
+    }
+
     public function canIgnoreTechnique(int $playerId): bool
     {
         $usableCards = $this->getUsableCards($playerId, "passive");

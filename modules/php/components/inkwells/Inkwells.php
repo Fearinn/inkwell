@@ -185,7 +185,12 @@ class Inkwells
     {
         $cards = $this->Cubes->getCardsInLocation("board", $inkwellId, true);
         $cardIds = array_keys($cards);
-        return $this->Cubes->canTakeCards($playerId, $cardIds, $inkwellId);
+
+        if ($this->Cubes->canTakeCards($playerId, $cardIds, $inkwellId)) {
+            return true;
+        }
+
+        return $this->Cubes->canTakeCardsWithExchange($playerId, $cardIds, $inkwellId);
     }
 
     private function canTakeTechnique(int $playerId, int $inkwellId): bool

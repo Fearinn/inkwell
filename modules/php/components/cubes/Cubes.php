@@ -520,6 +520,100 @@ class Cubes extends Cards
         return $this->canAssignColorsToSpaces($playerId, $colorDemands, [], null, $inkwellId);
     }
 
+    public function canTakeCardsWithExchange(
+        int $playerId,
+        array $selectedCardIds,
+        int $inkwellId,
+    ): bool
+    {
+        $board = $this->getCardsInLocation("board", null, true);
+        $handColorDemands = $this->getHandColorDemands($playerId);
+
+        foreach ($selectedCardIds as $cardId) {
+            if (!array_key_exists($cardId, $board)) {
+                return false;
+            }
+
+            $card = $board[$cardId];
+            $colorId = (int) $card["type_arg"];
+            $handColorDemands[$colorId] = ($handColorDemands[$colorId] ?? 0) + 1;
+        }
+
+        if ($this->canAssignColorsToSpaces($playerId, $handColorDemands, [], null, $inkwellId)) {
+            return true;
+        }
+
+        $Techniques = new Techniques($this->game);
+        $exchangeCount = $Techniques->getExchangeableCubeCount($playerId, $inkwellId);
+
+        return $this->canAssignColorsWithExchange(
+            $playerId,
+            $handColorDemands,
+            $inkwellId,
+            $exchangeCount,
+        );
+    }
+
+    private function canAssignColorsWithExchange(
+        int $playerId,
+        array $colorDemands,
+        int $inkwellId,
+        int $exchangeCount,
+    ): bool {
+        if ($exchangeCount === 0) {
+            return false;
+        }
+
+        $colorIds = array_keys($colorDemands);
+        $colorCount = count($colorIds);
+
+        for ($i = 0; $i < $colorCount; $i++) {
+            for ($j = $i; $j < $colorCount; $j++) {
+                $firstColorId = $colorIds[$i];
+                $secondColorId = $colorIds[$j];
+
+                if ($firstColorId === $secondColorId && $colorDemands[$firstColorId] < 2) {
+                    continue;
+                }
+
+                $remainingColorDemands = $colorDemands;
+                $remainingColorDemands[$firstColorId]--;
+                $remainingColorDemands[$secondColorId]--;
+
+                if ($remainingColorDemands[$firstColorId] === 0) {
+                    unset($remainingColorDemands[$firstColorId]);
+                }
+
+                if (
+                    $firstColorId !== $secondColorId
+                    && $remainingColorDemands[$secondColorId] === 0
+                ) {
+                    unset($remainingColorDemands[$secondColorId]);
+                }
+
+                foreach (range(1, 5) as $replacementColorId) {
+                    $finalColorDemands = $remainingColorDemands;
+                    $finalColorDemands[$replacementColorId] = ($finalColorDemands[$replacementColorId] ?? 0) + 1;
+
+                    if ($this->canAssignColorsToSpaces($playerId, $finalColorDemands, [], null, $inkwellId)) {
+                        return true;
+                    }
+
+                    if ($this->canAssignColorsWithExchange(
+                        $playerId,
+                        $finalColorDemands,
+                        $inkwellId,
+                        $exchangeCount - 1,
+                    )) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
     private function getHandColorDemands(int $playerId, array $excludedCards = []): array
     {
         $cards = $this->getHand($playerId, true);
