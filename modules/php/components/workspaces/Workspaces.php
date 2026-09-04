@@ -6,6 +6,7 @@ use Bga\GameFramework\Bga;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
+use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
 
@@ -135,7 +136,7 @@ class Workspaces
         return $points;;
     }
 
-    public function scoreUniqueValue(int $playerId, int $illustrationId): int
+    public function scoreUniqueValue(int $playerId, int $illustrationPoints): int
     {
         $workspaceId = $this->getId($playerId);
         $workspaceSide = $this->getSide($playerId);
@@ -147,11 +148,14 @@ class Workspaces
         $points = 0;
         $uniqueValues = $this->bga->globals->get(gUniqueValues, []);
 
-        if (!in_array($illustrationId, $uniqueValues)) {
+        $Pages = new Pages($this->game);
+        $PAGE = $Pages->getPlayerPage($playerId);
+
+        if (!in_array($illustrationPoints, $uniqueValues)) {
             $points = 4;
             $this->notifyScore($playerId, $points);
 
-            $uniqueValues[] = $illustrationId;
+            $uniqueValues[] = $illustrationPoints;
             $this->bga->globals->set(gUniqueValues, $uniqueValues);
         }
 

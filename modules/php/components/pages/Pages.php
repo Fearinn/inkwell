@@ -117,7 +117,7 @@ class Pages extends Cards
             $illustrationPoints = $ILLUSTRATION["points"];
 
             $Workspaces = new Workspaces($this->game);
-            $Workspaces->scoreUniqueValue($playerId, $illustrationId);
+            $Workspaces->scoreUniqueValue($playerId, $illustrationPoints);
 
             $points += $illustrationPoints;
         }
