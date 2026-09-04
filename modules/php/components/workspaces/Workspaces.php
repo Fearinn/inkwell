@@ -209,7 +209,8 @@ class Workspaces
         $techniqueCard = $Techniques->moveCard($cardId, "box", $playerId);
 
         $cubeCards = $this->Cubes->getByStorage($playerId, $cardId);
-        $cubeCards = $this->Cubes->discard($cubeCards);
+        $cubeCardIds = array_column($cubeCards, "id");
+        $cubeCards = $this->Cubes->discard($cubeCardIds);
 
         $this->bga->notify->all(
             "discardTechnique",
