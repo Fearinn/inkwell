@@ -81,13 +81,20 @@ class Dice extends Cards
         $Inkwells = new Inkwells($this->game);
 
         $inkwellId = $this->getCurrentInkwell();
+        $currentInkwell = $inkwellId;
         $steps = $face;
+        $checkedInkwellNbr = 0;
 
         while ($steps > 0) {
             $inkwellId++;
+            $checkedInkwellNbr++;
 
             if ($inkwellId > 16) {
                 $inkwellId = 1;
+            }
+
+            if ($checkedInkwellNbr > 16) {
+                return $currentInkwell;
             }
 
             if ($Inkwells->isEmpty($inkwellId)) {
@@ -95,15 +102,16 @@ class Dice extends Cards
             }
 
             if (
-                $inkwellId >= 11 &&
-                $Techniques->countCardsInLocation("solo") === 2
+                $inkwellId >= 11 && $Techniques->countCardsInLocation("solo") === 2
             ) {
                 continue;
             }
 
             $steps--;
+            $checkedInkwellNbr = 0;
+            $currentInkwell = $inkwellId;
         }
-        
+
         return $inkwellId;
     }
 
