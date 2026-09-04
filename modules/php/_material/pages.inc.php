@@ -741,7 +741,7 @@ $PAGES = [
     ],
     11 => [
         "type" => 4,
-        "label" => clienttranslate("Von Stanheim"),
+        "label" => clienttranslate("Von Stamheim"),
         "bookLabel" => clienttranslate("Codex Manesse"),
         "multiplierColorId" => 3,
         "standaloneAmount" => 2,
