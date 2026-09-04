@@ -53,6 +53,8 @@ class TakeAbbotBonus extends GameState
         }
 
         $this->Cubes->takeByColorId($activePlayerId, $colorId);
+        $PlaceAbbotBonus = new PlaceAbbotBonus($this->game);
+        $PlaceAbbotBonus->removeAbbotBonus($activePlayerId);
         $abbotBonus = $this->game->bga->globals->get(tAbbotBonus);
 
         if (in_array($activePlayerId, $abbotBonus)) {

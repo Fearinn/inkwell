@@ -193,8 +193,6 @@ class Techniques extends Cards
 
         if ($abbotBonus) {
             $playerId = reset($abbotBonus);
-            array_shift($abbotBonus);
-            $this->bga->globals->set(tAbbotBonus, $abbotBonus);
             $this->game->gamestate->changeActivePlayer($playerId);
             return TakeAbbotBonus::class;
         }

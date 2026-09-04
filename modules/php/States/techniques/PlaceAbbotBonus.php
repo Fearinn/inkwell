@@ -39,7 +39,7 @@ class PlaceAbbotBonus extends GameState
     public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            $abbotBonus = $this->removeAbbotBonus($activePlayerId);
+            $abbotBonus = $this->bga->globals->get(tAbbotBonus);
 
             if ($abbotBonus) {
                 $this->globals->set(tLastTakenColors, []);
