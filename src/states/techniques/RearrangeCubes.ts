@@ -33,6 +33,7 @@ export class RearrangeCubes extends Undo<Args> {
       const cardElement = cubePages.getCardElement(card);
       cardElement.onclick = () => {
         this.game.performAction("actRemoveCube", { cardId: card.id });
+        cardElement.onclick = null;
       };
     });
 
