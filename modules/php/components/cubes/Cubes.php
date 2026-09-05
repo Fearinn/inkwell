@@ -124,9 +124,14 @@ class Cubes extends Cards
 
         $SPACES = $PAGE["spaces"];
 
-        $emptySpaces = array_filter(array_keys($SPACES), function ($spaceId) use ($playerId) {
-            return !$this->isSpaceOccupied($playerId, $spaceId);
-        });
+        $occupiedSpaceIds = $this->game->getObjectListFromDB(
+            "SELECT `spaceId` FROM `{$this->dbTable}`
+            WHERE `card_location`='page' AND `card_location_arg`={$playerId}",
+            true
+        );
+
+        $occupiedSpaceIds = array_map("intval", $occupiedSpaceIds);
+        $emptySpaces = array_diff(array_keys($SPACES), $occupiedSpaceIds);
 
         return array_values($emptySpaces);
     }
@@ -687,10 +692,13 @@ class Cubes extends Cards
         return $card;
     }
 
-    public function countByIllustrations(int $playerId): array
+    public function countByIllustrations(int $playerId, ?array $PAGE = null): array
     {
-        $Pages = new Pages($this->game);
-        $PAGE = $Pages->getPlayerPage($playerId);
+        if ($PAGE === null) {
+            $Pages = new Pages($this->game);
+            $PAGE = $Pages->getPlayerPage($playerId);
+        }
+
         $SPACES = $PAGE["spaces"];
 
         $cards = $this->getCardsInLocation("page", $playerId);
@@ -725,10 +733,6 @@ class Cubes extends Cards
 
     public function getPageMultiplierId(int $playerId): int
     {
-        if (!$this->isSpaceOccupied($playerId, 1)) {
-            return 0;
-        }
-
         return (int) $this->game->getUniqueValueFromDB("SELECT `card_type_arg` FROM `{$this->dbTable}`
         WHERE `card_location`='page' AND `card_location_arg`={$playerId} AND `spaceId`=1");
     }
@@ -747,6 +751,34 @@ class Cubes extends Cards
         }
         $sql .= $includeGold ? "(`card_type_arg`={$colorId} OR `card_type_arg`=6)" : "`card_type_arg`={$colorId}";
         return (int) $this->game->getUniqueValueFromDB($sql);
+    }
+
+    public function countByColorIds(
+        array $colorIds,
+        bool $includeGold,
+        string $fromLocation,
+        ?int $fromLocationArg,
+    ): array {
+        if (!$colorIds) {
+            return [];
+        }
+
+        $locations = $fromLocation === "pageAndStorage" ? "('page', 'storage')" : "('{$fromLocation}')";
+        $colorIds = implode(",", $colorIds);
+        $sql = "SELECT `card_type_arg`, COUNT(card_id) count FROM `{$this->dbTable}`
+        WHERE `card_location` IN {$locations} AND ";
+
+        if ($fromLocationArg !== null) {
+            $sql .= "`card_location_arg`={$fromLocationArg} AND ";
+        }
+
+        $sql .= $includeGold
+            ? "(`card_type_arg` IN ({$colorIds}) OR `card_type_arg`=6)"
+            : "`card_type_arg` IN ({$colorIds})";
+        $sql .= " GROUP BY `card_type_arg`";
+
+        $counts = $this->game->getCollectionFromDB($sql);
+        return array_map("intval", $counts);
     }
 
     public function clearPage(int $playerId): void
@@ -852,12 +884,38 @@ class Cubes extends Cards
 
     public function discard(array $cardIds): array
     {
-        $cards = [];
+        if (!$cardIds) {
+            return [];
+        }
 
+        $cards = $this->getCards($cardIds, true);
+        $commonCardIds = [];
+        $goldCardIds = [];
+
+        foreach ($cards as $cardId => $card) {
+            if ($card["type_arg"] === 6) {
+                $goldCardIds[] = $cardId;
+                continue;
+            }
+
+            $commonCardIds[] = $cardId;
+        }
+
+        $movedCards = [];
+        
+        if ($commonCardIds) {
+            $this->deck->moveCards($commonCardIds, "deck");
+            $movedCards += $this->getCards($commonCardIds, true);
+        }
+
+        if ($goldCardIds) {
+            $this->deck->moveCards($goldCardIds, "goldSupply");
+            $movedCards += $this->getCards($goldCardIds, true);
+        }
+
+        $cards = [];
         foreach ($cardIds as $cardId) {
-            $card = $this->getCard($cardId);
-            $location = $card["type_arg"] === 6 ? "goldSupply" : "deck";
-            $cards[] = $this->moveCard($cardId, $location);
+            $cards[] = $movedCards[$cardId];
         }
 
         $this->bga->notify->all("discardCubes", "", [

@@ -6,7 +6,6 @@ use Bga\GameFramework\Bga;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\components\inkwells\Inkwells;
-use Bga\Games\Inkwell\components\pages\Pages;
 use Bga\Games\Inkwell\components\techniques\Techniques;
 use Bga\Games\Inkwell\Game;
 
@@ -50,6 +49,11 @@ class Workspaces
         return (string) $this->game->getUniqueValueFromDB("SELECT `workspaceSide` FROM `player` WHERE `player_id`={$playerId}");
     }
 
+    private function getWorkspace(int $playerId): array
+    {
+        return $this->game->getObjectFromDB("SELECT `workspaceId`, `workspaceSide` FROM `player` WHERE `player_id`={$playerId}");
+    }
+
     private function notifyScore(int $playerId, int $points): void
     {
         if ($points === 0) {
@@ -70,10 +74,11 @@ class Workspaces
 
     public function score(int $playerId): int
     {
-        $workspaceSide = $this->getSide($playerId);
+        $workspace = $this->getWorkspace($playerId);
+        $workspaceSide = $workspace["workspaceSide"];
 
         if ($workspaceSide === "A") {
-            $workspaceId = $this->getId($playerId);
+            $workspaceId = (int) $workspace["workspaceId"];
             $points = $this->Cubes->countByColorId($workspaceId, true, "pageAndStorage", $playerId);
             $this->notifyScore($playerId, $points);
         } else {
@@ -85,31 +90,26 @@ class Workspaces
 
     private function scoreLeastCommon(int $playerId): int
     {
-        $workspaceId = $this->getId($playerId);
-        $workspaceSide = $this->getSide($playerId);
+        $workspace = $this->getWorkspace($playerId);
+        $workspaceId = (int) $workspace["workspaceId"];
+        $workspaceSide = $workspace["workspaceSide"];
 
         if ($workspaceId !== 2 || $workspaceSide !== "B") {
             return 0;
         }
 
-        $counts = [];
-
-        foreach ($this->COLORS as $colorId => $color) {
-            if ($colorId === 6) {
-                continue;
-            }
-
-            $count = $this->Cubes->countByColorId(
-                $colorId,
-                false,
-                "pageAndStorage",
-                $playerId
-            );
-
-            if ($count > 0) {
-                $counts[] = $count;
-            }
-        }
+        $colorIds = array_filter(array_keys($this->COLORS), function ($colorId) {
+            return $colorId !== 6;
+        });
+        $counts = $this->Cubes->countByColorIds(
+            $colorIds,
+            false,
+            "pageAndStorage",
+            $playerId
+        );
+        $counts = array_filter($counts, function ($count) {
+            return $count > 0;
+        });
 
         $points = min($counts) * 2;
         $this->notifyScore($playerId, $points);
@@ -118,8 +118,9 @@ class Workspaces
 
     public function scoreLastShape(int $playerId, string $shape): int
     {
-        $workspaceId = $this->getId($playerId);
-        $workspaceSide = $this->getSide($playerId);
+        $workspace = $this->getWorkspace($playerId);
+        $workspaceId = (int) $workspace["workspaceId"];
+        $workspaceSide = $workspace["workspaceSide"];
 
         if ($workspaceId !== 3 || $workspaceSide !== "B") {
             return 0;
@@ -138,8 +139,9 @@ class Workspaces
 
     public function scoreUniqueValue(int $playerId, int $illustrationPoints): int
     {
-        $workspaceId = $this->getId($playerId);
-        $workspaceSide = $this->getSide($playerId);
+        $workspace = $this->getWorkspace($playerId);
+        $workspaceId = (int) $workspace["workspaceId"];
+        $workspaceSide = $workspace["workspaceSide"];
 
         if ($workspaceId !== 1 || $workspaceSide !== "B") {
             return 0;
@@ -147,9 +149,6 @@ class Workspaces
 
         $points = 0;
         $uniqueValues = $this->bga->globals->get(gUniqueValues, []);
-
-        $Pages = new Pages($this->game);
-        $PAGE = $Pages->getPlayerPage($playerId);
 
         if (!in_array($illustrationPoints, $uniqueValues)) {
             $points = 4;
@@ -164,8 +163,9 @@ class Workspaces
 
     public function scoreRefill(int $playerId): int
     {
-        $workspaceId = $this->getId($playerId);
-        $workspaceSide = $this->getSide($playerId);
+        $workspace = $this->getWorkspace($playerId);
+        $workspaceId = (int) $workspace["workspaceId"];
+        $workspaceSide = $workspace["workspaceSide"];
 
         if ($workspaceId !== 4 || $workspaceSide !== "B") {
             return 0;

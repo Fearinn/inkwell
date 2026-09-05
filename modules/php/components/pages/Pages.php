@@ -84,16 +84,20 @@ class Pages extends Cards
         return null;
     }
 
-    private function scoreIllustrations(int $playerId, array $ignoredSpaces = []): int
+    private function scoreIllustrations(
+        int $playerId,
+        array $PAGE,
+        array $ignoredSpaces = []
+    ): int
     {
         $points = 0;
 
-        $PAGE = $this->getPlayerPage($playerId);
         $ILLUSTRATIONS = $PAGE["illustrations"];
         $SPACES = $PAGE["spaces"];
 
         $Cubes = new Cubes($this->game);
-        $counts = $Cubes->countByIllustrations($playerId);
+        $counts = $Cubes->countByIllustrations($playerId, $PAGE);
+        $Workspaces = new Workspaces($this->game);
 
         foreach ($ILLUSTRATIONS as $illustrationId => $ILLUSTRATION) {
             if (!array_key_exists($illustrationId, $counts)) {
@@ -116,7 +120,6 @@ class Pages extends Cards
 
             $illustrationPoints = $ILLUSTRATION["points"];
 
-            $Workspaces = new Workspaces($this->game);
             $Workspaces->scoreUniqueValue($playerId, $illustrationPoints);
 
             $points += $illustrationPoints;
@@ -166,7 +169,8 @@ class Pages extends Cards
 
     public function turn(int $playerId, array $ignoredSpaces = []): void
     {
-        $points = $this->scoreIllustrations($playerId, $ignoredSpaces) +
+        $PAGE = $this->getPlayerPage($playerId);
+        $points = $this->scoreIllustrations($playerId, $PAGE, $ignoredSpaces) +
             $this->scoreMultiplier($playerId);
 
         $this->bga->notify->all(
@@ -187,7 +191,6 @@ class Pages extends Cards
         $Techniques = new Techniques($this->game);
         $Techniques->clearWorkspace($playerId);
 
-        $PAGE = $this->getPlayerPage($playerId);
         $card = $this->moveStrayCard("hand", "discard", $playerId, $playerId);
 
         $this->bga->notify->all(
