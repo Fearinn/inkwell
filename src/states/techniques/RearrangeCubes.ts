@@ -1,5 +1,9 @@
 import { CubeCard } from "../../components/cubes/Cubes";
 import { SPACE, Spaces } from "../../components/spaces/Spaces";
+import {
+  TechniqueCard,
+  Techniques,
+} from "../../components/techniques/Techniques";
 import { Game } from "../../inkwell";
 import { Undo } from "../turn/Undo";
 
@@ -18,11 +22,11 @@ export class RearrangeCubes extends Undo<Args> {
     this.restoreButtons(args);
     const playerId = this.bga.players.getCurrentPlayerId();
 
-    const { selectableSpaces } = args;
-    const { _cubes, _techniques } = this.game;
+    const { selectableSpaces, storageTechniques } = args;
+    const { _cubes } = this.game;
 
     const _Spaces = new Spaces(this.game);
-    const techniqueHand = _techniques.stocks.hands[playerId];
+    const _Techniques = new Techniques(this.game);
 
     const { hands, pages } = _cubes.stocks;
 
@@ -51,16 +55,18 @@ export class RearrangeCubes extends Undo<Args> {
       if (selection.length === 0) {
         this.restoreButtons(args);
         _Spaces.setSelectionMode("none");
+        _Techniques.setSelectionMode("none");
 
         actionArgs.cardId = null;
         actionArgs.spaceId = null;
         return;
       }
 
-      this.restoreButtons(args);
-
-      techniqueHand.unselectAll(true);
+      this.game.unselectAllOtherStocks([cubeHand]);
       actionArgs.cardId = cardId;
+      actionArgs.spaceId = null;
+
+      _Techniques.setSelectionMode("single", storageTechniques);
 
       _Spaces.setSelectionMode(
         "single",
@@ -68,17 +74,14 @@ export class RearrangeCubes extends Undo<Args> {
           this.bga.statusBar.removeActionButtons();
 
           if (selection.length === 0) {
-            if (!actionArgs.cardId) {
-              this.restoreButtons(args);
-            }
-
+            this.restoreButtons(args);
             actionArgs.spaceId = null;
             return;
           }
 
           actionArgs.spaceId = spaceId;
 
-          if (actionArgs.cardId) {
+          if (actionArgs.cardId !== null) {
             const performAction = () => {
               this.game.performAction("actPlaceCube", {
                 cardId: actionArgs.cardId,
@@ -96,6 +99,58 @@ export class RearrangeCubes extends Undo<Args> {
         selectableSpaces[cardId],
       );
     };
+
+    Object.values(_cubes.stocks.storages).forEach((storage) => {
+      storage.setSelectionMode("single");
+      storage.onSelectionChange = (selection, { id: cardId }) => {
+        this.bga.statusBar.removeActionButtons();
+
+        if (selection.length === 0) {
+          this.restoreButtons(args);
+          _Spaces.setSelectionMode("none");
+          actionArgs.cardId = null;
+          actionArgs.spaceId = null;
+          return;
+        }
+
+        this.game.unselectAllOtherStocks([storage]);
+        _Techniques.setSelectionMode("none");
+
+        actionArgs.cardId = cardId;
+        actionArgs.spaceId = null;
+
+        _Spaces.setSelectionMode(
+          "single",
+          (selection, spaceId) => {
+            this.bga.statusBar.removeActionButtons();
+
+            if (selection.length === 0) {
+              this.restoreButtons(args);
+              actionArgs.spaceId = null;
+              return;
+            }
+
+            actionArgs.spaceId = spaceId;
+
+            if (actionArgs.cardId !== null) {
+              const performAction = () => {
+                this.game.performAction("actMoveCube", {
+                  cardId: actionArgs.cardId,
+                  spaceId: actionArgs.spaceId,
+                });
+              };
+
+              if (this.bga.userPreferences.get(101) === 1) {
+                this.game.addButton(performAction, { text: _("move") });
+              } else {
+                performAction();
+              }
+            }
+          },
+          selectableSpaces[cardId],
+        );
+      };
+    });
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
@@ -119,6 +174,10 @@ export class RearrangeCubes extends Undo<Args> {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+    const { usableTechniques } = args;
+
+    const _Techniques = new Techniques(this.game);
+    _Techniques.setSelectionMode("single", usableTechniques);
 
     this.game.addButton(
       () => {
@@ -154,4 +213,6 @@ export class RearrangeCubes extends Undo<Args> {
 
 interface Args {
   selectableSpaces: Record<CubeCard["id"], SPACE["id"][]>;
+  usableTechniques: TechniqueCard[];
+  storageTechniques: TechniqueCard[];
 }
