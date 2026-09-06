@@ -203,7 +203,7 @@ class Cards
         return (int) $this->deck->countCardsInLocation($location, $locationArg);
     }
 
-    public function pickCardForLocation(string $fromLocation, string $toLocation, ?int $locationArg = 0): array
+    public function pickCardForLocation(string $fromLocation, string $toLocation, ?int $locationArg = 0): ?array
     {
         $card = $this->deck->pickCardForLocation($fromLocation, $toLocation, $locationArg);
         $this->castCard($card);
