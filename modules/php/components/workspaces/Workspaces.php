@@ -101,12 +101,14 @@ class Workspaces
         $colorIds = array_filter(array_keys($this->COLORS), function ($colorId) {
             return $colorId !== 6;
         });
+
         $counts = $this->Cubes->countByColorIds(
             $colorIds,
             false,
             "pageAndStorage",
             $playerId
         );
+
         $counts = array_filter($counts, function ($count) {
             return $count > 0;
         });

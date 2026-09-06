@@ -777,8 +777,15 @@ class Cubes extends Cards
             : "`card_type_arg` IN ({$colorIds})";
         $sql .= " GROUP BY `card_type_arg`";
 
-        $counts = $this->game->getCollectionFromDB($sql);
-        return array_map("intval", $counts);
+        $rows = $this->game->getCollectionFromDB($sql);
+        $counts = [];
+
+        foreach ($rows as $row) {
+            $colorId = (int) $row["card_type_arg"];
+            $counts[$colorId] = (int) $row["count"];
+        }
+
+        return $counts;
     }
 
     public function clearPage(int $playerId): void
