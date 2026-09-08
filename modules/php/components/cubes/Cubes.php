@@ -13,6 +13,7 @@ class Cubes extends Cards
 {
     protected readonly array $INKWELLS;
     protected readonly array $COLORS;
+    private array $canAssignMemo = [];
 
     public function __construct(Game $game)
     {
@@ -355,16 +356,30 @@ class Cubes extends Cards
         ?int $freeStorageSlots = null,
         ?int $inkwellId = null,
     ): bool {
+        $cacheKey = json_encode([
+            'playerId' => $playerId,
+            'colorDemands' => $colorDemands,
+            'usedSpaces' => ksort($usedSpaces) ?: $usedSpaces,
+            'freeStorageSlots' => $freeStorageSlots,
+            'inkwellId' => $inkwellId,
+        ]);
+
+        if (array_key_exists($cacheKey, $this->canAssignMemo)) {
+            return $this->canAssignMemo[$cacheKey];
+        }
+
         if ($freeStorageSlots === null) {
             $freeStorageSlots = $this->countFreeStorageSlots($playerId, $inkwellId);
         }
 
         if (empty($colorDemands)) {
+            $this->canAssignMemo[$cacheKey] = true;
             return true;
         }
 
         $totalDemand = array_sum($colorDemands);
         if ($totalDemand <= $freeStorageSlots) {
+            $this->canAssignMemo[$cacheKey] = true;
             return true;
         }
 
@@ -384,6 +399,7 @@ class Cubes extends Cards
             }
 
             if (count($spaces) + $freeStorageSlots < $count) {
+                $this->canAssignMemo[$cacheKey] = false;
                 return false;
             }
 
@@ -412,6 +428,7 @@ class Cubes extends Cards
                 $freeStorageSlots - 1,
                 $inkwellId
             )) {
+                $this->canAssignMemo[$cacheKey] = true;
                 return true;
             }
         }
@@ -440,10 +457,12 @@ class Cubes extends Cards
                 $freeStorageSlots,
                 $inkwellId
             )) {
+                $this->canAssignMemo[$cacheKey] = true;
                 return true;
             }
         }
 
+        $this->canAssignMemo[$cacheKey] = false;
         return false;
     }
 
