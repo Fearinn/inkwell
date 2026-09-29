@@ -11,7 +11,6 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
-use Bga\Games\Inkwell\States\turn\PlaceCubes;
 
 class TakeAbbotBonus extends GameState
 {
@@ -77,7 +76,7 @@ class TakeAbbotBonus extends GameState
         ));
 
         $this->game->bga->globals->set(tAbbotBonus, $abbotBonus);
-        return PlaceCubes::class;
+        return PlaceAbbotBonus::class;
     }
 
     public function zombie(int $playerId, array $args): string

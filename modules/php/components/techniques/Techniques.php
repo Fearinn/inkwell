@@ -4,6 +4,7 @@ namespace Bga\Games\Inkwell\components\techniques;
 
 use Bga\Games\Inkwell\Game;
 use Bga\Games\Inkwell\components\Cards;
+use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\States\techniques\TakeAbbotBonus;
 
 class Techniques extends Cards
@@ -207,6 +208,14 @@ class Techniques extends Cards
                 }
             }
         }
+
+        $Cubes = new Cubes($this->game);
+        $abbotBonus = array_values(array_filter(
+            $abbotBonus,
+            function (int $playerId) use ($Cubes): bool {
+                return $Cubes->getSelectableColors($playerId) !== [];
+            }
+        ));
 
         uasort($abbotBonus, function ($a, $b) {
             return $this->game->getPlayerNoById($a)
