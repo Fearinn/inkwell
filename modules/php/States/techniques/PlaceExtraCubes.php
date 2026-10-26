@@ -122,7 +122,32 @@ class PlaceExtraCubes extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $PlaceCubes = new PlaceCubes($this->game);
-        return $PlaceCubes->zombie($playerId, $args);
+        $hand = $this->Cubes->getHand($playerId, true);
+        $placements = [];
+
+        foreach (array_keys($hand) as $cardId) {
+            $spaces = $this->Cubes->getValidSpaces($playerId, $cardId);
+            if ($spaces) {
+                $placements[$cardId] = $spaces;
+            }
+        }
+
+        if ($placements) {
+            $cardId = $this->getRandomZombieChoice(array_keys($placements));
+            $spaceId = $this->getRandomZombieChoice($placements[$cardId]);
+            return $this->actPlaceCube($playerId, $cardId, $spaceId);
+        }
+
+        $exchangeTechniques = array_filter(
+            $args["usableTechniques"],
+            fn(array $card): bool => (int) $card["type_arg"] === 17
+        );
+
+        if ($exchangeTechniques) {
+            $techniqueCard = $this->getRandomZombieChoice(array_values($exchangeTechniques));
+            return $this->actUseTechnique($playerId, (int) $techniqueCard["id"]);
+        }
+
+        return PlayerTurn::class;
     }
 }

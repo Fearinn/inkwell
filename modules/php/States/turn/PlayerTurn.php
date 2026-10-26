@@ -54,7 +54,12 @@ class PlayerTurn extends GameState
 
     public function onEnteringState(int $activePlayerId, array $args)
     {
-        if ($this->globals->get(gTookFromMat)) {
+        $extraCircleTurn = $this->globals->get(gExtraCircleTurn);
+        $this->globals->set(gExtraCircleTurn, false);
+
+        if ($extraCircleTurn) {
+            $this->globals->set(gTookFromMat, false);
+        } elseif ($this->globals->get(gTookFromMat)) {
             return BetweenTurns::class;
         }
 

@@ -13,6 +13,7 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\UserException;
 use Bga\Games\Inkwell\components\cubes\Cubes;
 use Bga\Games\Inkwell\Game;
+use Bga\Games\Inkwell\States\techniques\PlaceExtraCubes;
 use Bga\Games\Inkwell\States\turn\PlaceCubes;
 use Bga\Games\Inkwell\States\turn\PlayerTurn;
 
@@ -64,7 +65,9 @@ class ExchangeCubes extends GameState
         $this->Cubes->discard($cardIds);
         $this->Cubes->takeByColorId($activePlayerId, $colorId);
 
-        return PlaceCubes::class;
+        return $this->globals->get(gExtraCircleTurn)
+            ? PlaceExtraCubes::class
+            : PlaceCubes::class;
     }
 
     #[PossibleAction]
@@ -75,9 +78,21 @@ class ExchangeCubes extends GameState
         return $PlayerTurn->actUndoTurn();
     }
 
-    public function zombie(int $playerId): string
+    public function zombie(int $playerId, array $args): string
     {
-        return "";
+        $exchangeableCubes = $args["exchangeableCubes"];
+
+        if (!$exchangeableCubes) {
+            return $this->globals->get(gExtraCircleTurn)
+                ? PlaceExtraCubes::class
+                : PlaceCubes::class;
+        }
+
+        $pairKey = $this->getRandomZombieChoice(array_keys($exchangeableCubes));
+        $cardIds = array_map("intval", explode("-", $pairKey));
+        $colorId = $this->getRandomZombieChoice($exchangeableCubes[$pairKey]);
+
+        return $this->actExchangeCubes($playerId, $cardIds, $colorId, $args);
     }
 
     public function getExchangeableCubes(int $playerId): array

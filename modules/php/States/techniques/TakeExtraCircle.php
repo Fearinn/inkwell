@@ -87,6 +87,7 @@ class TakeExtraCircle extends GameState
             return $techniqueState;
         }
 
+        $this->globals->set(gExtraCircleTurn, true);
         return PlaceExtraCubes::class;
     }
 
@@ -135,6 +136,7 @@ class TakeExtraCircle extends GameState
             ]
         );
 
+        $this->globals->set(gExtraCircleTurn, true);
         return PlaceExtraCubes::class;;
     }
 
@@ -148,7 +150,23 @@ class TakeExtraCircle extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $PlayerTurn = new PlayerTurn($this->game);
-        return $PlayerTurn->zombie($playerId, $args);
+        $selectableInkwells = $args["selectableInkwells"];
+
+        if ($selectableInkwells) {
+            $inkwellId = $this->getRandomZombieChoice($selectableInkwells);
+            return $this->actTakeInkwell($playerId, $inkwellId, $args);
+        }
+
+        $selectableCubes = $args["selectableCubes"];
+        $card = $this->getRandomZombieChoice($selectableCubes);
+        $cardId = (int) $card["id"];
+        $inkwellId = (int) $card["location_arg"];
+
+        return $this->actTakeCubes(
+            $playerId,
+            [$cardId],
+            $inkwellId,
+            $args,
+        );
     }
 }

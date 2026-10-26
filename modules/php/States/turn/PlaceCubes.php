@@ -154,16 +154,38 @@ class PlaceCubes extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        if ($args["canFinish"]) {
+        if (!empty($args["canFinish"])) {
             return $this->actFinish();
         }
 
         $hand = $this->Cubes->getHand($playerId, true);
         $cardIds = array_keys($hand);
-        $cardId = $this->getRandomZombieChoice($cardIds);
 
-        $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
-        $spaceId = $this->getRandomZombieChoice($spacesIds);
-        return $this->actPlaceCube($playerId, $cardId, $spaceId);
+        $placements = [];
+        foreach ($cardIds as $cardId) {
+            $spacesIds = $this->Cubes->getValidSpaces($playerId, $cardId);
+            if ($spacesIds) {
+                $placements[$cardId] = $spacesIds;
+            }
+        }
+
+        if ($placements) {
+            $cardId = $this->getRandomZombieChoice(array_keys($placements));
+            $spaceId = $this->getRandomZombieChoice($placements[$cardId]);
+            return $this->actPlaceCube($playerId, $cardId, $spaceId);
+        }
+
+        $exchangeTechniques = array_filter(
+            $args["usableTechniques"],
+            fn(array $card): bool => (int) $card["type_arg"] === 17
+        );
+
+        if ($exchangeTechniques) {
+            $techniqueCard = $this->getRandomZombieChoice(array_values($exchangeTechniques));
+            $Technique = new Technique($this->game, (int) $techniqueCard["id"]);
+            return $Technique->use($playerId) ?? $this::class;
+        }
+
+        return $this->actFinish();
     }
 }
