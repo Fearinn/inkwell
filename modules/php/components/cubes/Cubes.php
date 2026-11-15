@@ -479,6 +479,26 @@ class Cubes extends Cards
         return $this->canAssignColorsToSpaces($playerId, $colorDemands);
     }
 
+    public function canTakeColorWithExchange(int $playerId, int $colorId): bool
+    {
+        $colorDemands = $this->getHandColorDemands($playerId);
+        $colorDemands[$colorId] = ($colorDemands[$colorId] ?? 0) + 1;
+
+        if ($this->canAssignColorsToSpaces($playerId, $colorDemands)) {
+            return true;
+        }
+
+        $Techniques = new Techniques($this->game);
+        $exchangeCount = $Techniques->getExchangeableCubeCount($playerId);
+
+        return $this->canAssignColorsWithExchange(
+            $playerId,
+            $colorDemands,
+            null,
+            $exchangeCount,
+        );
+    }
+
     public function getSelectableColors(int $playerId, array $excludedCards = []): array
     {
         $colorIds = range(1, 5);
@@ -581,7 +601,7 @@ class Cubes extends Cards
     private function canAssignColorsWithExchange(
         int $playerId,
         array $colorDemands,
-        int $inkwellId,
+        ?int $inkwellId,
         int $exchangeCount,
     ): bool {
         if ($exchangeCount === 0) {

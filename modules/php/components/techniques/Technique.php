@@ -167,7 +167,7 @@ class Technique
             return false;
         }
 
-        return $this->Cubes->canTakeColor($playerId, 6);
+        return $this->Cubes->canTakeColorWithExchange($playerId, 6);
     }
 
     private function canTakeExtraCommon(int $playerId, string $type): bool
@@ -304,6 +304,16 @@ class Technique
     {
         if ($this->isUsable($playerId, "immediate")) {
             return $this->use($playerId);
+        }
+
+        if (
+            in_array($this->id, [12, 13])
+            && $this->currentStateId === statePlayerTurn
+            && !$this->isFlipped()
+            && $this->isWithPlayer($playerId)
+            && !in_array($this->cardId, $this->bga->globals->get(tLastUsedTechniques))
+        ) {
+            $this->registerUse($playerId);
         }
 
         return null;
