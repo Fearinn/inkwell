@@ -356,12 +356,14 @@ class Cubes extends Cards
         ?int $freeStorageSlots = null,
         ?int $inkwellId = null,
     ): bool {
+        ksort($usedSpaces);
+        
         $cacheKey = json_encode([
-            'playerId' => $playerId,
-            'colorDemands' => $colorDemands,
-            'usedSpaces' => ksort($usedSpaces) ?: $usedSpaces,
-            'freeStorageSlots' => $freeStorageSlots,
-            'inkwellId' => $inkwellId,
+            "playerId" => $playerId,
+            "colorDemands" => $colorDemands,
+            "usedSpaces" => $usedSpaces,
+            "freeStorageSlots" => $freeStorageSlots,
+            "inkwellId" => $inkwellId,
         ]);
 
         if (array_key_exists($cacheKey, $this->canAssignMemo)) {
