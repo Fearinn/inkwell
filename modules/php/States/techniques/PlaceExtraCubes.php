@@ -43,6 +43,10 @@ class PlaceExtraCubes extends GameState
     public function onEnteringState(array $args)
     {
         if ($args["_no_notify"]) {
+            if ($this->globals->get(gTookFromMat) && !$this->globals->get(gExtraCircleTurn)) {
+                return PlaceCubes::class;
+            }
+
             return PlayerTurn::class;
         }
     }
