@@ -139,8 +139,16 @@ class PlaceCubes extends GameState
     }
 
     #[PossibleAction]
-    public function actFinish(): string
+    public function actFinish(int $activePlayerId): string
     {
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} finishes his turn'),
+            [
+                "playerId" => $activePlayerId,
+            ]
+        );
+
         return BetweenTurns::class;
     }
 
@@ -155,7 +163,7 @@ class PlaceCubes extends GameState
     public function zombie(int $playerId, array $args): string
     {
         if (!empty($args["canFinish"])) {
-            return $this->actFinish();
+            return $this->actFinish($playerId);
         }
 
         $hand = $this->Cubes->getHand($playerId, true);
@@ -186,6 +194,6 @@ class PlaceCubes extends GameState
             return $Technique->use($playerId) ?? $this::class;
         }
 
-        return $this->actFinish();
+        return $this->actFinish($playerId);
     }
 }
